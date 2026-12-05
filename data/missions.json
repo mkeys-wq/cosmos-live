@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "updated": "2026-12-04T14:23:50.109Z",
+    "updated": "2026-12-05T15:16:28.329Z",
     "note": "Placeholder inicial."
   },
   "missions": [
@@ -12,9 +12,9 @@
       "since": "1977",
       "description": "As sondas mais distantes da humanidade.",
       "live": {
-        "voyager1_km": 25065866712,
-        "voyager2_km": 20889196904,
-        "updated": "2026-12-04T14:23:50.105Z"
+        "voyager1_km": 25067389202,
+        "voyager2_km": 20890576100,
+        "updated": "2026-12-05T15:16:28.325Z"
       },
       "data": [
         [
