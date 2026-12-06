@@ -2,9 +2,9 @@
   "_meta": {
     "feed": "sky",
     "kind": "calculo",
-    "generated_at": "2026-12-06T23:24:43.497Z",
+    "generated_at": "2026-12-06T23:49:45.020Z",
     "window": {
-      "from": "2026-09-22T23:24:43.024Z",
+      "from": "2026-09-22T23:49:44.309Z",
       "to": "2029-09-01T00:00:00.000Z"
     },
     "engine": "Astronomy Engine 2.1.19",
@@ -1890,7 +1890,7 @@
           "date": "2026-12-07T15:50:00.000Z",
           "title": "Lançamento · Falcon 9 Block 5 | OneWeb 21",
           "short": "SpaceX · Confirmado",
-          "description": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. Estado atual: Confirmado. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "description": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit. Estado atual: Confirmado. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
           "tags": [
             "SpaceX",
             "Falcon 9 Block 5",
@@ -1940,7 +1940,7 @@
           "date": "2026-12-10T07:00:00.000Z",
           "title": "Lançamento · Long March 12 | SatNet LEO Group TBD?",
           "short": "China Aerospace Science and Technology Corporation · A confirmar",
-          "description": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group. Estado atual: A confirmar. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "description": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group.\r\n\r\nThe constellation will eventually consists of 13000 satellites. Estado atual: A confirmar. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
           "tags": [
             "China Aerospace Science and Technology Corporation",
             "Long March 12",
@@ -1957,7 +1957,7 @@
           "date": "2026-12-10T14:01:00.000Z",
           "title": "Lançamento · Falcon 9 Block 5 | NROL-53",
           "short": "SpaceX · Confirmado",
-          "description": "Classified payload for the National Reconnaissance Office. Estado atual: Confirmado. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "description": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit. Estado atual: Confirmado. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
           "tags": [
             "SpaceX",
             "Falcon 9 Block 5",
@@ -1974,7 +1974,7 @@
           "date": "2026-12-13T00:20:00.000Z",
           "title": "Lançamento · Falcon 9 Block 5 | USSF-xxx (\"TH-4\")",
           "short": "SpaceX · A confirmar",
-          "description": "A classified mission for the United States Space Force. Estado atual: A confirmar. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "description": "Note: USSF official designation is TBD.\r\n\r\nA classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture. Estado atual: A confirmar. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
           "tags": [
             "SpaceX",
             "Falcon 9 Block 5",
@@ -2006,9 +2006,77 @@
         },
         {
           "date": "2026-12-31T00:00:00.000Z",
+          "title": "Lançamento · Falcon 9 Block 5 | Amazon Leo (LF-04)",
+          "short": "SpaceX · Data por definir",
+          "description": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude. Estado atual: Data por definir. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "tags": [
+            "SpaceX",
+            "Falcon 9 Block 5",
+            "LEO"
+          ],
+          "location": "Cape Canaveral SFS, FL, USA",
+          "method": "feed",
+          "source": "Launch Library 2 (The Space Devs)",
+          "sourceUrl": "https://thespacedevs.com/llapi",
+          "precision": "mês",
+          "forecast": true
+        },
+        {
+          "date": "2026-12-31T00:00:00.000Z",
+          "title": "Lançamento · Falcon 9 Block 5 | Globalstar 2-R Mission 2 (x 9)",
+          "short": "SpaceX · Data por definir",
+          "description": "The Globalstar global mobile communications network offers global, digital real time voice, data and fax services via its Low Earth Orbit satellite constellation. The constellation operates in a 1410 km orbit inclined at 52 degrees.\r\n\r\nIn early 2022, Globalstar contracted with MDA for the construction of 17 new 2nd generation refresh satellites to replenish the existing constellation. Rocket Lab is sub-contracted to build the satellites' buses and the launch dispensers. Estado atual: Data por definir. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "tags": [
+            "SpaceX",
+            "Falcon 9 Block 5",
+            "LEO"
+          ],
+          "location": "Cape Canaveral SFS, FL, USA",
+          "method": "feed",
+          "source": "Launch Library 2 (The Space Devs)",
+          "sourceUrl": "https://thespacedevs.com/llapi",
+          "precision": "mês",
+          "forecast": true
+        },
+        {
+          "date": "2026-12-31T00:00:00.000Z",
+          "title": "Lançamento · Falcon 9 Block 5 | NROL-195",
+          "short": "SpaceX · Data por definir",
+          "description": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities. Estado atual: Data por definir. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "tags": [
+            "SpaceX",
+            "Falcon 9 Block 5",
+            "LEO"
+          ],
+          "location": "Vandenberg SFB, CA, USA",
+          "method": "feed",
+          "source": "Launch Library 2 (The Space Devs)",
+          "sourceUrl": "https://thespacedevs.com/llapi",
+          "precision": "mês",
+          "forecast": true
+        },
+        {
+          "date": "2026-12-31T00:00:00.000Z",
+          "title": "Lançamento · Falcon 9 Block 5 | Starlink Group 15-21",
+          "short": "SpaceX · Data por definir",
+          "description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system. Estado atual: Data por definir. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "tags": [
+            "SpaceX",
+            "Falcon 9 Block 5",
+            "LEO"
+          ],
+          "location": "Vandenberg SFB, CA, USA",
+          "method": "feed",
+          "source": "Launch Library 2 (The Space Devs)",
+          "sourceUrl": "https://thespacedevs.com/llapi",
+          "precision": "mês",
+          "forecast": true
+        },
+        {
+          "date": "2026-12-31T00:00:00.000Z",
           "title": "Lançamento · Starship | Starlink Group 31-3 (Starship Flight 16)",
           "short": "SpaceX · Data por definir",
-          "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. Estado atual: Data por definir. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Estado atual: Data por definir. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
           "tags": [
             "SpaceX",
             "Starship V3",
@@ -2300,7 +2368,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2026-11-16T02:24:43.024Z",
+          "date": "2026-11-16T01:49:44.309Z",
           "title": "Conjunção de Marte e Júpiter",
           "short": "1.2° de separação · madrugada",
           "description": "Marte e Júpiter aparecem muito próximos no céu, separados por apenas 1.2° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -2471,7 +2539,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2027-05-07T18:24:43.024Z",
+          "date": "2027-05-07T18:49:44.309Z",
           "title": "Conjunção de Vénus e Saturno",
           "short": "0.6° de separação · madrugada",
           "description": "Vénus e Saturno aparecem muito próximos no céu, separados por apenas 0.6° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -2620,7 +2688,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2027-11-25T00:24:43.024Z",
+          "date": "2027-11-25T00:49:44.309Z",
           "title": "Conjunção de Vénus e Marte",
           "short": "0.3° de separação · anoitecer",
           "description": "Vénus e Marte aparecem muito próximos no céu, separados por apenas 0.3° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto depois do pôr do Sol, a oeste.",
@@ -2663,7 +2731,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2028-01-08T23:24:43.024Z",
+          "date": "2028-01-08T23:49:44.309Z",
           "title": "Conjunção de Mercúrio e Marte",
           "short": "0.7° de separação · anoitecer",
           "description": "Mercúrio e Marte aparecem muito próximos no céu, separados por apenas 0.7° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto depois do pôr do Sol, a oeste.",
@@ -2896,7 +2964,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2028-10-22T13:24:43.024Z",
+          "date": "2028-10-22T13:49:44.309Z",
           "title": "Conjunção de Mercúrio e Júpiter",
           "short": "1.0° de separação · madrugada",
           "description": "Mercúrio e Júpiter aparecem muito próximos no céu, separados por apenas 1.0° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -2939,7 +3007,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2028-11-10T00:24:43.024Z",
+          "date": "2028-11-10T00:49:44.309Z",
           "title": "Conjunção de Vénus e Júpiter",
           "short": "0.6° de separação · madrugada",
           "description": "Vénus e Júpiter aparecem muito próximos no céu, separados por apenas 0.6° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -3089,7 +3157,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2029-05-24T03:24:43.024Z",
+          "date": "2029-05-24T03:49:44.309Z",
           "title": "Conjunção de Mercúrio e Saturno",
           "short": "1.2° de separação · madrugada",
           "description": "Mercúrio e Saturno aparecem muito próximos no céu, separados por apenas 1.2° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -3131,7 +3199,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2029-07-19T14:24:43.024Z",
+          "date": "2029-07-19T14:49:44.309Z",
           "title": "Conjunção de Marte e Júpiter",
           "short": "1.6° de separação · anoitecer",
           "description": "Marte e Júpiter aparecem muito próximos no céu, separados por apenas 1.6° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto depois do pôr do Sol, a oeste.",
@@ -3178,6 +3246,431 @@
       "tagline": "Passagens próximas da Terra",
       "description": "Asteroides que passam perto da Terra segundo o JPL (NASA) e regressos de cometas periódicos conhecidos.",
       "events": [
+        {
+          "date": "2026-12-08T18:43:00.000Z",
+          "title": "Asteroide 2016 NV passa perto da Terra",
+          "short": "14,3 distâncias lunares · ~280 m–630 m",
+          "description": "Passagem mais próxima a 5 478 015 km (14.25 vezes a distância Terra–Lua), a 10.4 km/s relativamente à Terra. Diâmetro estimado: 280 m–630 m (a partir da magnitude absoluta H = 19.86). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "14.3 LD",
+            "280 m–630 m",
+            "H 19.86"
+          ],
+          "designation": "2016 NV",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2016%20NV",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2027-01-22T12:01:00.000Z",
+          "title": "Asteroide 2015 DG200 passa perto da Terra",
+          "short": "3,7 distâncias lunares · ~90 m–210 m",
+          "description": "Passagem mais próxima a 1 425 348 km (3.71 vezes a distância Terra–Lua), a 20.0 km/s relativamente à Terra. Diâmetro estimado: 90 m–210 m (a partir da magnitude absoluta H = 22.29). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "3.7 LD",
+            "90 m–210 m",
+            "H 22.29"
+          ],
+          "designation": "2015 DG200",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2015%20DG200",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2027-01-28T23:33:00.000Z",
+          "title": "Asteroide 2020 OP3 passa perto da Terra",
+          "short": "7,6 distâncias lunares · ~170 m–380 m",
+          "description": "Passagem mais próxima a 2 918 490 km (7.59 vezes a distância Terra–Lua), a 16.9 km/s relativamente à Terra. Diâmetro estimado: 170 m–380 m (a partir da magnitude absoluta H = 20.95). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "7.6 LD",
+            "170 m–380 m",
+            "H 20.95"
+          ],
+          "designation": "2020 OP3",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2020%20OP3",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2027-02-14T19:12:00.000Z",
+          "title": "Asteroide 893859 passa perto da Terra",
+          "short": "3,7 distâncias lunares · ~60 m–140 m",
+          "description": "Passagem mais próxima a 1 417 234 km (3.69 vezes a distância Terra–Lua), a 13.7 km/s relativamente à Terra. Diâmetro estimado: 60 m–140 m (a partir da magnitude absoluta H = 23.14). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "3.7 LD",
+            "60 m–140 m",
+            "H 23.14"
+          ],
+          "designation": "893859",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=893859",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2027-03-04T05:02:00.000Z",
+          "title": "Asteroide 474158 passa perto da Terra",
+          "short": "16,5 distâncias lunares · ~190 m–430 m",
+          "description": "Passagem mais próxima a 6 350 110 km (16.52 vezes a distância Terra–Lua), a 6.6 km/s relativamente à Terra. Diâmetro estimado: 190 m–430 m (a partir da magnitude absoluta H = 20.71). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "16.5 LD",
+            "190 m–430 m",
+            "H 20.71"
+          ],
+          "designation": "474158",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=474158",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2027-03-18T19:29:00.000Z",
+          "title": "Asteroide 506074 passa perto da Terra",
+          "short": "19 distâncias lunares · ~440 m–990 m",
+          "description": "Passagem mais próxima a 7 308 118 km (19.01 vezes a distância Terra–Lua), a 22.4 km/s relativamente à Terra. Diâmetro estimado: 440 m–990 m (a partir da magnitude absoluta H = 18.9). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "19.0 LD",
+            "440 m–990 m",
+            "H 18.9"
+          ],
+          "designation": "506074",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=506074",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2027-06-06T22:43:00.000Z",
+          "title": "Asteroide 4953 passa perto da Terra",
+          "short": "12 distâncias lunares · ~2,8 km–6,3 km",
+          "description": "Passagem mais próxima a 4 612 131 km (12.00 vezes a distância Terra–Lua), a 23.8 km/s relativamente à Terra. Diâmetro estimado: 2,8 km–6,3 km (a partir da magnitude absoluta H = 14.88). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "12.0 LD",
+            "2,8 km–6,3 km",
+            "H 14.88"
+          ],
+          "designation": "4953",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=4953",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2027-08-07T07:11:00.000Z",
+          "title": "Asteroide 137108 passa perto da Terra",
+          "short": "1 distâncias lunares · ~650 m–1,5 km",
+          "description": "Passagem mais próxima a 389 855 km (1.01 vezes a distância Terra–Lua), a 26.3 km/s relativamente à Terra. Diâmetro estimado: 650 m–1,5 km (a partir da magnitude absoluta H = 18.05). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "1.0 LD",
+            "650 m–1,5 km",
+            "H 18.05"
+          ],
+          "designation": "137108",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=137108",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2027-08-29T05:50:00.000Z",
+          "title": "Asteroide 826799 passa perto da Terra",
+          "short": "16,7 distâncias lunares · ~280 m–640 m",
+          "description": "Passagem mais próxima a 6 419 710 km (16.70 vezes a distância Terra–Lua), a 25.2 km/s relativamente à Terra. Diâmetro estimado: 280 m–640 m (a partir da magnitude absoluta H = 19.85). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "16.7 LD",
+            "280 m–640 m",
+            "H 19.85"
+          ],
+          "designation": "826799",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=826799",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2027-09-16T03:09:00.000Z",
+          "title": "Asteroide 2025 EL12 passa perto da Terra",
+          "short": "1,3 distâncias lunares · ~70 m–160 m",
+          "description": "Passagem mais próxima a 498 344 km (1.30 vezes a distância Terra–Lua), a 11.4 km/s relativamente à Terra. Diâmetro estimado: 70 m–160 m (a partir da magnitude absoluta H = 22.82). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "1.3 LD",
+            "70 m–160 m",
+            "H 22.82"
+          ],
+          "designation": "2025 EL12",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2025%20EL12",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2027-10-27T00:27:00.000Z",
+          "title": "Asteroide 250680 passa perto da Terra",
+          "short": "18,9 distâncias lunares · ~320 m–700 m",
+          "description": "Passagem mais próxima a 7 272 996 km (18.92 vezes a distância Terra–Lua), a 10.9 km/s relativamente à Terra. Diâmetro estimado: 320 m–700 m (a partir da magnitude absoluta H = 19.63). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "18.9 LD",
+            "320 m–700 m",
+            "H 19.63"
+          ],
+          "designation": "250680",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=250680",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2027-10-29T12:12:00.000Z",
+          "title": "Asteroide 453707 passa perto da Terra",
+          "short": "18,7 distâncias lunares · ~480 m–1,1 km",
+          "description": "Passagem mais próxima a 7 180 470 km (18.68 vezes a distância Terra–Lua), a 18.0 km/s relativamente à Terra. Diâmetro estimado: 480 m–1,1 km (a partir da magnitude absoluta H = 18.73). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "18.7 LD",
+            "480 m–1,1 km",
+            "H 18.73"
+          ],
+          "designation": "453707",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=453707",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2027-11-13T16:39:00.000Z",
+          "title": "Asteroide 2024 TW17 passa perto da Terra",
+          "short": "2,8 distâncias lunares · ~120 m–260 m",
+          "description": "Passagem mais próxima a 1 066 217 km (2.77 vezes a distância Terra–Lua), a 20.9 km/s relativamente à Terra. Diâmetro estimado: 120 m–260 m (a partir da magnitude absoluta H = 21.76). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "2.8 LD",
+            "120 m–260 m",
+            "H 21.76"
+          ],
+          "designation": "2024 TW17",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2024%20TW17",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2027-12-17T03:36:00.000Z",
+          "title": "Asteroide 2025 HD2 passa perto da Terra",
+          "short": "3 distâncias lunares · ~40 m–100 m",
+          "description": "Passagem mais próxima a 1 167 187 km (3.04 vezes a distância Terra–Lua), a 13.2 km/s relativamente à Terra. Diâmetro estimado: 40 m–100 m (a partir da magnitude absoluta H = 23.92). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "3.0 LD",
+            "40 m–100 m",
+            "H 23.92"
+          ],
+          "designation": "2025 HD2",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2025%20HD2",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2028-04-03T22:10:00.000Z",
+          "title": "Asteroide 2018 GG2 passa perto da Terra",
+          "short": "5,7 distâncias lunares · ~370 m–840 m",
+          "description": "Passagem mais próxima a 2 205 180 km (5.74 vezes a distância Terra–Lua), a 29.5 km/s relativamente à Terra. Diâmetro estimado: 370 m–840 m (a partir da magnitude absoluta H = 19.26). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "5.7 LD",
+            "370 m–840 m",
+            "H 19.26"
+          ],
+          "designation": "2018 GG2",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2018%20GG2",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2028-04-17T23:12:00.000Z",
+          "title": "Asteroide 2024 JX17 passa perto da Terra",
+          "short": "15,1 distâncias lunares · ~220 m–500 m",
+          "description": "Passagem mais próxima a 5 792 076 km (15.07 vezes a distância Terra–Lua), a 18.8 km/s relativamente à Terra. Diâmetro estimado: 220 m–500 m (a partir da magnitude absoluta H = 20.37). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "15.1 LD",
+            "220 m–500 m",
+            "H 20.37"
+          ],
+          "designation": "2024 JX17",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2024%20JX17",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2028-05-08T20:14:00.000Z",
+          "title": "Asteroide 2021 VW10 passa perto da Terra",
+          "short": "4,2 distâncias lunares · ~60 m–120 m",
+          "description": "Passagem mais próxima a 1 596 681 km (4.15 vezes a distância Terra–Lua), a 17.0 km/s relativamente à Terra. Diâmetro estimado: 60 m–120 m (a partir da magnitude absoluta H = 23.39). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "4.2 LD",
+            "60 m–120 m",
+            "H 23.39"
+          ],
+          "designation": "2021 VW10",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2021%20VW10",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2028-05-15T17:09:00.000Z",
+          "title": "Asteroide 612267 passa perto da Terra",
+          "short": "18,6 distâncias lunares · ~170 m–390 m",
+          "description": "Passagem mais próxima a 7 139 953 km (18.57 vezes a distância Terra–Lua), a 11.1 km/s relativamente à Terra. Diâmetro estimado: 170 m–390 m (a partir da magnitude absoluta H = 20.91). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "18.6 LD",
+            "170 m–390 m",
+            "H 20.91"
+          ],
+          "designation": "612267",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=612267",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2028-06-26T05:23:00.000Z",
+          "title": "Asteroide 153814 passa perto da Terra",
+          "short": "0,7 distâncias lunares · ~590 m–1,3 km",
+          "description": "Passagem mais próxima a 248 711 km (0.65 vezes a distância Terra–Lua), a 10.2 km/s relativamente à Terra. Diâmetro estimado: 590 m–1,3 km (a partir da magnitude absoluta H = 18.28). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "0.7 LD",
+            "590 m–1,3 km",
+            "H 18.28"
+          ],
+          "designation": "153814",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=153814",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2028-07-04T14:06:00.000Z",
+          "title": "Asteroide 331876 passa perto da Terra",
+          "short": "15,4 distâncias lunares · ~210 m–460 m",
+          "description": "Passagem mais próxima a 5 913 296 km (15.38 vezes a distância Terra–Lua), a 18.6 km/s relativamente à Terra. Diâmetro estimado: 210 m–460 m (a partir da magnitude absoluta H = 20.56). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "15.4 LD",
+            "210 m–460 m",
+            "H 20.56"
+          ],
+          "designation": "331876",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=331876",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2028-07-25T18:27:00.000Z",
+          "title": "Asteroide 2011 LJ19 passa perto da Terra",
+          "short": "3,3 distâncias lunares · ~150 m–330 m",
+          "description": "Passagem mais próxima a 1 272 068 km (3.31 vezes a distância Terra–Lua), a 9.8 km/s relativamente à Terra. Diâmetro estimado: 150 m–330 m (a partir da magnitude absoluta H = 21.3). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "3.3 LD",
+            "150 m–330 m",
+            "H 21.3"
+          ],
+          "designation": "2011 LJ19",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2011%20LJ19",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2028-09-06T08:59:00.000Z",
+          "title": "Asteroide 612326 passa perto da Terra",
+          "short": "17,5 distâncias lunares · ~220 m–490 m",
+          "description": "Passagem mais próxima a 6 728 094 km (17.50 vezes a distância Terra–Lua), a 16.9 km/s relativamente à Terra. Diâmetro estimado: 220 m–490 m (a partir da magnitude absoluta H = 20.42). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "17.5 LD",
+            "220 m–490 m",
+            "H 20.42"
+          ],
+          "designation": "612326",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=612326",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2028-09-30T14:23:00.000Z",
+          "title": "Asteroide 440212 passa perto da Terra",
+          "short": "5,8 distâncias lunares · ~430 m–960 m",
+          "description": "Passagem mais próxima a 2 242 644 km (5.83 vezes a distância Terra–Lua), a 7.4 km/s relativamente à Terra. Diâmetro estimado: 430 m–960 m (a partir da magnitude absoluta H = 18.97). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "5.8 LD",
+            "430 m–960 m",
+            "H 18.97"
+          ],
+          "designation": "440212",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=440212",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2028-10-15T17:32:00.000Z",
+          "title": "Asteroide 2024 QP2 passa perto da Terra",
+          "short": "0,6 distâncias lunares · ~130 m–300 m",
+          "description": "Passagem mais próxima a 220 532 km (0.57 vezes a distância Terra–Lua), a 9.7 km/s relativamente à Terra. Diâmetro estimado: 130 m–300 m (a partir da magnitude absoluta H = 21.52). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "0.6 LD",
+            "130 m–300 m",
+            "H 21.52"
+          ],
+          "designation": "2024 QP2",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2024%20QP2",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2028-10-26T06:44:00.000Z",
+          "title": "Asteroide 35396 passa perto da Terra",
+          "short": "2,4 distâncias lunares · ~1,1 km–2,4 km",
+          "description": "Passagem mais próxima a 929 228 km (2.42 vezes a distância Terra–Lua), a 13.9 km/s relativamente à Terra. Diâmetro estimado: 1,1 km–2,4 km (a partir da magnitude absoluta H = 17.01). Órbita calculada pelo JPL — não há risco de impacto nesta passagem.",
+          "tags": [
+            "2.4 LD",
+            "1,1 km–2,4 km",
+            "H 17.01"
+          ],
+          "designation": "35396",
+          "method": "feed",
+          "source": "NASA/JPL Small-Body Database (CAD API)",
+          "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=35396",
+          "precision": "minuto",
+          "forecast": true
+        },
         {
           "designation": "99942",
           "date": "2029-04-13T21:46:00Z",

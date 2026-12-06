@@ -4,7 +4,7 @@
     "source": "Wikimedia Commons (via Wikipédia)",
     "source_url": "https://commons.wikimedia.org/",
     "kind": "periodico",
-    "fetched_at": "2026-12-06T23:25:00.000Z"
+    "fetched_at": "2026-12-06T23:49:42.633Z"
   },
   "images": {
     "jwst": {
@@ -24,7 +24,7 @@
     "curiosity": {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg/1280px-Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg",
       "file": "Curiosity_Self-Portrait_at_'Big_Sky'_Drilling_Site.jpg",
-      "file_page": "https://commons.wikimedia.org/wiki/File:Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Curiosity_Self-Portrait_at_'Big_Sky'_Drilling_Site.jpg",
       "article": "https://en.wikipedia.org/wiki/Curiosity_(rover)",
       "credit": "Wikimedia Commons — ver licença na página do ficheiro"
     },
@@ -38,7 +38,7 @@
     "artemis-2": {
       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Earthset_%28art002e009288%29.jpg/1280px-Earthset_%28art002e009288%29.jpg",
       "file": "Earthset_(art002e009288).jpg",
-      "file_page": "https://commons.wikimedia.org/wiki/File:Earthset_%28art002e009288%29.jpg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Earthset_(art002e009288).jpg",
       "article": "https://en.wikipedia.org/wiki/Artemis_II",
       "credit": "Wikimedia Commons — ver licença na página do ficheiro"
     },

@@ -4,24 +4,24 @@
     "source": "NASA/JPL · imagens em bruto dos rovers",
     "source_url": "https://science.nasa.gov/mars/",
     "kind": "periodico",
-    "fetched_at": "2026-12-06T23:25:00.000Z"
+    "fetched_at": "2026-12-06T23:49:35.557Z"
   },
   "perseverance": {
-    "image": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02058/ids/edr/browse/pixl/PCW_2058_0849614936_000ECM_N09300007775851591680075J01_1200.jpg",
-    "sol": 2058,
-    "taken_utc": "2026-12-04T00:34:35.359",
-    "camera": "PIXL_MCC",
-    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/PCW_2058_0849614936_000ECM_N09300007775851591680075J",
+    "image": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02057/ids/edr/browse/fcam/FLF_2057_0849552492_692ECM_N0930000FHAZ00206_01_295J01_1200.jpg",
+    "sol": 2057,
+    "taken_utc": "2026-12-03T07:13:52.998",
+    "camera": "Câmara de perigo frontal",
+    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/FLF_2057_0849552492_692ECM_N0930000FHAZ00206_01_295J",
     "credit": "NASA/JPL-Caltech/ASU",
-    "fetched_at": "2026-12-06T23:25:00.000Z"
+    "fetched_at": "2026-12-06T23:49:35.917Z"
   },
   "curiosity": {
     "image": "https://mars.nasa.gov/msl-raw-images/proj/msl/redops/ods/surface/sol/05094/opgs/edr/rcam/RLB_849727345EDR_F1270468RHAZ00337M_.JPG",
     "sol": 5094,
-    "taken_utc": null,
+    "taken_utc": "2026-12-05T08:35:45.000Z",
     "camera": "Câmara de perigo traseira",
     "page": "https://science.nasa.gov/mission/msl-curiosity/raw-images/",
-    "credit": "NASA/JPL-Caltech",
-    "fetched_at": "2026-12-06T23:25:00.000Z"
+    "credit": "NASA/JPL-Caltech/MSSS",
+    "fetched_at": "2026-12-06T23:49:36.271Z"
   }
 }

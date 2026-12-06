@@ -4,63 +4,171 @@
     "source": "Spaceflight News API · The Space Devs",
     "source_url": "https://spaceflightnewsapi.net/",
     "kind": "periodico",
-    "fetched_at": "2026-12-06T23:25:00.000Z"
+    "fetched_at": "2026-12-06T23:49:33.189Z"
   },
   "language": "en",
   "articles": [
     {
-      "id": 0,
+      "id": 41065,
       "title": "What’s Happening in Space Policy December 6-12, 2026",
       "url": "https://spacepolicyonline.com/news/whats-happening-in-space-policy-december-6-12-2026/",
       "image": "https://spacepolicyonline.com/wp-content/uploads/2024/11/John-Thune-240x300.jpg",
       "site": "SpacePolicyOnline.com",
-      "summary": "List of space policy events for the week of December 6-12, 2026.",
+      "summary": "Here is SpacePolicyOnline.com’s list of space policy events for the week of December 6-12, 2026 and any insight we can offer about them. The House and Senate are in session […]",
       "published_at": "2026-12-06T22:40:40Z"
     },
     {
-      "id": 1,
+      "id": 41064,
       "title": "Launch of DLR’s Reusable Rocket Stage Demonstrator Slips to May 2027",
       "url": "https://europeanspaceflight.com/launch-of-dlrs-reusable-rocket-stage-demonstrator-slips-to-may-2027/",
       "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/Launch-of-DLRs-Reusable-Rocket-Stage-Demonstrator-Slips-to-May-2027.webp",
       "site": "European Spaceflight",
-      "summary": "The German aerospace agency DLR is targeting May 2027 for the launch of its Reusability Flight Experiment (ReFEx).",
+      "summary": "As the German aerospace agency DLR conducts a final round of testing of its Reusability Flight Experiment (ReFEx), it has announced that it is targeting May 2027 for the demonstrator’s launch. The flight had previously been expected to take place before the end of 2026. In a 3 December update, DLR revealed that ReFEx is […]\nThe post Launch of DLR’s Reusable Rocket Stage Demonstrator Slips to May 2",
       "published_at": "2026-12-06T06:00:31Z"
     },
     {
-      "id": 2,
+      "id": 41063,
+      "title": "APOD: 2026 December 6: Parker: Sounds of the Solar Wind",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-6-parker-sounds-of-the-solar-wind/",
+      "image": "https://blogs.nasa.gov/spacestation/wp-content/uploads/sites/240/2023/01/nasa-logo-web-rgb.png",
+      "site": "NASA",
+      "summary": "APOD Science APOD APOD: 2026 December 6: Parker:… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. To view this […]",
+      "published_at": "2026-12-06T05:05:00Z"
+    },
+    {
+      "id": 41062,
       "title": "Live coverage: SpaceX to launch intelligence-gathering satellites for the NRO",
       "url": "https://spaceflightnow.com/2026/12/05/live-coverage-spacex-to-launch-intelligence-gathering-satellites-for-the-nro/",
       "image": "https://spaceflightnow.com/wp-content/uploads/2026/12/20261205_NROL_132_Vertical_pad.jpg",
       "site": "Spaceflight Now",
-      "summary": "This will be the fifth mission of 2026 supporting the NRO’s low Earth orbit constellation.",
+      "summary": "This will be the fifth mission of 2026 supporting the NRO’s low Earth orbit constellation. Liftoff from pad 4E at Vandenberg Space Force Base is scheduled for 1 p.m. PST (4 p.m. EST / 2100 UTC).",
       "published_at": "2026-12-05T18:44:12Z"
     },
     {
-      "id": 3,
+      "id": 41061,
       "title": "ESA to Redirect €260M From Existing Programmes to Fund New Exploration Projects",
       "url": "https://europeanspaceflight.com/esa-to-redirect-e260m-from-existing-programmes-to-fund-new-exploration-projects/",
       "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/ESA-to-Redirect-260M-Euros-From-Existing-Programmes-to-Fund-New-Exploration-Projects.webp",
       "site": "European Spaceflight",
-      "summary": "ESA will ask its member states to approve the redirection of €260 million in existing funding to support a new set of exploration priorities.",
+      "summary": "The European Space Agency (ESA) will ask its member states to approve the redirection of €260 million in existing funding to support a new set of exploration priorities. The funding will be drawn from three existing exploration programmes in which resources have been freed up as a result of decisions taken by the United States. […]\nThe post ESA to Redirect €260M From Existing Programmes to Fund Ne",
       "published_at": "2026-12-05T06:00:50Z"
     },
     {
-      "id": 4,
+      "id": 41060,
+      "title": "APOD: 2026 December 5 – MESSENGER’s First Day",
+      "url": "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/mercuryMonoColorMap_messenger.jpg",
+      "site": "NASA",
+      "summary": "APOD Science APOD APOD: 2026 December 5 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. MESSENGER’s First Day […]",
+      "published_at": "2026-12-05T05:05:00Z"
+    },
+    {
+      "id": 41059,
       "title": "Blue Origin fires up first New Glenn GS2 on historic B-2 stand",
       "url": "https://www.nasaspaceflight.com/2026/12/blue-origin-new-glenn-gs2-historic-b-2-stand/",
       "image": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/NSF-2026-12-05-03-48-11-175.jpg",
       "site": "NASASpaceflight",
-      "summary": "Blue Origin has completed the first hotfire of a New Glenn second stage (GS2).",
+      "summary": "Blue Origin has completed the first hotfire of a New Glenn second stage (GS2) at…\nThe post Blue Origin fires up first New Glenn GS2 on historic B-2 stand appeared first on NASASpaceFlight.com.",
       "published_at": "2026-12-05T04:50:41Z"
     },
     {
-      "id": 5,
+      "id": 41058,
       "title": "National Academies: NASA Goddard Needs A Vision, Trust Restored",
       "url": "https://spacepolicyonline.com/news/national-academies-nasa-goddard-needs-a-vision-trust-restored/",
       "image": "https://spacepolicyonline.com/wp-content/uploads/2026/12/goddard-rpt-slide-300x151.jpg",
       "site": "SpacePolicyOnline.com",
-      "summary": "A new report from the National Academies calls on NASA’s Goddard Space Flight Center to focus on restoring trust.",
+      "summary": "A new report from the National Academies of Sciences, Engineering, and Medicine calls on NASA’s Goddard Space Flight Center to focus on restoring trust after the past two years of […]",
       "published_at": "2026-12-05T03:05:15Z"
+    },
+    {
+      "id": 41057,
+      "title": "Sols 5091-5096: The Little Camera That Could",
+      "url": "https://science.nasa.gov/blog/sols-5091-5096-the-little-camera-that-could/",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/msl/2026/curiosity-rover-updates/december/https___mars.nasa.gov_msl-raw-images_msss_05091_mrdi_5091MD0018240000402184E01_DXXX.jpg",
+      "site": "NASA",
+      "summary": "Written by Michelle Minitti, MAHLI Deputy Principal Investigator Earth planning date: Friday, Dec. 4, 2026 When Curiosity descended into Gale Crater more than 14 years ago, a small camera on the underbelly of the rover — the Mars Descent Imager (MARDI) — was tasked with creating a movie of the descent. From the time the […]",
+      "published_at": "2026-12-05T00:20:06Z"
+    },
+    {
+      "id": 41056,
+      "title": "SpaceX launches Canadian radar-imaging satellites from Cape Canaveral",
+      "url": "https://spaceflightnow.com/2026/12/04/spacex-launches-canadian-radar-imaging-satellites-from-cape-canaveral/",
+      "image": "https://spaceflightnow.com/wp-content/uploads/2026/12/20261204_MDA_Chorus_launch_JP-1.jpeg",
+      "site": "Spaceflight Now",
+      "summary": "The Falcon 9 roared above Space Launch Complex 40 at Cape Canaveral Space Force Station on time, at 7:55 a.m. EST (1255 UTC), before tilting into a northeasterly trajectory and accelerating to more than 20 times the speed of sound, powering its payloads to their destination orbits. Along with the two radar-imaging spacecraft, the rocket carried three smaller ride-share satellites and deployed all ",
+      "published_at": "2026-12-04T21:48:47Z"
+    },
+    {
+      "id": 41055,
+      "title": "Ship 43 set for static fire as Booster 24 preps for KSC",
+      "url": "https://www.nasaspaceflight.com/2026/12/ship-43-static-fire-booster-24-ksc/",
+      "image": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/Ship-43-to-Masseys-scaled.jpg",
+      "site": "NASASpaceflight",
+      "summary": "Less than a month after Flight 15, SpaceX is slated to static-fire Ship 43 for…\nThe post Ship 43 set for static fire as Booster 24 preps for KSC appeared first on NASASpaceFlight.com.",
+      "published_at": "2026-12-04T21:08:03Z"
+    },
+    {
+      "id": 41054,
+      "title": "Artemis III Crew Inspects Orion",
+      "url": "https://www.nasa.gov/image-article/artemis-iii-crew-inspects-orion/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/ksc-20261117-ph-kls01-0048orig.jpg",
+      "site": "NASA",
+      "summary": "In this Nov. 17, 2026, photo, NASA astronauts Randy Bresnick (left) and Frank Rubio (middle left), ESA (European Space Agency) astronaut Luca Parmitano (middle right), and NASA astronaut Andre Douglas (right) smile as they inspect an Orion spacecraft window panel. During the Artemis III mission, the crew members will conduct critical rendezvous and docking tests […]",
+      "published_at": "2026-12-04T17:19:39Z"
+    },
+    {
+      "id": 41053,
+      "title": "NASA, Italy to Provide Update on Moon Base Plans",
+      "url": "https://www.nasa.gov/news-release/nasa-italy-to-provide-update-on-moon-base-plans/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/09/cropped-nasa-meatball-1.jpg",
+      "site": "NASA",
+      "summary": "NASA will participate in Italian Space Day, hosted by the Embassy of Italy in Washington on Tuesday, Dec. 8, to share progress toward a sustained presence on the lunar surface with international and commercial partners. The agency’s delegation, led by NASA Administrator Jared Isaacman, will take part in the following activities during the day (all […]",
+      "published_at": "2026-12-04T15:22:27Z"
+    },
+    {
+      "id": 41052,
+      "title": "Spain Awards Hisdesat €2.48 Million Military Satellite Imagery Contract",
+      "url": "https://europeanspaceflight.com/spain-awards-hisdesat-e2-48-million-military-satellite-imagery-contract/",
+      "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/Spain-Awards-Hisdesat-E2.48-Million-Military-Satellite-Imagery-Contract.webp",
+      "site": "European Spaceflight",
+      "summary": "Spain’s Ministry of Defence has awarded a €2.48 million contract to Hisdesat, a Spanish satellite operator in which the ministry indirectly holds a 29.9% stake through the state-owned engineering company ISDEFE. Announced on 3 December, the contract is the first awarded under a €7.44 million framework agreement secured to Hisdesat in early October. The agreement […]\nThe post Spain Awards Hisdesat ",
+      "published_at": "2026-12-04T15:04:15Z"
+    },
+    {
+      "id": 41051,
+      "title": "NASA Volunteers Tracked Artemis II, Could Help Future Missions",
+      "url": "https://www.nasa.gov/technology/space-comms/nasa-volunteers-tracked-artemis-ii-could-help-future-missions/",
+      "image": "https://images-assets.nasa.gov/image/art002e016281/art002e016281~large.jpg",
+      "site": "NASA",
+      "summary": "As NASA prepares for future Artemis missions and a sustained human presence on the Moon, the agency is evaluating new ways to expand the capabilities that keep spacecraft connected to Earth. An analysis of data collected during the Artemis II volunteer tracking campaign shows organizations around the world can successfully track crewed spacecraft traveling beyond […]",
+      "published_at": "2026-12-04T15:01:22Z"
+    },
+    {
+      "id": 41049,
+      "title": "APOD: 2026 December 4 – Northern Mercury from BepiColombo",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-4-northern-mercury-from-bepicolombo/",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Mercury_north_pole_bepicolomboM-CAM_1.jpg",
+      "site": "NASA",
+      "summary": "APOD Science APOD APOD: 2026 December 4 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Northern Mercury from […]",
+      "published_at": "2026-12-04T05:05:00Z"
+    },
+    {
+      "id": 41050,
+      "title": "Major Storm Soaks Southern California",
+      "url": "https://science.nasa.gov/earth/earth-observatory/major-storm-soaks-southern-california/",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/explosive-intensification-for-hurricane-polo/hurricanepolo_amo_20260923_th.jpg",
+      "site": "NASA",
+      "summary": "A low-pressure system intensified over record-warm coastal waters and delivered extreme rainfall to coastal, mountain, and desert regions.",
+      "published_at": "2026-12-04T05:01:00Z"
+    },
+    {
+      "id": 41048,
+      "title": "SpaceX Falcon 9 rocket to launch Canadian radar-imaging satellites from Cape Canaveral",
+      "url": "https://spaceflightnow.com/2026/12/04/spacex-falcon-9-rocket-to-launch-canadian-radar-imaging-satellites-from-cape-canaveral/",
+      "image": "https://spaceflightnow.com/wp-content/uploads/2026/12/20261203-Chorus.jpg",
+      "site": "Spaceflight Now",
+      "summary": "Liftoff of the Falcon 9 on the MDA Chorus mission from pad 40 at Cape Canaveral Space Force Station is scheduled for 7:55 a.m. EST (1255 UTC), at the opening of a 29-minute window.",
+      "published_at": "2026-12-04T01:38:38Z"
     }
   ]
 }

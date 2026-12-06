@@ -4,10 +4,10 @@
     "source": "CelesTrak · catálogo de satélites ativos",
     "source_url": "https://celestrak.org/NORAD/elements/",
     "kind": "periodico",
-    "fetched_at": "2026-12-06T23:25:00.000Z"
+    "fetched_at": "2026-12-06T23:49:42.908Z"
   },
   "totals": {
-    "active": 16931
+    "active": 16930
   },
   "constellations": [
     {
@@ -15,7 +15,7 @@
       "name": "Starlink",
       "operator": "SpaceX · EUA",
       "count": 11176,
-      "pct": 66.0
+      "pct": 66
     },
     {
       "key": "oneweb",
@@ -23,13 +23,6 @@
       "operator": "Eutelsat · Reino Unido/França",
       "count": 651,
       "pct": 3.8
-    },
-    {
-      "key": "kuiper",
-      "name": "Amazon Leo (Kuiper)",
-      "operator": "Amazon · EUA",
-      "count": 427,
-      "pct": 2.5
     },
     {
       "key": "qianfan",
@@ -46,11 +39,25 @@
       "pct": 1.6
     },
     {
+      "key": "iridium",
+      "name": "Iridium",
+      "operator": "Iridium · EUA",
+      "count": 80,
+      "pct": 0.5
+    },
+    {
+      "key": "kuiper",
+      "name": "Kuiper",
+      "operator": "Amazon · EUA",
+      "count": 427,
+      "pct": 2.5
+    },
+    {
       "key": "outros",
       "name": "Outros satélites ativos",
       "operator": "vários",
-      "count": 4132,
-      "pct": 24.4
+      "count": 4051,
+      "pct": 23.9
     }
   ]
 }
