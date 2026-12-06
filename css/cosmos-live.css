@@ -1,0 +1,197 @@
+/* =====================================================================
+   COSMOS — componentes do Centro de Controlo e dados ao vivo
+   Usa os tokens definidos em index.html (:root)
+   ===================================================================== */
+
+/* ---------- etiquetas de tipo de informação ---------- */
+.kbadge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.16em;
+  text-transform: uppercase; padding: 3px 8px; border: 1px solid currentColor;
+  line-height: 1.4; white-space: nowrap;
+}
+.kbadge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.kbadge-live { color: var(--status-green); }
+.kbadge-live::before { animation: kpulse 1.6s ease-in-out infinite; }
+.kbadge-calc { color: var(--tech-blue); }
+.kbadge-periodic { color: var(--star); }
+.kbadge-forecast { color: var(--status-amber); }
+.kbadge-sim { color: var(--corona); }
+.kbadge-hist { color: var(--text-muted); }
+.kbadge-error { color: var(--status-red); }
+@keyframes kpulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .kbadge-live::before { animation: none; } }
+
+.src-line {
+  font-family: 'Space Mono', monospace; font-size: 0.68rem; color: var(--text-muted);
+  letter-spacing: 0.04em; line-height: 1.6; margin-top: 14px;
+}
+.src-line a { color: var(--text-muted); text-decoration: underline; text-underline-offset: 2px; }
+.src-line a:hover { color: var(--corona); }
+.src-line .stale { color: var(--status-amber); }
+
+/* ---------- legenda de tipos (topo do Centro de Controlo) ---------- */
+.legend {
+  display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+  padding: 16px 20px; border: 1px solid var(--hairline); background: var(--bg-elev);
+  margin-bottom: 32px; font-size: 0.82rem; color: var(--text-muted);
+}
+.legend-item { display: inline-flex; align-items: center; gap: 8px; }
+
+/* ---------- grelha de painéis ---------- */
+.ctrl-grid {
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-bottom: 80px;
+}
+.panel {
+  grid-column: span 6; background: var(--bg-elev); border: 1px solid var(--hairline);
+  padding: 24px; display: flex; flex-direction: column; min-width: 0;
+}
+.panel-wide { grid-column: span 12; }
+.panel-third { grid-column: span 4; }
+.panel-two-thirds { grid-column: span 8; }
+.panel-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--hairline);
+}
+.panel-head h2 {
+  font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: 1.15rem;
+  text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.2;
+}
+.panel-head p { color: var(--text-muted); font-size: 0.82rem; margin-top: 4px; }
+.panel-body { flex: 1; }
+.panel-empty {
+  color: var(--text-muted); font-size: 0.88rem; padding: 18px; border: 1px dashed var(--hairline-bright);
+  text-align: center; line-height: 1.6;
+}
+
+/* ---------- números grandes ---------- */
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+.stat {
+  padding: 12px 14px; border: 1px solid var(--hairline); background: rgba(255,255,255,0.015);
+}
+.stat-label {
+  font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 6px;
+}
+.stat-value {
+  font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: 1.35rem;
+  font-variant-numeric: tabular-nums; color: var(--text);
+}
+.stat-unit { font-size: 0.7rem; color: var(--text-muted); margin-left: 4px; font-family: 'Space Mono', monospace; }
+
+/* ---------- mapa ---------- */
+.ctrl-map-wrap { position: relative; border: 1px solid var(--hairline); background: #080A10; margin-bottom: 16px; }
+.ctrl-map { width: 100%; height: auto; display: block; aspect-ratio: 2 / 1; }
+.ctrl-map .continent { fill: #1A2030; stroke: #2C3448; stroke-width: 0.6; }
+.ctrl-map .graticule { stroke: #161B27; stroke-width: 0.5; }
+.ctrl-map .graticule-major { stroke: #222A3A; }
+.ctrl-map .night { fill: rgba(0,0,0,0.38); }
+.ctrl-map .track { fill: none; stroke: var(--status-green); stroke-width: 1.2; stroke-dasharray: 3 3; opacity: 0.7; }
+.ctrl-map .obj-iss { fill: var(--status-green); }
+.ctrl-map .obj-css { fill: var(--status-amber); }
+.ctrl-map .obj-hst { fill: var(--tech-blue); }
+.ctrl-map .obj-label { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.08em; fill: var(--text); }
+.map-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78rem; color: var(--text-muted); }
+.map-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+/* ---------- listas ---------- */
+.rowlist { list-style: none; display: flex; flex-direction: column; }
+.rowlist li { padding: 12px 0; border-bottom: 1px solid var(--hairline); display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; }
+.rowlist li:last-child { border-bottom: none; }
+.rowlist .r-title { font-size: 0.92rem; color: var(--text); line-height: 1.35; }
+.rowlist .r-title a { color: inherit; text-decoration: none; }
+.rowlist .r-title a:hover { color: var(--corona); }
+.rowlist .r-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; line-height: 1.45; }
+.rowlist .r-right { font-family: 'Space Mono', monospace; font-size: 0.78rem; color: var(--corona); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rowlist .r-right small { display: block; color: var(--text-muted); font-size: 0.66rem; }
+
+.pill {
+  display: inline-block; font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.12em;
+  text-transform: uppercase; padding: 2px 7px; border: 1px solid var(--hairline-bright); color: var(--text-muted); margin-right: 6px;
+}
+.pill-go { color: var(--status-green); border-color: rgba(125,232,180,0.4); }
+.pill-tbc { color: var(--status-amber); border-color: rgba(232,200,125,0.4); }
+
+/* ---------- lançamentos ---------- */
+.launch-next { display: grid; grid-template-columns: 120px 1fr; gap: 18px; margin-bottom: 14px; }
+.launch-next img { width: 120px; height: 120px; object-fit: cover; border: 1px solid var(--hairline); background: #080A10; }
+.launch-next h3 { font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: 1.1rem; line-height: 1.25; margin-bottom: 6px; }
+.launch-cd { font-family: 'Chakra Petch', sans-serif; font-size: 1.6rem; color: var(--corona); font-variant-numeric: tabular-nums; margin: 6px 0; }
+
+/* ---------- clima espacial ---------- */
+.kp-bars { display: flex; align-items: flex-end; gap: 3px; height: 90px; margin: 8px 0 6px; }
+.kp-bar { flex: 1; min-width: 4px; background: var(--status-green); position: relative; }
+.kp-bar.kp-5 { background: var(--status-amber); }
+.kp-bar.kp-7 { background: var(--status-red); }
+.kp-bar.forecast { opacity: 0.4; }
+.kp-axis { display: flex; justify-content: space-between; font-family: 'Space Mono', monospace; font-size: 0.6rem; color: var(--text-muted); }
+.scales { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.scale { font-family: 'Space Mono', monospace; font-size: 0.72rem; padding: 6px 10px; border: 1px solid var(--hairline); }
+.scale b { color: var(--status-green); font-weight: 700; }
+.scale.on b { color: var(--status-amber); }
+
+/* ---------- media (APOD / Marte) ---------- */
+.media-frame { position: relative; background: #05070C; border: 1px solid var(--hairline); overflow: hidden; }
+.media-frame img, .media-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media-frame.ratio-wide { aspect-ratio: 16 / 10; }
+.media-frame.ratio-square { aspect-ratio: 4 / 3; }
+.media-cap { font-size: 0.78rem; color: var(--text-muted); margin-top: 10px; line-height: 1.5; }
+.media-cap strong { color: var(--text); font-weight: 500; }
+.media-title { font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: 1.25rem; margin: 14px 0 6px; line-height: 1.25; }
+.media-text { color: var(--text); opacity: 0.82; font-size: 0.9rem; line-height: 1.6; }
+.media-text.clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.mars-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* ---------- sondas ---------- */
+.probe-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.probe-table th { text-align: left; font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); font-weight: 400; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--hairline-bright); }
+.probe-table td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--hairline); font-variant-numeric: tabular-nums; vertical-align: top; }
+.probe-table td.num { font-family: 'Space Mono', monospace; color: var(--text); white-space: nowrap; }
+.probe-table td small { display: block; color: var(--text-muted); font-size: 0.72rem; }
+.table-scroll { overflow-x: auto; }
+
+/* ---------- estado das fontes ---------- */
+.feed-ok { color: var(--status-green); }
+.feed-bad { color: var(--status-red); }
+.feed-wait { color: var(--text-muted); }
+
+/* ---------- faixa "Agora" na página inicial ---------- */
+.now-strip { margin: 60px 0 20px; }
+.now-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); margin-bottom: 20px; flex-wrap: wrap; }
+.now-head h2 { font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: 1.9rem; text-transform: uppercase; }
+.now-head h2 em { font-style: normal; color: var(--corona); }
+.now-head a { font-family: 'Space Mono', monospace; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--corona); text-decoration: none; cursor: pointer; }
+.now-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 16px; }
+.now-card { background: var(--bg-elev); border: 1px solid var(--hairline); padding: 20px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; transition: border-color 0.2s; min-width: 0; }
+.now-card:hover { border-color: var(--corona); }
+.now-card h3 { font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: 1.05rem; line-height: 1.25; }
+.now-card .big { font-family: 'Chakra Petch', sans-serif; font-size: 1.5rem; color: var(--corona); font-variant-numeric: tabular-nums; }
+.now-card .muted { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+.now-stack { display: flex; flex-direction: column; gap: 16px; }
+
+/* ---------- eclipses: tabela por cidade ---------- */
+.city-table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 0.86rem; }
+.city-table th, .city-table td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--hairline); }
+.city-table th { font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); font-weight: 400; }
+.city-table td { font-variant-numeric: tabular-nums; }
+
+.event-source { margin-top: 26px; padding: 14px 16px; border: 1px solid var(--hairline); background: rgba(255,255,255,0.015); font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; }
+.event-source a { color: var(--text); }
+.event-source .kbadge { margin-right: 8px; }
+
+.sim-note { font-family: 'Space Mono', monospace; font-size: 0.68rem; color: var(--corona); letter-spacing: 0.06em; margin-top: 10px; line-height: 1.6; }
+
+@media (max-width: 1000px) {
+  .panel, .panel-third, .panel-two-thirds { grid-column: span 12; }
+  .now-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .panel { padding: 18px 16px; }
+  .launch-next { grid-template-columns: 80px 1fr; }
+  .launch-next img { width: 80px; height: 80px; }
+  .mars-pair { grid-template-columns: 1fr; }
+  .ctrl-grid { gap: 12px; }
+}
+
+/* o brilho do eclipse no arquivo transbordava na horizontal */
+.historic-featured, .eclipse-frame { overflow-x: clip; }

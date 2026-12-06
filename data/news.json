@@ -1,0 +1,66 @@
+{
+  "_meta": {
+    "feed": "news",
+    "source": "Spaceflight News API · The Space Devs",
+    "source_url": "https://spaceflightnewsapi.net/",
+    "kind": "periodico",
+    "fetched_at": "2026-12-06T23:25:00.000Z"
+  },
+  "language": "en",
+  "articles": [
+    {
+      "id": 0,
+      "title": "What’s Happening in Space Policy December 6-12, 2026",
+      "url": "https://spacepolicyonline.com/news/whats-happening-in-space-policy-december-6-12-2026/",
+      "image": "https://spacepolicyonline.com/wp-content/uploads/2024/11/John-Thune-240x300.jpg",
+      "site": "SpacePolicyOnline.com",
+      "summary": "List of space policy events for the week of December 6-12, 2026.",
+      "published_at": "2026-12-06T22:40:40Z"
+    },
+    {
+      "id": 1,
+      "title": "Launch of DLR’s Reusable Rocket Stage Demonstrator Slips to May 2027",
+      "url": "https://europeanspaceflight.com/launch-of-dlrs-reusable-rocket-stage-demonstrator-slips-to-may-2027/",
+      "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/Launch-of-DLRs-Reusable-Rocket-Stage-Demonstrator-Slips-to-May-2027.webp",
+      "site": "European Spaceflight",
+      "summary": "The German aerospace agency DLR is targeting May 2027 for the launch of its Reusability Flight Experiment (ReFEx).",
+      "published_at": "2026-12-06T06:00:31Z"
+    },
+    {
+      "id": 2,
+      "title": "Live coverage: SpaceX to launch intelligence-gathering satellites for the NRO",
+      "url": "https://spaceflightnow.com/2026/12/05/live-coverage-spacex-to-launch-intelligence-gathering-satellites-for-the-nro/",
+      "image": "https://spaceflightnow.com/wp-content/uploads/2026/12/20261205_NROL_132_Vertical_pad.jpg",
+      "site": "Spaceflight Now",
+      "summary": "This will be the fifth mission of 2026 supporting the NRO’s low Earth orbit constellation.",
+      "published_at": "2026-12-05T18:44:12Z"
+    },
+    {
+      "id": 3,
+      "title": "ESA to Redirect €260M From Existing Programmes to Fund New Exploration Projects",
+      "url": "https://europeanspaceflight.com/esa-to-redirect-e260m-from-existing-programmes-to-fund-new-exploration-projects/",
+      "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/ESA-to-Redirect-260M-Euros-From-Existing-Programmes-to-Fund-New-Exploration-Projects.webp",
+      "site": "European Spaceflight",
+      "summary": "ESA will ask its member states to approve the redirection of €260 million in existing funding to support a new set of exploration priorities.",
+      "published_at": "2026-12-05T06:00:50Z"
+    },
+    {
+      "id": 4,
+      "title": "Blue Origin fires up first New Glenn GS2 on historic B-2 stand",
+      "url": "https://www.nasaspaceflight.com/2026/12/blue-origin-new-glenn-gs2-historic-b-2-stand/",
+      "image": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/NSF-2026-12-05-03-48-11-175.jpg",
+      "site": "NASASpaceflight",
+      "summary": "Blue Origin has completed the first hotfire of a New Glenn second stage (GS2).",
+      "published_at": "2026-12-05T04:50:41Z"
+    },
+    {
+      "id": 5,
+      "title": "National Academies: NASA Goddard Needs A Vision, Trust Restored",
+      "url": "https://spacepolicyonline.com/news/national-academies-nasa-goddard-needs-a-vision-trust-restored/",
+      "image": "https://spacepolicyonline.com/wp-content/uploads/2026/12/goddard-rpt-slide-300x151.jpg",
+      "site": "SpacePolicyOnline.com",
+      "summary": "A new report from the National Academies calls on NASA’s Goddard Space Flight Center to focus on restoring trust.",
+      "published_at": "2026-12-05T03:05:15Z"
+    }
+  ]
+}

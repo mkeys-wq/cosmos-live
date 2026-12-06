@@ -1,280 +1,59 @@
-# COSMOS — Almanaque Celeste
+# COSMOS — almanaque celeste
 
-Um almanaque de eventos cósmicos em português. Site estático que se atualiza sozinho
-através de GitHub Actions. Sem servidor, sem custos.
+Site estático em português sobre o céu e o espaço, servido pelo Render a partir deste repositório.
+Os dados atualizam-se sozinhos através de uma GitHub Action que corre a cada 3 horas.
 
-## O que se atualiza sozinho
+## O que é calculado e o que é recolhido
 
-| Dado | Frequência | Fonte |
-|------|-----------|-------|
-| **APOD** (imagem astronómica do dia) | Diária | NASA APOD API |
-| **Fotos de Marte** (Perseverance, Curiosity) | Diária | NASA Mars Photos API |
-| **Distâncias das Voyager 1 & 2** | Diária (cálculo local) | Extrapolação linear |
-| **Contagem de Starlink / OneWeb / Iridium** | Semanal | Celestrak |
-| **Posição da ISS** | Cada 5 segundos (browser) | wheretheiss.at |
-| **Fase da Lua** | Contínua (cálculo local) | Efeméride astronómica |
-| **Lista de eventos astronómicos** | Manual, revisão anual | NASA Eclipse tables + IMO |
-| **Missões, locais de observação** | Manual | Edição direta dos JSON |
+| Dados | Como | Fonte | Frequência |
+|---|---|---|---|
+| Calendário (eclipses, Lua, estações, planetas, meteoros) | **Cálculo** com Astronomy Engine | órbitas; parâmetros de meteoros da IMO | a cada 3 h (janela de 36 meses) |
+| Posição da ISS, Tiangong e Hubble; passagens visíveis | **Cálculo no browser** (SGP4, satellite.js) | elementos orbitais do CelesTrak | elementos a cada 3 h, posição a cada segundo |
+| Fase e distância da Lua | **Cálculo no browser** | Astronomy Engine | contínuo |
+| Imagem astronómica do dia | Recolha | NASA APOD (API; se falhar, science.nasa.gov/apod) | a cada 3 h |
+| Próximos lançamentos | Recolha | Launch Library 2 (The Space Devs) | a cada 3 h |
+| Notícias | Recolha | Spaceflight News API | a cada 3 h |
+| Clima espacial (Kp, escalas G/S/R) | Recolha | NOAA SWPC | a cada 3 h |
+| Asteroides próximos | Recolha | NASA/JPL Small-Body Database | a cada 3 h |
+| Imagens dos rovers em Marte | Recolha | feeds de imagens em bruto da NASA/JPL | a cada 3 h |
+| Distância das sondas | Recolha | NASA/JPL Horizons | diária |
+| Satélites ativos por constelação | Recolha | CelesTrak | diária |
+| Imagens das missões | Recolha | Wikimedia Commons | diária |
+| Marcos de missões | **Curado à mão, com fonte** | `data/curated/milestones.json` | rever a cada 3 meses |
 
-A honestidade obriga a dizer isto: **grande parte do conteúdo astronómico não muda
-em "tempo real"**. Eclipses são previstos com décadas de antecedência. Chuvas de
-meteoros ocorrem nas mesmas datas todos os anos. O que muda com o dia são as
-fotos, as posições dos objetos móveis, e ocasionalmente contagens (satélites).
-Este sistema foi desenhado para atualizar o que faz sentido atualizar.
+Regras: cada dado no site mostra a fonte, a hora da recolha e o tipo (ao vivo, cálculo, periódico, previsão, simulação).
+Se uma fonte falhar, o site mantém o último dado válido e o painel "Estado das fontes" mostra a falha.
 
----
-
-## Arquitetura
-
-```
-                ┌─────────────────────────────┐
-                │  index.html (frontend)      │
-                │  · fetches /data/*.json     │
-                │  · fallback embebido        │
-                └──────────────┬──────────────┘
-                               │
-                               ▼
-                    ┌───────────────────┐
-                    │  data/*.json      │──── servidos pelo GitHub Pages
-                    │  (5 ficheiros)    │
-                    └─────────▲─────────┘
-                              │ commits automáticos
-                              │
-              ┌───────────────┴────────────────┐
-              │  GitHub Actions (2 workflows)  │
-              │  · daily.yml (todos os dias)   │
-              │  · weekly.yml (segundas-feiras)│
-              └───────────────┬────────────────┘
-                              │
-                              ▼
-                    ┌───────────────────┐
-                    │  scripts/*.mjs    │  Node.js scripts
-                    │  · fetch-apod     │  que chamam APIs
-                    │  · fetch-satellites│  externas e escrevem
-                    │  · fetch-mars     │  para data/*.json
-                    │  · update-missions│
-                    └─────────┬─────────┘
-                              │
-                              ▼
-                    APIs externas
-              (NASA, Celestrak, wheretheiss)
-```
-
-Tudo grátis. Sem base de dados. Sem servidor. GitHub Pages serve o HTML,
-GitHub Actions faz o trabalho de atualização.
-
----
-
-## Setup completo (do zero até estar online)
-
-### 1. Cria o repositório
-
-Faz upload desta pasta para um novo repositório GitHub. Estrutura esperada:
+## Estrutura
 
 ```
-repo/
-├── index.html
-├── README.md
-├── data/
-│   ├── events.json
-│   ├── satellites.json
-│   ├── missions.json
-│   ├── apod.json
-│   └── mars-photos.json
-├── scripts/
-│   ├── fetch-apod.mjs
-│   ├── fetch-satellites.mjs
-│   ├── fetch-mars-photos.mjs
-│   └── update-missions.mjs
-└── .github/
-    └── workflows/
-        ├── daily.yml
-        └── weekly.yml
+index.html            página única (rotas por #hash)
+admin.html            painel de moderação de testemunhos (token)
+css/cosmos-live.css   estilos do Centro de Controlo e componentes novos
+js/cosmos-live.js     carregamento de dados, Centro de Controlo, ISS, Lua, calendário
+vendor/               Astronomy Engine 2.1.19 e satellite.js 5.0.0 (MIT), servidos localmente
+data/                 dados gerados — não editar à mão (exceto data/curated/)
+scripts/              recolhas (fetch-*.mjs), cálculo (compute-sky.mjs), utilitários (lib/)
+tests/                testes do calendário contra datas publicadas
+.github/workflows/    update-data.yml
 ```
 
-### 2. Ativa GitHub Pages
-
-Repositório → **Settings** → **Pages** → **Source: Deploy from a branch** →
-escolhe branch `main` e pasta `/ (root)`. Guarda.
-
-Em ~1 minuto o site fica em `https://<username>.github.io/<repo-name>/`.
-
-### 3. Obtém uma chave NASA (grátis)
-
-Vai a [api.nasa.gov](https://api.nasa.gov). Preenche o formulário (nome, email).
-Recebes a chave por email em segundos. **Guarda a chave**.
-
-Sem chave, os scripts usam `DEMO_KEY` que tem limite de 30 pedidos/hora e é
-partilhada por todos. Com chave própria: 1000 pedidos/hora.
-
-### 4. Adiciona a chave como secret no repositório
-
-Repositório → **Settings** → **Secrets and variables** → **Actions** →
-**New repository secret**:
-
-- **Name:** `NASA_API_KEY`
-- **Secret:** cola a chave que recebeste
-
-### 5. Permite que Actions faça commits
-
-Repositório → **Settings** → **Actions** → **General** → em baixo, secção
-**Workflow permissions**: seleciona **"Read and write permissions"** e guarda.
-
-Sem isto, os workflows correm mas não conseguem fazer commit dos dados
-atualizados.
-
-### 6. Corre o primeiro update
-
-Repositório → separador **Actions** → escolhe o workflow **"Daily data update"** →
-clica **"Run workflow"** → branch `main` → **Run workflow**.
-
-Espera 30-60 segundos. Se tudo correu bem, vais ver um commit novo do
-`cosmos-bot` na tab **Commits**, com o APOD atualizado.
-
-Faz o mesmo para o **"Weekly data update"**.
-
-### 7. Confirma que o site está a usar os dados
-
-Abre o site (`https://<username>.github.io/<repo-name>/`). Vai à página
-**Sistema Solar** → deves ver a imagem APOD do dia. Abre a consola do browser
-(F12) → deves ver mensagens como:
-
-```
-[COSMOS] Eventos atualizados (2026-08-16T00:00:00Z)
-[COSMOS] Satélites atualizados (...)
-[COSMOS] APOD cache local: <título>
-```
-
-A partir daqui está tudo automático. Todos os dias às 06:00 UTC o APOD e as
-fotos de Marte atualizam-se. Todas as segundas, as contagens de satélites.
-
----
-
-## Como funcionam os scripts
-
-### `scripts/fetch-apod.mjs`
-Chama `api.nasa.gov/planetary/apod`, extrai a imagem do dia (URL, título,
-descrição, data), grava em `data/apod.json`. ~40 linhas.
-
-### `scripts/fetch-satellites.mjs`
-Chama `celestrak.org/NORAD/elements/gp.php` para os grupos `starlink`,
-`oneweb` e `iridium-NEXT`. Conta os satélites de cada, atualiza percentagens
-proporcionais, grava em `data/satellites.json`. Sem chave necessária.
-
-### `scripts/fetch-mars-photos.mjs`
-Chama `api.nasa.gov/mars-photos/api/v1/rovers/{rover}/latest_photos`.
-Prefere fotos das câmaras MASTCAM/NAVCAM (melhor composição). Grava em
-`data/mars-photos.json`.
-
-### `scripts/update-missions.mjs`
-Faz duas coisas: (1) recalcula as distâncias atuais das Voyager 1 & 2 por
-extrapolação linear a partir de posições de referência conhecidas em janeiro
-2026; (2) se `data/mars-photos.json` tem foto fresca, integra-a no
-`data/missions.json` para as missões Perseverance e Curiosity.
-
----
-
-## Como adicionar novos eventos ao calendário
-
-Edita `data/events.json`. Encontra a categoria certa e acrescenta um objeto
-de evento à sua lista `events`:
-
-```json
-{
-  "date": "2027-03-15T22:00:00+00:00",
-  "title": "Novo evento",
-  "short": "Descrição curta",
-  "description": "Descrição rica de 2-3 frases…",
-  "tags": ["Tag 1", "Tag 2"],
-  "viewing": {
-    "direction": "SE",
-    "altitude": "Médio",
-    "constellation": "Órion",
-    "bestTime": "22h-02h"
-  }
-}
-```
-
-Faz commit. Site atualiza-se a seguir ao próximo build de GitHub Pages
-(~1 min).
-
-## Como adicionar uma missão
-
-Edita `data/missions.json`, acrescenta um objeto ao array `missions`. Precisa
-de `id`, `name`, `agency`, `status` (`active`, `enroute`, ou `pending`),
-`description`, `image_url` (URL pública para foto), `image_fallback`
-(glyph + texto para quando a foto não carrega), `data` (array de pares
-`[label, valor]` para o rodapé do cartão).
-
-## Como estender
-
-Para adicionar mais dados dinâmicos:
-
-1. **Adiciona uma nova fonte** — cria um `scripts/fetch-xxx.mjs` que
-   siga o padrão dos existentes: importa `fs/promises`, chama a API, grava
-   para um novo ficheiro em `data/`.
-2. **Agenda a atualização** — adiciona um passo aos workflows YAML existentes
-   ou cria um novo workflow com `cron` próprio.
-3. **Consome no frontend** — em `index.html`, dentro de `loadLiveData()`,
-   adiciona uma chamada `tryFetchJson('data/xxx.json')` e atualiza a UI
-   correspondente.
-
----
-
-## Local development
-
-Para testar localmente antes de fazer push:
+## Comandos
 
 ```bash
-# 1. Servir o site num servidor local (necessário porque fetch() para
-#    dados JSON não funciona com file:// no browser)
-python3 -m http.server 8000
-# abre http://localhost:8000/
-
-# 2. Correr um script para atualizar dados
-export NASA_API_KEY=a_tua_chave
-node scripts/fetch-apod.mjs
-node scripts/fetch-mars-photos.mjs
-node scripts/update-missions.mjs
-node scripts/fetch-satellites.mjs
+npm install
+npm run compute-sky        # recalcula data/events.json
+npm run update-data        # corre todas as recolhas (precisa de internet)
+npm test                   # valida o calendário contra eclipses, estações e oposições conhecidas
+python3 -m http.server     # pré-visualizar em http://localhost:8000
 ```
 
-Node 18+ obrigatório (para `fetch` nativo).
+## Configuração no GitHub
 
----
+- **Secret** `NASA_API_KEY` (Settings → Secrets and variables → Actions). Sem ela usa-se `DEMO_KEY`, com limites baixos.
+- **Permissões** Settings → Actions → General → Workflow permissions → *Read and write*.
+- Para forçar uma atualização: separador Actions → "Atualizar dados do COSMOS" → *Run workflow*.
 
-## Limitações honestas
+## Acrescentar um marco de missão
 
-**Cache de imagens** — as fotos são carregadas dinamicamente pelo browser a
-partir das URLs em `image_url`. Se o Wikimedia ou NASA mudarem uma URL, essa
-foto deixa de aparecer (o fallback de design com glyph aparece no lugar).
-Solução mais robusta: download das imagens para pasta `images/` local e
-referenciar por caminho relativo. Implementável num próximo script de sync.
-
-**Lista de eventos é manual** — os eclipses e chuvas de meteoros são
-previsíveis com precisão anos antes. A NASA publica tabelas exaustivas.
-Um script poderia scraping dessas tabelas uma vez por ano, mas não vale
-a pena — a lista muda pouco e a revisão manual anual é rápida.
-
-**Satélites entre atualizações semanais** — os números podem estar até 7 dias
-desatualizados. Para uso prático (contexto, não análise em tempo real) é mais
-que suficiente. Fazer isto de hora a hora seria desperdício.
-
-**Rate limits** — `DEMO_KEY` da NASA falha rápido em produção real. Usa
-sempre a tua chave própria (grátis).
-
-**GitHub Actions falha silenciosamente** — se um script rebentar, o workflow
-continua (`continue-on-error: true`) para que uma falha não impeça as
-restantes atualizações. Mas convém veres o separador Actions de vez em
-quando para confirmar que nada está permanentemente partido. Configura
-notificações em Settings → Notifications → Actions.
-
----
-
-## Licença
-
-Código: MIT. Dados: as fontes originais mantêm as suas próprias licenças
-(NASA e Celestrak são de domínio público / uso livre; Wikimedia Commons
-tem licenças específicas por imagem, geralmente CC-BY-SA).
-
-Créditos das imagens são exibidos no site.
+Editar `data/curated/milestones.json`. Cada entrada precisa de `date`, `precision` (minuto, dia ou mês), `title`, `description`, `source` e `sourceUrl`. Não entram eventos sem fonte.

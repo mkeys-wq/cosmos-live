@@ -1,0 +1,67 @@
+name: Atualizar dados do COSMOS
+
+# A cada 3 horas: APOD, lançamentos, notícias, clima espacial, órbitas, Marte, asteroides, calendário.
+# Uma vez por dia (05:23 UTC): também sondas (JPL Horizons), imagens das missões e contagem de satélites
+# (o CelesTrak pede no máximo uma descarga do catálogo completo a cada 2 horas).
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+    inputs:
+      completo:
+        description: 'Correr também as recolhas diárias'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Recolhas frequentes
+        env:
+          NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
+        run: node scripts/update-all.mjs apod launches news space-weather close-approaches tle mars
+
+      - name: Recolhas diárias
+        if: github.event.schedule == '23 5 * * *' || (github.event_name == 'workflow_dispatch' && inputs.completo)
+        run: node scripts/update-all.mjs probes mission-images satellites
+
+      - name: Calcular o calendário
+        run: node scripts/compute-sky.mjs
+
+      - name: Testar o calendário calculado
+        run: npm test
+
+      - name: Guardar alterações
+        run: |
+          git config user.name "cosmos-bot"
+          git config user.email "cosmos-bot@users.noreply.github.com"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "Sem alterações."
+            exit 0
+          fi
+          git commit -m "dados: atualização automática $(date -u +'%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            sleep 5
+          done
+          exit 1

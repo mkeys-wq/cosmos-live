@@ -1,51 +1,33 @@
-
 #!/usr/bin/env node
-import { readFile, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+// Contagem de satélites ativos por constelação — CelesTrak, catálogo "active".
+// O CelesTrak pede que cada conjunto não seja descarregado mais do que uma vez a cada 2 horas.
+import { runFeed, http } from './lib/feed.mjs';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const OUT = join(__dirname, '..', 'data', 'satellites.json');
+const GRUPOS = [
+  { key: 'starlink', name: 'Starlink', operator: 'SpaceX · EUA', re: /^STARLINK/ },
+  { key: 'oneweb', name: 'OneWeb', operator: 'Eutelsat · Reino Unido/França', re: /^ONEWEB/ },
+  { key: 'qianfan', name: 'Qianfan (Spacesail)', operator: 'Shanghai Spacesail · China', re: /^(QIANFAN|G60)/ },
+  { key: 'guowang', name: 'Guowang', operator: 'China SatNet · China', re: /^(GUOWANG|HULIANWANG|SATNET)/ },
+  { key: 'iridium', name: 'Iridium', operator: 'Iridium · EUA', re: /^IRIDIUM/ },
+  { key: 'kuiper', name: 'Kuiper', operator: 'Amazon · EUA', re: /^KUIPER/ },
+];
 
-const GROUPS = {
-  starlink: 'starlink',
-  oneweb: 'oneweb',
-  iridium: 'iridium-NEXT'
-};
-
-async function countGroup(group) {
-  const url = `https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=json`;
-  console.log(`[SAT] A obter grupo ${group}…`);
-  const res = await fetch(url, { headers: { 'User-Agent': 'COSMOS-almanaque/1.0' } });
-  if (!res.ok) throw new Error(`Celestrak respondeu ${res.status} para ${group}`);
-  const arr = await res.json();
-  return Array.isArray(arr) ? arr.length : 0;
-}
-
-async function main() {
-  const current = JSON.parse(await readFile(OUT, 'utf-8'));
-
-  const starlinkCount = await countGroup(GROUPS.starlink);
-  const onewebCount = await countGroup(GROUPS.oneweb);
-  const iridiumCount = await countGroup(GROUPS.iridium);
-
-  const consts = current.constellations;
-  const findAndUpdate = (key, count) => {
-    const c = consts.find(x => x.key === key);
-    if (c && count > 0) c.count = count;
-  };
-  findAndUpdate('starlink', starlinkCount);
-  findAndUpdate('oneweb', onewebCount);
-  findAndUpdate('iridium', iridiumCount);
-
-  const total = consts.reduce((s, c) => s + c.count, 0);
-  consts.forEach(c => { c.pct = +(c.count / total * 100).toFixed(2); });
-
-  current.totals.active = total;
-  current._meta.updated = new Date().toISOString();
-
-  await writeFile(OUT, JSON.stringify(current, null, 2) + '\n', 'utf-8');
-  console.log(`[SAT] Gravado. Starlink=${starlinkCount}, OneWeb=${onewebCount}, Iridium=${iridiumCount}, Total=${total}`);
-}
-
-main().catch(err => { console.error('[SAT] Erro:', err); process.exit(1); });
+await runFeed({
+  feed: 'satellites', file: 'satellites.json', label: 'Satélites ativos',
+  source: 'CelesTrak · catálogo de satélites ativos', sourceUrl: 'https://celestrak.org/NORAD/elements/', kind: 'periodico',
+  count: p => p.totals.active,
+  run: async () => {
+    const csv = await http('https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=csv', { as: 'text', timeoutMs: 60000 });
+    const lines = csv.trim().split(/\r?\n/);
+    const head = lines.shift().split(',');
+    const iName = head.indexOf('OBJECT_NAME');
+    if (iName < 0 || lines.length < 1000) throw new Error(`resposta inesperada (${lines.length} linhas)`);
+    const names = lines.map(l => l.split(',')[iName].replace(/"/g, '').trim().toUpperCase());
+    const constellations = GRUPOS.map(g => ({ key: g.key, name: g.name, operator: g.operator, count: names.filter(n => g.re.test(n)).length }));
+    const grouped = constellations.reduce((s, c) => s + c.count, 0);
+    constellations.push({ key: 'outros', name: 'Outros satélites ativos', operator: 'vários', count: names.length - grouped });
+    const total = names.length;
+    constellations.forEach(c => { c.pct = Math.round(c.count / total * 1000) / 10; });
+    return { totals: { active: total }, constellations: constellations.filter(c => c.count > 0) };
+  },
+});

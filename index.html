@@ -4,9 +4,19 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>COSMOS · almanaque celeste</title>
+<meta name="description" content="Almanaque celeste em português: calendário astronómico calculado para Portugal, Centro de Controlo com a ISS em tempo real, lançamentos, clima espacial, missões e imagens da NASA atualizadas automaticamente.">
+<meta name="theme-color" content="#0B0D14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="COSMOS · almanaque celeste">
+<meta property="og:description" content="O que acontece no céu — calculado para Portugal e atualizado automaticamente a partir de fontes científicas oficiais.">
+<meta property="og:url" content="https://cosmos-mzht.onrender.com/">
+<meta property="og:locale" content="pt_PT">
+<link rel="canonical" href="https://cosmos-mzht.onrender.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Michroma&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/cosmos-live.css">
 <style>
   :root {
     --bg: #0B0D14;
@@ -1336,6 +1346,7 @@
   </a>
   <div class="nav-links" id="navLinks">
     <a data-route="home" class="active">Início</a>
+    <a data-route="controlo">Controlo</a>
     <a data-route="calendario">Calendário</a>
     <a data-route="satelites">Satélites</a>
     <a data-route="missoes">Missões</a>
@@ -1373,12 +1384,24 @@
         </div>
       </div>
 
+      <div class="now-strip">
+        <div class="now-head"><h2>Agora <em>no cosmos</em></h2><a data-route="controlo">Abrir o Centro de Controlo →</a></div>
+        <div class="now-grid" id="nowStrip"><div class="panel-empty" style="grid-column:1/-1">A carregar dados…</div></div>
+      </div>
+
       <div class="explore">
         <div class="explore-head">
           <h2>O que podes explorar</h2>
-          <span>Sete camadas do almanaque</span>
+          <span>Oito camadas do almanaque</span>
         </div>
         <div class="explore-grid">
+          <a class="explore-card" data-route="controlo">
+            <span class="explore-glyph">◎</span>
+            <span class="explore-num">00 · Controlo</span>
+            <h3>Centro de Controlo</h3>
+            <p>A ISS em tempo real, próximos lançamentos, clima espacial, sondas, asteroides e notícias — cada dado com a sua fonte e hora.</p>
+            <span class="explore-arrow">→</span>
+          </a>
           <a class="explore-card" data-route="calendario">
             <span class="explore-glyph">◐</span>
             <span class="explore-num">01 · Calendário</span>
@@ -1444,11 +1467,30 @@
           <div>
             <span class="eyebrow">Neste mês no arquivo</span>
             <h3>Eclipse solar de 12 de agosto de 2026</h3>
-            <p>O eclipse solar mais significativo em Portugal em <strong style="color:var(--corona)">mais de cem anos</strong>. Faixa de totalidade sobre Bragança, 99,89% de ocultação. O próximo é só em 2144.</p>
+            <p>O primeiro eclipse total a tocar Portugal continental em <strong style="color:var(--corona)">mais de um século</strong>: totalidade num canto do nordeste transmontano e 99,9% do Sol coberto em Bragança.</p>
           </div>
           <a class="archive-link" data-route="arquivo">Ver Arquivo completo →</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ==================== CENTRO DE CONTROLO ==================== -->
+  <section class="page" id="page-controlo" hidden>
+    <div class="container">
+      <div class="page-header">
+        <span class="eyebrow">O que está a acontecer agora</span>
+        <h1 class="page-h1">Centro de <em>Controlo</em></h1>
+        <p class="page-intro">Um painel com o estado do espaço próximo, atualizado automaticamente a partir de <strong>fontes oficiais</strong> — NASA, JPL, NOAA, CelesTrak e The Space Devs. Cada bloco indica de onde vem a informação, quando foi recolhida e se é medição, cálculo ou previsão.</p>
+      </div>
+      <div class="legend" aria-label="Tipos de informação">
+        <span class="legend-item"><span class="kbadge kbadge-live">Ao vivo</span> calculado agora, no teu browser</span>
+        <span class="legend-item"><span class="kbadge kbadge-periodic">Periódico</span> recolhido de uma fonte oficial</span>
+        <span class="legend-item"><span class="kbadge kbadge-forecast">Previsão</span> pode mudar</span>
+        <span class="legend-item"><span class="kbadge kbadge-calc">Cálculo</span> efemérides astronómicas</span>
+        <span class="legend-item"><span class="kbadge kbadge-sim">Simulação</span> modelo ilustrativo</span>
+      </div>
+      <div class="ctrl-grid" id="ctrlGrid"><div class="panel panel-wide"><div class="panel-empty">A carregar dados…</div></div></div>
     </div>
   </section>
 
@@ -1468,13 +1510,13 @@
             <span class="historic-badge">◉ Evento recente · 12 Ago 2026</span>
             <h2 style="font-family:'Chakra Petch',sans-serif;font-weight:500;font-size:clamp(2rem,4.5vw,3.75rem);line-height:1.02;letter-spacing:-0.02em;margin:0 0 20px;text-transform:uppercase">A LUA ECLIPSOU <em style="font-style:normal;color:var(--corona);font-weight:700">QUASE</em> TUDO.</h2>
             <p style="font-size:1.05rem;line-height:1.65;color:var(--text);opacity:0.85;max-width:52ch;margin-bottom:32px">
-              Pela primeira vez em <strong style="color:var(--corona);font-weight:500">mais de cem anos</strong>, Portugal continental viveu um eclipse solar de magnitude excecional. A faixa de totalidade cortou apenas 26 segundos do nordeste transmontano — o resto do país testemunhou um sol reduzido a uma foice ténue sobre o horizonte poente. O próximo eclipse total em Portugal continental só ocorrerá em <strong style="color:var(--corona);font-weight:500">2144</strong>.
+              Pela primeira vez em <strong style="color:var(--corona);font-weight:500">mais de um século</strong>, a sombra total da Lua tocou Portugal continental — apenas num pequeno canto do nordeste transmontano, perto de Rio de Onor, durante cerca de meio minuto. O resto do país viu o Sol reduzido a uma foice fina sobre o horizonte poente. Segundo o nosso cálculo, o próximo eclipse total visível no continente só acontece a <strong style="color:var(--corona);font-weight:500">17 de julho de 2205</strong>; antes disso, os Açores terão totalidade em 2142 e 2144. Para datas tão distantes, a incerteza na rotação da Terra pode deslocar as faixas algumas dezenas de quilómetros.
             </p>
             <div class="quick-stats">
               <div class="quick-stat"><span class="quick-stat-label">Primeiro contacto</span><span class="quick-stat-value">18:33</span><span class="quick-stat-foot">Hora local · WEST</span></div>
               <div class="quick-stat"><span class="quick-stat-label">Máximo</span><span class="quick-stat-value">19:30</span><span class="quick-stat-foot">Rio de Onor</span></div>
               <div class="quick-stat"><span class="quick-stat-label">Fim</span><span class="quick-stat-value">20:23</span><span class="quick-stat-foot">Ao pôr-do-sol</span></div>
-              <div class="quick-stat"><span class="quick-stat-label">Totalidade PT</span><span class="quick-stat-value">26<span style="font-size:1.1rem">s</span></span><span class="quick-stat-foot">Montesinho</span></div>
+              <div class="quick-stat"><span class="quick-stat-label">Totalidade PT</span><span class="quick-stat-value">~35<span style="font-size:1.1rem">s</span></span><span class="quick-stat-foot">Rio de Onor (cálculo)</span></div>
             </div>
           </div>
           <div class="eclipse-frame">
@@ -1498,7 +1540,7 @@
               <circle cx="78" cy="132" r="4" fill="#FFD9A8" opacity="0.9"/>
               <circle cx="78" cy="132" r="8" fill="#FFD9A8" opacity="0.3"/>
             </svg>
-            <div class="eclipse-caption">Bragança · 99.89%</div>
+            <div class="eclipse-caption">Bragança · 99,9%</div>
           </div>
         </div>
 
@@ -1507,13 +1549,14 @@
             <h3 style="font-family:'Chakra Petch',sans-serif;font-weight:500;font-size:1.5rem;text-transform:uppercase">Ocultação por cidade portuguesa</h3>
             <span class="coverage-note">% do disco solar coberto</span>
           </div>
-          <div class="city-row"><span class="city-name">Bragança</span><div class="city-bar" style="--pct: 99.89%"></div><span class="city-pct">99.89%</span></div>
-          <div class="city-row"><span class="city-name">Porto</span><div class="city-bar" style="--pct: 98%"></div><span class="city-pct">98.0%</span></div>
-          <div class="city-row"><span class="city-name">Coimbra</span><div class="city-bar" style="--pct: 96%"></div><span class="city-pct">96.0%</span></div>
-          <div class="city-row"><span class="city-name">Lisboa</span><div class="city-bar" style="--pct: 94.5%"></div><span class="city-pct">94.5%</span></div>
-          <div class="city-row"><span class="city-name">Faro</span><div class="city-bar" style="--pct: 92.8%"></div><span class="city-pct">92.8%</span></div>
-          <div class="city-row"><span class="city-name">Funchal</span><div class="city-bar" style="--pct: 77.6%"></div><span class="city-pct">77.6%</span></div>
-          <div class="city-row"><span class="city-name">Ponta Delgada</span><div class="city-bar" style="--pct: 74%"></div><span class="city-pct">~74%</span></div>
+          <div class="city-row"><span class="city-name">Bragança</span><div class="city-bar" style="--pct: 99.94%"></div><span class="city-pct">99,9%</span></div>
+          <div class="city-row"><span class="city-name">Porto</span><div class="city-bar" style="--pct: 98.2%"></div><span class="city-pct">98,2%</span></div>
+          <div class="city-row"><span class="city-name">Coimbra</span><div class="city-bar" style="--pct: 97.1%"></div><span class="city-pct">97,1%</span></div>
+          <div class="city-row"><span class="city-name">Lisboa</span><div class="city-bar" style="--pct: 94.45%"></div><span class="city-pct">94,5%</span></div>
+          <div class="city-row"><span class="city-name">Faro</span><div class="city-bar" style="--pct: 92.66%"></div><span class="city-pct">92,7%</span></div>
+          <div class="city-row"><span class="city-name">Funchal</span><div class="city-bar" style="--pct: 77.4%"></div><span class="city-pct">77,4%</span></div>
+          <div class="city-row"><span class="city-name">Ponta Delgada</span><div class="city-bar" style="--pct: 76.8%"></div><span class="city-pct">76,8%</span></div>
+          <div class="src-line">Percentagem do disco solar coberta no máximo, calculada com o Astronomy Engine.</div>
         </div>
       </div>
 
@@ -1524,12 +1567,36 @@
       </div>
       <ul class="historic-list">
         <li class="historic-entry">
-          <div class="historic-year">2026<span>12 · Agosto</span></div>
-          <div class="historic-glyph">☉</div>
-          <div class="historic-content"><h4>Eclipse Solar de Portugal</h4><p>Primeiro eclipse solar de grande magnitude visível em Portugal continental em mais de um século. Faixa de totalidade sobre o nordeste transmontano, com 99,89% de ocultação em Bragança.</p></div>
-          <div class="historic-cat">Eclipse</div>
+          <div class="historic-year">2026<span>21 · Novembro</span></div>
+          <div class="historic-glyph">☿</div>
+          <div class="historic-content"><h4>BepiColombo chega a Mercúrio</h4><p>Depois de oito anos e nove passagens por planetas, a missão europeia e japonesa entrou em órbita de Mercúrio. Uma falha de software deixou-a numa órbita inicial de 75 horas em vez de 58, sem pôr a missão em risco. <a href="https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury" target="_blank" rel="noopener" style="color:var(--corona)">Fonte: ESA</a></p></div>
+          <div class="historic-cat">Missão</div>
         </li>
         <li class="historic-entry">
+          <div class="historic-year">2026<span>Novembro</span></div>
+          <div class="historic-glyph">◈</div>
+          <div class="historic-content"><h4>Hera chega ao asteroide atingido pela DART</h4><p>A sonda da ESA alcançou o sistema Didymos–Dimorphos para medir o efeito do primeiro teste de defesa planetária da história, feito pela NASA em 2022. <a href="https://www.dlr.de/en/latest/news/2026/asteroid-defence-hera-spacecraft-reaches-its-destination" target="_blank" rel="noopener" style="color:var(--corona)">Fonte: DLR</a></p></div>
+          <div class="historic-cat">Missão</div>
+        </li>
+        <li class="historic-entry">
+          <div class="historic-year">2026<span>30 · Agosto</span></div>
+          <div class="historic-glyph">▲</div>
+          <div class="historic-content"><h4>Lançamento do telescópio Nancy Grace Roman</h4><p>Um Falcon Heavy levou o novo observatório da NASA rumo ao ponto L2. O seu campo de visão infravermelho é cerca de 100 vezes maior que o do Hubble. <a href="https://www.nasa.gov/news-release/nasas-dark-universe-seeking-nancy-grace-roman-space-telescope-launches/" target="_blank" rel="noopener" style="color:var(--corona)">Fonte: NASA</a></p></div>
+          <div class="historic-cat">Missão</div>
+        </li>
+        <li class="historic-entry">
+          <div class="historic-year">2026<span>12 · Agosto</span></div>
+          <div class="historic-glyph">☉</div>
+          <div class="historic-content"><h4>Eclipse Solar de Portugal</h4><p>Primeiro eclipse total a tocar Portugal continental em mais de um século. Totalidade junto a Rio de Onor; 99,9% do Sol coberto em Bragança.</p></div>
+          <div class="historic-cat">Eclipse</div>
+        </li>
+
+        <li class="historic-entry">
+          <div class="historic-year">2026<span>1–10 · Abril</span></div>
+          <div class="historic-glyph">🌕</div>
+          <div class="historic-content"><h4>Artemis II — humanos regressam à Lua</h4><p>Reid Wiseman, Victor Glover, Christina Koch e Jeremy Hansen contornaram a Lua na cápsula Orion, na primeira viagem tripulada para lá da órbita baixa desde a Apollo 17, em 1972. <a href="https://www.boeing.com/features/2026/04/artemis-ii-crew-back-on-earth-after-historic-lunar-flyby" target="_blank" rel="noopener" style="color:var(--corona)">Fonte</a></p></div>
+          <div class="historic-cat">Exploração</div>
+        </li>        <li class="historic-entry">
           <div class="historic-year">2022<span>11 · Julho</span></div>
           <div class="historic-glyph">🔭</div>
           <div class="historic-content"><h4>Primeira imagem do James Webb</h4><p>A NASA divulgou a "Webb's First Deep Field" — a imagem mais detalhada e distante do universo alguma vez captada. Milhares de galáxias num pedaço de céu do tamanho de um grão de areia visto ao longe.</p></div>
@@ -1616,12 +1683,13 @@
             Cada acontecimento no céu tem hora marcada. Aqui está o <strong>calendário completo dos próximos dois anos</strong>, organizado por categoria. Escolhe uma para veres todos os eventos e contagens decrescentes.
           </p>
           <div class="cal-hero-count">
-            <div><strong id="calTotalEvents">—</strong>Eventos agendados</div>
+            <div><strong id="calTotalEvents">—</strong>Eventos futuros</div>
             <div><strong id="calNextDays">—</strong>Dias até próximo</div>
           </div>
         </div>
       </div>
 
+      <div class="container"><div class="src-line" id="calSource" style="margin:0 0 18px"></div></div>
       <div class="cat-bento" id="catBento">
         <!-- Populated by JS -->
       </div>
@@ -1640,7 +1708,7 @@
       <div class="page-header">
         <span class="eyebrow">Órbita terrestre</span>
         <h1 class="page-h1">Um Céu <em class="blue">Conectado</em></h1>
-        <p class="page-intro">Enquanto olhamos para o eclipse, mais de <strong>11.500 satélites artificiais</strong> continuam a orbitar a Terra em silêncio. Dois terços deles pertencem a uma única empresa. É a maior alteração ao céu noturno feita pela humanidade — e está a acontecer <em>agora</em>.</p>
+        <p class="page-intro">Há hoje <strong>mais de dezasseis mil satélites ativos</strong> em órbita da Terra, e a maioria pertence a uma única constelação. É a maior alteração ao céu noturno feita pela humanidade — e está a acontecer <em>agora</em>. Os números abaixo vêm diretamente do catálogo público do CelesTrak.</p>
       </div>
 
       <div class="iss-tracker">
@@ -1669,23 +1737,7 @@
         <div class="simulation-notice" id="simNotice" style="display:none"><strong>Modo simulação:</strong> A API externa está bloqueada pelo sandbox do artifact. A posição mostrada é calculada a partir dos elementos orbitais reais da ISS (período 92.68 min, inclinação 51.6°) — é uma aproximação, não a posição exata em tempo real. Se abrires este ficheiro diretamente no browser, os dados passam a ser reais.</div>
       </div>
 
-      <div class="sat-totals">
-        <div class="sat-total">
-          <span class="sat-total-num"><em>~11.500</em></span>
-          <div class="sat-total-label">Satélites ativos</div>
-          <p class="sat-total-desc">Estimativa total, todas as constelações e países. Cresce ~2.300 por ano só com a SpaceX.</p>
-        </div>
-        <div class="sat-total">
-          <span class="sat-total-num corona"><em>10.020</em></span>
-          <div class="sat-total-label">Só Starlink</div>
-          <p class="sat-total-desc">SpaceX atingiu esta marca a 17 de março de 2026. Um lançamento a cada 2,3 dias.</p>
-        </div>
-        <div class="sat-total">
-          <span class="sat-total-num"><em>~40.500</em></span>
-          <div class="sat-total-label">Objetos rastreados</div>
-          <p class="sat-total-desc">Inclui lixo espacial: fragmentos de foguetes, satélites desativados, colisões passadas.</p>
-        </div>
-      </div>
+      <div id="satLive"><div class="panel-empty">A carregar o catálogo de satélites…</div></div>
 
       <div class="orbit-types">
         <h3>Onde vivem os satélites</h3>
@@ -1711,18 +1763,9 @@
         </div>
       </div>
 
-      <div class="sat-breakdown">
-        <h3>Distribuição por constelação</h3>
-        <div class="sat-bar-row"><span class="sat-bar-label">Starlink (US)</span><div class="sat-bar" style="--pct: 87%; --bar-color: var(--corona)"></div><span class="sat-bar-val">10.020</span></div>
-        <div class="sat-bar-row"><span class="sat-bar-label">OneWeb (UK)</span><div class="sat-bar" style="--pct: 5.7%"></div><span class="sat-bar-val">654</span></div>
-        <div class="sat-bar-row"><span class="sat-bar-label">Guowang (CN)</span><div class="sat-bar" style="--pct: 3%"></div><span class="sat-bar-val">~350</span></div>
-        <div class="sat-bar-row"><span class="sat-bar-label">Iridium (US)</span><div class="sat-bar" style="--pct: 0.65%"></div><span class="sat-bar-val">75</span></div>
-        <div class="sat-bar-row"><span class="sat-bar-label">Outros / científicos</span><div class="sat-bar" style="--pct: 3.5%"></div><span class="sat-bar-val">~400</span></div>
-      </div>
-
       <div class="sat-warning">
-        <h4>Kessler em construção</h4>
-        <p>Em dezembro de 2025, um satélite Starlink explodiu a 418 km de altitude, criando destroços. A SpaceX prepara para 2026 a maior manobra coordenada de sempre: baixar <strong>4.400 satélites</strong> de 550 km para 480 km, reduzindo o risco de colisão em cascata.</p>
+        <h4>Síndrome de Kessler</h4>
+        <p>Em 1978, Donald Kessler, da NASA, mostrou que, acima de uma certa densidade de objetos, cada colisão em órbita gera destroços que provocam novas colisões — uma reação em cadeia que pode tornar algumas órbitas inutilizáveis durante décadas. É por isso que as agências exigem hoje que os satélites sejam retirados de órbita no fim da vida útil, e que os operadores fazem manobras para evitar choques.</p>
       </div>
     </div>
   </section>
@@ -1733,188 +1776,152 @@
       <div class="page-header">
         <span class="eyebrow">Sondas · rovers · telescópios</span>
         <h1 class="page-h1">Missões <em>em Curso</em></h1>
-        <p class="page-intro">Enquanto lês isto, dezenas de máquinas construídas pela humanidade estão a explorar o sistema solar. Duas viajam em direção ao espaço interestelar. Uma tira selfies em Marte. Outra está a caminho de Mercúrio há oito anos.</p>
+        <p class="page-intro">Enquanto lês isto, dezenas de máquinas construídas pela humanidade estão a explorar o sistema solar. Duas viajam pelo espaço interestelar, dois rovers percorrem Marte e o BepiColombo acaba de chegar a Mercúrio. Estado revisto a 6 de dezembro de 2026; as fotografias de Marte e as distâncias das sondas atualizam-se sozinhas.</p>
       </div>
 
       <div class="missions-grid">
-        <div class="mission">
-          <div class="mission-image-wrap">
-            <img class="mission-image" alt="James Webb Space Telescope" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Webb%27s_First_Deep_Field.jpg/1200px-Webb%27s_First_Deep_Field.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="mission-image-fallback" style="display:none"><div class="mission-fallback-glyph">🔭</div><div class="mission-fallback-text">James Webb<br>Deep Field · SMACS 0723</div></div>
-          </div>
+        <div class="mission" data-mission="bepicolombo">
+          <div class="mission-image-wrap"><img class="mission-image" alt="Sonda BepiColombo" style="display:none" loading="lazy"><div class="mission-image-fallback"><div class="mission-fallback-glyph">☿</div><div class="mission-fallback-text">BepiColombo<br>Órbita de Mercúrio</div></div></div>
           <div class="mission-body">
-            <div class="mission-status"><span class="status-dot active"></span>Ativo desde 2021</div>
-            <h3>James Webb Space Telescope</h3>
-            <div class="mission-agency">NASA · ESA · CSA</div>
-            <p class="mission-desc">O maior telescópio espacial já construído. Observa em infravermelho a partir do ponto de Lagrange L2, a 1,5 milhões de km da Terra. Descobriu recentemente um buraco negro supermassivo numa das galáxias mais distantes já observadas.</p>
-            <div class="mission-data"><span>Local: <strong>L2</strong></span><span>Dist: <strong>1.5M km</strong></span></div>
-          </div>
-          <div class="mission-credit">NASA / ESA / CSA / STScI</div>
-        </div>
-
-        <div class="mission">
-          <div class="mission-image-wrap">
-            <img class="mission-image" alt="Perseverance selfie with Ingenuity" src="https://mars.nasa.gov/system/resources/detail_files/25790_PIA24542-web.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="mission-image-fallback" style="display:none"><div class="mission-fallback-glyph">🤖</div><div class="mission-fallback-text">Perseverance<br>Selfie com Ingenuity · Sol 46</div></div>
-          </div>
-          <div class="mission-body">
-            <div class="mission-status"><span class="status-dot active"></span>Ativo desde 2021</div>
-            <h3>Perseverance Rover</h3>
-            <div class="mission-agency">NASA · JPL</div>
-            <p class="mission-desc">A recolher amostras em Jezero Crater, Marte. Encontrou a "Cheyava Falls" — rocha com manchas que estudos de 2025 sugerem serem biossinaturas de possível vida microbiana antiga. Ultrapassou 40 km percorridos.</p>
-            <div class="mission-data"><span>Local: <strong>Jezero, Marte</strong></span><span>Amostras: <strong>~30</strong></span></div>
-          </div>
-          <div class="mission-credit">NASA / JPL-Caltech / MSSS</div>
-        </div>
-
-        <div class="mission">
-          <div class="mission-image-wrap">
-            <img class="mission-image" alt="Curiosity Mars rover" src="https://mars.nasa.gov/system/resources/detail_files/26681_1-PIA25429-Curiosity-web.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="mission-image-fallback" style="display:none"><div class="mission-fallback-glyph">🛰</div><div class="mission-fallback-text">Curiosity<br>Mount Sharp · Gale Crater</div></div>
-          </div>
-          <div class="mission-body">
-            <div class="mission-status"><span class="status-dot active"></span>Ativo desde 2012</div>
-            <h3>Curiosity Rover</h3>
-            <div class="mission-agency">NASA · JPL</div>
-            <p class="mission-desc">O veterano. A escalar o Mount Sharp, na cratera Gale, há mais de uma década. Detectou moléculas orgânicas complexas e provou que Marte teve condições habitáveis num passado distante.</p>
-            <div class="mission-data"><span>Local: <strong>Gale, Marte</strong></span><span>Distância: <strong>36+ km</strong></span></div>
-          </div>
-          <div class="mission-credit">NASA / JPL-Caltech / MSSS</div>
-        </div>
-
-        <div class="mission">
-          <div class="mission-image-wrap">
-            <img class="mission-image" alt="Europa Clipper" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Europa_Clipper_spacecraft_model.png/1200px-Europa_Clipper_spacecraft_model.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="mission-image-fallback" style="display:none"><div class="mission-fallback-glyph">🚀</div><div class="mission-fallback-text">Europa Clipper<br>A caminho de Júpiter</div></div>
-          </div>
-          <div class="mission-body">
-            <div class="mission-status"><span class="status-dot enroute"></span>Em trânsito</div>
-            <h3>Europa Clipper</h3>
-            <div class="mission-agency">NASA</div>
-            <p class="mission-desc">A caminho de Europa, lua de Júpiter. Passa pela Terra a <strong>3 de dezembro de 2026</strong> numa manobra de assistência gravitacional. Chega a Júpiter em abril de 2030 para investigar se o oceano subterrâneo de Europa pode albergar vida.</p>
-            <div class="mission-data"><span>Chegada Europa: <strong>2030</strong></span><span>Flybys: <strong>~50</strong></span></div>
-          </div>
-          <div class="mission-credit">NASA / JPL-Caltech</div>
-        </div>
-
-        <div class="mission">
-          <div class="mission-image-wrap">
-            <img class="mission-image" alt="Artemis II crew" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Artemis_II_crew_portrait.jpg/1200px-Artemis_II_crew_portrait.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="mission-image-fallback" style="display:none"><div class="mission-fallback-glyph">👨‍🚀</div><div class="mission-fallback-text">Artemis II<br>Regresso à Lua</div></div>
-          </div>
-          <div class="mission-body">
-            <div class="mission-status"><span class="status-dot pending"></span>Pronto para 2026</div>
-            <h3>Artemis II</h3>
-            <div class="mission-agency">NASA</div>
-            <p class="mission-desc">Primeira missão tripulada além da órbita terrestre baixa desde a Apollo 17 (1972). Quatro astronautas — Wiseman, Glover, Koch, Hansen — numa viagem de 10 dias à volta da Lua a bordo da Orion.</p>
-            <div class="mission-data"><span>Tripulação: <strong>4</strong></span><span>Duração: <strong>~10 dias</strong></span></div>
-          </div>
-          <div class="mission-credit">NASA</div>
-        </div>
-
-        <div class="mission">
-          <div class="mission-image-wrap">
-            <img class="mission-image" alt="Hubble Pillars of Creation" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Pillars_2014_HST_denoise_0.75_12.jpg/1200px-Pillars_2014_HST_denoise_0.75_12.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="mission-image-fallback" style="display:none"><div class="mission-fallback-glyph">🌌</div><div class="mission-fallback-text">Hubble<br>Pillars of Creation</div></div>
-          </div>
-          <div class="mission-body">
-            <div class="mission-status"><span class="status-dot active"></span>Ativo desde 1990</div>
-            <h3>Hubble Space Telescope</h3>
-            <div class="mission-agency">NASA · ESA</div>
-            <p class="mission-desc">35 anos em órbita. Continua a produzir ciência ao lado do JWST — ambos observaram um objeto tipo-Plutão a cair numa anã branca a 260 anos-luz da Terra.</p>
-            <div class="mission-data"><span>Altitude: <strong>540 km</strong></span><span>Órbita nº: <strong>200.000+</strong></span></div>
-          </div>
-          <div class="mission-credit">NASA / ESA / Hubble Heritage</div>
-        </div>
-
-        <div class="mission">
-          <div class="mission-image-wrap">
-            <img class="mission-image" alt="BepiColombo spacecraft" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/BepiColombo_MPO.jpg/1200px-BepiColombo_MPO.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="mission-image-fallback" style="display:none"><div class="mission-fallback-glyph">☿</div><div class="mission-fallback-text">BepiColombo<br>Rumo a Mercúrio</div></div>
-          </div>
-          <div class="mission-body">
-            <div class="mission-status"><span class="status-dot enroute"></span>Chega em Novembro</div>
+            <div class="mission-status"><span class="status-dot active"></span>Em órbita de Mercúrio desde 21 nov 2026</div>
             <h3>BepiColombo</h3>
             <div class="mission-agency">ESA · JAXA</div>
-            <p class="mission-desc">A caminho de Mercúrio há 8 anos. Chega finalmente ao planeta mais próximo do Sol a <strong>21 de novembro de 2026</strong>. Só duas missões alguma vez estudaram Mercúrio — este número vai duplicar.</p>
-            <div class="mission-data"><span>Chegada: <strong>21 Nov 2026</strong></span><span>Duo: <strong>2 orbitadores</strong></span></div>
+            <p class="mission-desc">Chegou a Mercúrio após oito anos e nove passagens por planetas. Os dois orbitadores — o MPO europeu e o Mio japonês — separam-se a 9–10 de dezembro de 2026; a ciência começa em abril de 2027. Só duas sondas tinham estudado Mercúrio antes.</p>
+            <div class="mission-data"><span>Separação: <strong>9–10 dez 2026</strong></span><span>Ciência: <strong>abr 2027</strong></span></div>
           </div>
-          <div class="mission-credit">ESA / ATG medialab</div>
+          <div class="mission-credit">Fonte: <a href="https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury" target="_blank" rel="noopener">ESA</a></div>
         </div>
 
-        <div class="mission">
-          <div class="mission-image-wrap">
-            <img class="mission-image" alt="International Space Station" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/International_Space_Station_after_undocking_of_STS-132.jpg/1200px-International_Space_Station_after_undocking_of_STS-132.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="mission-image-fallback" style="display:none"><div class="mission-fallback-glyph">🛰</div><div class="mission-fallback-text">ISS<br>Estação Espacial Internacional</div></div>
-          </div>
+        <div class="mission" data-mission="europa-clipper">
+          <div class="mission-image-wrap"><img class="mission-image" alt="Sonda Europa Clipper" style="display:none" loading="lazy"><div class="mission-image-fallback"><div class="mission-fallback-glyph">♃</div><div class="mission-fallback-text">Europa Clipper<br>A caminho de Júpiter</div></div></div>
           <div class="mission-body">
-            <div class="mission-status"><span class="status-dot active"></span>Ativa desde 2000</div>
-            <h3>Estação Espacial Internacional</h3>
-            <div class="mission-agency">NASA · Roscosmos · ESA · JAXA · CSA</div>
-            <p class="mission-desc">A dar voltas à Terra a 400 km de altitude a cada 90 minutos, ininterruptamente ocupada há mais de 25 anos. Fim de vida planeado para 2030 — depois disso, estações comerciais tomam o lugar.</p>
-            <div class="mission-data"><span>Altitude: <strong>~400 km</strong></span><span>Vel: <strong>28.000 km/h</strong></span></div>
+            <div class="mission-status"><span class="status-dot enroute"></span>A caminho de Júpiter</div>
+            <h3>Europa Clipper</h3>
+            <div class="mission-agency">NASA</div>
+            <p class="mission-desc">Lançada em outubro de 2024, passou por Marte em 2025 e pela Terra a 3 de dezembro de 2026, a 3 228 km de altitude, para ganhar velocidade. Chega a Júpiter em abril de 2030 para estudar a lua Europa e o oceano escondido sob o seu gelo.</p>
+            <div class="mission-data"><span>Chegada: <strong>abr 2030</strong></span><span>Alvo: <strong>lua Europa</strong></span></div>
+          </div>
+          <div class="mission-credit">Fonte: <a href="https://science.nasa.gov/mission/europa-clipper/" target="_blank" rel="noopener">NASA</a></div>
+        </div>
+
+        <div class="mission" data-mission="roman">
+          <div class="mission-image-wrap"><img class="mission-image" alt="Telescópio Nancy Grace Roman" style="display:none" loading="lazy"><div class="mission-image-fallback"><div class="mission-fallback-glyph">◎</div><div class="mission-fallback-text">Roman<br>A caminho de L2</div></div></div>
+          <div class="mission-body">
+            <div class="mission-status"><span class="status-dot enroute"></span>Lançado a 30 ago 2026 · em testes</div>
+            <h3>Telescópio Nancy Grace Roman</h3>
+            <div class="mission-agency">NASA</div>
+            <p class="mission-desc">Partiu num Falcon Heavy rumo ao ponto L2, a 1,5 milhões de km da Terra. Com um campo de visão infravermelho cerca de 100 vezes maior que o do Hubble, vai mapear milhares de milhões de galáxias e procurar exoplanetas. Primeiras imagens previstas para o início de 2027.</p>
+            <div class="mission-data"><span>Destino: <strong>L2</strong></span><span>Primeiras imagens: <strong>início 2027</strong></span></div>
+          </div>
+          <div class="mission-credit">Fonte: <a href="https://www.nasa.gov/news-release/nasas-dark-universe-seeking-nancy-grace-roman-space-telescope-launches/" target="_blank" rel="noopener">NASA</a></div>
+        </div>
+
+        <div class="mission" data-mission="perseverance">
+          <div class="mission-image-wrap"><img class="mission-image" alt="Rover Perseverance" style="display:none" loading="lazy"><div class="mission-image-fallback"><div class="mission-fallback-glyph">◒</div><div class="mission-fallback-text">Perseverance<br>Cratera Jezero</div></div></div>
+          <div class="mission-body">
+            <div class="mission-status"><span class="status-dot active"></span>Ativo em Marte desde 2021</div>
+            <h3>Perseverance</h3>
+            <div class="mission-agency">NASA · JPL</div>
+            <p class="mission-desc">Explora a cratera Jezero, um antigo lago, e guarda amostras de rocha para um eventual regresso à Terra. Numa delas encontrou padrões que podem ser uma bioassinatura — uma hipótese que exige confirmação em laboratório. A imagem mais recente está no Centro de Controlo.</p>
+            <div class="mission-data"><span>Local: <strong>Jezero</strong></span><span><a href="#controlo" style="color:var(--corona)">Imagem de hoje →</a></span></div>
+          </div>
+          <div class="mission-credit">NASA/JPL-Caltech</div>
+        </div>
+
+        <div class="mission" data-mission="curiosity">
+          <div class="mission-image-wrap"><img class="mission-image" alt="Rover Curiosity" style="display:none" loading="lazy"><div class="mission-image-fallback"><div class="mission-fallback-glyph">◒</div><div class="mission-fallback-text">Curiosity<br>Monte Sharp</div></div></div>
+          <div class="mission-body">
+            <div class="mission-status"><span class="status-dot active"></span>Ativo em Marte desde 2012</div>
+            <h3>Curiosity</h3>
+            <div class="mission-agency">NASA · JPL</div>
+            <p class="mission-desc">Sobe há mais de uma década as encostas do Monte Sharp, na cratera Gale. Mostrou que Marte teve, no passado, água líquida e química capaz de suportar vida microbiana.</p>
+            <div class="mission-data"><span>Local: <strong>Gale</strong></span><span><a href="#controlo" style="color:var(--corona)">Imagem de hoje →</a></span></div>
+          </div>
+          <div class="mission-credit">NASA/JPL-Caltech/MSSS</div>
+        </div>
+
+        <div class="mission" data-mission="jwst">
+          <div class="mission-image-wrap"><img class="mission-image" alt="Telescópio Espacial James Webb" style="display:none" loading="lazy"><div class="mission-image-fallback"><div class="mission-fallback-glyph">⬡</div><div class="mission-fallback-text">James Webb<br>Ponto L2</div></div></div>
+          <div class="mission-body">
+            <div class="mission-status"><span class="status-dot active"></span>Ativo desde 2022</div>
+            <h3>Telescópio Espacial James Webb</h3>
+            <div class="mission-agency">NASA · ESA · CSA</div>
+            <p class="mission-desc">O maior telescópio espacial em funcionamento. Observa em infravermelho a partir do ponto L2 e vê galáxias formadas poucas centenas de milhões de anos depois do Big Bang, além de analisar atmosferas de exoplanetas.</p>
+            <div class="mission-data"><span>Espelho: <strong>6,5 m</strong></span><span>Local: <strong>L2</strong></span></div>
           </div>
           <div class="mission-credit">NASA</div>
         </div>
 
-        <div class="mission">
-          <div class="mission-image-wrap">
-            <img class="mission-image" alt="Nancy Grace Roman Telescope" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Nancy_Grace_Roman_Space_Telescope_render.jpg/1200px-Nancy_Grace_Roman_Space_Telescope_render.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="mission-image-fallback" style="display:none"><div class="mission-fallback-glyph">🔭</div><div class="mission-fallback-text">Roman Telescope<br>Lançamento 30 Ago 2026</div></div>
-          </div>
+        <div class="mission" data-mission="voyager">
+          <div class="mission-image-wrap"><img class="mission-image" alt="Sondas Voyager" style="display:none" loading="lazy"><div class="mission-image-fallback"><div class="mission-fallback-glyph">✦</div><div class="mission-fallback-text">Voyager 1 e 2<br>Espaço interestelar</div></div></div>
           <div class="mission-body">
-            <div class="mission-status"><span class="status-dot pending"></span>Lançamento 30 Ago 2026</div>
-            <h3>Nancy Grace Roman Telescope</h3>
-            <div class="mission-agency">NASA</div>
-            <p class="mission-desc">O próximo grande observatório da NASA. Campo de visão 100× maior que o do Hubble, em infravermelho. Vai fazer censos massivos de galáxias e caçar exoplanetas por microlente gravitacional.</p>
-            <div class="mission-data"><span>Destino: <strong>L2</strong></span><span>Missão: <strong>5+ anos</strong></span></div>
-          </div>
-          <div class="mission-credit">NASA / GSFC</div>
-        </div>
-
-        <div class="mission">
-          <div class="mission-image-wrap">
-            <img class="mission-image" alt="OSIRIS-APEX Apophis" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/99942_Apophis.jpg/1200px-99942_Apophis.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="mission-image-fallback" style="display:none"><div class="mission-fallback-glyph">☄</div><div class="mission-fallback-text">OSIRIS-APEX<br>Rumo ao Apophis</div></div>
-          </div>
-          <div class="mission-body">
-            <div class="mission-status"><span class="status-dot enroute"></span>A caminho</div>
-            <h3>OSIRIS-APEX</h3>
-            <div class="mission-agency">NASA</div>
-            <p class="mission-desc">Continuação da OSIRIS-REx (que trouxe amostras do asteroide Bennu em 2023). Agora dirige-se para <strong>Apophis</strong>, o asteroide que fará uma passagem excecionalmente próxima da Terra em abril de 2029.</p>
-            <div class="mission-data"><span>Encontro: <strong>Abr 2029</strong></span><span>Alvo: <strong>99942 Apophis</strong></span></div>
-          </div>
-          <div class="mission-credit">NASA / Goddard / Univ. of Arizona</div>
-        </div>
-
-        <div class="mission">
-          <div class="mission-image-wrap">
-            <img class="mission-image" alt="Pale Blue Dot by Voyager 1" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Pale_Blue_Dot.png/800px-Pale_Blue_Dot.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="mission-image-fallback" style="display:none"><div class="mission-fallback-glyph">✦</div><div class="mission-fallback-text">Voyager 1 & 2<br>Espaço Interestelar</div></div>
-          </div>
-          <div class="mission-body">
-            <div class="mission-status"><span class="status-dot active"></span>Ativa desde 1977</div>
-            <h3>Voyager 1 & 2</h3>
+            <div class="mission-status"><span class="status-dot active"></span>Ativas desde 1977</div>
+            <h3>Voyager 1 e 2</h3>
             <div class="mission-agency">NASA · JPL</div>
-            <p class="mission-desc">As sondas mais distantes da humanidade. Voyager 1 está a mais de 24 mil milhões de km da Terra, no espaço interestelar. O sinal leva ~22 horas a chegar. Ainda transmite dados 48 anos depois do lançamento.</p>
-            <div class="mission-data"><span>V1: <strong>24.6 mil M km</strong></span><span>V2: <strong>20.5 mil M km</strong></span></div>
+            <p class="mission-desc">Os objetos humanos mais distantes, ambos já no espaço interestelar. Continuam a enviar dados com uma potência menor que a de uma lâmpada de frigorífico; o sinal da Voyager 1 demora cerca de um dia a chegar. Distância atual medida pelo JPL:</p>
+            <div class="mission-data" id="voyagerLive"><span>Distâncias: <strong>a carregar…</strong></span></div>
           </div>
-          <div class="mission-credit">NASA / JPL — "Pale Blue Dot" (1990)</div>
+          <div class="mission-credit">Fonte das distâncias: <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">JPL Horizons</a></div>
         </div>
 
-        <div class="mission">
-          <div class="mission-image-wrap">
-            <img class="mission-image" alt="Parker Solar Probe" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Parker_Solar_Probe_%2825755735217%29.jpg/1200px-Parker_Solar_Probe_%2825755735217%29.jpg" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="mission-image-fallback" style="display:none"><div class="mission-fallback-glyph">☉</div><div class="mission-fallback-text">Parker Solar Probe<br>A "tocar" o Sol</div></div>
+        <div class="mission" data-mission="artemis-2">
+          <div class="mission-image-wrap"><img class="mission-image" alt="Artemis II" style="display:none" loading="lazy"><div class="mission-image-fallback"><div class="mission-fallback-glyph">☾</div><div class="mission-fallback-text">Artemis II<br>Concluída</div></div></div>
+          <div class="mission-body">
+            <div class="mission-status"><span class="status-dot pending"></span>Concluída · 1–10 abr 2026</div>
+            <h3>Artemis II</h3>
+            <div class="mission-agency">NASA · CSA</div>
+            <p class="mission-desc">Primeira viagem tripulada à Lua desde 1972. Reid Wiseman, Victor Glover, Christina Koch e Jeremy Hansen contornaram a Lua na cápsula Orion e amararam no Pacífico ao fim de dez dias.</p>
+            <div class="mission-data"><span>Tripulação: <strong>4</strong></span><span>Duração: <strong>10 dias</strong></span></div>
           </div>
+          <div class="mission-credit">Fonte: <a href="https://www.boeing.com/features/2026/04/artemis-ii-crew-back-on-earth-after-historic-lunar-flyby" target="_blank" rel="noopener">Boeing / NASA</a></div>
+        </div>
+
+        <div class="mission" data-mission="iss">
+          <div class="mission-image-wrap"><img class="mission-image" alt="Estação Espacial Internacional" style="display:none" loading="lazy"><div class="mission-image-fallback"><div class="mission-fallback-glyph">◈</div><div class="mission-fallback-text">ISS<br>Órbita baixa</div></div></div>
+          <div class="mission-body">
+            <div class="mission-status"><span class="status-dot active"></span>Habitada sem interrupção desde 2000</div>
+            <h3>Estação Espacial Internacional</h3>
+            <div class="mission-agency">NASA · Roscosmos · ESA · JAXA · CSA</div>
+            <p class="mission-desc">Dá uma volta à Terra a cada ~92 minutos, a cerca de 420 km de altitude. A NASA planeia retirá-la de órbita por volta de 2030. Vê onde está agora e quando passa sobre Portugal no Centro de Controlo.</p>
+            <div class="mission-data"><span><a href="#controlo" style="color:var(--corona)">Posição ao vivo →</a></span></div>
+          </div>
+          <div class="mission-credit">NASA</div>
+        </div>
+
+        <div class="mission" data-mission="hubble">
+          <div class="mission-image-wrap"><img class="mission-image" alt="Telescópio Espacial Hubble" style="display:none" loading="lazy"><div class="mission-image-fallback"><div class="mission-fallback-glyph">◉</div><div class="mission-fallback-text">Hubble<br>Órbita baixa</div></div></div>
+          <div class="mission-body">
+            <div class="mission-status"><span class="status-dot active"></span>Ativo desde 1990</div>
+            <h3>Telescópio Espacial Hubble</h3>
+            <div class="mission-agency">NASA · ESA</div>
+            <p class="mission-desc">Mais de 35 anos em órbita e ainda um dos instrumentos mais produtivos da astronomia, trabalhando em conjunto com o Webb e, agora, com o Roman.</p>
+            <div class="mission-data"><span>Altitude: <strong>~520 km</strong></span><span><a href="#controlo" style="color:var(--corona)">Posição →</a></span></div>
+          </div>
+          <div class="mission-credit">NASA · ESA</div>
+        </div>
+
+        <div class="mission" data-mission="parker">
+          <div class="mission-image-wrap"><img class="mission-image" alt="Sonda Parker Solar Probe" style="display:none" loading="lazy"><div class="mission-image-fallback"><div class="mission-fallback-glyph">☉</div><div class="mission-fallback-text">Parker<br>Coroa solar</div></div></div>
           <div class="mission-body">
             <div class="mission-status"><span class="status-dot active"></span>Ativa desde 2018</div>
             <h3>Parker Solar Probe</h3>
-            <div class="mission-agency">NASA</div>
-            <p class="mission-desc">A sonda mais rápida já construída — atinge 692.000 km/h nas passagens perto do Sol. Já entrou na coroa solar, sobrevivendo a temperaturas de milhões de graus graças a um escudo de carbono de 11 cm.</p>
-            <div class="mission-data"><span>Aproximação: <strong>6.1M km ao Sol</strong></span><span>Vel máx: <strong>692.000 km/h</strong></span></div>
+            <div class="mission-agency">NASA · Johns Hopkins APL</div>
+            <p class="mission-desc">O objeto mais rápido construído pela humanidade. Atravessa a coroa do Sol a cerca de 6,1 milhões de km da superfície, a ~690 000 km/h, protegida por um escudo de carbono. A imagem do dia da NASA de 6 de dezembro de 2026 transforma os seus dados em som.</p>
+            <div class="mission-data"><span>Mais perto do Sol: <strong>6,1 M km</strong></span></div>
           </div>
-          <div class="mission-credit">NASA / Johns Hopkins APL</div>
+          <div class="mission-credit">NASA</div>
+        </div>
+
+        <div class="mission" data-mission="osiris-apex">
+          <div class="mission-image-wrap"><img class="mission-image" alt="Sonda OSIRIS-REx/APEX" style="display:none" loading="lazy"><div class="mission-image-fallback"><div class="mission-fallback-glyph">☄</div><div class="mission-fallback-text">OSIRIS-APEX<br>A caminho de Apophis</div></div></div>
+          <div class="mission-body">
+            <div class="mission-status"><span class="status-dot enroute"></span>A caminho do asteroide Apophis</div>
+            <h3>OSIRIS-APEX</h3>
+            <div class="mission-agency">NASA</div>
+            <p class="mission-desc">A mesma sonda que trouxe amostras do asteroide Bennu em 2023 segue agora para Apophis, que passará a ~38 000 km da Terra a 13 de abril de 2029 sem risco de impacto. Vai estudá-lo logo depois dessa passagem.</p>
+            <div class="mission-data"><span>Encontro: <strong>2029</strong></span><span>Alvo: <strong>99942 Apophis</strong></span></div>
+          </div>
+          <div class="mission-credit">Fonte: <a href="https://cneos.jpl.nasa.gov/apophis/" target="_blank" rel="noopener">NASA/JPL</a></div>
         </div>
       </div>
     </div>
@@ -1980,6 +1987,7 @@
           </svg>
         </div>
 
+        <div class="sim-note">◇ Simulação ilustrativa: os períodos orbitais estão comprimidos e as distâncias não estão à escala. Para posições reais, vê o calendário calculado.</div>
         <div class="planets-strip">
           <div class="planet-info"><div class="planet-name">Mercúrio</div><div class="planet-data">Órbita: <strong>88 d</strong><br>Ø: 4.879 km</div></div>
           <div class="planet-info"><div class="planet-name">Vénus</div><div class="planet-data">Órbita: <strong>225 d</strong><br>Ø: 12.104 km</div></div>
@@ -2035,7 +2043,7 @@
         <div class="spot"><div class="spot-badge">★★★★★ · Bortle 2</div><h3>Alqueva</h3><p class="spot-desc">A primeira Dark Sky Reserve certificada do mundo (2011). 3.000 km² à volta do lago Alqueva com iluminação regulamentada. Alojamentos com telescópios, observatório dedicado, experiências guiadas.</p><div class="spot-meta"><span>Alentejo</span><span>Cert. <strong>DarkSky</strong></span></div></div>
         <div class="spot"><div class="spot-badge">★★★★★ · Bortle 2</div><h3>Vale do Tua</h3><p class="spot-desc">Reserva Dark Sky no norte transmontano. Vales profundos que bloqueiam a luz das cidades vizinhas. Astroturismo em crescimento em Alijó e Murça.</p><div class="spot-meta"><span>Trás-os-Montes</span><span>Perto de <strong>Bragança</strong></span></div></div>
         <div class="spot"><div class="spot-badge">★★★★ · Bortle 3</div><h3>Serra da Estrela</h3><p class="spot-desc">Altitude é o maior aliado do observador — 1.993 m na Torre. Menos atmosfera, menos turbulência, ar seco no inverno.</p><div class="spot-meta"><span>Centro</span><span>Alt: <strong>1.993 m</strong></span></div></div>
-        <div class="spot"><div class="spot-badge">★★★★ · Bortle 3</div><h3>Parque Natural de Montesinho</h3><p class="spot-desc">O local originalmente escolhido para o eclipse desta quarta-feira. Rio de Onor ficou no eixo da totalidade. Céu de referência no norte do país.</p><div class="spot-meta"><span>Bragança</span><span>Cert. <strong>não</strong></span></div></div>
+        <div class="spot"><div class="spot-badge">★★★★ · Bortle 3</div><h3>Parque Natural de Montesinho</h3><p class="spot-desc">Ficou dentro da faixa de totalidade do eclipse de 12 de agosto de 2026, junto a Rio de Onor. Céus escuros de referência no norte do país.</p><div class="spot-meta"><span>Bragança</span><span>Cert. <strong>não</strong></span></div></div>
         <div class="spot"><div class="spot-badge">★★★★ · Bortle 3</div><h3>Costa Vicentina</h3><p class="spot-desc">Alto Alentejo litoral. Praticamente desabitado a sul de Odeceixe. Horizonte marítimo a oeste, ideal para nascer/pôr da Lua e planetas baixos.</p><div class="spot-meta"><span>SW Portugal</span><span>Horizonte <strong>marítimo</strong></span></div></div>
         <div class="spot"><div class="spot-badge">★★★★★ · Bortle 1-2</div><h3>Corvo · Açores</h3><p class="spot-desc">A ilha mais pequena e isolada do arquipélago. Sem poluição luminosa em todo o horizonte. Com tempo claro, magnitude limite até 7.0 à vista desarmada.</p><div class="spot-meta"><span>Açores</span><span>Pop: <strong>~430</strong></span></div></div>
       </div>
@@ -2081,8 +2089,9 @@
             <div class="form-group"><label for="place">Onde observaste</label><input type="text" id="place" maxlength="60" placeholder="Arouca, Aveiro" /></div>
           </div>
           <div class="form-group"><label for="story">A tua memória</label><textarea id="story" maxlength="600" required placeholder="Escreve as frases que quiseres guardar deste dia..."></textarea></div>
+          <label class="form-group" style="display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--text-muted);text-transform:none;letter-spacing:0"><input type="checkbox" id="consent" required style="margin-top:3px;width:auto"> Aceito que este texto seja publicado no COSMOS com o nome e o local que indiquei (podes usar só uma inicial). Para corrigir ou apagar um testemunho, contacta-nos.</label>
           <button type="submit" class="submit-btn" id="submitBtn">Deixar testemunho</button>
-          <p class="notice">Os testemunhos são partilhados publicamente com todos os que abrirem este almanaque. Não recolhemos dados pessoais.</p>
+          <p class="notice">Os testemunhos são públicos. Não recolhemos email nem outros dados pessoais.</p>
         </form>
         <div class="test-list" id="testList"><div class="test-loading">A carregar testemunhos&hellip;</div></div>
       </div>
@@ -2098,7 +2107,7 @@
 // ============================================================
 // ROUTER — supports #calendario, #calendario/eclipses, #calendario/eclipses/2
 // ============================================================
-const routes = ['home', 'calendario', 'satelites', 'missoes', 'sistema-solar', 'observar', 'arquivo'];
+const routes = ['home', 'controlo', 'calendario', 'satelites', 'missoes', 'sistema-solar', 'observar', 'arquivo'];
 let currentRoute = null;
 
 function parseHash() {
@@ -2135,8 +2144,9 @@ function navigate(hashLike) {
     );
     document.getElementById('navLinks').classList.remove('open');
     window.scrollTo({ top: 0, behavior: 'auto' });
-    if (route === 'satelites') { initWorldMap(); startISSTracker(); }
+    if (route === 'satelites') { startISSTracker(); }
     if (route === 'sistema-solar') { renderMoon(); loadAPOD(); }
+    if (route === 'controlo' && typeof initControl === 'function') initControl();
   }
 
   // Handle calendar sub-routes
@@ -2161,215 +2171,16 @@ document.addEventListener('click', (e) => {
   if (target) { e.preventDefault(); navigate(target.dataset.route); }
 });
 window.addEventListener('hashchange', () => navigate());
-navigate();
+// navigate() inicial é chamado por js/cosmos-live.js depois de carregar os dados
 document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
 
-// ============================================================
-// EVENTS DATA + NEXT EVENT + UPCOMING LIST
-// ============================================================
-const EVENTS = [
-  { date: '2026-08-13T03:00:00+01:00', title: 'Perseidas · Pico', short: 'Chuva de meteoros', glyph: '☄',
-    desc: 'Chuva de meteoros filha do cometa 109P/Swift-Tuttle. ~100 meteoros por hora, favorecidos pela Lua Nova. Radiante na constelação de Perseu — olha para nordeste depois das 00h.',
-    meta: 'Meteoros · Radiante NE · ~100/h' },
-  { date: '2026-08-28T06:00:00+01:00', title: 'Eclipse Lunar Parcial', short: 'Lua cor-de-sangue', glyph: '🌒',
-    desc: 'A Lua atravessa a sombra da Terra — 93% a 96% do disco coberto. A parte na sombra ganha um tom avermelhado profundo, resultado da luz solar filtrada pela atmosfera terrestre.',
-    meta: 'Eclipse · Magnitude 0.93 · Duração 3h18m' },
-  { date: '2026-09-22T14:19:00+01:00', title: 'Equinócio de Outono', short: 'Dia e noite iguais', glyph: '⚖',
-    desc: 'Em dois momentos do ano o eixo da Terra fica perpendicular à linha Sol-Terra. Todo o planeta tem exatamente 12h de dia e 12h de noite. Início oficial do outono no hemisfério norte.',
-    meta: 'Estação · Início do outono' },
-  { date: '2026-10-21T03:00:00+01:00', title: 'Oriónidas', short: 'Meteoros do Halley', glyph: '☄',
-    desc: 'Chuva de meteoros filha do cometa 1P/Halley — pedaços microscópicos deixados pela sua órbita de 76 anos. Ardem a 66 km/s, entre as mais rápidas do calendário. Radiante em Órion.',
-    meta: 'Meteoros · ~20/h · 66 km/s' },
-  { date: '2026-11-05T20:00:00+00:00', title: 'Superlua do Castor', short: 'Lua Cheia no perigeu', glyph: '🌕',
-    desc: 'Lua Cheia coincide com o ponto mais próximo da órbita — 356.500 km, quase 50.000 km mais perto que no apogeu. Aparecerá 14% maior e 30% mais brilhante que uma Lua Cheia média. A mais próxima do ano.',
-    meta: 'Superlua · +14% tamanho · +30% brilho' },
-  { date: '2026-11-21T00:00:00+00:00', title: 'BepiColombo chega a Mercúrio', short: 'Fim de 8 anos de viagem', glyph: '☿',
-    desc: 'Depois de 8 anos e nove flybys planetários (Terra, Vénus, Mercúrio), a missão ESA/JAXA finalmente entra em órbita de Mercúrio. Apenas duas missões alguma vez estudaram o planeta mais próximo do Sol — este número duplica.',
-    meta: 'Missão · ESA + JAXA · 2 orbitadores' },
-  { date: '2026-12-14T04:00:00+00:00', title: 'Geminídeas · Pico', short: 'A chuva mais intensa do ano', glyph: '☄',
-    desc: 'A mais espetacular chuva de meteoros do ano, com até 150 por hora. Única grande chuva conhecida com progenitor asteroide (3200 Faetonte) em vez de cometa. Meteoros lentos, brilhantes e coloridos.',
-    meta: 'Meteoros · ~150/h · Progenitor 3200 Faetonte' },
-  { date: '2026-12-21T15:03:00+00:00', title: 'Solstício de Inverno', short: 'Noite mais longa', glyph: '❄',
-    desc: 'O Sol atinge a sua declinação mais baixa no hemisfério norte. Dia mais curto e noite mais longa do ano. A partir daqui, os dias começam lentamente a crescer.',
-    meta: 'Estação · Início do inverno' },
-  { date: '2027-08-02T12:23:00+01:00', title: 'Eclipse Solar Total — Sul de Ibéria', short: 'Trilogia Ibérica · capítulo 2', glyph: '☉',
-    desc: 'A faixa de totalidade cruza o Estreito de Gibraltar e o sul de Espanha, com totalidade a durar mais de 6 minutos e 20 segundos. Em Portugal, eclipse parcial profundo sobretudo no Algarve (~90%). Para ver totalidade, fronteira mais próxima é Ayamonte-Huelva.',
-    meta: 'Eclipse · Totalidade 6m23s · Faixa: Espanha/Egito' },
-  { date: '2028-01-26T00:00:00+00:00', title: 'Eclipse Solar Anular — Ibéria', short: 'Trilogia Ibérica · capítulo 3', glyph: '☉',
-    desc: 'Terceiro e último capítulo da Trilogia Ibérica. Anel de fogo visível de zonas de Portugal e Espanha. Depois deste, o próximo eclipse total em Portugal continental é só em 2144.',
-    meta: 'Eclipse · Anular · Visível de Portugal' }
-];
-
-function getNextEvent() {
-  const now = Date.now();
-  for (const e of EVENTS) {
-    if (new Date(e.date).getTime() > now) return e;
-  }
-  return null;
-}
-
-function getUpcomingEvents(n = 5) {
-  const now = Date.now();
-  return EVENTS.filter(e => new Date(e.date).getTime() > now).slice(0, n);
-}
-
-function renderNextEvent() {
-  const next = getNextEvent();
-  if (!next) return;
-  const titleEl = document.getElementById('nextEventTitle');
-  const descEl = document.getElementById('nextEventDesc');
-  const metaEl = document.getElementById('nextEventMeta');
-  if (titleEl) titleEl.textContent = next.title;
-  if (descEl) descEl.textContent = next.desc;
-  if (metaEl) {
-    const d = new Date(next.date);
-    const dateStr = d.toLocaleDateString('pt-PT', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
-    const timeStr = d.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
-    metaEl.innerHTML = `<span><strong>${dateStr}</strong></span><span>${timeStr} WEST</span><span>${next.meta}</span>`;
-  }
-}
-
-function renderUpcoming() {
-  const listEl = document.getElementById('upcomingList');
-  if (!listEl) return;
-  const list = getUpcomingEvents(5);
-  listEl.innerHTML = list.map(e => {
-    const d = new Date(e.date);
-    const day = d.toLocaleDateString('pt-PT', { day: '2-digit' });
-    const month = d.toLocaleDateString('pt-PT', { month: 'short' });
-    const year = d.getFullYear();
-    return `<li class="upcoming-item">
-      <div class="upcoming-date"><strong>${day} ${month}</strong>${year}</div>
-      <div class="upcoming-glyph">${e.glyph}</div>
-      <div><div class="upcoming-title">${e.title}</div><div class="upcoming-sub">${e.short}</div></div>
-    </li>`;
-  }).join('');
-}
-
-renderNextEvent();
-renderUpcoming();
-
-// ============================================================
-// COUNTDOWN — targets next event dynamically
-// ============================================================
-function updateCountdown() {
-  const next = getNextEvent();
-  if (!next) return;
-  const target = new Date(next.date).getTime();
-  const now = Date.now();
-  let diff = target - now;
-  if (diff <= 0) {
-    // Refresh next event
-    renderNextEvent();
-    renderUpcoming();
-    return;
-  }
-  const d = Math.floor(diff / 86400000); diff -= d * 86400000;
-  const h = Math.floor(diff / 3600000); diff -= h * 3600000;
-  const m = Math.floor(diff / 60000); diff -= m * 60000;
-  const s = Math.floor(diff / 1000);
-  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val).padStart(2, '0'); };
-  set('c-days', d); set('c-hours', h); set('c-mins', m); set('c-secs', s);
-}
-updateCountdown();
-setInterval(updateCountdown, 1000);
+// Próximo evento, lista "próximos meses" e contagem: ver js/cosmos-live.js
 
 // ============================================================
 // CALENDAR — categories + detail view
 // ============================================================
-const CATEGORIES = [
-  {
-    key: 'eclipses', name: 'Eclipses', area: 'eclipses',
-    tagline: 'A trilogia ibérica está a acontecer',
-    color: '#E8975E',
-    description: 'O alinhamento perfeito entre Sol, Terra e Lua. Estamos numa década única — três eclipses solares tocam a Península Ibérica em pouco mais de dois anos. Depois, o próximo eclipse total em Portugal só chega em 2144.',
-    events: [
-      { date: '2026-08-28T06:00:00+01:00', title: 'Eclipse Lunar Parcial', location: 'Américas · Atlântico', magnitude: 'Magnitude 0.93', short: 'Até 96% do disco lunar coberto', description: 'A Lua atravessa a sombra da Terra — duas semanas depois do eclipse solar. A parte na sombra ganha um tom avermelhado profundo (efeito "Lua de Sangue"), resultado da luz solar filtrada pela atmosfera terrestre.', tags: ['Lunar', 'Parcial', 'Sem risco'], viewing: { direction: 'O', altitude: '15°', constellation: 'Peixes', bestTime: '05:30–06:20' }, duration: '3h 18m' },
-      { date: '2027-02-06T00:00:00+00:00', title: 'Eclipse Solar Anular', location: 'Atlântico Sul · Chile · Argentina', magnitude: 'Anular', short: '"Anel de fogo" — não visível de Portugal', description: 'A Lua está no apogeu — o ponto mais distante — e não consegue cobrir totalmente o Sol. Fica um anel de sol brilhante à volta da silhueta lunar. Faixa atravessa América do Sul.', tags: ['Solar', 'Anular', 'PT: não'], viewing: null, duration: '~4 min' },
-      { date: '2027-08-02T12:23:00+01:00', title: 'Eclipse Solar Total — Sul de Ibéria', location: 'Espanha · Marrocos · Egito', magnitude: 'Totalidade 6m 23s', short: 'Trilogia Ibérica · capítulo 2', description: 'Um dos mais longos eclipses solares totais visíveis em terra firme nas próximas décadas. Fronteira mais próxima para totalidade: Ayamonte-Huelva. Em Portugal, parcial ~90% no Algarve.', tags: ['Solar', 'Total', 'Ibéria'], viewing: { direction: 'S', altitude: '65°', constellation: 'Câncer', bestTime: '12:23–14:15' }, duration: '6m 23s totalidade', link: 'https://www.timeanddate.com/eclipse/solar/2027-august-2' },
-      { date: '2028-01-26T00:00:00+00:00', title: 'Eclipse Solar Anular — Ibéria', location: 'Portugal · Espanha', magnitude: 'Anular', short: 'Trilogia Ibérica · capítulo 3', description: 'Terceiro e último capítulo da Trilogia Ibérica. Anel de fogo visível de zonas de Portugal e Espanha. Depois deste, o próximo eclipse total em Portugal continental é só em 2144.', tags: ['Solar', 'Anular', 'PT: sim'], viewing: { direction: 'SO', altitude: '25°', constellation: 'Capricórnio', bestTime: 'a determinar' }, duration: '~3 min' }
-    ]
-  },
-  {
-    key: 'meteoros', name: 'Chuvas de Meteoros', area: 'meteoros',
-    tagline: 'Rastos de cometas antigos',
-    color: '#FF9060',
-    description: 'Todos os anos a Terra atravessa nuvens de poeira deixadas por cometas — em datas praticamente fixas. Cada estrela cadente é um grão do tamanho de uma ervilha a arder a dezenas de km por segundo na atmosfera.',
-    events: [
-      { date: '2026-10-08T04:00:00+01:00', title: 'Draconídeas', short: 'Variável, ocasionalmente explosiva', description: 'Chuva imprevisível — normalmente ténue (10/h) mas com registos históricos de tempestades de milhares por hora. Filha do cometa 21P/Giacobini-Zinner. Radiante em Draco (norte).', tags: ['~10/h', 'Variável', '21P/Giacobini'], viewing: { direction: 'N', altitude: 'Alto', constellation: 'Draco', bestTime: 'Após 22h' } },
-      { date: '2026-10-21T03:00:00+01:00', title: 'Oriónidas · Pico', short: 'Meteoros do cometa Halley', description: 'Vestígios visíveis do cometa 1P/Halley — pedaços deixados pela sua órbita de 76 anos. Ardem a 66 km/s, entre as mais rápidas do calendário. Radiante em Órion, visível depois das 22h.', tags: ['~20/h', '66 km/s', '1P/Halley'], viewing: { direction: 'ESE', altitude: 'Médio', constellation: 'Órion', bestTime: '02h–05h' } },
-      { date: '2026-11-17T04:00:00+00:00', title: 'Leónidas · Pico', short: 'Tempestades cíclicas de 33 em 33 anos', description: 'Chuva do cometa 55P/Tempel-Tuttle. Anos normais têm ~15/h, mas ocasionalmente produz tempestades espectaculares (1833, 1966, 2001 tiveram milhares por hora). Radiante em Leão.', tags: ['~15/h', '71 km/s', '55P/Tempel'], viewing: { direction: 'E', altitude: 'Médio', constellation: 'Leão', bestTime: '02h–05h' } },
-      { date: '2026-12-14T04:00:00+00:00', title: 'Geminídeas · Pico', short: 'A mais espetacular do ano', description: 'A mais intensa chuva anual — até 150/h. Única grande chuva conhecida com progenitor asteroide (3200 Faetonte) em vez de cometa. Meteoros lentos, brilhantes e coloridos. Muitos bólides.', tags: ['~150/h', '35 km/s', '3200 Faetonte'], viewing: { direction: 'E', altitude: 'Alto', constellation: 'Gémeos', bestTime: '01h–04h' } },
-      { date: '2026-12-22T09:00:00+00:00', title: 'Úrsidas', short: 'Discreta mas persistente', description: 'Chuva pequena mas fiável — ~10/h. Radiante próximo à Ursa Menor (por isso o nome). Filha do cometa 8P/Tuttle. Boa para quem quer ver meteoros no Natal.', tags: ['~10/h', 'Circumpolar', '8P/Tuttle'], viewing: { direction: 'N', altitude: 'Alto', constellation: 'Ursa Menor', bestTime: 'Toda a noite' } },
-      { date: '2027-01-03T15:00:00+00:00', title: 'Quadrântidas · Pico', short: 'Pico brutalmente curto — 6h', description: 'Uma das três chuvas mais intensas do ano (~110/h), mas o pico é excepcionalmente estreito — só 6 horas. Ver na noite certa é fundamental. Progenitor: asteroide 2003 EH1.', tags: ['~110/h', 'Pico 6h', '2003 EH1'], viewing: { direction: 'N', altitude: 'Alto', constellation: 'Boieiro', bestTime: '03h–06h' } },
-      { date: '2027-04-22T15:00:00+01:00', title: 'Líridas · Pico', short: 'A mais antiga registada', description: 'Documentada há mais de 2700 anos por astrónomos chineses. Chuva modesta (~18/h) mas com bólides brilhantes. Filha do cometa C/1861 G1 Thatcher. Radiante em Lira.', tags: ['~18/h', '49 km/s', 'C/1861 Thatcher'], viewing: { direction: 'ENE', altitude: 'Médio', constellation: 'Lira', bestTime: '02h–05h' } },
-      { date: '2027-05-06T03:00:00+01:00', title: 'Eta Aquáridas · Pico', short: 'Segunda visita anual ao Halley', description: 'Outra chuva filha do cometa Halley — a Terra atravessa o seu rasto duas vezes por ano. Melhor visibilidade no hemisfério sul, mas visível a partir de Portugal antes do amanhecer.', tags: ['~50/h', '66 km/s', '1P/Halley'], viewing: { direction: 'E', altitude: 'Baixo', constellation: 'Aquário', bestTime: '04h–05h30' } },
-      { date: '2027-08-13T03:00:00+01:00', title: 'Perseidas 2027', short: 'Ano com Lua Crescente — condições difíceis', description: 'A chuva mais popular do verão. Em 2027 a fase lunar já não é tão favorável como em 2026 — Quarto Crescente reduz a taxa observável para cerca de metade.', tags: ['~100/h', '59 km/s', 'Swift-Tuttle'], viewing: { direction: 'NE', altitude: 'Alto', constellation: 'Perseu', bestTime: '00h–04h' } }
-    ]
-  },
-  {
-    key: 'luas', name: 'Fases & Superluas', area: 'luas',
-    tagline: 'Perigeus, apogeus, ciclos',
-    color: '#C9D6E8',
-    description: 'A órbita da Lua não é um círculo — é uma elipse. Quando a Lua Cheia coincide com o perigeu (o ponto mais próximo), aparece 14% maior e 30% mais brilhante que numa Cheia média. É uma "Superlua".',
-    events: [
-      { date: '2026-10-07T04:47:00+01:00', title: 'Superlua do Caçador', short: 'Primeira de três superluas consecutivas', description: 'Lua Cheia a 361.500 km de distância. Início da trilogia de superluas de outono/inverno 2026. Também chamada Hunter\'s Moon nas tradições anglo-saxónicas.', tags: ['Superlua', '361.500 km', '+12% brilho'], viewing: { direction: 'Toda a noite', altitude: 'Varia', constellation: 'Peixes', bestTime: 'Toda a noite' } },
-      { date: '2026-11-05T13:19:00+00:00', title: 'Superlua do Castor', short: 'A mais próxima do ano', description: 'A superlua mais próxima e brilhante de 2026 — 356.500 km. Aparecerá 14% maior e 30% mais brilhante que a Lua Cheia média. Nome vem da tradição algonquina (mês das armadilhas de castor).', tags: ['Superlua', '356.500 km', '+30% brilho'], viewing: { direction: 'Toda a noite', altitude: 'Alta', constellation: 'Áries', bestTime: 'Nascer da Lua ao pôr-do-Sol' } },
-      { date: '2026-12-04T23:14:00+00:00', title: 'Superlua Fria', short: 'Última superlua de 2026', description: 'Terceira superlua consecutiva. "Cold Moon" nas tradições norte-americanas. Coincide com o pico do inverno astronómico — a Lua percorre a trajectória mais alta no céu.', tags: ['Superlua', '359.000 km', 'Alta no céu'], viewing: { direction: 'Toda a noite', altitude: 'Muito alta', constellation: 'Touro', bestTime: 'Toda a noite' } },
-      { date: '2027-01-03T18:03:00+00:00', title: 'Lua Cheia do Lobo', short: 'Primeira lua cheia do ano', description: 'Lua Cheia de janeiro — não é superlua (mais distante), mas alta no céu invernal. "Wolf Moon" pelo som dos lobos famintos nas noites frias.', tags: ['Cheia', '~380.000 km'], viewing: { direction: 'Toda a noite', altitude: 'Alta', constellation: 'Gémeos', bestTime: 'Toda a noite' } },
-      { date: '2027-08-19T05:36:00+01:00', title: 'Superlua Azul', short: 'Segunda Lua Cheia do mês', description: '"Blue Moon" — segunda Lua Cheia num mês de calendário. Não é azul; é o nome popular. Acontece a cada ~2,5 anos. Esta coincidirá também com o perigeu.', tags: ['Superlua', 'Blue Moon', 'Perigeu'], viewing: { direction: 'Toda a noite', altitude: 'Média', constellation: 'Aquário', bestTime: 'Toda a noite' } }
-    ]
-  },
-  {
-    key: 'missoes', name: 'Missões Espaciais', area: 'missoes',
-    tagline: 'Lançamentos · flybys · chegadas',
-    color: '#7BB4E3',
-    description: 'Os grandes marcos programados da exploração espacial. Sondas que chegam ao destino, telescópios que abrem o olho, foguetes que descolam. Cada data aqui representa anos de engenharia.',
-    events: [
-      { date: '2026-08-30T14:00:00+01:00', title: 'Lançamento — Nancy Grace Roman', location: 'Cabo Canaveral', short: 'O sucessor do Hubble em áreas de visão', description: 'O próximo grande observatório da NASA. Campo de visão 100× maior que o do Hubble em infravermelho. Vai fazer censos massivos de galáxias e caçar exoplanetas por microlente gravitacional.', tags: ['NASA', 'Lançamento', 'L2'], viewing: null },
-      { date: '2026-11-21T00:00:00+00:00', title: 'BepiColombo chega a Mercúrio', location: 'Órbita de Mercúrio', short: 'Fim de 8 anos de viagem', description: 'Depois de 8 anos e nove flybys planetários, a missão ESA/JAXA finalmente entra em órbita de Mercúrio. Apenas duas missões alguma vez estudaram o planeta mais próximo do Sol — este número duplica.', tags: ['ESA', 'JAXA', 'Chegada'], viewing: null },
-      { date: '2026-12-03T00:00:00+00:00', title: 'Europa Clipper — flyby da Terra', location: 'Passagem sobre a Terra', short: 'Assistência gravitacional a caminho de Júpiter', description: 'A sonda passa pela Terra numa manobra de assistência gravitacional para ganhar velocidade rumo a Júpiter. Chegada a Europa em abril de 2030. Objectivo: investigar oceano subterrâneo.', tags: ['NASA', 'Flyby', 'Europa'], viewing: null },
-      { date: '2027-02-11T00:00:00+00:00', title: 'Artemis II — lançamento', location: 'Kennedy Space Center', short: 'Regresso da humanidade à Lua', description: 'Primeira missão tripulada além da órbita terrestre baixa desde a Apollo 17 (1972). Quatro astronautas — Wiseman, Glover, Koch, Hansen — numa viagem de 10 dias à volta da Lua a bordo da Orion.', tags: ['NASA', 'Tripulado', 'Lua'], viewing: null },
-      { date: '2028-04-13T00:00:00+01:00', title: 'Apophis — passagem histórica', location: 'A 32.000 km da Terra', short: 'Um asteroide mais perto que a Lua', description: 'O asteroide 99942 Apophis (340 m de diâmetro) passa a apenas 32.000 km da Terra — mais perto que a órbita dos satélites geoestacionários. Visível à vista desarmada de África, Europa e Ásia.', tags: ['Asteroide', 'Passagem próxima', 'Visível'], viewing: { direction: 'Leste', altitude: 'Médio', constellation: 'Câncer', bestTime: '19h-23h WEST' } }
-    ]
-  },
-  {
-    key: 'estacoes', name: 'Estações', area: 'estacoes',
-    tagline: 'Equinócios & solstícios',
-    color: '#B8A76E',
-    description: 'Os quatro momentos que definem o ano astronómico. Equinócios: dia e noite iguais. Solstícios: dia mais longo ou mais curto. Marcadores fundamentais do calendário desde a antiguidade.',
-    events: [
-      { date: '2026-09-22T14:19:00+01:00', title: 'Equinócio de Outono', short: 'Início do outono no norte', description: 'O eixo da Terra fica perpendicular à linha Sol-Terra. Todo o planeta tem exatamente 12h de dia e 12h de noite. Auroras boreais atingem pico de atividade nesta altura do ano.', tags: ['Norte: outono', 'Sul: primavera'] },
-      { date: '2026-12-21T15:03:00+00:00', title: 'Solstício de Inverno', short: 'Noite mais longa do ano', description: 'O Sol atinge a sua declinação mais baixa no hemisfério norte. Em Portugal, ~9h30 de dia. A partir daqui, os dias começam lentamente a crescer.', tags: ['Norte: inverno', 'Sul: verão'] },
-      { date: '2027-03-20T22:24:00+00:00', title: 'Equinócio de Primavera', short: 'Início da primavera no norte', description: 'Segundo equinócio anual. Auroras boreais voltam a intensificar-se. No equador, o Sol nasce exatamente a leste e põe-se exatamente a oeste.', tags: ['Norte: primavera', 'Sul: outono'] },
-      { date: '2027-06-21T08:11:00+01:00', title: 'Solstício de Verão', short: 'Dia mais longo do ano', description: 'O Sol atinge o ponto mais alto no céu setentrional. Em Portugal, ~15h de dia. Nas regiões polares acima do Círculo Ártico: sol da meia-noite.', tags: ['Norte: verão', 'Sul: inverno'] },
-      { date: '2027-09-22T20:01:00+01:00', title: 'Equinócio de Outono 2027', short: 'Fim do verão astronómico', description: 'Segundo equinócio de 2027. Marca o início do outono no hemisfério norte e da primavera no sul.', tags: ['Norte: outono', 'Sul: primavera'] }
-    ]
-  },
-  {
-    key: 'planetas', name: 'Planetas', area: 'planetas',
-    tagline: 'Oposições, conjunções, alinhamentos',
-    color: '#E4C580',
-    description: 'Os planetas dançam à volta do Sol a velocidades diferentes. Ocasionalmente alinham-se — do nosso ponto de vista — em configurações espectaculares. Oposições, conjunções, o momento em que Júpiter fica mais próximo, Saturno mais brilhante.',
-    events: [
-      { date: '2026-09-20T23:00:00+01:00', title: 'Saturno em oposição', short: 'Ponto mais brilhante do ano', description: 'A Terra passa exatamente entre o Sol e Saturno — o planeta anelado nasce ao pôr-do-sol e brilha toda a noite. Momento ideal para ver os anéis com telescópio pequeno.', tags: ['Saturno', 'Oposição', 'Toda a noite'], viewing: { direction: 'E ao anoitecer', altitude: 'Sobe toda a noite', constellation: 'Aquário', bestTime: 'Toda a noite' } },
-      { date: '2026-12-11T05:00:00+00:00', title: 'Vénus + Marte em conjunção', short: 'Menos de 1° de separação', description: 'Vénus (brilhante, branco) e Marte (avermelhado) muito próximos no céu matinal. Espectáculo à vista desarmada antes do amanhecer, direção sudeste.', tags: ['Vénus', 'Marte', 'Antes do amanhecer'], viewing: { direction: 'SE', altitude: 'Baixo', constellation: 'Escorpião', bestTime: '05h30–06h30' } },
-      { date: '2027-01-10T22:00:00+00:00', title: 'Júpiter em oposição', short: 'O gigante gasoso no seu melhor', description: 'Júpiter mais próximo e brilhante do ano. Com binóculos vêem-se as quatro luas galileanas. Com telescópio pequeno, as faixas atmosféricas e a Grande Mancha Vermelha.', tags: ['Júpiter', 'Oposição', 'Luas visíveis'], viewing: { direction: 'E ao anoitecer', altitude: 'Sobe toda a noite', constellation: 'Gémeos', bestTime: 'Toda a noite' } },
-      { date: '2027-08-27T04:00:00+01:00', title: 'Alinhamento de cinco planetas', short: 'Mercúrio, Vénus, Marte, Júpiter, Saturno', description: 'Cinco planetas visíveis simultaneamente no céu antes do amanhecer, formando um arco ao longo da eclíptica. Fenómeno raro — próxima repetição desta configuração exacta só em 2040.', tags: ['5 planetas', 'Amanhecer', 'Raro'], viewing: { direction: 'E-SE', altitude: 'Arco na eclíptica', constellation: 'Múltiplas', bestTime: '05h–06h30' } }
-    ]
-  },
-  {
-    key: 'cometas', name: 'Cometas & Passagens', area: 'cometas',
-    tagline: 'Visitantes raros',
-    color: '#8DE0E8',
-    description: 'Cometas descobertos recentemente, asteroides em passagem próxima, e visitantes interestelares. Os fenómenos mais imprevisíveis e emocionantes do céu.',
-    events: [
-      { date: '2026-09-15T00:00:00+01:00', title: 'Cometa C/2025 R2 no perigeu', short: 'Pode chegar a magnitude 6', description: 'Cometa descoberto em 2025, faz aproximação máxima à Terra. Se se comportar como esperado, deverá tornar-se visível com binóculos, potencialmente à vista desarmada em céu escuro.', tags: ['C/2025 R2', 'Binóculos', 'Céu escuro'], viewing: { direction: 'N', altitude: 'Circumpolar', constellation: 'Ursa Maior', bestTime: 'Toda a noite' } },
-      { date: '2029-04-13T00:00:00+01:00', title: 'Apophis flyby da Terra', short: 'Asteroide passa a 32.000 km', description: 'O asteroide 99942 Apophis passa mais perto da Terra que a órbita geoestacionária. Visível à vista desarmada da África, Europa e partes da Ásia — atingirá magnitude 3.1.', tags: ['Apophis', '32.000 km', 'Visível'], viewing: { direction: 'Leste', altitude: 'Médio', constellation: 'Câncer', bestTime: '19h-23h WEST' } },
-      { date: '2061-07-28T00:00:00+01:00', title: 'Cometa Halley — regresso', short: 'A ver dentro de 35 anos', description: 'O cometa mais famoso da história regressa. Última passagem foi em 1986. Quem viu com 20 anos terá então 95. Objectivo de vida para muitos astrónomos amadores.', tags: ['1P/Halley', 'Uma vez em 76 anos', 'Icónico'], viewing: null }
-    ]
-  }
-];
+// Preenchido a partir de data/events.json (gerado por scripts/compute-sky.mjs).
+const CATEGORIES = [];
 
 // Helper: get next event across all categories
 function getGlobalNextEvent() {
@@ -2500,7 +2311,7 @@ function renderCategoryGrid() {
     const nextInfo = next
       ? `<span>Próximo: ${next.title.slice(0, 32)}${next.title.length > 32 ? '…' : ''}</span><strong data-cd="${next.date}">—</strong>`
       : '<span>Sem eventos futuros</span><strong>—</strong>';
-    return `<div class="cat-tile cat-tile-${cat.area}" onclick="showCategoryDetail('${cat.key}')">
+    return `<div class="cat-tile cat-tile-${cat.area}" onclick="navigate('#calendario/${cat.key}')" role="link" tabindex="0" onkeydown="if(event.key==='Enter')navigate('#calendario/${cat.key}')">
       <div class="cat-tile-art">${catArt(cat.key)}</div>
       <div class="cat-tile-header">
         <span>${String(CATEGORIES.indexOf(cat) + 1).padStart(2, '0')} · Categoria</span>
@@ -2614,10 +2425,8 @@ function showEventDetail(catKey, idx) {
   const evDate = new Date(ev.date);
   const now = Date.now();
   const isPast = evDate.getTime() < now;
-  const dateStr = evDate.toLocaleDateString('pt-PT', {
-    day: '2-digit', month: 'long', year: 'numeric'
-  });
-  const timeStr = evDate.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+  const dateStr = eventDateLabel(ev);
+  const timeStr = eventTimeLabel(ev);
 
   let html = `<div class="breadcrumb">
     <a onclick="navigate('calendario')">Calendário</a>
@@ -2633,7 +2442,7 @@ function showEventDetail(catKey, idx) {
     
     <div class="event-hero-meta">
       <div><strong>${dateStr}</strong>Data</div>
-      <div><strong>${timeStr}</strong>Hora (WEST/UTC)</div>
+      <div><strong>${timeStr}</strong>Hora de Portugal</div>
       ${ev.location ? `<div><strong>${ev.location}</strong>Visibilidade</div>` : ''}
       ${ev.magnitude ? `<div><strong>${ev.magnitude}</strong>Magnitude</div>` : ''}
       ${ev.duration ? `<div><strong>${ev.duration}</strong>Duração</div>` : ''}
@@ -2648,6 +2457,7 @@ function showEventDetail(catKey, idx) {
           <button class="event-btn" onclick="shareEvent('${cat.key}', ${idx})"><span class="event-btn-glyph">↗</span> Partilhar</button>
           ${ev.link ? `<a class="event-btn" href="${ev.link}" target="_blank" rel="noopener"><span class="event-btn-glyph">↗</span> Mais informação</a>` : ''}
         </div>
+        ${eventExtras(ev)}
       </div>
       <div>
         <div class="event-mega-cd">
@@ -2861,104 +2671,8 @@ function updateAllCountdowns() {
 // Se falhar (por exemplo se abrires o HTML localmente sem servidor),
 // mantém os dados hard-coded acima como fallback e o site continua a funcionar.
 // ============================================================
-async function tryFetchJson(path) {
-  try {
-    const res = await fetch(path, { cache: 'no-cache' });
-    if (!res.ok) return null;
-    return await res.json();
-  } catch { return null; }
-}
-
-async function loadLiveData() {
-  // Events — se data/events.json existir, substitui a lista de categorias
-  const eventsData = await tryFetchJson('data/events.json');
-  if (eventsData && Array.isArray(eventsData.categories)) {
-    CATEGORIES.length = 0;
-    eventsData.categories.forEach(c => CATEGORIES.push(c));
-    console.log(`[COSMOS] Eventos atualizados (${eventsData._meta?.updated || '?'})`);
-  }
-
-  // Satellites — se data/satellites.json existir, atualiza a UI dos satélites
-  const satData = await tryFetchJson('data/satellites.json');
-  if (satData) {
-    window.__satData = satData; // guardado para uso interno
-    updateSatelliteUI(satData);
-    console.log(`[COSMOS] Satélites atualizados (${satData._meta?.updated || '?'})`);
-  }
-
-  // Missions — se data/missions.json existir, atualiza fotos e distâncias
-  const missionsData = await tryFetchJson('data/missions.json');
-  if (missionsData) {
-    window.__missionsData = missionsData;
-    updateMissionsUI(missionsData);
-    console.log(`[COSMOS] Missões atualizadas (${missionsData._meta?.updated || '?'})`);
-  }
-
-  // APOD — se data/apod.json existir, usa em vez da chamada API direta
-  const apodData = await tryFetchJson('data/apod.json');
-  if (apodData && apodData.url) {
-    window.__apodData = apodData;
-    console.log(`[COSMOS] APOD cache local: ${apodData.title}`);
-  }
-}
-
-// Atualizador do bloco de satélites (contagens totais e barras)
-function updateSatelliteUI(sat) {
-  const totals = document.querySelectorAll('.sat-total-num');
-  if (totals[0] && sat.totals) totals[0].innerHTML = `<em>~${sat.totals.active.toLocaleString('pt-PT')}</em>`;
-  const starlink = sat.constellations?.find(c => c.key === 'starlink');
-  if (totals[1] && starlink) totals[1].innerHTML = `<em>${starlink.count.toLocaleString('pt-PT')}</em>`;
-  if (totals[2] && sat.totals) totals[2].innerHTML = `<em>~${sat.totals.tracked_objects.toLocaleString('pt-PT')}</em>`;
-
-  // Barras por constelação
-  const rows = document.querySelectorAll('.sat-bar-row');
-  sat.constellations?.forEach((c, i) => {
-    if (!rows[i]) return;
-    const label = rows[i].querySelector('.sat-bar-label');
-    const bar = rows[i].querySelector('.sat-bar');
-    const val = rows[i].querySelector('.sat-bar-val');
-    if (label) label.textContent = `${c.name} (${c.operator?.split('·')[1]?.trim() || ''})`.replace(/\(\)/, '');
-    if (bar) bar.style.setProperty('--pct', c.pct + '%');
-    if (val) val.textContent = c.count.toLocaleString('pt-PT');
-  });
-}
-
-// Atualizador dos cartões de missões (essencialmente re-injeta URLs de imagem e dados live)
-function updateMissionsUI(md) {
-  const cards = document.querySelectorAll('.mission');
-  md.missions?.forEach((m, i) => {
-    const card = cards[i];
-    if (!card) return;
-    // Atualiza src da imagem se a URL mudou
-    const img = card.querySelector('.mission-image');
-    if (img && m.image_url && img.src !== m.image_url) {
-      img.src = m.image_url;
-      img.style.display = 'block';
-      const fb = img.nextElementSibling;
-      if (fb) fb.style.display = 'none';
-    }
-    // Atualiza créditos
-    const credit = card.querySelector('.mission-credit');
-    if (credit && m.image_credit) credit.textContent = m.image_credit;
-    // Atualiza dados (par [label, value])
-    const dataEl = card.querySelector('.mission-data');
-    if (dataEl && Array.isArray(m.data)) {
-      dataEl.innerHTML = m.data.map(([l, v]) => `<span>${l}: <strong>${v}</strong></span>`).join('');
-    }
-  });
-}
-
-// Executa: primeiro renderiza com dados embebidos (para não haver flash de vazio),
-// depois tenta atualizar do JSON e re-renderiza.
-renderCategoryGrid();
-updateAllCountdowns();
+// Carregamento de dados, satélites e missões: ver js/cosmos-live.js
 setInterval(updateAllCountdowns, 1000);
-
-loadLiveData().then(() => {
-  // Re-render calendário com possíveis novos dados
-  renderCategoryGrid();
-  updateAllCountdowns();
-});
 
 // ============================================================
 // WORLD MAP — real continent paths (equirectangular projection)
@@ -3045,258 +2759,7 @@ function initWorldMap() {
   svg.innerHTML = html;
 }
 
-// ============================================================
-// ISS TRACKER — try API, fall back to orbital simulation
-// ============================================================
-let issInterval = null;
-let issStarted = false;
-let issMode = null; // 'live' | 'simulated' | 'error'
-
-async function fetchISS() {
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 4000);
-    const res = await fetch('https://api.wheretheiss.at/v1/satellites/25544', { signal: controller.signal });
-    clearTimeout(timeout);
-    if (!res.ok) throw new Error('API error');
-    const data = await res.json();
-    updateISSDisplay(data.latitude, data.longitude, data.altitude, data.velocity, 'live');
-    return true;
-  } catch (err) {
-    return false;
-  }
-}
-
-// Orbital simulation using ISS mean orbital elements
-// Period: 92.68 min, Inclination: 51.6°
-function simulateISS() {
-  const t = Date.now() / 1000; // seconds
-  const T = 5560; // orbital period in seconds
-  const inc = 51.6 * Math.PI / 180;
-  // Mean anomaly (using arbitrary epoch — this is a simulation, not exact position)
-  const M = (t / T) * 2 * Math.PI;
-  const sinM = Math.sin(M), cosM = Math.cos(M);
-  const sinI = Math.sin(inc), cosI = Math.cos(inc);
-  // Latitude from orbital plane
-  const lat = Math.asin(sinI * sinM) * 180 / Math.PI;
-  // Longitude in inertial frame
-  const lngInertial = Math.atan2(sinM * cosI, cosM) * 180 / Math.PI;
-  // Earth rotation offset (360°/86164s sidereal)
-  const earthRot = (t / 86164) * 360;
-  let lng = lngInertial - earthRot;
-  lng = ((lng % 360) + 360 + 180) % 360 - 180; // normalize to [-180, 180]
-  // Altitude oscillates slightly (~408-415 km)
-  const alt = 408 + Math.sin(t / 1200) * 6;
-  // Velocity ~27600 km/h (varies slightly)
-  const vel = 27600 + Math.cos(t / 1800) * 80;
-  return { lat, lng, alt, vel };
-}
-
-function updateISSDisplay(lat, lng, alt, vel, mode) {
-  issMode = mode;
-  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-  set('issLat', (lat >= 0 ? '+' : '') + lat.toFixed(2) + '°');
-  set('issLng', (lng >= 0 ? '+' : '') + lng.toFixed(2) + '°');
-  set('issAlt', Math.round(alt).toLocaleString('pt-PT'));
-  set('issVel', Math.round(vel).toLocaleString('pt-PT'));
-
-  const x = ((lng + 180) / 360) * 800;
-  const y = ((90 - lat) / 180) * 400;
-  const marker = document.getElementById('issMarker');
-  const halo = document.getElementById('issHalo');
-  if (marker) { marker.setAttribute('cx', x); marker.setAttribute('cy', y); }
-  if (halo) { halo.setAttribute('cx', x); halo.setAttribute('cy', y); }
-
-  set('issOver', locationHint(lat, lng));
-
-  const indicator = document.getElementById('issIndicator');
-  const status = document.getElementById('issStatus');
-  const source = document.getElementById('issSource');
-  const simNotice = document.getElementById('simNotice');
-  if (indicator) indicator.className = 'live-indicator' + (mode === 'simulated' ? ' simulated' : mode === 'error' ? ' error' : '');
-  if (status) status.textContent = mode === 'live' ? 'AO VIVO' : mode === 'simulated' ? 'SIMULAÇÃO' : 'ERRO';
-  if (source) source.textContent = mode === 'live' ? 'wheretheiss.at (API real)' : mode === 'simulated' ? 'simulação orbital local' : '—';
-  if (simNotice) simNotice.style.display = mode === 'simulated' ? 'block' : 'none';
-}
-
-function locationHint(lat, lng) {
-  if (lat > 65) return 'Ártico';
-  if (lat < -60) return 'Antártida / Oceano Antártico';
-  if (lat > 25 && lat < 72 && lng > -12 && lng < 45) return 'Europa';
-  if (lat > 10 && lat < 55 && lng > 45 && lng < 145) return 'Ásia';
-  if (lat > 20 && lat < 40 && lng > 122 && lng < 150) return 'Japão / Mar da China';
-  if (lat > -35 && lat < 38 && lng > -18 && lng < 52) return 'África';
-  if (lat > 25 && lat < 72 && lng > -170 && lng < -50) return 'América do Norte';
-  if (lat < 15 && lat > -55 && lng > -82 && lng < -33) return 'América do Sul';
-  if (lat > -45 && lat < -10 && lng > 110 && lng < 155) return 'Austrália';
-  if (lat > -50 && lat < 15 && lng > -180 && lng < -85) return 'Oceano Pacífico Sul';
-  if (Math.abs(lng) > 130 && Math.abs(lat) < 45) return 'Oceano Pacífico';
-  if (lng > -70 && lng < 20 && Math.abs(lat) < 50) return 'Oceano Atlântico';
-  if (lng > 40 && lng < 110 && lat < 20 && lat > -50) return 'Oceano Índico';
-  return 'em trânsito sobre oceano';
-}
-
-async function updateISS() {
-  const success = await fetchISS();
-  if (!success) {
-    const sim = simulateISS();
-    updateISSDisplay(sim.lat, sim.lng, sim.alt, sim.vel, 'simulated');
-  }
-}
-
-function startISSTracker() {
-  if (issStarted) return;
-  issStarted = true;
-  updateISS();
-  issInterval = setInterval(updateISS, 5000);
-}
-
-// ============================================================
-// MOON PHASE
-// ============================================================
-function getMoonPhase(date) {
-  const refNew = new Date('2000-01-06T18:14:00Z').getTime();
-  const synodic = 29.530588853;
-  const daysSince = (date.getTime() - refNew) / (86400 * 1000);
-  let phase = (daysSince % synodic) / synodic;
-  if (phase < 0) phase += 1;
-  const age = phase * synodic;
-  const illum = (1 - Math.cos(2 * Math.PI * phase)) / 2;
-  let name;
-  if (age < 1.5) name = 'Lua Nova';
-  else if (age < 6.5) name = 'Crescente';
-  else if (age < 8.5) name = 'Quarto Crescente';
-  else if (age < 13.5) name = 'Gibosa Crescente';
-  else if (age < 15.5) name = 'Lua Cheia';
-  else if (age < 21) name = 'Gibosa Minguante';
-  else if (age < 23) name = 'Quarto Minguante';
-  else if (age < 28) name = 'Minguante';
-  else name = 'Lua Nova';
-  return { phase, age, illum, name };
-}
-
-function renderMoon() {
-  const canvas = document.getElementById('moonCanvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const w = canvas.width, h = canvas.height;
-  const now = new Date();
-  const { phase, age, illum, name } = getMoonPhase(now);
-  ctx.clearRect(0, 0, w, h);
-  const cx = w / 2, cy = h / 2, r = 85;
-
-  // Dark base
-  ctx.fillStyle = '#1a1c25';
-  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
-
-  // Illuminated portion using terminator ellipse
-  ctx.save();
-  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
-  const grad = ctx.createRadialGradient(cx - 15, cy - 15, 10, cx, cy, r);
-  grad.addColorStop(0, '#F5EFE0'); grad.addColorStop(0.6, '#D8CFB8'); grad.addColorStop(1, '#B0A890');
-  ctx.fillStyle = grad;
-
-  const angle = phase * Math.PI * 2;
-  const cos = Math.cos(angle);
-  if (phase < 0.5) {
-    ctx.beginPath(); ctx.moveTo(cx, cy - r);
-    ctx.arc(cx, cy, r, -Math.PI/2, Math.PI/2, false);
-    ctx.ellipse(cx, cy, r * Math.abs(cos), r, 0, Math.PI/2, -Math.PI/2, cos < 0);
-    ctx.fill();
-  } else {
-    ctx.beginPath(); ctx.moveTo(cx, cy - r);
-    ctx.arc(cx, cy, r, -Math.PI/2, Math.PI/2, true);
-    ctx.ellipse(cx, cy, r * Math.abs(cos), r, 0, Math.PI/2, -Math.PI/2, cos > 0);
-    ctx.fill();
-  }
-  ctx.restore();
-
-  // Craters
-  ctx.save();
-  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
-  ctx.globalAlpha = 0.15; ctx.fillStyle = '#000';
-  [[cx-30,cy-20,12],[cx+10,cy-35,8],[cx+25,cy+15,14],[cx-15,cy+30,10],[cx+30,cy+40,6],[cx-40,cy+10,7],[cx-10,cy-5,5]].forEach(([x,y,sz]) => {
-    ctx.beginPath(); ctx.arc(x, y, sz, 0, Math.PI * 2); ctx.fill();
-  });
-  ctx.restore();
-
-  ctx.strokeStyle = 'rgba(232,151,94,0.3)'; ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.arc(cx, cy, r + 5, 0, Math.PI * 2); ctx.stroke();
-
-  document.getElementById('moonPhaseName').textContent = name;
-  document.getElementById('moonIllum').textContent = (illum * 100).toFixed(1) + '%';
-  const distVar = Math.cos(2 * Math.PI * phase * 1.1);
-  const dist = Math.round(384400 + distVar * 21000);
-  document.getElementById('moonDistance').textContent = dist.toLocaleString('pt-PT') + ' km';
-  document.getElementById('moonAge').textContent = age.toFixed(1) + ' dias';
-  const synodic = 29.530588853;
-  const daysToFull = (age <= 14.77 ? 14.77 - age : 14.77 + (synodic - age));
-  const daysToNew = (age <= 0.1 ? synodic : synodic - age);
-  const fmt = d => d.toLocaleDateString('pt-PT', { day: '2-digit', month: 'short' });
-  document.getElementById('nextFull').textContent = fmt(new Date(now.getTime() + daysToFull * 86400000));
-  document.getElementById('nextNew').textContent = fmt(new Date(now.getTime() + daysToNew * 86400000));
-}
-
-// ============================================================
-// NASA APOD — with fallback message when sandboxed
-// ============================================================
-let apodLoaded = false;
-
-function renderApod(data) {
-  const loading = document.getElementById('apodLoading');
-  const img = document.getElementById('apodImage');
-  if (!data || !data.url) {
-    if (loading) loading.innerHTML = 'APOD indisponível.<br>Abre a NASA em baixo para ver.';
-    return;
-  }
-  if (data.media_type === 'image') {
-    img.src = data.url;
-    img.alt = data.title || 'NASA APOD';
-    img.onload = () => { img.style.display = 'block'; loading.style.display = 'none'; };
-    img.onerror = () => { loading.innerHTML = 'Imagem indisponível.<br>Abre o link em baixo para ver no site NASA.'; };
-  } else {
-    loading.innerHTML = 'Hoje o APOD é um vídeo.<br>Abre o link em baixo para ver no site NASA.';
-  }
-  document.getElementById('apodTitle').textContent = data.title || '—';
-  const date = new Date(data.date);
-  document.getElementById('apodDate').textContent = date.toLocaleDateString('pt-PT', { day: '2-digit', month: 'long', year: 'numeric' }).toUpperCase();
-  document.getElementById('apodLink').href = 'https://apod.nasa.gov/apod/ap' + data.date.slice(2).replace(/-/g, '') + '.html';
-}
-
-async function loadAPOD() {
-  if (apodLoaded) return;
-  apodLoaded = true;
-
-  // 1. Prefer local cache from GitHub Action (data/apod.json)
-  if (window.__apodData?.url) {
-    renderApod(window.__apodData);
-    return;
-  }
-  // 2. Try to fetch local cache directly (in case data layer not yet loaded)
-  try {
-    const localRes = await fetch('data/apod.json', { cache: 'no-cache' });
-    if (localRes.ok) {
-      const localData = await localRes.json();
-      if (localData.url) { renderApod(localData); return; }
-    }
-  } catch { /* fall through */ }
-
-  // 3. Fall back to live NASA API
-  const loading = document.getElementById('apodLoading');
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 5000);
-    const res = await fetch('https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY', { signal: controller.signal });
-    clearTimeout(timeout);
-    if (!res.ok) throw new Error('APOD API error');
-    const data = await res.json();
-    renderApod(data);
-  } catch (err) {
-    apodLoaded = false;
-    if (loading) loading.innerHTML = 'API NASA indisponível.<br>Configura o GitHub Action ou<br>abre o ficheiro no browser.';
-    console.warn('APOD failed:', err);
-  }
-}
+// ISS (SGP4), fase da Lua (Astronomy Engine) e APOD: ver js/cosmos-live.js
 
 // ============================================================
 // TESTIMONIALS — usa o backend cosmos-api
@@ -3401,5 +2864,8 @@ if (formEl) {
 }
 loadTests();
 </script>
+<script src="vendor/astronomy-2.1.19.min.js" defer></script>
+<script src="vendor/satellite-5.0.0.min.js" defer></script>
+<script src="js/cosmos-live.js" defer></script>
 </body>
 </html>

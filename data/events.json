@@ -1,7 +1,3201 @@
 {
   "_meta": {
-    "updated": "2026-01-01T00:00:00Z",
-    "note": "Este ficheiro é validado anualmente."
+    "feed": "sky",
+    "kind": "calculo",
+    "generated_at": "2026-12-06T23:24:43.497Z",
+    "window": {
+      "from": "2026-09-22T23:24:43.024Z",
+      "to": "2029-09-01T00:00:00.000Z"
+    },
+    "engine": "Astronomy Engine 2.1.19",
+    "engine_url": "https://github.com/cosinekitty/astronomy",
+    "reference_observer": "Lisboa (38.72°N, 9.14°O)",
+    "note": "Gerado automaticamente. Eventos com method=\"calculo\" vêm de cálculo astronómico; \"feed\" de APIs oficiais; \"curado\" de fontes citadas em sourceUrl."
   },
-  "categories": []
+  "categories": [
+    {
+      "key": "eclipses",
+      "name": "Eclipses",
+      "area": "eclipses",
+      "color": "#E8975E",
+      "tagline": "Calculados para Portugal",
+      "description": "Eclipses solares e lunares calculados a partir das órbitas da Terra e da Lua, com a visibilidade e os horários para cidades portuguesas.",
+      "events": [
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-02-06T15:59:32.957Z",
+          "title": "Eclipse solar anular",
+          "short": "Parcial em Portugal · até 2% do Sol coberto (Funchal)",
+          "description": "A Lua passa entre a Terra e o Sol. O máximo global ocorre a 31.3°S, 48.5°O. Circunstâncias em Portugal (obscuração = fração do disco solar coberta) — Faro: parcial, 1% às 18:02 (o Sol põe-se ainda eclipsado) · Funchal: parcial, 2% às 18:04. Nunca olhes diretamente para o Sol sem filtro certificado ISO 12312-2.",
+          "tags": [
+            "Solar",
+            "Anular",
+            "PT: parcial"
+          ],
+          "magnitude": "Até 2% em Funchal",
+          "cities": [
+            {
+              "city": "Faro",
+              "kind": "parcial",
+              "obscuration": 0.007,
+              "peak": "2027-02-06T18:02:11.377Z",
+              "begin": "2027-02-06T17:44:42.394Z",
+              "end": "2027-02-06T18:19:25.226Z"
+            },
+            {
+              "city": "Funchal",
+              "kind": "parcial",
+              "obscuration": 0.022,
+              "peak": "2027-02-06T18:04:02.226Z",
+              "begin": "2027-02-06T17:36:36.564Z",
+              "end": "2027-02-06T18:30:29.321Z"
+            }
+          ],
+          "location": "Faro · Funchal",
+          "visibleFromPT": true,
+          "link": "https://eclipse.gsfc.nasa.gov/solar.html"
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-02-20T23:12:44.142Z",
+          "title": "Eclipse lunar penumbral",
+          "short": "Visível de Portugal · Lua a 53° de altura no máximo",
+          "description": "A Lua atravessa a penumbra da Terra. Num eclipse penumbral o escurecimento é subtil e difícil de notar à vista desarmada. Duração da fase penumbral: 242 minutos. Seguro de observar sem qualquer proteção.",
+          "tags": [
+            "Lunar",
+            "Penumbral",
+            "PT: visível"
+          ],
+          "duration": "242 min (fase penumbral)",
+          "location": "Portugal e outras regiões com a Lua acima do horizonte",
+          "viewing": {
+            "direction": "SE",
+            "altitude": "53°",
+            "constellation": "Leão",
+            "bestTime": "23:12"
+          },
+          "visibleFromPT": true
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-07-18T16:02:54.880Z",
+          "title": "Eclipse lunar penumbral",
+          "short": "Não visível de Portugal (Lua abaixo do horizonte)",
+          "description": "A Lua atravessa a penumbra da Terra. Num eclipse penumbral o escurecimento é subtil e difícil de notar à vista desarmada. Duração da fase penumbral: 25 minutos. Seguro de observar sem qualquer proteção.",
+          "tags": [
+            "Lunar",
+            "Penumbral",
+            "PT: não visível"
+          ],
+          "duration": "25 min (fase penumbral)",
+          "location": "Outras regiões do globo",
+          "visibleFromPT": false
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-08-02T10:06:34.636Z",
+          "title": "Eclipse solar total",
+          "short": "Parcial em Portugal · até 99% do Sol coberto (Faro)",
+          "description": "A Lua passa entre a Terra e o Sol. O máximo global ocorre a 25.5°N, 33.2°E. Circunstâncias em Portugal (obscuração = fração do disco solar coberta) — Lisboa: parcial, 92% às 09:44 · Porto: parcial, 82% às 09:46 · Bragança: parcial, 80% às 09:48 · Faro: parcial, 99% às 09:45 · Funchal: parcial, 97% às 09:34 · Ponta Delgada: parcial, 87% às 09:32. Nunca olhes diretamente para o Sol sem filtro certificado ISO 12312-2.",
+          "tags": [
+            "Solar",
+            "Total",
+            "PT: parcial"
+          ],
+          "magnitude": "Até 99% em Faro",
+          "cities": [
+            {
+              "city": "Lisboa",
+              "kind": "parcial",
+              "obscuration": 0.924,
+              "peak": "2027-08-02T08:44:44.453Z",
+              "begin": "2027-08-02T07:40:42.836Z",
+              "end": "2027-08-02T09:54:55.236Z"
+            },
+            {
+              "city": "Porto",
+              "kind": "parcial",
+              "obscuration": 0.824,
+              "peak": "2027-08-02T08:46:29.256Z",
+              "begin": "2027-08-02T07:43:19.103Z",
+              "end": "2027-08-02T09:55:16.224Z"
+            },
+            {
+              "city": "Bragança",
+              "kind": "parcial",
+              "obscuration": 0.801,
+              "peak": "2027-08-02T08:48:35.938Z",
+              "begin": "2027-08-02T07:44:58.605Z",
+              "end": "2027-08-02T09:57:40.070Z"
+            },
+            {
+              "city": "Faro",
+              "kind": "parcial",
+              "obscuration": 0.992,
+              "peak": "2027-08-02T08:45:09.721Z",
+              "begin": "2027-08-02T07:40:01.238Z",
+              "end": "2027-08-02T09:56:49.424Z"
+            },
+            {
+              "city": "Funchal",
+              "kind": "parcial",
+              "obscuration": 0.972,
+              "peak": "2027-08-02T08:34:58.171Z",
+              "begin": "2027-08-02T07:33:40.187Z",
+              "end": "2027-08-02T09:43:03.115Z"
+            },
+            {
+              "city": "Ponta Delgada",
+              "kind": "parcial",
+              "obscuration": 0.871,
+              "peak": "2027-08-02T08:32:58.547Z",
+              "begin": "2027-08-02T07:36:00.587Z",
+              "end": "2027-08-02T09:35:18.435Z"
+            }
+          ],
+          "location": "Lisboa · Porto · Bragança · Faro · Funchal · Ponta Delgada",
+          "viewing": {
+            "direction": "E",
+            "altitude": "35°",
+            "constellation": "Caranguejo",
+            "bestTime": "08:40–10:54"
+          },
+          "visibleFromPT": true,
+          "link": "https://eclipse.gsfc.nasa.gov/solar.html"
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-08-17T07:13:44.931Z",
+          "title": "Eclipse lunar penumbral",
+          "short": "Parcialmente visível de Portugal (Lua perto do horizonte)",
+          "description": "A Lua atravessa a penumbra da Terra. Num eclipse penumbral o escurecimento é subtil e difícil de notar à vista desarmada. Duração da fase penumbral: 220 minutos. A Lua põe-se durante o eclipse. Seguro de observar sem qualquer proteção.",
+          "tags": [
+            "Lunar",
+            "Penumbral",
+            "PT: visível"
+          ],
+          "duration": "220 min (fase penumbral)",
+          "location": "Portugal e outras regiões com a Lua acima do horizonte",
+          "viewing": {
+            "direction": "O",
+            "altitude": "-15°",
+            "constellation": "Capricórnio",
+            "bestTime": "08:13"
+          },
+          "visibleFromPT": true
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-01-12T04:13:00.859Z",
+          "title": "Eclipse lunar parcial",
+          "short": "Visível de Portugal · Lua a 43° de altura no máximo",
+          "description": "A Lua atravessa a sombra da Terra. Obscuração máxima de 3% do disco lunar.  Duração da fase parcial: 58 minutos. Em Lisboa, a fase parcial decorre entre as 03:43 e as 04:42. Seguro de observar sem qualquer proteção.",
+          "tags": [
+            "Lunar",
+            "Parcial",
+            "PT: visível"
+          ],
+          "magnitude": "Obscuração 3%",
+          "duration": "58 min (fase parcial)",
+          "location": "Portugal e outras regiões com a Lua acima do horizonte",
+          "viewing": {
+            "direction": "O",
+            "altitude": "43°",
+            "constellation": "Gémeos",
+            "bestTime": "04:13"
+          },
+          "visibleFromPT": true
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-01-26T15:07:42.381Z",
+          "title": "Eclipse solar anular",
+          "short": "Anular em Faro e Funchal · parcial no resto do país",
+          "description": "A Lua passa entre a Terra e o Sol. O máximo global ocorre a 3.0°N, 51.5°O. Circunstâncias em Portugal (obscuração = fração do disco solar coberta) — Lisboa: parcial, 81% às 16:54 (o Sol põe-se ainda eclipsado) · Porto: parcial, 76% às 16:53 (o Sol põe-se ainda eclipsado) · Bragança: parcial, 76% às 16:53 (o Sol põe-se ainda eclipsado) · Faro: anular, 83% às 16:55 (o Sol põe-se ainda eclipsado) · Funchal: anular, 83% às 16:50 · Ponta Delgada: parcial, 61% às 16:42. Nunca olhes diretamente para o Sol sem filtro certificado ISO 12312-2.",
+          "tags": [
+            "Solar",
+            "Anular",
+            "PT: anular"
+          ],
+          "magnitude": "Até 83% em Funchal",
+          "cities": [
+            {
+              "city": "Lisboa",
+              "kind": "parcial",
+              "obscuration": 0.812,
+              "peak": "2028-01-26T16:54:05.826Z",
+              "begin": "2028-01-26T15:31:13.698Z",
+              "end": "2028-01-26T18:07:12.488Z"
+            },
+            {
+              "city": "Porto",
+              "kind": "parcial",
+              "obscuration": 0.756,
+              "peak": "2028-01-26T16:53:23.160Z",
+              "begin": "2028-01-26T15:31:51.350Z",
+              "end": "2028-01-26T18:05:45.150Z"
+            },
+            {
+              "city": "Bragança",
+              "kind": "parcial",
+              "obscuration": 0.761,
+              "peak": "2028-01-26T16:53:51.718Z",
+              "begin": "2028-01-26T15:33:29.302Z",
+              "end": "2028-01-26T18:05:23.842Z"
+            },
+            {
+              "city": "Faro",
+              "kind": "anular",
+              "obscuration": 0.827,
+              "peak": "2028-01-26T16:55:08.415Z",
+              "begin": "2028-01-26T15:32:24.753Z",
+              "end": "2028-01-26T18:07:56.226Z"
+            },
+            {
+              "city": "Funchal",
+              "kind": "anular",
+              "obscuration": 0.832,
+              "peak": "2028-01-26T16:50:04.974Z",
+              "begin": "2028-01-26T15:19:53.108Z",
+              "end": "2028-01-26T18:08:08.405Z"
+            },
+            {
+              "city": "Ponta Delgada",
+              "kind": "parcial",
+              "obscuration": 0.607,
+              "peak": "2028-01-26T16:42:18.229Z",
+              "begin": "2028-01-26T15:11:14.581Z",
+              "end": "2028-01-26T18:02:01.027Z"
+            }
+          ],
+          "location": "Lisboa · Porto · Bragança · Faro · Funchal · Ponta Delgada",
+          "viewing": {
+            "direction": "OSO",
+            "altitude": "9°",
+            "constellation": "Capricórnio",
+            "bestTime": "15:31–18:07"
+          },
+          "visibleFromPT": true,
+          "link": "https://eclipse.gsfc.nasa.gov/solar.html"
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-07-06T18:19:38.379Z",
+          "title": "Eclipse lunar parcial",
+          "short": "Não visível de Portugal (Lua abaixo do horizonte)",
+          "description": "A Lua atravessa a sombra da Terra. Obscuração máxima de 33% do disco lunar.  Duração da fase parcial: 143 minutos. Em Lisboa, a fase parcial decorre entre as 18:08 e as 20:30. Seguro de observar sem qualquer proteção.",
+          "tags": [
+            "Lunar",
+            "Parcial",
+            "PT: não visível"
+          ],
+          "magnitude": "Obscuração 33%",
+          "duration": "143 min (fase parcial)",
+          "location": "Outras regiões do globo",
+          "visibleFromPT": false
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-07-22T02:55:24.627Z",
+          "title": "Eclipse solar total",
+          "short": "Não visível de Portugal",
+          "description": "A Lua passa entre a Terra e o Sol. O máximo global ocorre a 15.6°S, 126.7°E. A faixa de visibilidade não abrange Portugal. Nunca olhes diretamente para o Sol sem filtro certificado ISO 12312-2.",
+          "tags": [
+            "Solar",
+            "Total",
+            "PT: não visível"
+          ],
+          "location": "Máximo em 15.6°S, 126.7°E",
+          "visibleFromPT": false,
+          "link": "https://eclipse.gsfc.nasa.gov/solar.html"
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-12-31T16:51:54.549Z",
+          "title": "Eclipse lunar total",
+          "short": "Parcialmente visível de Portugal (Lua perto do horizonte)",
+          "description": "A Lua atravessa a sombra da Terra. Obscuração máxima de 100% do disco lunar. Durante a totalidade a Lua fica avermelhada pela luz refratada na atmosfera terrestre. Duração da totalidade: 72 minutos. Em Lisboa, a fase parcial decorre entre as 15:07 e as 18:36. A Lua nasce já durante o eclipse. Seguro de observar sem qualquer proteção.",
+          "tags": [
+            "Lunar",
+            "Total",
+            "PT: visível"
+          ],
+          "magnitude": "Obscuração 100%",
+          "duration": "72 min (totalidade)",
+          "location": "Portugal e outras regiões com a Lua acima do horizonte",
+          "viewing": {
+            "direction": "NE",
+            "altitude": "-5°",
+            "constellation": "Gémeos",
+            "bestTime": "16:51"
+          },
+          "visibleFromPT": true
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-01-14T17:12:28.816Z",
+          "title": "Eclipse solar parcial",
+          "short": "Não visível de Portugal",
+          "description": "A Lua passa entre a Terra e o Sol. A faixa de visibilidade não abrange Portugal. Nunca olhes diretamente para o Sol sem filtro certificado ISO 12312-2.",
+          "tags": [
+            "Solar",
+            "Parcial",
+            "PT: não visível"
+          ],
+          "visibleFromPT": false,
+          "link": "https://eclipse.gsfc.nasa.gov/solar.html"
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-06-12T04:04:55.151Z",
+          "title": "Eclipse solar parcial",
+          "short": "Não visível de Portugal",
+          "description": "A Lua passa entre a Terra e o Sol. A faixa de visibilidade não abrange Portugal. Nunca olhes diretamente para o Sol sem filtro certificado ISO 12312-2.",
+          "tags": [
+            "Solar",
+            "Parcial",
+            "PT: não visível"
+          ],
+          "visibleFromPT": false,
+          "link": "https://eclipse.gsfc.nasa.gov/solar.html"
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-06-26T03:22:06.538Z",
+          "title": "Eclipse lunar total",
+          "short": "Visível de Portugal · Lua a 16° de altura no máximo",
+          "description": "A Lua atravessa a sombra da Terra. Obscuração máxima de 100% do disco lunar. Durante a totalidade a Lua fica avermelhada pela luz refratada na atmosfera terrestre. Duração da totalidade: 103 minutos. Em Lisboa, a fase parcial decorre entre as 02:32 e as 06:12. Seguro de observar sem qualquer proteção.",
+          "tags": [
+            "Lunar",
+            "Total",
+            "PT: visível"
+          ],
+          "magnitude": "Obscuração 100%",
+          "duration": "103 min (totalidade)",
+          "location": "Portugal e outras regiões com a Lua acima do horizonte",
+          "viewing": {
+            "direction": "SO",
+            "altitude": "16°",
+            "constellation": "Sagitário",
+            "bestTime": "04:22"
+          },
+          "visibleFromPT": true
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-07-11T15:36:03.870Z",
+          "title": "Eclipse solar parcial",
+          "short": "Não visível de Portugal",
+          "description": "A Lua passa entre a Terra e o Sol. A faixa de visibilidade não abrange Portugal. Nunca olhes diretamente para o Sol sem filtro certificado ISO 12312-2.",
+          "tags": [
+            "Solar",
+            "Parcial",
+            "PT: não visível"
+          ],
+          "visibleFromPT": false,
+          "link": "https://eclipse.gsfc.nasa.gov/solar.html"
+        }
+      ]
+    },
+    {
+      "key": "meteoros",
+      "name": "Chuvas de Meteoros",
+      "area": "meteoros",
+      "color": "#FF9060",
+      "tagline": "Picos previstos pela IMO",
+      "description": "Todos os anos a Terra atravessa nuvens de poeira deixadas por cometas e asteroides. As datas dos picos seguem o modelo da International Meteor Organization; a direção, a melhor hora e a fase da Lua são calculadas para Lisboa.",
+      "events": [
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2026-10-09T01:02:56.093Z",
+          "title": "Dracónidas · pico",
+          "short": "Até ~10/h em céu perfeito · Lua 4%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 195.4°). A Terra atravessa os detritos deixados pelo cometa 21P/Giacobini-Zinner. Taxa horária zenital (ZHR) de cerca de 10 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 20 km/s. Normalmente fraca, mas já produziu explosões. Melhor ao início da noite. Em Lisboa, o radiante está mais alto (61°) por volta das 20:22. Lua não incomoda — boas condições.",
+          "tags": [
+            "ZHR ~10",
+            "20 km/s",
+            "Lua 4%"
+          ],
+          "viewing": {
+            "direction": "NO",
+            "altitude": "61°",
+            "constellation": "Dragão",
+            "bestTime": "20:22"
+          },
+          "moonIllumination": 0.04
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2026-10-21T18:08:50.257Z",
+          "title": "Oriónidas · pico",
+          "short": "Até ~20/h em céu perfeito · Lua 82%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 208°). A Terra atravessa os detritos deixados pelo cometa 1P/Halley. Taxa horária zenital (ZHR) de cerca de 20 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 66 km/s. Meteoros rápidos, por vezes com rasto persistente. Em Lisboa, o radiante está mais alto (67°) por volta das 05:48. Lua não incomoda — boas condições.",
+          "tags": [
+            "ZHR ~20",
+            "66 km/s",
+            "Lua 82%"
+          ],
+          "viewing": {
+            "direction": "S",
+            "altitude": "67°",
+            "constellation": "Orionte",
+            "bestTime": "05:48"
+          },
+          "moonIllumination": 0.82
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2026-11-17T23:31:11.490Z",
+          "title": "Leónidas · pico",
+          "short": "Até ~15/h em céu perfeito · Lua 58%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 235.27°). A Terra atravessa os detritos deixados pelo cometa 55P/Tempel-Tuttle. Taxa horária zenital (ZHR) de cerca de 15 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 71 km/s. Historicamente capaz de tempestades (1833, 1966). Em Lisboa, o radiante está mais alto (71°) por volta das 06:11. Lua não incomoda — boas condições.",
+          "tags": [
+            "ZHR ~15",
+            "71 km/s",
+            "Lua 58%"
+          ],
+          "viewing": {
+            "direction": "SSE",
+            "altitude": "71°",
+            "constellation": "Leão",
+            "bestTime": "06:11"
+          },
+          "moonIllumination": 0.58
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2026-12-14T13:26:48.496Z",
+          "title": "Gemínidas · pico",
+          "short": "Até ~150/h em céu perfeito · Lua 30%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 262.2°). A Terra atravessa os detritos deixados pelo asteroide 3200 Faetonte. Taxa horária zenital (ZHR) de cerca de 150 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 35 km/s. Geralmente a chuva mais intensa do ano. Em Lisboa, o radiante está mais alto (84°) por volta das 02:26. Lua não incomoda — boas condições.",
+          "tags": [
+            "ZHR ~150",
+            "35 km/s",
+            "Lua 30%"
+          ],
+          "viewing": {
+            "direction": "S",
+            "altitude": "84°",
+            "constellation": "Gémeos",
+            "bestTime": "02:26"
+          },
+          "moonIllumination": 0.3
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2026-12-22T21:54:12.600Z",
+          "title": "Úrsidas · pico",
+          "short": "Até ~10/h em céu perfeito · Lua 99%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 270.7°). A Terra atravessa os detritos deixados pelo cometa 8P/Tuttle. Taxa horária zenital (ZHR) de cerca de 10 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 33 km/s. Radiante circumpolar: observável toda a noite. Em Lisboa, o radiante está mais alto (49°) por volta das 06:34. Lua 99% iluminada e acima do horizonte — só os meteoros mais brilhantes serão visíveis.",
+          "tags": [
+            "ZHR ~10",
+            "33 km/s",
+            "Lua 99%"
+          ],
+          "viewing": {
+            "direction": "NNE",
+            "altitude": "49°",
+            "constellation": "Ursa Menor",
+            "bestTime": "06:34"
+          },
+          "moonIllumination": 0.99
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2027-01-04T03:30:01.382Z",
+          "title": "Quadrântidas · pico",
+          "short": "Até ~80/h em céu perfeito · Lua 11%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 283.15°). A Terra atravessa os detritos deixados pelo asteroide 2003 EH1. Taxa horária zenital (ZHR) de cerca de 80 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 41 km/s. Pico muito curto (poucas horas). Em Lisboa, o radiante está mais alto (61°) por volta das 06:30. Lua não incomoda — boas condições.",
+          "tags": [
+            "ZHR ~80",
+            "41 km/s",
+            "Lua 11%"
+          ],
+          "viewing": {
+            "direction": "ENE",
+            "altitude": "61°",
+            "constellation": "Boieiro",
+            "bestTime": "06:30"
+          },
+          "moonIllumination": 0.11
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2027-04-23T01:38:40.583Z",
+          "title": "Líridas · pico",
+          "short": "Até ~18/h em céu perfeito · Lua 94%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 32.32°). A Terra atravessa os detritos deixados pelo cometa C/1861 G1 (Thatcher). Taxa horária zenital (ZHR) de cerca de 18 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 49 km/s. Uma das chuvas registadas há mais tempo. Em Lisboa, o radiante está mais alto (85°) por volta das 05:38. Lua 94% iluminada e acima do horizonte — só os meteoros mais brilhantes serão visíveis.",
+          "tags": [
+            "ZHR ~18",
+            "49 km/s",
+            "Lua 94%"
+          ],
+          "viewing": {
+            "direction": "S",
+            "altitude": "85°",
+            "constellation": "Hércules",
+            "bestTime": "05:38"
+          },
+          "moonIllumination": 0.94
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2027-05-06T15:08:08.569Z",
+          "title": "Eta Aquáridas · pico",
+          "short": "Até ~50/h em céu perfeito · Lua 1%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 45.5°). A Terra atravessa os detritos deixados pelo cometa 1P/Halley. Taxa horária zenital (ZHR) de cerca de 50 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 66 km/s. Radiante baixo em Portugal: observa nas horas antes do amanhecer. Em Lisboa, o radiante está mais alto (22°) por volta das 05:08. Lua não incomoda — boas condições.",
+          "tags": [
+            "ZHR ~50",
+            "66 km/s",
+            "Lua 1%"
+          ],
+          "viewing": {
+            "direction": "ESE",
+            "altitude": "22°",
+            "constellation": "Aquário",
+            "bestTime": "05:08"
+          },
+          "moonIllumination": 0.01
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2027-08-13T08:00:26.201Z",
+          "title": "Perseidas · pico",
+          "short": "Até ~100/h em céu perfeito · Lua 86%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 140°). A Terra atravessa os detritos deixados pelo cometa 109P/Swift-Tuttle. Taxa horária zenital (ZHR) de cerca de 100 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 59 km/s. A chuva mais popular do verão. Em Lisboa, o radiante está mais alto (65°) por volta das 05:40. Lua não incomoda — boas condições.",
+          "tags": [
+            "ZHR ~100",
+            "59 km/s",
+            "Lua 86%"
+          ],
+          "viewing": {
+            "direction": "NNE",
+            "altitude": "65°",
+            "constellation": "Cassiopeia",
+            "bestTime": "05:40"
+          },
+          "moonIllumination": 0.86
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2027-10-09T07:10:32.290Z",
+          "title": "Dracónidas · pico",
+          "short": "Até ~10/h em céu perfeito · Lua 62%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 195.4°). A Terra atravessa os detritos deixados pelo cometa 21P/Giacobini-Zinner. Taxa horária zenital (ZHR) de cerca de 10 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 20 km/s. Normalmente fraca, mas já produziu explosões. Melhor ao início da noite. Em Lisboa, o radiante está mais alto (63°) por volta das 20:10. Lua 62% iluminada e acima do horizonte — só os meteoros mais brilhantes serão visíveis.",
+          "tags": [
+            "ZHR ~10",
+            "20 km/s",
+            "Lua 62%"
+          ],
+          "viewing": {
+            "direction": "NO",
+            "altitude": "63°",
+            "constellation": "Dragão",
+            "bestTime": "20:10"
+          },
+          "moonIllumination": 0.62
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2027-10-22T00:24:15.435Z",
+          "title": "Oriónidas · pico",
+          "short": "Até ~20/h em céu perfeito · Lua 56%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 208°). A Terra atravessa os detritos deixados pelo cometa 1P/Halley. Taxa horária zenital (ZHR) de cerca de 20 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 66 km/s. Meteoros rápidos, por vezes com rasto persistente. Em Lisboa, o radiante está mais alto (67°) por volta das 06:04. Lua 56% iluminada — condições razoáveis.",
+          "tags": [
+            "ZHR ~20",
+            "66 km/s",
+            "Lua 56%"
+          ],
+          "viewing": {
+            "direction": "S",
+            "altitude": "67°",
+            "constellation": "Orionte",
+            "bestTime": "06:04"
+          },
+          "moonIllumination": 0.56
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2027-11-18T05:45:10.142Z",
+          "title": "Leónidas · pico",
+          "short": "Até ~15/h em céu perfeito · Lua 80%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 235.27°). A Terra atravessa os detritos deixados pelo cometa 55P/Tempel-Tuttle. Taxa horária zenital (ZHR) de cerca de 15 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 71 km/s. Historicamente capaz de tempestades (1833, 1966). Em Lisboa, o radiante está mais alto (70°) por volta das 06:05. Lua 80% iluminada e acima do horizonte — só os meteoros mais brilhantes serão visíveis.",
+          "tags": [
+            "ZHR ~15",
+            "71 km/s",
+            "Lua 80%"
+          ],
+          "viewing": {
+            "direction": "SE",
+            "altitude": "70°",
+            "constellation": "Leão",
+            "bestTime": "06:05"
+          },
+          "moonIllumination": 0.8
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2027-12-14T19:38:12.797Z",
+          "title": "Gemínidas · pico",
+          "short": "Até ~150/h em céu perfeito · Lua 97%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 262.2°). A Terra atravessa os detritos deixados pelo asteroide 3200 Faetonte. Taxa horária zenital (ZHR) de cerca de 150 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 35 km/s. Geralmente a chuva mais intensa do ano. Em Lisboa, o radiante está mais alto (84°) por volta das 02:38. Lua 97% iluminada e acima do horizonte — só os meteoros mais brilhantes serão visíveis.",
+          "tags": [
+            "ZHR ~150",
+            "35 km/s",
+            "Lua 97%"
+          ],
+          "viewing": {
+            "direction": "SSO",
+            "altitude": "84°",
+            "constellation": "Gémeos",
+            "bestTime": "02:38"
+          },
+          "moonIllumination": 0.97
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2027-12-23T04:05:11.937Z",
+          "title": "Úrsidas · pico",
+          "short": "Até ~10/h em céu perfeito · Lua 21%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 270.7°). A Terra atravessa os detritos deixados pelo cometa 8P/Tuttle. Taxa horária zenital (ZHR) de cerca de 10 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 33 km/s. Radiante circumpolar: observável toda a noite. Em Lisboa, o radiante está mais alto (50°) por volta das 06:45. Lua não incomoda — boas condições.",
+          "tags": [
+            "ZHR ~10",
+            "33 km/s",
+            "Lua 21%"
+          ],
+          "viewing": {
+            "direction": "NNE",
+            "altitude": "50°",
+            "constellation": "Ursa Menor",
+            "bestTime": "06:45"
+          },
+          "moonIllumination": 0.21
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2028-01-04T09:33:35.417Z",
+          "title": "Quadrântidas · pico",
+          "short": "Até ~80/h em céu perfeito · Lua 42%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 283.15°). A Terra atravessa os detritos deixados pelo asteroide 2003 EH1. Taxa horária zenital (ZHR) de cerca de 80 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 41 km/s. Pico muito curto (poucas horas). Em Lisboa, o radiante está mais alto (62°) por volta das 06:33. Lua não incomoda — boas condições.",
+          "tags": [
+            "ZHR ~80",
+            "41 km/s",
+            "Lua 42%"
+          ],
+          "viewing": {
+            "direction": "ENE",
+            "altitude": "62°",
+            "constellation": "Boieiro",
+            "bestTime": "06:33"
+          },
+          "moonIllumination": 0.42
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2028-04-22T07:48:51.521Z",
+          "title": "Líridas · pico",
+          "short": "Até ~18/h em céu perfeito · Lua 7%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 32.32°). A Terra atravessa os detritos deixados pelo cometa C/1861 G1 (Thatcher). Taxa horária zenital (ZHR) de cerca de 18 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 49 km/s. Uma das chuvas registadas há mais tempo. Em Lisboa, o radiante está mais alto (85°) por volta das 05:28. Lua não incomoda — boas condições.",
+          "tags": [
+            "ZHR ~18",
+            "49 km/s",
+            "Lua 7%"
+          ],
+          "viewing": {
+            "direction": "SSE",
+            "altitude": "85°",
+            "constellation": "Hércules",
+            "bestTime": "05:28"
+          },
+          "moonIllumination": 0.07
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2028-05-05T21:17:30.113Z",
+          "title": "Eta Aquáridas · pico",
+          "short": "Até ~50/h em céu perfeito · Lua 91%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 45.5°). A Terra atravessa os detritos deixados pelo cometa 1P/Halley. Taxa horária zenital (ZHR) de cerca de 50 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 66 km/s. Radiante baixo em Portugal: observa nas horas antes do amanhecer. Em Lisboa, o radiante está mais alto (24°) por volta das 05:17. Lua não incomoda — boas condições.",
+          "tags": [
+            "ZHR ~50",
+            "66 km/s",
+            "Lua 91%"
+          ],
+          "viewing": {
+            "direction": "ESE",
+            "altitude": "24°",
+            "constellation": "Aquário",
+            "bestTime": "05:17"
+          },
+          "moonIllumination": 0.91
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2028-08-12T14:17:38.385Z",
+          "title": "Perseidas · pico",
+          "short": "Até ~100/h em céu perfeito · Lua 63%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 140°). A Terra atravessa os detritos deixados pelo cometa 109P/Swift-Tuttle. Taxa horária zenital (ZHR) de cerca de 100 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 59 km/s. A chuva mais popular do verão. Em Lisboa, o radiante está mais alto (64°) por volta das 05:37. Lua 63% iluminada e acima do horizonte — só os meteoros mais brilhantes serão visíveis.",
+          "tags": [
+            "ZHR ~100",
+            "59 km/s",
+            "Lua 63%"
+          ],
+          "viewing": {
+            "direction": "NNE",
+            "altitude": "64°",
+            "constellation": "Cassiopeia",
+            "bestTime": "05:37"
+          },
+          "moonIllumination": 0.63
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2028-10-08T13:22:35.683Z",
+          "title": "Dracónidas · pico",
+          "short": "Até ~10/h em céu perfeito · Lua 77%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 195.4°). A Terra atravessa os detritos deixados pelo cometa 21P/Giacobini-Zinner. Taxa horária zenital (ZHR) de cerca de 10 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 20 km/s. Normalmente fraca, mas já produziu explosões. Melhor ao início da noite. Em Lisboa, o radiante está mais alto (60°) por volta das 20:22. Lua não incomoda — boas condições.",
+          "tags": [
+            "ZHR ~10",
+            "20 km/s",
+            "Lua 77%"
+          ],
+          "viewing": {
+            "direction": "NO",
+            "altitude": "60°",
+            "constellation": "Dragão",
+            "bestTime": "20:22"
+          },
+          "moonIllumination": 0.77
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2028-10-21T06:26:05.288Z",
+          "title": "Oriónidas · pico",
+          "short": "Até ~20/h em céu perfeito · Lua 13%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 208°). A Terra atravessa os detritos deixados pelo cometa 1P/Halley. Taxa horária zenital (ZHR) de cerca de 20 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 66 km/s. Meteoros rápidos, por vezes com rasto persistente. Em Lisboa, o radiante está mais alto (67°) por volta das 05:46. Lua não incomoda — boas condições.",
+          "tags": [
+            "ZHR ~20",
+            "66 km/s",
+            "Lua 13%"
+          ],
+          "viewing": {
+            "direction": "S",
+            "altitude": "67°",
+            "constellation": "Orionte",
+            "bestTime": "05:46"
+          },
+          "moonIllumination": 0.13
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2028-11-17T11:46:11.645Z",
+          "title": "Leónidas · pico",
+          "short": "Até ~15/h em céu perfeito · Lua 1%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 235.27°). A Terra atravessa os detritos deixados pelo cometa 55P/Tempel-Tuttle. Taxa horária zenital (ZHR) de cerca de 15 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 71 km/s. Historicamente capaz de tempestades (1833, 1966). Em Lisboa, o radiante está mais alto (70°) por volta das 06:06. Lua não incomoda — boas condições.",
+          "tags": [
+            "ZHR ~15",
+            "71 km/s",
+            "Lua 1%"
+          ],
+          "viewing": {
+            "direction": "SE",
+            "altitude": "70°",
+            "constellation": "Leão",
+            "bestTime": "06:06"
+          },
+          "moonIllumination": 0.01
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2028-12-14T01:41:05.636Z",
+          "title": "Gemínidas · pico",
+          "short": "Até ~150/h em céu perfeito · Lua 5%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 262.2°). A Terra atravessa os detritos deixados pelo asteroide 3200 Faetonte. Taxa horária zenital (ZHR) de cerca de 150 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 35 km/s. Geralmente a chuva mais intensa do ano. Em Lisboa, o radiante está mais alto (84°) por volta das 02:41. Lua não incomoda — boas condições.",
+          "tags": [
+            "ZHR ~150",
+            "35 km/s",
+            "Lua 5%"
+          ],
+          "viewing": {
+            "direction": "SSO",
+            "altitude": "84°",
+            "constellation": "Gémeos",
+            "bestTime": "02:41"
+          },
+          "moonIllumination": 0.05
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2028-12-22T10:02:43.779Z",
+          "title": "Úrsidas · pico",
+          "short": "Até ~10/h em céu perfeito · Lua 35%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 270.7°). A Terra atravessa os detritos deixados pelo cometa 8P/Tuttle. Taxa horária zenital (ZHR) de cerca de 10 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 33 km/s. Radiante circumpolar: observável toda a noite. Em Lisboa, o radiante está mais alto (50°) por volta das 06:42. Lua não incomoda — boas condições.",
+          "tags": [
+            "ZHR ~10",
+            "33 km/s",
+            "Lua 35%"
+          ],
+          "viewing": {
+            "direction": "NNE",
+            "altitude": "50°",
+            "constellation": "Ursa Menor",
+            "bestTime": "06:42"
+          },
+          "moonIllumination": 0.35
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2029-01-03T15:40:22.064Z",
+          "title": "Quadrântidas · pico",
+          "short": "Até ~80/h em céu perfeito · Lua 92%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 283.15°). A Terra atravessa os detritos deixados pelo asteroide 2003 EH1. Taxa horária zenital (ZHR) de cerca de 80 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 41 km/s. Pico muito curto (poucas horas). Em Lisboa, o radiante está mais alto (62°) por volta das 06:40. Lua 92% iluminada e acima do horizonte — só os meteoros mais brilhantes serão visíveis.",
+          "tags": [
+            "ZHR ~80",
+            "41 km/s",
+            "Lua 92%"
+          ],
+          "viewing": {
+            "direction": "ENE",
+            "altitude": "62°",
+            "constellation": "Boieiro",
+            "bestTime": "06:40"
+          },
+          "moonIllumination": 0.92
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2029-04-22T13:56:32.262Z",
+          "title": "Líridas · pico",
+          "short": "Até ~18/h em céu perfeito · Lua 54%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 32.32°). A Terra atravessa os detritos deixados pelo cometa C/1861 G1 (Thatcher). Taxa horária zenital (ZHR) de cerca de 18 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 49 km/s. Uma das chuvas registadas há mais tempo. Em Lisboa, o radiante está mais alto (85°) por volta das 05:36. Lua não incomoda — boas condições.",
+          "tags": [
+            "ZHR ~18",
+            "49 km/s",
+            "Lua 54%"
+          ],
+          "viewing": {
+            "direction": "S",
+            "altitude": "85°",
+            "constellation": "Hércules",
+            "bestTime": "05:36"
+          },
+          "moonIllumination": 0.54
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2029-05-06T03:33:21.437Z",
+          "title": "Eta Aquáridas · pico",
+          "short": "Até ~50/h em céu perfeito · Lua 43%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 45.5°). A Terra atravessa os detritos deixados pelo cometa 1P/Halley. Taxa horária zenital (ZHR) de cerca de 50 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 66 km/s. Radiante baixo em Portugal: observa nas horas antes do amanhecer. Em Lisboa, o radiante está mais alto (23°) por volta das 05:13. Lua 43% iluminada — condições razoáveis.",
+          "tags": [
+            "ZHR ~50",
+            "66 km/s",
+            "Lua 43%"
+          ],
+          "viewing": {
+            "direction": "ESE",
+            "altitude": "23°",
+            "constellation": "Aquário",
+            "bestTime": "05:13"
+          },
+          "moonIllumination": 0.43
+        },
+        {
+          "method": "calculo",
+          "source": "IMO (parâmetros) + Astronomy Engine (cálculo)",
+          "sourceUrl": "https://www.imo.net/resources/calendar/",
+          "precision": "horas",
+          "date": "2029-08-12T20:23:56.179Z",
+          "title": "Perseidas · pico",
+          "short": "Até ~100/h em céu perfeito · Lua 13%",
+          "description": "Pico previsto pela International Meteor Organization (λ☉ = 140°). A Terra atravessa os detritos deixados pelo cometa 109P/Swift-Tuttle. Taxa horária zenital (ZHR) de cerca de 100 — o número real visto é sempre menor, sobretudo com poluição luminosa. Velocidade de entrada 59 km/s. A chuva mais popular do verão. Em Lisboa, o radiante está mais alto (63°) por volta das 05:23. Lua não incomoda — boas condições.",
+          "tags": [
+            "ZHR ~100",
+            "59 km/s",
+            "Lua 13%"
+          ],
+          "viewing": {
+            "direction": "NE",
+            "altitude": "63°",
+            "constellation": "Cassiopeia",
+            "bestTime": "05:23"
+          },
+          "moonIllumination": 0.13
+        }
+      ]
+    },
+    {
+      "key": "luas",
+      "name": "Luas Cheias & Superluas",
+      "area": "luas",
+      "color": "#C9D6E8",
+      "tagline": "Fases e distância da Lua",
+      "description": "Todas as luas cheias, com a distância exata à Terra. Chamamos \"superlua\" a uma Lua cheia a menos de 360 000 km.",
+      "events": [
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2026-09-26T16:49:32.233Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 379 423 km",
+          "description": "Lua cheia às 17:49 (hora de Portugal), a 379 423 km da Terra. Encontra-se na constelação Peixes. Em Lisboa, nasce às 19:12 a E. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "379 423 km"
+          ],
+          "viewing": {
+            "direction": "E ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Peixes",
+            "bestTime": "Nasce 19:12"
+          },
+          "distanceKm": 379423
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2026-10-26T04:12:15.538Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 368 859 km",
+          "description": "Lua cheia às 04:12 (hora de Portugal), a 368 859 km da Terra. Encontra-se na constelação Carneiro. Em Lisboa, nasce às 17:05 a ENE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "368 859 km"
+          ],
+          "viewing": {
+            "direction": "ENE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Carneiro",
+            "bestTime": "Nasce 17:05"
+          },
+          "distanceKm": 368859
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2026-11-24T14:54:04.191Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 360 754 km",
+          "description": "Lua cheia às 14:54 (hora de Portugal), a 360 754 km da Terra. Encontra-se na constelação Touro. Em Lisboa, nasce às 16:54 a ENE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "360 754 km"
+          ],
+          "viewing": {
+            "direction": "ENE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Touro",
+            "bestTime": "Nasce 16:54"
+          },
+          "distanceKm": 360754
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2026-12-24T01:28:45.040Z",
+          "title": "Superlua cheia",
+          "short": "Lua cheia muito próxima da Terra · 356 729 km",
+          "description": "Lua cheia às 01:28 (hora de Portugal), a 356 729 km da Terra. Por estar abaixo de 360 000 km (critério usado aqui para \"superlua\"), o disco parece ligeiramente maior e mais brilhante do que numa Lua cheia média — a diferença é real, mas difícil de notar sem comparação. Encontra-se na constelação Gémeos. Em Lisboa, nasce às 16:34 a NE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Superlua",
+            "356 729 km"
+          ],
+          "viewing": {
+            "direction": "NE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Gémeos",
+            "bestTime": "Nasce 16:34"
+          },
+          "distanceKm": 356729
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-01-22T12:17:50.281Z",
+          "title": "Superlua cheia",
+          "short": "Lua cheia muito próxima da Terra · 357 635 km",
+          "description": "Lua cheia às 12:17 (hora de Portugal), a 357 635 km da Terra. Por estar abaixo de 360 000 km (critério usado aqui para \"superlua\"), o disco parece ligeiramente maior e mais brilhante do que numa Lua cheia média — a diferença é real, mas difícil de notar sem comparação. Encontra-se na constelação Caranguejo. Em Lisboa, nasce às 16:35 a ENE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Superlua",
+            "357 635 km"
+          ],
+          "viewing": {
+            "direction": "ENE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Caranguejo",
+            "bestTime": "Nasce 16:35"
+          },
+          "distanceKm": 357635
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-02-20T23:24:07.298Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 363 296 km",
+          "description": "Lua cheia às 23:24 (hora de Portugal), a 363 296 km da Terra. Encontra-se na constelação Leão. Em Lisboa, nasce às 18:01 a ENE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "363 296 km"
+          ],
+          "viewing": {
+            "direction": "ENE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Leão",
+            "bestTime": "Nasce 18:01"
+          },
+          "distanceKm": 363296
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-03-22T10:44:19.393Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 372 518 km",
+          "description": "Lua cheia às 10:44 (hora de Portugal), a 372 518 km da Terra. Encontra-se na constelação Virgem. Em Lisboa, nasce às 18:04 a E. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "372 518 km"
+          ],
+          "viewing": {
+            "direction": "E ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Virgem",
+            "bestTime": "Nasce 18:04"
+          },
+          "distanceKm": 372518
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-04-20T22:27:44.813Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 383 421 km",
+          "description": "Lua cheia às 23:27 (hora de Portugal), a 383 421 km da Terra. Encontra-se na constelação Virgem. Em Lisboa, nasce às 20:14 a ESE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "383 421 km"
+          ],
+          "viewing": {
+            "direction": "ESE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Virgem",
+            "bestTime": "Nasce 20:14"
+          },
+          "distanceKm": 383421
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-05-20T10:59:39.462Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 393 893 km",
+          "description": "Lua cheia às 11:59 (hora de Portugal), a 393 893 km da Terra. Encontra-se na constelação Balança. Em Lisboa, nasce às 20:15 a ESE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "393 893 km"
+          ],
+          "viewing": {
+            "direction": "ESE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Balança",
+            "bestTime": "Nasce 20:15"
+          },
+          "distanceKm": 393893
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-06-19T00:45:01.303Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 401 943 km",
+          "description": "Lua cheia às 01:45 (hora de Portugal), a 401 943 km da Terra. Encontra-se na constelação Sagitário. Em Lisboa, nasce às 21:05 a SE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "401 943 km"
+          ],
+          "viewing": {
+            "direction": "SE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Sagitário",
+            "bestTime": "Nasce 21:05"
+          },
+          "distanceKm": 401943
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-07-18T15:45:36.038Z",
+          "title": "Lua cheia (microlua)",
+          "short": "Lua cheia a 405 968 km",
+          "description": "Lua cheia às 16:45 (hora de Portugal), a 405 968 km da Terra. Está perto do apogeu, por isso o disco parece ligeiramente mais pequeno do que o habitual. Encontra-se na constelação Sagitário. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "405 968 km"
+          ],
+          "viewing": {
+            "direction": "Toda a noite",
+            "altitude": "Toda a noite",
+            "constellation": "Sagitário",
+            "bestTime": "Toda a noite"
+          },
+          "distanceKm": 405968
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-08-17T07:29:19.949Z",
+          "title": "Lua cheia (microlua)",
+          "short": "Lua cheia a 405 069 km",
+          "description": "Lua cheia às 08:29 (hora de Portugal), a 405 069 km da Terra. Está perto do apogeu, por isso o disco parece ligeiramente mais pequeno do que o habitual. Encontra-se na constelação Capricórnio. Em Lisboa, nasce às 20:07 a ESE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "405 069 km"
+          ],
+          "viewing": {
+            "direction": "ESE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Capricórnio",
+            "bestTime": "Nasce 20:07"
+          },
+          "distanceKm": 405069
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-09-15T23:04:09.408Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 399 341 km",
+          "description": "Lua cheia às 00:04 (hora de Portugal), a 399 341 km da Terra. Encontra-se na constelação Peixes. Em Lisboa, nasce às 19:21 a E. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "399 341 km"
+          ],
+          "viewing": {
+            "direction": "E ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Peixes",
+            "bestTime": "Nasce 19:21"
+          },
+          "distanceKm": 399341
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-10-15T13:47:34.041Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 389 926 km",
+          "description": "Lua cheia às 14:47 (hora de Portugal), a 389 926 km da Terra. Encontra-se na constelação Peixes. Em Lisboa, nasce às 18:37 a ENE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "389 926 km"
+          ],
+          "viewing": {
+            "direction": "ENE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Peixes",
+            "bestTime": "Nasce 18:37"
+          },
+          "distanceKm": 389926
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-11-14T03:26:25.672Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 378 754 km",
+          "description": "Lua cheia às 03:26 (hora de Portugal), a 378 754 km da Terra. Encontra-se na constelação Carneiro. Em Lisboa, nasce às 16:40 a ENE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "378 754 km"
+          ],
+          "viewing": {
+            "direction": "ENE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Carneiro",
+            "bestTime": "Nasce 16:40"
+          },
+          "distanceKm": 378754
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-12-13T16:09:18.503Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 368 131 km",
+          "description": "Lua cheia às 16:09 (hora de Portugal), a 368 131 km da Terra. Encontra-se na constelação Touro. Em Lisboa, nasce às 16:58 a NE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "368 131 km"
+          ],
+          "viewing": {
+            "direction": "NE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Touro",
+            "bestTime": "Nasce 16:58"
+          },
+          "distanceKm": 368131
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-01-12T04:03:35.250Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 360 257 km",
+          "description": "Lua cheia às 04:03 (hora de Portugal), a 360 257 km da Terra. Encontra-se na constelação Gémeos. Em Lisboa, nasce às 16:53 a ENE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "360 257 km"
+          ],
+          "viewing": {
+            "direction": "ENE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Gémeos",
+            "bestTime": "Nasce 16:53"
+          },
+          "distanceKm": 360257
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-02-10T15:04:13.909Z",
+          "title": "Superlua cheia",
+          "short": "Lua cheia muito próxima da Terra · 356 711 km",
+          "description": "Lua cheia às 15:04 (hora de Portugal), a 356 711 km da Terra. Por estar abaixo de 360 000 km (critério usado aqui para \"superlua\"), o disco parece ligeiramente maior e mais brilhante do que numa Lua cheia média — a diferença é real, mas difícil de notar sem comparação. Encontra-se na constelação Leão. Em Lisboa, nasce às 18:17 a ENE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Superlua",
+            "356 711 km"
+          ],
+          "viewing": {
+            "direction": "ENE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Leão",
+            "bestTime": "Nasce 18:17"
+          },
+          "distanceKm": 356711
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-03-11T01:06:30.808Z",
+          "title": "Superlua cheia",
+          "short": "Lua cheia muito próxima da Terra · 358 061 km",
+          "description": "Lua cheia às 01:06 (hora de Portugal), a 358 061 km da Terra. Por estar abaixo de 360 000 km (critério usado aqui para \"superlua\"), o disco parece ligeiramente maior e mais brilhante do que numa Lua cheia média — a diferença é real, mas difícil de notar sem comparação. Encontra-se na constelação Leão. Em Lisboa, nasce às 18:21 a E. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Superlua",
+            "358 061 km"
+          ],
+          "viewing": {
+            "direction": "E ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Leão",
+            "bestTime": "Nasce 18:21"
+          },
+          "distanceKm": 358061
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-04-09T10:27:05.370Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 363 855 km",
+          "description": "Lua cheia às 11:27 (hora de Portugal), a 363 855 km da Terra. Encontra-se na constelação Virgem. Em Lisboa, nasce às 19:24 a E. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "363 855 km"
+          ],
+          "viewing": {
+            "direction": "E ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Virgem",
+            "bestTime": "Nasce 19:24"
+          },
+          "distanceKm": 363855
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-05-08T19:49:27.382Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 372 903 km",
+          "description": "Lua cheia às 20:49 (hora de Portugal), a 372 903 km da Terra. Encontra-se na constelação Balança. Em Lisboa, nasce às 20:43 a ESE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "372 903 km"
+          ],
+          "viewing": {
+            "direction": "ESE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Balança",
+            "bestTime": "Nasce 20:43"
+          },
+          "distanceKm": 372903
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-06-07T06:09:21.941Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 383 565 km",
+          "description": "Lua cheia às 07:09 (hora de Portugal), a 383 565 km da Terra. Encontra-se na constelação Ofiúco. Em Lisboa, nasce às 20:41 a ESE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "383 565 km"
+          ],
+          "viewing": {
+            "direction": "ESE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Ofiúco",
+            "bestTime": "Nasce 20:41"
+          },
+          "distanceKm": 383565
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-07-06T18:11:24.613Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 393 944 km",
+          "description": "Lua cheia às 19:11 (hora de Portugal), a 393 944 km da Terra. Encontra-se na constelação Sagitário. Em Lisboa, nasce às 21:06 a ESE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "393 944 km"
+          ],
+          "viewing": {
+            "direction": "ESE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Sagitário",
+            "bestTime": "Nasce 21:06"
+          },
+          "distanceKm": 393944
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-08-05T08:10:25.424Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 402 058 km",
+          "description": "Lua cheia às 09:10 (hora de Portugal), a 402 058 km da Terra. Encontra-se na constelação Capricórnio. Em Lisboa, nasce às 20:15 a ESE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "402 058 km"
+          ],
+          "viewing": {
+            "direction": "ESE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Capricórnio",
+            "bestTime": "Nasce 20:15"
+          },
+          "distanceKm": 402058
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-09-03T23:48:12.853Z",
+          "title": "Lua cheia (microlua)",
+          "short": "Lua cheia a 406 148 km",
+          "description": "Lua cheia às 00:48 (hora de Portugal), a 406 148 km da Terra. Está perto do apogeu, por isso o disco parece ligeiramente mais pequeno do que o habitual. Encontra-se na constelação Aquário. Em Lisboa, nasce às 19:36 a E. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "406 148 km"
+          ],
+          "viewing": {
+            "direction": "E ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Aquário",
+            "bestTime": "Nasce 19:36"
+          },
+          "distanceKm": 406148
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-10-03T16:25:38.555Z",
+          "title": "Lua cheia (microlua)",
+          "short": "Lua cheia a 405 146 km",
+          "description": "Lua cheia às 17:25 (hora de Portugal), a 405 146 km da Terra. Está perto do apogeu, por isso o disco parece ligeiramente mais pequeno do que o habitual. Encontra-se na constelação Peixes. Em Lisboa, nasce às 18:50 a ENE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "405 146 km"
+          ],
+          "viewing": {
+            "direction": "ENE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Peixes",
+            "bestTime": "Nasce 18:50"
+          },
+          "distanceKm": 405146
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-11-02T09:17:57.674Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 399 065 km",
+          "description": "Lua cheia às 09:17 (hora de Portugal), a 399 065 km da Terra. Encontra-se na constelação Carneiro. Em Lisboa, nasce às 16:47 a ENE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "399 065 km"
+          ],
+          "viewing": {
+            "direction": "ENE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Carneiro",
+            "bestTime": "Nasce 16:47"
+          },
+          "distanceKm": 399065
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-12-02T01:40:45.472Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 389 137 km",
+          "description": "Lua cheia às 01:40 (hora de Portugal), a 389 137 km da Terra. Encontra-se na constelação Touro. Em Lisboa, nasce às 16:39 a ENE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "389 137 km"
+          ],
+          "viewing": {
+            "direction": "ENE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Touro",
+            "bestTime": "Nasce 16:39"
+          },
+          "distanceKm": 389137
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-12-31T16:48:59.675Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 377 592 km",
+          "description": "Lua cheia às 16:48 (hora de Portugal), a 377 592 km da Terra. Encontra-se na constelação Gémeos. Em Lisboa, nasce às 17:21 a ENE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "377 592 km"
+          ],
+          "viewing": {
+            "direction": "ENE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Gémeos",
+            "bestTime": "Nasce 17:21"
+          },
+          "distanceKm": 377592
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-01-30T06:04:04.988Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 367 036 km",
+          "description": "Lua cheia às 06:04 (hora de Portugal), a 367 036 km da Terra. Encontra-se na constelação Caranguejo. Em Lisboa, nasce às 17:20 a ENE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "367 036 km"
+          ],
+          "viewing": {
+            "direction": "ENE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Caranguejo",
+            "bestTime": "Nasce 17:20"
+          },
+          "distanceKm": 367036
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-02-28T17:10:41.546Z",
+          "title": "Superlua cheia",
+          "short": "Lua cheia muito próxima da Terra · 359 648 km",
+          "description": "Lua cheia às 17:10 (hora de Portugal), a 359 648 km da Terra. Por estar abaixo de 360 000 km (critério usado aqui para \"superlua\"), o disco parece ligeiramente maior e mais brilhante do que numa Lua cheia média — a diferença é real, mas difícil de notar sem comparação. Encontra-se na constelação Sextante. Em Lisboa, nasce às 18:35 a E. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Superlua",
+            "359 648 km"
+          ],
+          "viewing": {
+            "direction": "E ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Sextante",
+            "bestTime": "Nasce 18:35"
+          },
+          "distanceKm": 359648
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-03-30T02:26:51.604Z",
+          "title": "Superlua cheia",
+          "short": "Lua cheia muito próxima da Terra · 356 670 km",
+          "description": "Lua cheia às 03:26 (hora de Portugal), a 356 670 km da Terra. Por estar abaixo de 360 000 km (critério usado aqui para \"superlua\"), o disco parece ligeiramente maior e mais brilhante do que numa Lua cheia média — a diferença é real, mas difícil de notar sem comparação. Encontra-se na constelação Virgem. Em Lisboa, nasce às 19:37 a E. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Superlua",
+            "356 670 km"
+          ],
+          "viewing": {
+            "direction": "E ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Virgem",
+            "bestTime": "Nasce 19:37"
+          },
+          "distanceKm": 356670
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-04-28T10:37:18.225Z",
+          "title": "Superlua cheia",
+          "short": "Lua cheia muito próxima da Terra · 358 370 km",
+          "description": "Lua cheia às 11:37 (hora de Portugal), a 358 370 km da Terra. Por estar abaixo de 360 000 km (critério usado aqui para \"superlua\"), o disco parece ligeiramente maior e mais brilhante do que numa Lua cheia média — a diferença é real, mas difícil de notar sem comparação. Encontra-se na constelação Virgem. Em Lisboa, nasce às 19:42 a ESE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Superlua",
+            "358 370 km"
+          ],
+          "viewing": {
+            "direction": "ESE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Virgem",
+            "bestTime": "Nasce 19:42"
+          },
+          "distanceKm": 358370
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-05-27T18:38:01.011Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 364 254 km",
+          "description": "Lua cheia às 19:38 (hora de Portugal), a 364 254 km da Terra. Encontra-se na constelação Escorpião. Em Lisboa, nasce às 20:59 a ESE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "364 254 km"
+          ],
+          "viewing": {
+            "direction": "ESE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Escorpião",
+            "bestTime": "Nasce 20:59"
+          },
+          "distanceKm": 364254
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-06-26T03:22:52.166Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 373 263 km",
+          "description": "Lua cheia às 04:22 (hora de Portugal), a 373 263 km da Terra. Encontra-se na constelação Sagitário. Em Lisboa, nasce às 20:45 a ESE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "373 263 km"
+          ],
+          "viewing": {
+            "direction": "ESE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Sagitário",
+            "bestTime": "Nasce 20:45"
+          },
+          "distanceKm": 373263
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-07-25T13:36:20.875Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 383 889 km",
+          "description": "Lua cheia às 14:36 (hora de Portugal), a 383 889 km da Terra. Encontra-se na constelação Capricórnio. Em Lisboa, nasce às 20:10 a ESE. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "383 889 km"
+          ],
+          "viewing": {
+            "direction": "ESE ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Capricórnio",
+            "bestTime": "Nasce 20:10"
+          },
+          "distanceKm": 383889
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-08-24T01:51:52.268Z",
+          "title": "Lua cheia",
+          "short": "Lua cheia a 394 267 km",
+          "description": "Lua cheia às 02:51 (hora de Portugal), a 394 267 km da Terra. Encontra-se na constelação Aquário. Em Lisboa, nasce às 19:48 a E. Noites de Lua cheia não são boas para ver meteoros ou galáxias ténues.",
+          "tags": [
+            "Lua cheia",
+            "394 267 km"
+          ],
+          "viewing": {
+            "direction": "E ao nascer",
+            "altitude": "Toda a noite",
+            "constellation": "Aquário",
+            "bestTime": "Nasce 19:48"
+          },
+          "distanceKm": 394267
+        }
+      ]
+    },
+    {
+      "key": "missoes",
+      "name": "Missões & Lançamentos",
+      "area": "missoes",
+      "color": "#7BB4E3",
+      "tagline": "Próximos lançamentos e marcos",
+      "description": "Lançamentos orbitais previstos (Launch Library 2, atualizado automaticamente) e marcos de missões publicados pelas agências espaciais. As datas de lançamento mudam com frequência.",
+      "events": [
+        {
+          "date": "2026-11-15T12:00:00Z",
+          "precision": "mês",
+          "title": "Hera chega ao sistema Didymos–Dimorphos",
+          "short": "A ESA estuda o resultado do impacto da DART",
+          "description": "A sonda Hera da ESA chegou em novembro de 2026 ao asteroide binário onde a missão DART da NASA embateu em 2022. Durante seis meses vai medir a forma, a massa e a superfície de Dimorphos para perceber o efeito do impacto. Os CubeSats Juventas e Milani vão observá-lo de perto e, na fase final, pousar nele.",
+          "tags": [
+            "ESA",
+            "Defesa planetária",
+            "Asteroide"
+          ],
+          "source": "DLR · Hera reaches its destination",
+          "sourceUrl": "https://www.dlr.de/en/latest/news/2026/asteroid-defence-hera-spacecraft-reaches-its-destination",
+          "method": "curado",
+          "forecast": false
+        },
+        {
+          "date": "2026-11-21T18:24:00Z",
+          "precision": "minuto",
+          "title": "BepiColombo entra em órbita de Mercúrio",
+          "short": "Fim de uma viagem de oito anos",
+          "description": "A missão ESA/JAXA entrou em órbita de Mercúrio usando uma captura gravitacional suave, uma estreia numa inserção orbital planetária. Uma falha de software terminou uma queima mais cedo do que o previsto: a órbita inicial ficou com 75 horas em vez de 58, mas a ESA considera a missão segura e dentro do plano.",
+          "tags": [
+            "ESA",
+            "JAXA",
+            "Mercúrio"
+          ],
+          "source": "ESA · BepiColombo arrival updates",
+          "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury",
+          "method": "curado",
+          "forecast": false
+        },
+        {
+          "date": "2026-12-03T20:14:00Z",
+          "precision": "minuto",
+          "title": "Europa Clipper passa pela Terra",
+          "short": "Assistência gravitacional a 3 228 km de altitude",
+          "description": "A sonda da NASA passou a 3 228 km da superfície terrestre para ganhar velocidade a caminho de Júpiter, onde deve chegar em abril de 2030 para estudar a lua Europa e o seu oceano subterrâneo.",
+          "tags": [
+            "NASA",
+            "Assistência gravitacional",
+            "Júpiter"
+          ],
+          "source": "Europa Clipper completes Earth flyby",
+          "sourceUrl": "https://casrai.org/news/europa-clipper-completes-earth-flyby-december-2026",
+          "method": "curado",
+          "forecast": false
+        },
+        {
+          "date": "2026-12-07T15:50:00.000Z",
+          "title": "Lançamento · Falcon 9 Block 5 | OneWeb 21",
+          "short": "SpaceX · Confirmado",
+          "description": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. Estado atual: Confirmado. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "tags": [
+            "SpaceX",
+            "Falcon 9 Block 5",
+            "PO"
+          ],
+          "location": "Vandenberg SFB, CA, USA",
+          "method": "feed",
+          "source": "Launch Library 2 (The Space Devs)",
+          "sourceUrl": "https://thespacedevs.com/llapi",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2026-12-09T12:00:00Z",
+          "precision": "dia",
+          "title": "BepiColombo · separação dos dois orbitadores",
+          "short": "O MPO europeu e o Mio japonês seguem caminhos próprios",
+          "description": "Entre 9 e 10 de dezembro, o orbitador europeu MPO e o orbitador japonês Mio separam-se para entrarem nas respetivas órbitas científicas. O módulo de proteção solar MOSIF separa-se a 16 de dezembro. A fase científica começa em abril de 2027.",
+          "tags": [
+            "ESA",
+            "JAXA",
+            "Mercúrio"
+          ],
+          "source": "ESA · BepiColombo arrival updates",
+          "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury",
+          "method": "curado",
+          "forecast": true
+        },
+        {
+          "date": "2026-12-09T23:25:00.000Z",
+          "title": "Lançamento · Long March 4B | Unknown Payload",
+          "short": "China Aerospace Science and Technology Corporation · Confirmado",
+          "description": "Details TBD. Estado atual: Confirmado. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "tags": [
+            "China Aerospace Science and Technology Corporation",
+            "Long March 4B",
+            "N/A"
+          ],
+          "location": "Jiuquan Satellite Launch Center, People's Republic of China",
+          "method": "feed",
+          "source": "Launch Library 2 (The Space Devs)",
+          "sourceUrl": "https://thespacedevs.com/llapi",
+          "precision": "hora",
+          "forecast": true
+        },
+        {
+          "date": "2026-12-10T07:00:00.000Z",
+          "title": "Lançamento · Long March 12 | SatNet LEO Group TBD?",
+          "short": "China Aerospace Science and Technology Corporation · A confirmar",
+          "description": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group. Estado atual: A confirmar. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "tags": [
+            "China Aerospace Science and Technology Corporation",
+            "Long March 12",
+            "LEO"
+          ],
+          "location": "Wenchang Space Launch Site, People's Republic of China",
+          "method": "feed",
+          "source": "Launch Library 2 (The Space Devs)",
+          "sourceUrl": "https://thespacedevs.com/llapi",
+          "precision": "hora",
+          "forecast": true
+        },
+        {
+          "date": "2026-12-10T14:01:00.000Z",
+          "title": "Lançamento · Falcon 9 Block 5 | NROL-53",
+          "short": "SpaceX · Confirmado",
+          "description": "Classified payload for the National Reconnaissance Office. Estado atual: Confirmado. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "tags": [
+            "SpaceX",
+            "Falcon 9 Block 5",
+            "N/A"
+          ],
+          "location": "Vandenberg SFB, CA, USA",
+          "method": "feed",
+          "source": "Launch Library 2 (The Space Devs)",
+          "sourceUrl": "https://thespacedevs.com/llapi",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2026-12-13T00:20:00.000Z",
+          "title": "Lançamento · Falcon 9 Block 5 | USSF-xxx (\"TH-4\")",
+          "short": "SpaceX · A confirmar",
+          "description": "A classified mission for the United States Space Force. Estado atual: A confirmar. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "tags": [
+            "SpaceX",
+            "Falcon 9 Block 5",
+            "PO"
+          ],
+          "location": "Vandenberg SFB, CA, USA",
+          "method": "feed",
+          "source": "Launch Library 2 (The Space Devs)",
+          "sourceUrl": "https://thespacedevs.com/llapi",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2026-12-18T00:36:00.000Z",
+          "title": "Lançamento · Ariane 62 | Metop-SG B1",
+          "short": "Arianespace · Confirmado",
+          "description": "Second of EUMETSAT's second generation of Metop weather satellites. Estado atual: Confirmado. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "tags": [
+            "Arianespace",
+            "Ariane 62",
+            "SSO"
+          ],
+          "location": "Guiana Space Centre, French Guiana",
+          "method": "feed",
+          "source": "Launch Library 2 (The Space Devs)",
+          "sourceUrl": "https://thespacedevs.com/llapi",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2026-12-31T00:00:00.000Z",
+          "title": "Lançamento · Starship | Starlink Group 31-3 (Starship Flight 16)",
+          "short": "SpaceX · Data por definir",
+          "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. Estado atual: Data por definir. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "tags": [
+            "SpaceX",
+            "Starship V3",
+            "LEO"
+          ],
+          "location": "SpaceX Starbase, TX, USA",
+          "method": "feed",
+          "source": "Launch Library 2 (The Space Devs)",
+          "sourceUrl": "https://thespacedevs.com/llapi",
+          "precision": "mês",
+          "forecast": true
+        },
+        {
+          "date": "2026-12-31T00:00:00.000Z",
+          "title": "Lançamento · Vega-C | IRIDE 1",
+          "short": "Avio S.p.A · Data por definir",
+          "description": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six satellites onboard. Estado atual: Data por definir. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "tags": [
+            "Avio S.p.A",
+            "Vega-C",
+            "SSO"
+          ],
+          "location": "Guiana Space Centre, French Guiana",
+          "method": "feed",
+          "source": "Launch Library 2 (The Space Devs)",
+          "sourceUrl": "https://thespacedevs.com/llapi",
+          "precision": "mês",
+          "forecast": true
+        },
+        {
+          "date": "2027-04-15T12:00:00Z",
+          "precision": "mês",
+          "title": "BepiColombo · início da fase científica",
+          "short": "Os dois orbitadores começam a estudar Mercúrio",
+          "description": "Depois de ajustarem as órbitas, o MPO e o Mio iniciam as observações científicas de Mercúrio, previstas pela ESA para abril de 2027.",
+          "tags": [
+            "ESA",
+            "JAXA",
+            "Ciência"
+          ],
+          "source": "ESA · BepiColombo arrival updates",
+          "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury",
+          "method": "curado",
+          "forecast": true
+        }
+      ]
+    },
+    {
+      "key": "estacoes",
+      "name": "Estações",
+      "area": "estacoes",
+      "color": "#B8A76E",
+      "tagline": "Equinócios e solstícios",
+      "description": "Os instantes exatos em que começam as estações astronómicas.",
+      "events": [
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2026-09-23T00:05:38.617Z",
+          "title": "Equinócio de setembro",
+          "short": "Dia e noite quase iguais",
+          "description": "Início do outono no hemisfério norte. Dia e noite com duração quase igual em todo o planeta. Instante astronómico: 23 de setembro às 01:05 (hora de Portugal).",
+          "tags": [
+            "Equinócio"
+          ]
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2026-12-21T20:50:22.187Z",
+          "title": "Solstício de dezembro",
+          "short": "Noite mais longa no norte",
+          "description": "Noite mais longa do ano no hemisfério norte: o Sol atinge a máxima declinação sul. Instante astronómico: 21 de dezembro às 20:50 (hora de Portugal).",
+          "tags": [
+            "Solstício"
+          ]
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-03-20T20:24:43.453Z",
+          "title": "Equinócio de março",
+          "short": "Dia e noite quase iguais",
+          "description": "Início da primavera no hemisfério norte. Dia e noite com duração quase igual em todo o planeta. Instante astronómico: 20 de março às 20:24 (hora de Portugal).",
+          "tags": [
+            "Equinócio"
+          ]
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-06-21T14:10:33.792Z",
+          "title": "Solstício de junho",
+          "short": "Dia mais longo no norte",
+          "description": "Dia mais longo do ano no hemisfério norte: o Sol atinge a máxima declinação norte. Instante astronómico: 21 de junho às 15:10 (hora de Portugal).",
+          "tags": [
+            "Solstício"
+          ]
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-09-23T06:01:18.345Z",
+          "title": "Equinócio de setembro",
+          "short": "Dia e noite quase iguais",
+          "description": "Início do outono no hemisfério norte. Dia e noite com duração quase igual em todo o planeta. Instante astronómico: 23 de setembro às 07:01 (hora de Portugal).",
+          "tags": [
+            "Equinócio"
+          ]
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-12-22T02:42:18.622Z",
+          "title": "Solstício de dezembro",
+          "short": "Noite mais longa no norte",
+          "description": "Noite mais longa do ano no hemisfério norte: o Sol atinge a máxima declinação sul. Instante astronómico: 22 de dezembro às 02:42 (hora de Portugal).",
+          "tags": [
+            "Solstício"
+          ]
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-03-20T02:17:01.018Z",
+          "title": "Equinócio de março",
+          "short": "Dia e noite quase iguais",
+          "description": "Início da primavera no hemisfério norte. Dia e noite com duração quase igual em todo o planeta. Instante astronómico: 20 de março às 02:17 (hora de Portugal).",
+          "tags": [
+            "Equinócio"
+          ]
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-06-20T20:01:42.742Z",
+          "title": "Solstício de junho",
+          "short": "Dia mais longo no norte",
+          "description": "Dia mais longo do ano no hemisfério norte: o Sol atinge a máxima declinação norte. Instante astronómico: 20 de junho às 21:01 (hora de Portugal).",
+          "tags": [
+            "Solstício"
+          ]
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-09-22T11:45:24.683Z",
+          "title": "Equinócio de setembro",
+          "short": "Dia e noite quase iguais",
+          "description": "Início do outono no hemisfério norte. Dia e noite com duração quase igual em todo o planeta. Instante astronómico: 22 de setembro às 12:45 (hora de Portugal).",
+          "tags": [
+            "Equinócio"
+          ]
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-12-21T08:20:05.734Z",
+          "title": "Solstício de dezembro",
+          "short": "Noite mais longa no norte",
+          "description": "Noite mais longa do ano no hemisfério norte: o Sol atinge a máxima declinação sul. Instante astronómico: 21 de dezembro às 08:20 (hora de Portugal).",
+          "tags": [
+            "Solstício"
+          ]
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-03-20T08:01:40.100Z",
+          "title": "Equinócio de março",
+          "short": "Dia e noite quase iguais",
+          "description": "Início da primavera no hemisfério norte. Dia e noite com duração quase igual em todo o planeta. Instante astronómico: 20 de março às 08:01 (hora de Portugal).",
+          "tags": [
+            "Equinócio"
+          ]
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-06-21T01:48:17.389Z",
+          "title": "Solstício de junho",
+          "short": "Dia mais longo no norte",
+          "description": "Dia mais longo do ano no hemisfério norte: o Sol atinge a máxima declinação norte. Instante astronómico: 21 de junho às 02:48 (hora de Portugal).",
+          "tags": [
+            "Solstício"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "planetas",
+      "name": "Planetas",
+      "area": "planetas",
+      "color": "#E4C580",
+      "tagline": "Oposições, elongações, conjunções",
+      "description": "Os melhores momentos para observar cada planeta, calculados a partir das suas órbitas: oposições, máximas elongações de Mercúrio e Vénus e conjunções entre planetas brilhantes.",
+      "events": [
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2026-09-26T01:26:55.635Z",
+          "title": "Neptuno em oposição",
+          "short": "Visível toda a noite · magnitude 7.8",
+          "description": "A Terra passa entre o Sol e Neptuno: o planeta nasce ao pôr do Sol, culmina por volta da meia-noite e põe-se ao amanhecer. Distância à Terra: 4320 milhões de km. Magnitude 7.8 — precisa de telescópio. Está na constelação Peixes.",
+          "tags": [
+            "Neptuno",
+            "Oposição",
+            "mag 7.8"
+          ],
+          "magnitude": "mag 7.8",
+          "viewing": {
+            "direction": "E ao anoitecer · S à meia-noite",
+            "altitude": "Toda a noite",
+            "constellation": "Peixes",
+            "bestTime": "Toda a noite"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2026-10-04T12:12:54.016Z",
+          "title": "Saturno em oposição",
+          "short": "Visível toda a noite · magnitude 0.2",
+          "description": "A Terra passa entre o Sol e Saturno: o planeta nasce ao pôr do Sol, culmina por volta da meia-noite e põe-se ao amanhecer. Distância à Terra: 1262 milhões de km. Magnitude 0.2 — fácil de ver à vista desarmada. Está na constelação Baleia.",
+          "tags": [
+            "Saturno",
+            "Oposição",
+            "mag 0.2"
+          ],
+          "magnitude": "mag 0.2",
+          "viewing": {
+            "direction": "E ao anoitecer · S à meia-noite",
+            "altitude": "Toda a noite",
+            "constellation": "Baleia",
+            "bestTime": "Toda a noite"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2026-10-12T10:06:20.884Z",
+          "title": "Mercúrio na máxima elongação este",
+          "short": "Depois do pôr do Sol · 25° do Sol",
+          "description": "Mercúrio atinge o maior afastamento aparente do Sol (25.2°). É a melhor altura para o observar ao anoitecer, baixo no horizonte a oeste. Mercúrio nunca se afasta muito do Sol — procura um horizonte desimpedido.",
+          "tags": [
+            "Mercúrio",
+            "Anoitecer",
+            "25°"
+          ],
+          "viewing": {
+            "direction": "O",
+            "altitude": "Baixo",
+            "constellation": "Balança",
+            "bestTime": "Após o pôr do Sol"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "hora",
+          "date": "2026-11-16T02:24:43.024Z",
+          "title": "Conjunção de Marte e Júpiter",
+          "short": "1.2° de separação · madrugada",
+          "description": "Marte e Júpiter aparecem muito próximos no céu, separados por apenas 1.2° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
+          "tags": [
+            "Marte",
+            "Júpiter",
+            "1.2°"
+          ],
+          "viewing": {
+            "direction": "E",
+            "altitude": "88° do Sol",
+            "constellation": "Leão",
+            "bestTime": "Antes do amanhecer"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2026-11-20T23:35:39.724Z",
+          "title": "Mercúrio na máxima elongação oeste",
+          "short": "Antes do nascer do Sol · 20° do Sol",
+          "description": "Mercúrio atinge o maior afastamento aparente do Sol (19.6°). É a melhor altura para o observar de madrugada, baixo no horizonte a leste. Mercúrio nunca se afasta muito do Sol — procura um horizonte desimpedido.",
+          "tags": [
+            "Mercúrio",
+            "Madrugada",
+            "20°"
+          ],
+          "viewing": {
+            "direction": "E",
+            "altitude": "Baixo",
+            "constellation": "Balança",
+            "bestTime": "Antes do amanhecer"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2026-11-25T22:27:02.536Z",
+          "title": "Urano em oposição",
+          "short": "Visível toda a noite · magnitude 5.6",
+          "description": "A Terra passa entre o Sol e Urano: o planeta nasce ao pôr do Sol, culmina por volta da meia-noite e põe-se ao amanhecer. Distância à Terra: 2759 milhões de km. Magnitude 5.6 — no limite da visão desarmada em céu muito escuro; usa binóculos. Está na constelação Touro.",
+          "tags": [
+            "Urano",
+            "Oposição",
+            "mag 5.6"
+          ],
+          "magnitude": "mag 5.6",
+          "viewing": {
+            "direction": "E ao anoitecer · S à meia-noite",
+            "altitude": "Toda a noite",
+            "constellation": "Touro",
+            "bestTime": "Toda a noite"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-01-03T17:56:03.407Z",
+          "title": "Vénus na máxima elongação oeste",
+          "short": "Antes do nascer do Sol · 47° do Sol",
+          "description": "Vénus atinge o maior afastamento aparente do Sol (47.0°). É a melhor altura para o observar de madrugada, baixo no horizonte a leste.",
+          "tags": [
+            "Vénus",
+            "Madrugada",
+            "47°"
+          ],
+          "viewing": {
+            "direction": "E",
+            "altitude": "Baixo",
+            "constellation": "Balança",
+            "bestTime": "Antes do amanhecer"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-02-03T06:20:08.602Z",
+          "title": "Mercúrio na máxima elongação este",
+          "short": "Depois do pôr do Sol · 18° do Sol",
+          "description": "Mercúrio atinge o maior afastamento aparente do Sol (18.3°). É a melhor altura para o observar ao anoitecer, baixo no horizonte a oeste. Mercúrio nunca se afasta muito do Sol — procura um horizonte desimpedido.",
+          "tags": [
+            "Mercúrio",
+            "Anoitecer",
+            "18°"
+          ],
+          "viewing": {
+            "direction": "O",
+            "altitude": "Baixo",
+            "constellation": "Aquário",
+            "bestTime": "Após o pôr do Sol"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-02-11T00:17:05.482Z",
+          "title": "Júpiter em oposição",
+          "short": "Visível toda a noite · magnitude -2.6",
+          "description": "A Terra passa entre o Sol e Júpiter: o planeta nasce ao pôr do Sol, culmina por volta da meia-noite e põe-se ao amanhecer. Distância à Terra: 652 milhões de km. Magnitude -2.6 — fácil de ver à vista desarmada. Está na constelação Leão.",
+          "tags": [
+            "Júpiter",
+            "Oposição",
+            "mag -2.6"
+          ],
+          "magnitude": "mag -2.6",
+          "viewing": {
+            "direction": "E ao anoitecer · S à meia-noite",
+            "altitude": "Toda a noite",
+            "constellation": "Leão",
+            "bestTime": "Toda a noite"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-02-19T15:44:17.503Z",
+          "title": "Marte em oposição",
+          "short": "Visível toda a noite · magnitude -1.2",
+          "description": "A Terra passa entre o Sol e Marte: o planeta nasce ao pôr do Sol, culmina por volta da meia-noite e põe-se ao amanhecer. Distância à Terra: 101 milhões de km. Magnitude -1.2 — fácil de ver à vista desarmada. Está na constelação Leão.",
+          "tags": [
+            "Marte",
+            "Oposição",
+            "mag -1.2"
+          ],
+          "magnitude": "mag -1.2",
+          "viewing": {
+            "direction": "E ao anoitecer · S à meia-noite",
+            "altitude": "Toda a noite",
+            "constellation": "Leão",
+            "bestTime": "Toda a noite"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-03-17T06:56:57.341Z",
+          "title": "Mercúrio na máxima elongação oeste",
+          "short": "Antes do nascer do Sol · 28° do Sol",
+          "description": "Mercúrio atinge o maior afastamento aparente do Sol (27.6°). É a melhor altura para o observar de madrugada, baixo no horizonte a leste. Mercúrio nunca se afasta muito do Sol — procura um horizonte desimpedido.",
+          "tags": [
+            "Mercúrio",
+            "Madrugada",
+            "28°"
+          ],
+          "viewing": {
+            "direction": "E",
+            "altitude": "Baixo",
+            "constellation": "Aquário",
+            "bestTime": "Antes do amanhecer"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "hora",
+          "date": "2027-05-07T18:24:43.024Z",
+          "title": "Conjunção de Vénus e Saturno",
+          "short": "0.6° de separação · madrugada",
+          "description": "Vénus e Saturno aparecem muito próximos no céu, separados por apenas 0.6° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
+          "tags": [
+            "Vénus",
+            "Saturno",
+            "0.6°"
+          ],
+          "viewing": {
+            "direction": "E",
+            "altitude": "26° do Sol",
+            "constellation": "Peixes",
+            "bestTime": "Antes do amanhecer"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-05-28T10:01:57.904Z",
+          "title": "Mercúrio na máxima elongação este",
+          "short": "Depois do pôr do Sol · 23° do Sol",
+          "description": "Mercúrio atinge o maior afastamento aparente do Sol (22.9°). É a melhor altura para o observar ao anoitecer, baixo no horizonte a oeste. Mercúrio nunca se afasta muito do Sol — procura um horizonte desimpedido.",
+          "tags": [
+            "Mercúrio",
+            "Anoitecer",
+            "23°"
+          ],
+          "viewing": {
+            "direction": "O",
+            "altitude": "Baixo",
+            "constellation": "Touro",
+            "bestTime": "Após o pôr do Sol"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-07-15T19:29:41.626Z",
+          "title": "Mercúrio na máxima elongação oeste",
+          "short": "Antes do nascer do Sol · 21° do Sol",
+          "description": "Mercúrio atinge o maior afastamento aparente do Sol (20.7°). É a melhor altura para o observar de madrugada, baixo no horizonte a leste. Mercúrio nunca se afasta muito do Sol — procura um horizonte desimpedido.",
+          "tags": [
+            "Mercúrio",
+            "Madrugada",
+            "21°"
+          ],
+          "viewing": {
+            "direction": "E",
+            "altitude": "Baixo",
+            "constellation": "Orionte",
+            "bestTime": "Antes do amanhecer"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-09-24T22:06:02.128Z",
+          "title": "Mercúrio na máxima elongação este",
+          "short": "Depois do pôr do Sol · 26° do Sol",
+          "description": "Mercúrio atinge o maior afastamento aparente do Sol (26.3°). É a melhor altura para o observar ao anoitecer, baixo no horizonte a oeste. Mercúrio nunca se afasta muito do Sol — procura um horizonte desimpedido.",
+          "tags": [
+            "Mercúrio",
+            "Anoitecer",
+            "26°"
+          ],
+          "viewing": {
+            "direction": "O",
+            "altitude": "Baixo",
+            "constellation": "Virgem",
+            "bestTime": "Após o pôr do Sol"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-09-28T14:08:24.160Z",
+          "title": "Neptuno em oposição",
+          "short": "Visível toda a noite · magnitude 7.8",
+          "description": "A Terra passa entre o Sol e Neptuno: o planeta nasce ao pôr do Sol, culmina por volta da meia-noite e põe-se ao amanhecer. Distância à Terra: 4319 milhões de km. Magnitude 7.8 — precisa de telescópio. Está na constelação Peixes.",
+          "tags": [
+            "Neptuno",
+            "Oposição",
+            "mag 7.8"
+          ],
+          "magnitude": "mag 7.8",
+          "viewing": {
+            "direction": "E ao anoitecer · S à meia-noite",
+            "altitude": "Toda a noite",
+            "constellation": "Peixes",
+            "bestTime": "Toda a noite"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-10-18T00:18:34.268Z",
+          "title": "Saturno em oposição",
+          "short": "Visível toda a noite · magnitude -0.1",
+          "description": "A Terra passa entre o Sol e Saturno: o planeta nasce ao pôr do Sol, culmina por volta da meia-noite e põe-se ao amanhecer. Distância à Terra: 1246 milhões de km. Magnitude -0.1 — fácil de ver à vista desarmada. Está na constelação Peixes.",
+          "tags": [
+            "Saturno",
+            "Oposição",
+            "mag -0.1"
+          ],
+          "magnitude": "mag -0.1",
+          "viewing": {
+            "direction": "E ao anoitecer · S à meia-noite",
+            "altitude": "Toda a noite",
+            "constellation": "Peixes",
+            "bestTime": "Toda a noite"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-11-04T08:55:11.872Z",
+          "title": "Mercúrio na máxima elongação oeste",
+          "short": "Antes do nascer do Sol · 19° do Sol",
+          "description": "Mercúrio atinge o maior afastamento aparente do Sol (18.8°). É a melhor altura para o observar de madrugada, baixo no horizonte a leste. Mercúrio nunca se afasta muito do Sol — procura um horizonte desimpedido.",
+          "tags": [
+            "Mercúrio",
+            "Madrugada",
+            "19°"
+          ],
+          "viewing": {
+            "direction": "E",
+            "altitude": "Baixo",
+            "constellation": "Virgem",
+            "bestTime": "Antes do amanhecer"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "hora",
+          "date": "2027-11-25T00:24:43.024Z",
+          "title": "Conjunção de Vénus e Marte",
+          "short": "0.3° de separação · anoitecer",
+          "description": "Vénus e Marte aparecem muito próximos no céu, separados por apenas 0.3° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto depois do pôr do Sol, a oeste.",
+          "tags": [
+            "Vénus",
+            "Marte",
+            "0.3°"
+          ],
+          "viewing": {
+            "direction": "O",
+            "altitude": "27° do Sol",
+            "constellation": "Sagitário",
+            "bestTime": "Após o pôr do Sol"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2027-11-30T09:08:07.681Z",
+          "title": "Urano em oposição",
+          "short": "Visível toda a noite · magnitude 5.6",
+          "description": "A Terra passa entre o Sol e Urano: o planeta nasce ao pôr do Sol, culmina por volta da meia-noite e põe-se ao amanhecer. Distância à Terra: 2749 milhões de km. Magnitude 5.6 — no limite da visão desarmada em céu muito escuro; usa binóculos. Está na constelação Touro.",
+          "tags": [
+            "Urano",
+            "Oposição",
+            "mag 5.6"
+          ],
+          "magnitude": "mag 5.6",
+          "viewing": {
+            "direction": "E ao anoitecer · S à meia-noite",
+            "altitude": "Toda a noite",
+            "constellation": "Touro",
+            "bestTime": "Toda a noite"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "hora",
+          "date": "2028-01-08T23:24:43.024Z",
+          "title": "Conjunção de Mercúrio e Marte",
+          "short": "0.7° de separação · anoitecer",
+          "description": "Mercúrio e Marte aparecem muito próximos no céu, separados por apenas 0.7° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto depois do pôr do Sol, a oeste.",
+          "tags": [
+            "Mercúrio",
+            "Marte",
+            "0.7°"
+          ],
+          "viewing": {
+            "direction": "O",
+            "altitude": "16° do Sol",
+            "constellation": "Capricórnio",
+            "bestTime": "Após o pôr do Sol"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-01-17T17:18:25.812Z",
+          "title": "Mercúrio na máxima elongação este",
+          "short": "Depois do pôr do Sol · 19° do Sol",
+          "description": "Mercúrio atinge o maior afastamento aparente do Sol (18.8°). É a melhor altura para o observar ao anoitecer, baixo no horizonte a oeste. Mercúrio nunca se afasta muito do Sol — procura um horizonte desimpedido.",
+          "tags": [
+            "Mercúrio",
+            "Anoitecer",
+            "19°"
+          ],
+          "viewing": {
+            "direction": "O",
+            "altitude": "Baixo",
+            "constellation": "Capricórnio",
+            "bestTime": "Após o pôr do Sol"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-02-27T16:30:58.622Z",
+          "title": "Mercúrio na máxima elongação oeste",
+          "short": "Antes do nascer do Sol · 27° do Sol",
+          "description": "Mercúrio atinge o maior afastamento aparente do Sol (26.9°). É a melhor altura para o observar de madrugada, baixo no horizonte a leste. Mercúrio nunca se afasta muito do Sol — procura um horizonte desimpedido.",
+          "tags": [
+            "Mercúrio",
+            "Madrugada",
+            "27°"
+          ],
+          "viewing": {
+            "direction": "E",
+            "altitude": "Baixo",
+            "constellation": "Capricórnio",
+            "bestTime": "Antes do amanhecer"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-03-12T15:26:29.337Z",
+          "title": "Júpiter em oposição",
+          "short": "Visível toda a noite · magnitude -2.5",
+          "description": "A Terra passa entre o Sol e Júpiter: o planeta nasce ao pôr do Sol, culmina por volta da meia-noite e põe-se ao amanhecer. Distância à Terra: 664 milhões de km. Magnitude -2.5 — fácil de ver à vista desarmada. Está na constelação Leão.",
+          "tags": [
+            "Júpiter",
+            "Oposição",
+            "mag -2.5"
+          ],
+          "magnitude": "mag -2.5",
+          "viewing": {
+            "direction": "E ao anoitecer · S à meia-noite",
+            "altitude": "Toda a noite",
+            "constellation": "Leão",
+            "bestTime": "Toda a noite"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-03-22T12:21:56.396Z",
+          "title": "Vénus na máxima elongação este",
+          "short": "Depois do pôr do Sol · 46° do Sol",
+          "description": "Vénus atinge o maior afastamento aparente do Sol (46.1°). É a melhor altura para o observar ao anoitecer, baixo no horizonte a oeste.",
+          "tags": [
+            "Vénus",
+            "Anoitecer",
+            "46°"
+          ],
+          "viewing": {
+            "direction": "O",
+            "altitude": "Baixo",
+            "constellation": "Carneiro",
+            "bestTime": "Após o pôr do Sol"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-05-09T06:07:23.979Z",
+          "title": "Mercúrio na máxima elongação este",
+          "short": "Depois do pôr do Sol · 21° do Sol",
+          "description": "Mercúrio atinge o maior afastamento aparente do Sol (21.4°). É a melhor altura para o observar ao anoitecer, baixo no horizonte a oeste. Mercúrio nunca se afasta muito do Sol — procura um horizonte desimpedido.",
+          "tags": [
+            "Mercúrio",
+            "Anoitecer",
+            "21°"
+          ],
+          "viewing": {
+            "direction": "O",
+            "altitude": "Baixo",
+            "constellation": "Touro",
+            "bestTime": "Após o pôr do Sol"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-06-26T19:34:00.856Z",
+          "title": "Mercúrio na máxima elongação oeste",
+          "short": "Antes do nascer do Sol · 22° do Sol",
+          "description": "Mercúrio atinge o maior afastamento aparente do Sol (22.2°). É a melhor altura para o observar de madrugada, baixo no horizonte a leste. Mercúrio nunca se afasta muito do Sol — procura um horizonte desimpedido.",
+          "tags": [
+            "Mercúrio",
+            "Madrugada",
+            "22°"
+          ],
+          "viewing": {
+            "direction": "E",
+            "altitude": "Baixo",
+            "constellation": "Touro",
+            "bestTime": "Antes do amanhecer"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-08-10T16:05:17.918Z",
+          "title": "Vénus na máxima elongação oeste",
+          "short": "Antes do nascer do Sol · 46° do Sol",
+          "description": "Vénus atinge o maior afastamento aparente do Sol (45.8°). É a melhor altura para o observar de madrugada, baixo no horizonte a leste.",
+          "tags": [
+            "Vénus",
+            "Madrugada",
+            "46°"
+          ],
+          "viewing": {
+            "direction": "E",
+            "altitude": "Baixo",
+            "constellation": "Orionte",
+            "bestTime": "Antes do amanhecer"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-09-06T10:15:18.045Z",
+          "title": "Mercúrio na máxima elongação este",
+          "short": "Depois do pôr do Sol · 27° do Sol",
+          "description": "Mercúrio atinge o maior afastamento aparente do Sol (27.1°). É a melhor altura para o observar ao anoitecer, baixo no horizonte a oeste. Mercúrio nunca se afasta muito do Sol — procura um horizonte desimpedido.",
+          "tags": [
+            "Mercúrio",
+            "Anoitecer",
+            "27°"
+          ],
+          "viewing": {
+            "direction": "O",
+            "altitude": "Baixo",
+            "constellation": "Virgem",
+            "bestTime": "Após o pôr do Sol"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-09-30T02:37:04.134Z",
+          "title": "Neptuno em oposição",
+          "short": "Visível toda a noite · magnitude 7.8",
+          "description": "A Terra passa entre o Sol e Neptuno: o planeta nasce ao pôr do Sol, culmina por volta da meia-noite e põe-se ao amanhecer. Distância à Terra: 4318 milhões de km. Magnitude 7.8 — precisa de telescópio. Está na constelação Baleia.",
+          "tags": [
+            "Neptuno",
+            "Oposição",
+            "mag 7.8"
+          ],
+          "magnitude": "mag 7.8",
+          "viewing": {
+            "direction": "E ao anoitecer · S à meia-noite",
+            "altitude": "Toda a noite",
+            "constellation": "Baleia",
+            "bestTime": "Toda a noite"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-10-17T22:59:49.495Z",
+          "title": "Mercúrio na máxima elongação oeste",
+          "short": "Antes do nascer do Sol · 18° do Sol",
+          "description": "Mercúrio atinge o maior afastamento aparente do Sol (18.2°). É a melhor altura para o observar de madrugada, baixo no horizonte a leste. Mercúrio nunca se afasta muito do Sol — procura um horizonte desimpedido.",
+          "tags": [
+            "Mercúrio",
+            "Madrugada",
+            "18°"
+          ],
+          "viewing": {
+            "direction": "E",
+            "altitude": "Baixo",
+            "constellation": "Virgem",
+            "bestTime": "Antes do amanhecer"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "hora",
+          "date": "2028-10-22T13:24:43.024Z",
+          "title": "Conjunção de Mercúrio e Júpiter",
+          "short": "1.0° de separação · madrugada",
+          "description": "Mercúrio e Júpiter aparecem muito próximos no céu, separados por apenas 1.0° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
+          "tags": [
+            "Mercúrio",
+            "Júpiter",
+            "1.0°"
+          ],
+          "viewing": {
+            "direction": "E",
+            "altitude": "17° do Sol",
+            "constellation": "Virgem",
+            "bestTime": "Antes do amanhecer"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-10-30T17:17:48.871Z",
+          "title": "Saturno em oposição",
+          "short": "Visível toda a noite · magnitude -0.3",
+          "description": "A Terra passa entre o Sol e Saturno: o planeta nasce ao pôr do Sol, culmina por volta da meia-noite e põe-se ao amanhecer. Distância à Terra: 1231 milhões de km. Magnitude -0.3 — fácil de ver à vista desarmada. Está na constelação Carneiro.",
+          "tags": [
+            "Saturno",
+            "Oposição",
+            "mag -0.3"
+          ],
+          "magnitude": "mag -0.3",
+          "viewing": {
+            "direction": "E ao anoitecer · S à meia-noite",
+            "altitude": "Toda a noite",
+            "constellation": "Carneiro",
+            "bestTime": "Toda a noite"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "hora",
+          "date": "2028-11-10T00:24:43.024Z",
+          "title": "Conjunção de Vénus e Júpiter",
+          "short": "0.6° de separação · madrugada",
+          "description": "Vénus e Júpiter aparecem muito próximos no céu, separados por apenas 0.6° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
+          "tags": [
+            "Vénus",
+            "Júpiter",
+            "0.6°"
+          ],
+          "viewing": {
+            "direction": "E",
+            "altitude": "32° do Sol",
+            "constellation": "Virgem",
+            "bestTime": "Antes do amanhecer"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-12-03T20:14:47.946Z",
+          "title": "Urano em oposição",
+          "short": "Visível toda a noite · magnitude 5.6",
+          "description": "A Terra passa entre o Sol e Urano: o planeta nasce ao pôr do Sol, culmina por volta da meia-noite e põe-se ao amanhecer. Distância à Terra: 2739 milhões de km. Magnitude 5.6 — no limite da visão desarmada em céu muito escuro; usa binóculos. Está na constelação Touro.",
+          "tags": [
+            "Urano",
+            "Oposição",
+            "mag 5.6"
+          ],
+          "magnitude": "mag 5.6",
+          "viewing": {
+            "direction": "E ao anoitecer · S à meia-noite",
+            "altitude": "Toda a noite",
+            "constellation": "Touro",
+            "bestTime": "Toda a noite"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2028-12-31T00:37:24.939Z",
+          "title": "Mercúrio na máxima elongação este",
+          "short": "Depois do pôr do Sol · 20° do Sol",
+          "description": "Mercúrio atinge o maior afastamento aparente do Sol (19.6°). É a melhor altura para o observar ao anoitecer, baixo no horizonte a oeste. Mercúrio nunca se afasta muito do Sol — procura um horizonte desimpedido.",
+          "tags": [
+            "Mercúrio",
+            "Anoitecer",
+            "20°"
+          ],
+          "viewing": {
+            "direction": "O",
+            "altitude": "Baixo",
+            "constellation": "Sagitário",
+            "bestTime": "Após o pôr do Sol"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-02-09T01:43:03.008Z",
+          "title": "Mercúrio na máxima elongação oeste",
+          "short": "Antes do nascer do Sol · 26° do Sol",
+          "description": "Mercúrio atinge o maior afastamento aparente do Sol (25.7°). É a melhor altura para o observar de madrugada, baixo no horizonte a leste. Mercúrio nunca se afasta muito do Sol — procura um horizonte desimpedido.",
+          "tags": [
+            "Mercúrio",
+            "Madrugada",
+            "26°"
+          ],
+          "viewing": {
+            "direction": "E",
+            "altitude": "Baixo",
+            "constellation": "Sagitário",
+            "bestTime": "Antes do amanhecer"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-03-25T07:41:12.440Z",
+          "title": "Marte em oposição",
+          "short": "Visível toda a noite · magnitude -1.3",
+          "description": "A Terra passa entre o Sol e Marte: o planeta nasce ao pôr do Sol, culmina por volta da meia-noite e põe-se ao amanhecer. Distância à Terra: 97 milhões de km. Magnitude -1.3 — fácil de ver à vista desarmada. Está na constelação Virgem.",
+          "tags": [
+            "Marte",
+            "Oposição",
+            "mag -1.3"
+          ],
+          "magnitude": "mag -1.3",
+          "viewing": {
+            "direction": "E ao anoitecer · S à meia-noite",
+            "altitude": "Toda a noite",
+            "constellation": "Virgem",
+            "bestTime": "Toda a noite"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-04-12T03:52:51.363Z",
+          "title": "Júpiter em oposição",
+          "short": "Visível toda a noite · magnitude -2.5",
+          "description": "A Terra passa entre o Sol e Júpiter: o planeta nasce ao pôr do Sol, culmina por volta da meia-noite e põe-se ao amanhecer. Distância à Terra: 666 milhões de km. Magnitude -2.5 — fácil de ver à vista desarmada. Está na constelação Virgem.",
+          "tags": [
+            "Júpiter",
+            "Oposição",
+            "mag -2.5"
+          ],
+          "magnitude": "mag -2.5",
+          "viewing": {
+            "direction": "E ao anoitecer · S à meia-noite",
+            "altitude": "Toda a noite",
+            "constellation": "Virgem",
+            "bestTime": "Toda a noite"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-04-21T13:35:44.613Z",
+          "title": "Mercúrio na máxima elongação este",
+          "short": "Depois do pôr do Sol · 20° do Sol",
+          "description": "Mercúrio atinge o maior afastamento aparente do Sol (20.1°). É a melhor altura para o observar ao anoitecer, baixo no horizonte a oeste. Mercúrio nunca se afasta muito do Sol — procura um horizonte desimpedido.",
+          "tags": [
+            "Mercúrio",
+            "Anoitecer",
+            "20°"
+          ],
+          "viewing": {
+            "direction": "O",
+            "altitude": "Baixo",
+            "constellation": "Carneiro",
+            "bestTime": "Após o pôr do Sol"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "hora",
+          "date": "2029-05-24T03:24:43.024Z",
+          "title": "Conjunção de Mercúrio e Saturno",
+          "short": "1.2° de separação · madrugada",
+          "description": "Mercúrio e Saturno aparecem muito próximos no céu, separados por apenas 1.2° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
+          "tags": [
+            "Mercúrio",
+            "Saturno",
+            "1.2°"
+          ],
+          "viewing": {
+            "direction": "E",
+            "altitude": "16° do Sol",
+            "constellation": "Carneiro",
+            "bestTime": "Antes do amanhecer"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-06-08T11:44:40.061Z",
+          "title": "Mercúrio na máxima elongação oeste",
+          "short": "Antes do nascer do Sol · 24° do Sol",
+          "description": "Mercúrio atinge o maior afastamento aparente do Sol (23.9°). É a melhor altura para o observar de madrugada, baixo no horizonte a leste. Mercúrio nunca se afasta muito do Sol — procura um horizonte desimpedido.",
+          "tags": [
+            "Mercúrio",
+            "Madrugada",
+            "24°"
+          ],
+          "viewing": {
+            "direction": "E",
+            "altitude": "Baixo",
+            "constellation": "Touro",
+            "bestTime": "Antes do amanhecer"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "hora",
+          "date": "2029-07-19T14:24:43.024Z",
+          "title": "Conjunção de Marte e Júpiter",
+          "short": "1.6° de separação · anoitecer",
+          "description": "Marte e Júpiter aparecem muito próximos no céu, separados por apenas 1.6° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto depois do pôr do Sol, a oeste.",
+          "tags": [
+            "Marte",
+            "Júpiter",
+            "1.6°"
+          ],
+          "viewing": {
+            "direction": "O",
+            "altitude": "82° do Sol",
+            "constellation": "Virgem",
+            "bestTime": "Após o pôr do Sol"
+          }
+        },
+        {
+          "method": "calculo",
+          "source": "Astronomy Engine 2.1.19",
+          "sourceUrl": "https://github.com/cosinekitty/astronomy",
+          "precision": "minuto",
+          "date": "2029-08-19T21:35:16.789Z",
+          "title": "Mercúrio na máxima elongação este",
+          "short": "Depois do pôr do Sol · 27° do Sol",
+          "description": "Mercúrio atinge o maior afastamento aparente do Sol (27.4°). É a melhor altura para o observar ao anoitecer, baixo no horizonte a oeste. Mercúrio nunca se afasta muito do Sol — procura um horizonte desimpedido.",
+          "tags": [
+            "Mercúrio",
+            "Anoitecer",
+            "27°"
+          ],
+          "viewing": {
+            "direction": "O",
+            "altitude": "Baixo",
+            "constellation": "Leão",
+            "bestTime": "Após o pôr do Sol"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cometas",
+      "name": "Asteroides & Cometas",
+      "area": "cometas",
+      "color": "#8DE0E8",
+      "tagline": "Passagens próximas da Terra",
+      "description": "Asteroides que passam perto da Terra segundo o JPL (NASA) e regressos de cometas periódicos conhecidos.",
+      "events": [
+        {
+          "designation": "99942",
+          "date": "2029-04-13T21:46:00Z",
+          "precision": "minuto",
+          "title": "Asteroide 99942 Apophis passa perto da Terra",
+          "short": "~38 000 km do centro da Terra · visível à vista desarmada",
+          "description": "O asteroide Apophis (~340 m) passa a cerca de 38 000 km do centro da Terra — mais perto do que os satélites geoestacionários. O JPL excluiu qualquer risco de impacto nesta passagem e nas próximas décadas. Deve atingir magnitude ~3, visível sem instrumentos a partir da Europa e de África.",
+          "tags": [
+            "Apophis",
+            "~0,1 LD",
+            "Visível"
+          ],
+          "source": "NASA/JPL · CNEOS",
+          "sourceUrl": "https://cneos.jpl.nasa.gov/apophis/",
+          "method": "curado",
+          "forecast": true
+        }
+      ]
+    }
+  ]
 }
