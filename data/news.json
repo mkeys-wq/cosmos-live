@@ -4,10 +4,28 @@
     "source": "Spaceflight News API · The Space Devs",
     "source_url": "https://spaceflightnewsapi.net/",
     "kind": "periodico",
-    "fetched_at": "2026-12-06T23:49:33.189Z"
+    "fetched_at": "2026-12-07T08:17:04.195Z"
   },
   "language": "en",
   "articles": [
+    {
+      "id": 41067,
+      "title": "APOD: 2026 December 7 – Deep Andromeda",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-7-deep-andromeda/",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/M31Deep_Kayali_1824.jpg",
+      "site": "NASA",
+      "summary": "APOD Science APOD APOD: 2026 December 7… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Deep Andromeda Explanation: What […]",
+      "published_at": "2026-12-07T05:05:00Z"
+    },
+    {
+      "id": 41066,
+      "title": "A Greener Anatahan",
+      "url": "https://science.nasa.gov/earth/earth-observatory/a-greener-anatahan/",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/a-greener-anatahan/ISS074-E-4940.jpg",
+      "site": "NASA",
+      "summary": "More than 20 years after its first recorded eruption, the Northern Mariana Islands’ Anatahan volcano is green again.",
+      "published_at": "2026-12-07T05:00:00Z"
+    },
     {
       "id": 41065,
       "title": "What’s Happening in Space Policy December 6-12, 2026",
@@ -151,24 +169,6 @@
       "site": "NASA",
       "summary": "APOD Science APOD APOD: 2026 December 4 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Northern Mercury from […]",
       "published_at": "2026-12-04T05:05:00Z"
-    },
-    {
-      "id": 41050,
-      "title": "Major Storm Soaks Southern California",
-      "url": "https://science.nasa.gov/earth/earth-observatory/major-storm-soaks-southern-california/",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/explosive-intensification-for-hurricane-polo/hurricanepolo_amo_20260923_th.jpg",
-      "site": "NASA",
-      "summary": "A low-pressure system intensified over record-warm coastal waters and delivered extreme rainfall to coastal, mountain, and desert regions.",
-      "published_at": "2026-12-04T05:01:00Z"
-    },
-    {
-      "id": 41048,
-      "title": "SpaceX Falcon 9 rocket to launch Canadian radar-imaging satellites from Cape Canaveral",
-      "url": "https://spaceflightnow.com/2026/12/04/spacex-falcon-9-rocket-to-launch-canadian-radar-imaging-satellites-from-cape-canaveral/",
-      "image": "https://spaceflightnow.com/wp-content/uploads/2026/12/20261203-Chorus.jpg",
-      "site": "Spaceflight Now",
-      "summary": "Liftoff of the Falcon 9 on the MDA Chorus mission from pad 40 at Cape Canaveral Space Force Station is scheduled for 7:55 a.m. EST (1255 UTC), at the opening of a 29-minute window.",
-      "published_at": "2026-12-04T01:38:38Z"
     }
   ]
 }

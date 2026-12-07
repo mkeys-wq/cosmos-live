@@ -2,9 +2,9 @@
   "_meta": {
     "feed": "sky",
     "kind": "calculo",
-    "generated_at": "2026-12-06T23:49:45.020Z",
+    "generated_at": "2026-12-07T08:17:45.446Z",
     "window": {
-      "from": "2026-09-22T23:49:44.309Z",
+      "from": "2026-09-23T08:17:44.939Z",
       "to": "2029-09-01T00:00:00.000Z"
     },
     "engine": "Astronomy Engine 2.1.19",
@@ -1971,6 +1971,23 @@
           "forecast": true
         },
         {
+          "date": "2026-12-11T03:10:00.000Z",
+          "title": "Lançamento · Long March 4B | Unknown Payload",
+          "short": "China Aerospace Science and Technology Corporation · Confirmado",
+          "description": "Details TBD. Estado atual: Confirmado. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "tags": [
+            "China Aerospace Science and Technology Corporation",
+            "Long March 4B",
+            "N/A"
+          ],
+          "location": "Taiyuan Satellite Launch Center, People's Republic of China",
+          "method": "feed",
+          "source": "Launch Library 2 (The Space Devs)",
+          "sourceUrl": "https://thespacedevs.com/llapi",
+          "precision": "hora",
+          "forecast": true
+        },
+        {
           "date": "2026-12-13T00:20:00.000Z",
           "title": "Lançamento · Falcon 9 Block 5 | USSF-xxx (\"TH-4\")",
           "short": "SpaceX · A confirmar",
@@ -2090,23 +2107,6 @@
           "forecast": true
         },
         {
-          "date": "2026-12-31T00:00:00.000Z",
-          "title": "Lançamento · Vega-C | IRIDE 1",
-          "short": "Avio S.p.A · Data por definir",
-          "description": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six satellites onboard. Estado atual: Data por definir. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
-          "tags": [
-            "Avio S.p.A",
-            "Vega-C",
-            "SSO"
-          ],
-          "location": "Guiana Space Centre, French Guiana",
-          "method": "feed",
-          "source": "Launch Library 2 (The Space Devs)",
-          "sourceUrl": "https://thespacedevs.com/llapi",
-          "precision": "mês",
-          "forecast": true
-        },
-        {
           "date": "2027-04-15T12:00:00Z",
           "precision": "mês",
           "title": "BepiColombo · início da fase científica",
@@ -2132,19 +2132,6 @@
       "tagline": "Equinócios e solstícios",
       "description": "Os instantes exatos em que começam as estações astronómicas.",
       "events": [
-        {
-          "method": "calculo",
-          "source": "Astronomy Engine 2.1.19",
-          "sourceUrl": "https://github.com/cosinekitty/astronomy",
-          "precision": "minuto",
-          "date": "2026-09-23T00:05:38.617Z",
-          "title": "Equinócio de setembro",
-          "short": "Dia e noite quase iguais",
-          "description": "Início do outono no hemisfério norte. Dia e noite com duração quase igual em todo o planeta. Instante astronómico: 23 de setembro às 01:05 (hora de Portugal).",
-          "tags": [
-            "Equinócio"
-          ]
-        },
         {
           "method": "calculo",
           "source": "Astronomy Engine 2.1.19",
@@ -2368,7 +2355,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2026-11-16T01:49:44.309Z",
+          "date": "2026-11-16T02:17:44.939Z",
           "title": "Conjunção de Marte e Júpiter",
           "short": "1.2° de separação · madrugada",
           "description": "Marte e Júpiter aparecem muito próximos no céu, separados por apenas 1.2° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -2432,7 +2419,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "minuto",
-          "date": "2027-01-03T17:56:03.407Z",
+          "date": "2027-01-03T17:56:03.408Z",
           "title": "Vénus na máxima elongação oeste",
           "short": "Antes do nascer do Sol · 47° do Sol",
           "description": "Vénus atinge o maior afastamento aparente do Sol (47.0°). É a melhor altura para o observar de madrugada, baixo no horizonte a leste.",
@@ -2539,7 +2526,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2027-05-07T18:49:44.309Z",
+          "date": "2027-05-07T18:17:44.939Z",
           "title": "Conjunção de Vénus e Saturno",
           "short": "0.6° de separação · madrugada",
           "description": "Vénus e Saturno aparecem muito próximos no céu, separados por apenas 0.6° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -2688,7 +2675,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2027-11-25T00:49:44.309Z",
+          "date": "2027-11-25T00:17:44.939Z",
           "title": "Conjunção de Vénus e Marte",
           "short": "0.3° de separação · anoitecer",
           "description": "Vénus e Marte aparecem muito próximos no céu, separados por apenas 0.3° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto depois do pôr do Sol, a oeste.",
@@ -2731,7 +2718,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2028-01-08T23:49:44.309Z",
+          "date": "2028-01-08T23:17:44.939Z",
           "title": "Conjunção de Mercúrio e Marte",
           "short": "0.7° de separação · anoitecer",
           "description": "Mercúrio e Marte aparecem muito próximos no céu, separados por apenas 0.7° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto depois do pôr do Sol, a oeste.",
@@ -2964,7 +2951,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2028-10-22T13:49:44.309Z",
+          "date": "2028-10-22T13:17:44.939Z",
           "title": "Conjunção de Mercúrio e Júpiter",
           "short": "1.0° de separação · madrugada",
           "description": "Mercúrio e Júpiter aparecem muito próximos no céu, separados por apenas 1.0° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -3007,7 +2994,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2028-11-10T00:49:44.309Z",
+          "date": "2028-11-10T01:17:44.939Z",
           "title": "Conjunção de Vénus e Júpiter",
           "short": "0.6° de separação · madrugada",
           "description": "Vénus e Júpiter aparecem muito próximos no céu, separados por apenas 0.6° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -3157,7 +3144,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2029-05-24T03:49:44.309Z",
+          "date": "2029-05-24T03:17:44.939Z",
           "title": "Conjunção de Mercúrio e Saturno",
           "short": "1.2° de separação · madrugada",
           "description": "Mercúrio e Saturno aparecem muito próximos no céu, separados por apenas 1.2° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -3199,7 +3186,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2029-07-19T14:49:44.309Z",
+          "date": "2029-07-19T14:17:44.939Z",
           "title": "Conjunção de Marte e Júpiter",
           "short": "1.6° de separação · anoitecer",
           "description": "Marte e Júpiter aparecem muito próximos no céu, separados por apenas 1.6° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto depois do pôr do Sol, a oeste.",

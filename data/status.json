@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "updated": "2026-12-06T23:49:44.254Z",
+    "updated": "2026-12-07T08:17:44.889Z",
     "note": "Estado de cada fonte de dados. \"last_success\" é a data do dado mostrado no site."
   },
   "feeds": {
@@ -10,9 +10,9 @@
       "source_url": "https://science.nasa.gov/apod/",
       "kind": "periodico",
       "file": "data/apod.json",
-      "last_attempt": "2026-12-06T23:49:17.206Z",
+      "last_attempt": "2026-12-07T08:16:43.247Z",
       "ok": true,
-      "last_success": "2026-12-06T23:49:17.206Z",
+      "last_success": "2026-12-07T08:16:43.247Z",
       "error": null
     },
     "launches": {
@@ -21,9 +21,9 @@
       "source_url": "https://thespacedevs.com/llapi",
       "kind": "previsao",
       "file": "data/launches.json",
-      "last_attempt": "2026-12-06T23:49:32.055Z",
+      "last_attempt": "2026-12-07T08:17:03.523Z",
       "ok": true,
-      "last_success": "2026-12-06T23:49:32.055Z",
+      "last_success": "2026-12-07T08:17:03.523Z",
       "error": null,
       "items": 20
     },
@@ -33,9 +33,9 @@
       "source_url": "https://spaceflightnewsapi.net/",
       "kind": "periodico",
       "file": "data/news.json",
-      "last_attempt": "2026-12-06T23:49:33.189Z",
+      "last_attempt": "2026-12-07T08:17:04.195Z",
       "ok": true,
-      "last_success": "2026-12-06T23:49:33.189Z",
+      "last_success": "2026-12-07T08:17:04.195Z",
       "error": null,
       "items": 18
     },
@@ -45,9 +45,9 @@
       "source_url": "https://www.swpc.noaa.gov/",
       "kind": "periodico",
       "file": "data/space-weather.json",
-      "last_attempt": "2026-12-06T23:49:33.830Z",
+      "last_attempt": "2026-12-07T08:17:04.750Z",
       "ok": true,
-      "last_success": "2026-12-06T23:49:33.830Z",
+      "last_success": "2026-12-07T08:17:04.750Z",
       "error": null
     },
     "tle": {
@@ -56,9 +56,9 @@
       "source_url": "https://celestrak.org/",
       "kind": "periodico",
       "file": "data/tle.json",
-      "last_attempt": "2026-12-06T23:49:34.865Z",
+      "last_attempt": "2026-12-07T08:17:05.726Z",
       "ok": true,
-      "last_success": "2026-12-06T23:49:34.865Z",
+      "last_success": "2026-12-07T08:17:05.726Z",
       "error": null,
       "items": 3
     },
@@ -68,9 +68,9 @@
       "source_url": "https://science.nasa.gov/mars/",
       "kind": "periodico",
       "file": "data/mars-photos.json",
-      "last_attempt": "2026-12-06T23:49:35.557Z",
+      "last_attempt": "2026-12-07T08:17:44.185Z",
       "ok": true,
-      "last_success": "2026-12-06T23:49:35.557Z",
+      "last_success": "2026-12-07T08:17:44.185Z",
       "error": null
     },
     "mission-images": {
@@ -103,9 +103,9 @@
       "source_url": "https://cneos.jpl.nasa.gov/ca/",
       "kind": "previsao",
       "file": "data/close-approaches.json",
-      "last_attempt": "2026-12-06T23:49:34.225Z",
+      "last_attempt": "2026-12-07T08:17:05.103Z",
       "ok": true,
-      "last_success": "2026-12-06T23:49:34.225Z",
+      "last_success": "2026-12-07T08:17:05.103Z",
       "error": null,
       "items": 138
     },
