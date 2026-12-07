@@ -1,0 +1,42 @@
+name: Qualidade (testes e auditoria de navegação)
+
+# Corre em cada pull request e todas as segundas-feiras.
+# Falha se houver rotas inacessíveis, elementos clicáveis sem ação ou erros de JavaScript.
+# As ligações externas indisponíveis ficam no relatório como avisos.
+on:
+  pull_request:
+  schedule:
+    - cron: '41 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  qualidade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - name: Testes de dados
+        run: npm test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar Playwright
+        run: |
+          pip install playwright==1.49.0
+          python -m playwright install --with-deps chromium
+      - name: Auditoria de navegação (inclui ligações externas)
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 2
+          python3 tests/e2e/auditoria_navegacao.py http://localhost:8765/ --externos
+      - name: Guardar relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-navegacao
+          path: docs/auditoria/

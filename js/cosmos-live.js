@@ -114,11 +114,11 @@
   window.renderUpcoming = function () {
     const el = $('#upcomingList');
     if (!el) return;
-    el.innerHTML = getUpcomingEvents(5).map(e => `<li class="upcoming-item" onclick="navigate('#calendario/${e._cat.key}/${e._idx}')" style="cursor:pointer">
+    el.innerHTML = getUpcomingEvents(5).map(e => `<li><a class="upcoming-item" href="#calendario/${e._cat.key}/${e._idx}">
       <div class="upcoming-date"><strong>${fmtShort(e.date)}</strong>${new Date(e.date).getFullYear()}</div>
-      <div class="upcoming-glyph">${GLYPH[e._cat.key] || '•'}</div>
+      <div class="upcoming-glyph" aria-hidden="true">${GLYPH[e._cat.key] || '•'}</div>
       <div><div class="upcoming-title">${esc(e.title)}</div><div class="upcoming-sub">${esc(e.short || '')}</div></div>
-    </li>`).join('') || '<li class="upcoming-item"><div></div><div></div><div class="upcoming-sub">Sem eventos carregados.</div></li>';
+    </a></li>`).join('') || '<li class="upcoming-item"><div></div><div></div><div class="upcoming-sub">Sem eventos carregados.</div></li>';
   };
   window.updateCountdown = function () {
     const next = getNextEvent();
@@ -545,8 +545,8 @@
     // --- Próximos no céu (calendário calculado)
     const up = getUpcomingEvents(6);
     parts.push(panel('p-sky', 'A seguir no céu de Portugal', 'Do calendário calculado (eclipses, Lua, planetas, meteoros).', 'calculo', up.length ? `
-      <ul class="rowlist">${up.map(e => `<li style="cursor:pointer" onclick="navigate('#calendario/${e._cat.key}/${e._idx}')"><div><div class="r-title">${esc(e.title)}</div><div class="r-sub">${esc(e.short || '')}</div></div>
-        <div class="r-right">${fmtShort(e.date)}<small data-cd="${esc(e.date)}">—</small></div></li>`).join('')}</ul>
+      <ul class="rowlist">${up.map(e => `<li><a class="row-a" href="#calendario/${e._cat.key}/${e._idx}"><div><div class="r-title">${esc(e.title)}</div><div class="r-sub">${esc(e.short || '')}</div></div>
+        <div class="r-right">${fmtShort(e.date)}<small data-cd="${esc(e.date)}">—</small></div></a></li>`).join('')}</ul>
       <div class="src-line"><a href="#calendario">Calendário completo →</a></div>` : '<div class="panel-empty">Calendário indisponível.</div>', 'panel-third'));
 
     // --- Estado das fontes
@@ -676,6 +676,21 @@
     });
   }
 
+  // ================================================================ ACESSIBILIDADE DOS CARTÕES
+  // Cartões e linhas que navegam com onclick passam a ser focáveis e ativáveis com Enter/Espaço.
+  function enhanceClickables(root = document) {
+    root.querySelectorAll('[onclick]:not(a):not(button):not([tabindex])').forEach(el => {
+      el.tabIndex = 0;
+      if (!el.getAttribute('role')) el.setAttribute('role', 'link');
+    });
+  }
+  document.addEventListener('keydown', ev => {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    const el = ev.target;
+    if (el instanceof HTMLElement && el.matches('[onclick][role="link"], [onclick][role="button"]')) { ev.preventDefault(); el.click(); }
+  });
+  new MutationObserver(() => enhanceClickables()).observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
+
   // ================================================================ ARRANQUE
   async function boot() {
     const [events, sat, apod, tle, launches, news, sw, ca, probes, mars, mimg, status, archive] = await Promise.all([
@@ -694,6 +709,7 @@
     updateSatelliteUI(sat); updateMissions(); renderNowStrip(); renderArchive(archive); setupReports();
     const calSrc = document.getElementById('calSource');
     if (calSrc && events?._meta) calSrc.innerHTML = `${badge('calculo')} Gerado ${ago(events._meta.generated_at)} com ${esc(events._meta.engine)} para ${esc(events._meta.reference_observer)}. Lançamentos e asteroides vêm de fontes oficiais, indicadas em cada evento.`;
+    enhanceClickables();
     window.__COSMOS_UTIL = { esc, nf, fmtDate, fmtShort, fmtTime, ago, countdown, badge, TZ };
     window.dispatchEvent(new Event('cosmos:data'));
     window.navigate(); // renderiza a rota atual já com os dados (inclui ligações diretas a eventos)

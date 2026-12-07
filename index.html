@@ -18,6 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Michroma&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/cosmos-live.css">
 <link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/terra.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"COSMOS","url":"https://cosmos-mzht.onrender.com/","inLanguage":"pt-PT","description":"O conhecimento do Universo, ao alcance de todos."}</script>
 <style>
   :root {
@@ -1361,11 +1362,13 @@
   </a>
   <div class="nav-links" id="navLinks">
     <a href="#home" data-route="home" class="active">Início</a>
-    <a href="#sistema-solar" data-route="sistema-solar">Sistema Solar</a>
+    <a href="#sistema-solar" data-route="sistema-solar">Universo</a>
     <a href="#missoes" data-route="missoes" data-group="missoes controlo satelites">Exploração Espacial</a>
-    <a href="#observar" data-route="observar">Céu e Observação</a>
-    <a href="#calendario" data-route="calendario">Calendário</a>
-    <a href="#arquivo" data-route="arquivo">Arquivo</a>
+    <a href="#atmosfera" data-route="atmosfera">Atmosfera</a>
+    <a href="#oceanos" data-route="oceanos">Oceanos</a>
+    <a href="#planeta" data-route="planeta">Planeta Terra</a>
+    <a href="#academia" data-route="academia">Academia</a>
+    <a href="#calendario" data-route="calendario" data-group="calendario observar arquivo">Almanaque</a>
     <a href="#comunidade" data-route="comunidade">Comunidade</a>
   </div>
   <button class="mobile-menu-toggle" id="menuToggle" aria-controls="navLinks" aria-expanded="false">Menu</button>
@@ -1409,6 +1412,13 @@
     </header>
 
     <div class="container">
+      <!-- PORTUGAL AGORA: tempo, avisos e mar -->
+      <section class="home-sec" aria-labelledby="h-pt">
+        <div class="home-sec-head"><div><span class="home-kicker">Portugal agora</span><h2 id="h-pt">Tempo, avisos <em>e mar</em></h2></div>
+          <a class="home-link" href="#atmosfera" data-route="atmosfera">Atmosfera →</a></div>
+        <div class="hgrid" id="homePT"><div class="hcard"><p class="muted">A carregar dados do IPMA…</p></div></div>
+      </section>
+
       <!-- 2 · DESCOBERTA EM DESTAQUE -->
       <section class="home-sec" aria-labelledby="h-disc">
         <div class="home-sec-head"><div><span class="home-kicker">Descoberta em destaque</span><h2 id="h-disc">Do espaço, <em>esta semana</em></h2></div></div>
@@ -1420,7 +1430,7 @@
         <div class="home-sec-head">
           <div><span class="home-kicker">Explora o Universo</span><h2 id="h-explore">Oito planetas, <em>à escala</em></h2>
           <p class="home-sec-lead">Os discos estão desenhados à escala dos diâmetros reais. Escolhe um planeta para ver os números e a distância a que está de nós neste instante.</p></div>
-          <a class="home-link" href="#sistema-solar" data-route="sistema-solar">Sistema Solar →</a>
+          <a class="home-link" href="#sistema-solar" data-route="sistema-solar">Universo →</a>
         </div>
         <div class="planets-row" id="planetsRow" role="group" aria-label="Escolher planeta"></div>
         <div class="planet-card" id="planetCard" aria-live="polite"></div>
@@ -1453,7 +1463,7 @@
       <!-- 8 · TERRA E ESPAÇO -->
       <section class="home-sec" aria-labelledby="h-earth">
         <div class="home-sec-head"><div><span class="home-kicker">Terra e espaço</span><h2 id="h-earth">À volta do <em>nosso planeta</em></h2></div>
-          <a class="home-link" href="#satelites" data-route="satelites">Satélites e ISS →</a></div>
+          <a class="home-link" href="#planeta" data-route="planeta">Planeta Terra →</a></div>
         <div class="hgrid" id="homeEarth"><div class="hcard"><p class="muted">A carregar…</p></div></div>
       </section>
 
@@ -1496,6 +1506,7 @@
   <!-- ==================== ARQUIVO (eventos históricos) ==================== -->
   <section class="page" id="page-arquivo" hidden>
     <div class="container">
+      <nav class="subnav" aria-label="Almanaque"><a href="#calendario" data-route="calendario">Calendário celeste</a><a href="#observar" data-route="observar">Céu e observação</a><a href="#arquivo" data-route="arquivo" aria-current="page">Arquivo histórico</a></nav>
       <div class="page-header">
         <span class="eyebrow">Arquivo · eventos passados</span>
         <h1 class="page-h1">Eventos <em>Históricos</em></h1>
@@ -1606,7 +1617,8 @@
         </div>
       </div>
 
-      <div class="container"><div class="src-line" id="calSource" style="margin:0 0 18px"></div></div>
+      <div class="container">
+      <nav class="subnav" aria-label="Almanaque"><a href="#calendario" data-route="calendario" aria-current="page">Calendário celeste</a><a href="#observar" data-route="observar">Céu e observação</a><a href="#arquivo" data-route="arquivo">Arquivo histórico</a></nav><div class="src-line" id="calSource" style="margin:0 0 18px"></div></div>
       <div class="cat-bento" id="catBento">
         <!-- Populated by JS -->
       </div>
@@ -1952,6 +1964,7 @@
   <!-- ==================== OBSERVAR ==================== -->
   <section class="page" id="page-observar" hidden>
     <div class="container">
+      <nav class="subnav" aria-label="Almanaque"><a href="#calendario" data-route="calendario">Calendário celeste</a><a href="#observar" data-route="observar" aria-current="page">Céu e observação</a><a href="#arquivo" data-route="arquivo">Arquivo histórico</a></nav>
       <div class="page-header">
         <span class="eyebrow">Portugal · céus escuros</span>
         <h1 class="page-h1">Onde <em>Observar</em></h1>
@@ -2071,6 +2084,9 @@
           <tr><td>Clima espacial</td><td><a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a></td><td>3 h</td></tr>
           <tr><td>Asteroides próximos, distância das sondas</td><td><a href="https://ssd.jpl.nasa.gov/" target="_blank" rel="noopener">NASA/JPL</a></td><td>3 h / diária</td></tr>
           <tr><td>Imagens de Marte</td><td>Feeds de imagens em bruto da NASA/JPL</td><td>3 h</td></tr>
+          <tr><td>Tempo: observações, previsões, avisos, índice UV</td><td><a href="https://api.ipma.pt/" target="_blank" rel="noopener">IPMA · dados abertos</a></td><td>3 h</td></tr>
+          <tr><td>Estado do mar (ondulação, período, temperatura da água)</td><td><a href="https://www.ipma.pt/pt/maritima/" target="_blank" rel="noopener">IPMA</a></td><td>3 h</td></tr>
+          <tr><td>Planeta Agora: imagens e camadas de satélite</td><td><a href="https://www.earthdata.nasa.gov/" target="_blank" rel="noopener">NASA GIBS</a></td><td>diária</td></tr>
           <tr><td>Imagens das missões</td><td><a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, com autor e licença junto da imagem</td><td>diária</td></tr>
         </tbody>
       </table>
@@ -2097,6 +2113,114 @@
       </ul>
     </div>
   </section>
+
+  <!-- ==================== ATMOSFERA ==================== -->
+  <section class="page" id="page-atmosfera" hidden>
+    <div class="container">
+      <div class="page-header">
+        <span class="eyebrow">Atmosfera · Portugal</span>
+        <h1 class="page-h1">O tempo <em>agora</em></h1>
+        <p class="page-intro">Observações das estações automáticas e previsões oficiais do IPMA para dez cidades, com os avisos meteorológicos em vigor. Cada valor indica a estação, a hora da observação e se é medição ou previsão.</p>
+      </div>
+      <div id="atmWarnings" class="atm-warnings" aria-live="polite"></div>
+      <div class="sky-cities" id="atmCities" role="group" aria-label="Escolher cidade"></div>
+      <div id="atmCity"><div class="home-empty">A carregar dados do IPMA…</div></div>
+      <div id="atmSrc" class="home-src"></div>
+      <h2 class="sec-h2" id="aprender-atmosfera">Compreender a atmosfera</h2>
+      <div class="explain-list"><details class="explain" id="aprender-nuvens"><summary>Como se formam as nuvens e o ciclo da água</summary><div class="explain-body">
+  <p>Quando o ar sobe, expande-se e arrefece: cerca de 10 °C por quilómetro enquanto não está saturado. Ao arrefecer, o vapor de água condensa em gotículas minúsculas à volta de partículas suspensas, como poeiras ou sal marinho. Milhões dessas gotículas formam uma nuvem.</p>
+  <p>O ar sobe por três razões principais: aquecimento do solo (nuvens de convecção, como os cúmulos), relevo que obriga o ar a subir, e frentes, onde uma massa de ar desliza sobre outra.</p>
+  <p>As nuvens são uma etapa do ciclo da água: a água evapora, sobretudo dos oceanos, condensa em nuvens, cai como precipitação e regressa ao mar pelos rios ou infiltra-se no solo.</p><p class="home-src">Fontes: <a href="https://www.noaa.gov/jetstream" target="_blank" rel="noopener">NOAA · JetStream</a> · <a href="https://www.usgs.gov/special-topics/water-science-school/science/water-cycle" target="_blank" rel="noopener">USGS · Ciclo da água</a></p></div></details><details class="explain" id="aprender-pressao"><summary>Pressão atmosférica, anticiclones e frentes</summary><div class="explain-body">
+  <p>A pressão atmosférica é o peso da coluna de ar sobre um ponto. Ao nível do mar vale, em média, cerca de 1013 hPa. Nos anticiclones (altas pressões) o ar desce e aquece, o que dificulta a formação de nuvens: o tempo tende a ser estável. Nas depressões (baixas pressões) o ar sobe e forma nuvens e chuva.</p>
+  <p>No hemisfério norte o vento roda no sentido dos ponteiros do relógio à volta das altas e no sentido contrário à volta das baixas. O anticiclone dos Açores é peça central do tempo em Portugal, sobretudo no verão.</p>
+  <p>Uma <strong>frente fria</strong> é a fronteira onde ar frio empurra ar quente e o obriga a subir depressa: aguaceiros fortes, por vezes trovoada, e descida de temperatura. Numa <strong>frente quente</strong> o ar quente sobe suavemente sobre o frio: nuvens extensas e chuva mais contínua e fraca.</p><p class="home-src">Fontes: <a href="https://www.noaa.gov/jetstream" target="_blank" rel="noopener">NOAA · JetStream</a> · <a href="https://www.ipma.pt/" target="_blank" rel="noopener">IPMA</a></p></div></details><details class="explain" id="aprender-tempestades"><summary>Trovoadas, furacões e tornados</summary><div class="explain-body">
+  <p><strong>Trovoadas</strong> nascem em cumulonimbos, nuvens que podem ultrapassar 10 km de altura, onde correntes de ar ascendentes e descendentes separam cargas elétricas até que se descarregam em relâmpagos.</p>
+  <p>Um <strong>furacão</strong> é um ciclone tropical com vento sustentado de pelo menos 119 km/h. Forma-se sobre oceanos quentes, com água à superfície acima de cerca de 26 °C, e enfraquece sobre terra ou água fria. Os Açores e, mais raramente, o continente podem ser atingidos por ciclones já em transição para tempestades de latitudes médias.</p>
+  <p>Um <strong>tornado</strong> é uma coluna de ar em rotação violenta, ligada à base de uma nuvem de trovoada e em contacto com o solo. É muito mais pequeno e curto do que um furacão, mas os ventos podem ser ainda mais fortes. Também ocorrem em Portugal, em geral de baixa intensidade.</p><p class="home-src">Fontes: <a href="https://www.noaa.gov/jetstream" target="_blank" rel="noopener">NOAA · JetStream</a> · <a href="https://www.ipma.pt/" target="_blank" rel="noopener">IPMA</a></p></div></details><details class="explain" id="aprender-circulacao"><summary>A circulação geral da atmosfera</summary><div class="explain-body">
+  <p>O Sol aquece mais o equador do que os polos. A atmosfera e os oceanos redistribuem esse calor. Em cada hemisfério, o ar organiza-se em três grandes células: a de Hadley, junto aos trópicos, a de Ferrel, nas latitudes médias, e a polar.</p>
+  <p>Dessas células resultam os ventos alísios nos trópicos e os ventos de oeste nas latitudes médias, onde fica Portugal. Na fronteira entre o ar polar e o ar subtropical, a vários quilómetros de altitude, corre a corrente de jato, que orienta o percurso das depressões.</p><p class="home-src">Fontes: <a href="https://www.noaa.gov/jetstream" target="_blank" rel="noopener">NOAA · JetStream</a></p></div></details><details class="explain" id="aprender-clima"><summary>Alterações climáticas</summary><div class="explain-body">
+  <p>Segundo o IPCC, a temperatura média da superfície da Terra em 2011–2020 foi cerca de 1,1 °C superior à de 1850–1900, e é inequívoco que a influência humana aqueceu a atmosfera, o oceano e a terra. A principal causa é a acumulação de gases com efeito de estufa, sobretudo dióxido de carbono da queima de combustíveis fósseis.</p>
+  <p>Tempo e clima são escalas diferentes: o tempo é o estado da atmosfera num dado momento; o clima é a estatística desse tempo ao longo de décadas. Um dia frio não contradiz o aquecimento global, tal como um dia quente não o prova.</p><p class="home-src">Fontes: <a href="https://www.ipcc.ch/report/ar6/wg1/" target="_blank" rel="noopener">IPCC · AR6 Grupo I</a> · <a href="https://science.nasa.gov/climate-change/evidence" target="_blank" rel="noopener">NASA · Clima</a></p></div></details></div>
+      <p class="sky-note">Imagens de satélite, mapas de nuvens, precipitação e temperatura: <a href="#planeta" data-route="planeta">Planeta Agora →</a></p>
+    </div>
+  </section>
+
+  <!-- ==================== OCEANOS ==================== -->
+  <section class="page" id="page-oceanos" hidden>
+    <div class="container">
+      <div class="page-header">
+        <span class="eyebrow">Oceanos · costa portuguesa</span>
+        <h1 class="page-h1">O estado <em>do mar</em></h1>
+        <p class="page-intro">Previsão oficial do IPMA para a ondulação, o período das ondas e a temperatura da água em quinze pontos da costa do continente e das ilhas, para hoje e os dois dias seguintes. A temperatura da superfície do mar à escala global está no Planeta Agora.</p>
+      </div>
+      <div class="sky-cities" id="ocDays" role="group" aria-label="Escolher dia"></div>
+      <div id="ocTable"><div class="home-empty">A carregar dados do IPMA…</div></div>
+      <div id="ocSrc" class="home-src"></div>
+      <div class="hgrid" style="margin-top:40px" id="ocTides"></div>
+      <h2 class="sec-h2" id="aprender-oceanos">Compreender os oceanos</h2>
+      <div class="explain-list"><details class="explain" id="aprender-correntes"><summary>Circulação oceânica e a Corrente do Golfo</summary><div class="explain-body">
+  <p>As correntes de superfície são movidas sobretudo pelo vento. Em profundidade, a circulação depende da densidade da água, que aumenta quando a água arrefece ou fica mais salgada: é a circulação termohalina, que liga todos os oceanos e leva séculos a completar um ciclo.</p>
+  <p>A Corrente do Golfo transporta água quente do golfo do México e das Caraíbas para nordeste através do Atlântico. Faz parte de um sistema maior, a circulação meridional de revolvimento do Atlântico, que ajuda a tornar o inverno do noroeste da Europa mais ameno do que noutras regiões à mesma latitude.</p><p class="home-src">Fontes: <a href="https://www.noaa.gov/education/resource-collections" target="_blank" rel="noopener">NOAA · Recursos educativos</a></p></div></details><details class="explain" id="aprender-ondas"><summary>Ondulação e marés</summary><div class="explain-body">
+  <p>As ondas do mar são criadas pelo vento. A <strong>altura significativa</strong>, o valor usado nas previsões, é a média do terço mais alto das ondas: algumas ondas individuais serão maiores. O <strong>período</strong> é o tempo entre duas cristas: períodos longos indicam ondulação gerada longe, com mais energia.</p>
+  <p>As <strong>marés</strong> resultam da atração gravitacional da Lua e, em menor grau, do Sol. Quando os dois estão alinhados, perto da Lua nova e da Lua cheia, as marés têm maior amplitude (marés vivas). Perto dos quartos crescente e minguante, a amplitude é menor (marés mortas). Na costa portuguesa há, em regra, duas preia-mares e duas baixa-mares por dia.</p><p class="home-src">Fontes: <a href="https://www.noaa.gov/education/resource-collections" target="_blank" rel="noopener">NOAA · Recursos educativos</a> · <a href="https://www.ipma.pt/" target="_blank" rel="noopener">IPMA</a></p></div></details><details class="explain" id="aprender-tsunamis"><summary>Tsunamis</summary><div class="explain-body">
+  <p>Um tsunami é uma série de ondas causadas pela deslocação súbita de um grande volume de água, quase sempre por um sismo submarino; deslizamentos de terra e erupções vulcânicas também os podem provocar. Em oceano profundo viajam a cerca de 700 km/h com pouca altura; ao chegar a águas pouco profundas abrandam e crescem.</p>
+  <p>Portugal tem registo histórico, como o tsunami que se seguiu ao sismo de 1 de novembro de 1755. Um recuo súbito e anormal do mar é sinal de alerta: deve sair-se de imediato da praia para zonas altas e seguir as indicações da Proteção Civil.</p><p class="home-src">Fontes: <a href="https://www.noaa.gov/education/resource-collections" target="_blank" rel="noopener">NOAA · Recursos educativos</a> · <a href="https://www.ipma.pt/" target="_blank" rel="noopener">IPMA</a></p></div></details><details class="explain" id="aprender-enso"><summary>El Niño e La Niña</summary><div class="explain-body">
+  <p>O El Niño é um aquecimento anómalo das águas do Pacífico equatorial central e oriental; La Niña é o arrefecimento correspondente. Alternam de forma irregular, a cada dois a sete anos, e alteram a circulação atmosférica em grande parte do planeta: secas e cheias em vários continentes e influência na temperatura média global.</p>
+  <p>Na Europa e em Portugal o efeito é fraco e pouco previsível quando comparado com outros fatores, como a Oscilação do Atlântico Norte.</p><p class="home-src">Fontes: <a href="https://www.noaa.gov/education/resource-collections" target="_blank" rel="noopener">NOAA · Recursos educativos</a> · <a href="https://www.ipma.pt/" target="_blank" rel="noopener">IPMA</a></p></div></details><details class="explain" id="aprender-aquecimento-oceano"><summary>Aquecimento e acidificação dos oceanos</summary><div class="explain-body">
+  <p>O oceano absorveu mais de 90% do excesso de calor acumulado no sistema climático nas últimas décadas, segundo o IPCC. A água mais quente expande-se, o que, junto com o degelo, faz subir o nível do mar.</p>
+  <p>O oceano absorve também cerca de um quarto a um terço do dióxido de carbono emitido pela atividade humana. Ao dissolver-se, o CO<sub>2</sub> forma ácido carbónico: desde o início da era industrial, o pH da superfície do oceano desceu cerca de 0,1, o que corresponde a um aumento de cerca de 30% da acidez. Corais, moluscos e outros organismos com esqueleto de carbonato são particularmente afetados.</p><p class="home-src">Fontes: <a href="https://www.ipcc.ch/report/ar6/wg1/" target="_blank" rel="noopener">IPCC · AR6 Grupo I</a> · <a href="https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification" target="_blank" rel="noopener">NOAA · Acidificação dos oceanos</a></p></div></details><details class="explain" id="aprender-ecossistemas"><summary>Ecossistemas marinhos e interação oceano–atmosfera</summary><div class="explain-body">
+  <p>O fitoplâncton, algas microscópicas à superfície, faz fotossíntese, produz uma grande parte do oxigénio do planeta e é a base da cadeia alimentar marinha. A concentração de clorofila, medida por satélite pela cor do mar, é usada para estimar a sua abundância.</p>
+  <p>Oceano e atmosfera trocam constantemente calor, água e gases. A evaporação do mar alimenta as nuvens e as tempestades; o vento move as correntes e cria ondas; zonas de afloramento costeiro, como a costa ocidental portuguesa no verão, trazem à superfície água fria e rica em nutrientes.</p><p class="home-src">Fontes: <a href="https://www.noaa.gov/education/resource-collections" target="_blank" rel="noopener">NOAA · Recursos educativos</a></p></div></details></div>
+    </div>
+  </section>
+
+  <!-- ==================== PLANETA TERRA ==================== -->
+  <section class="page" id="page-planeta" hidden>
+    <div class="container">
+      <div class="page-header">
+        <span class="eyebrow">Planeta Terra</span>
+        <h1 class="page-h1">Planeta <em>agora</em></h1>
+        <p class="page-intro">A Terra vista pelos satélites da NASA, dia a dia. Escolhe uma camada e uma data, aproxima e arrasta o mapa. Cada camada indica se é uma observação direta, uma estimativa por satélite ou uma análise que combina várias fontes.</p>
+      </div>
+      <div class="planet-now">
+        <div class="pn-controls">
+          <fieldset><legend>Imagem de fundo</legend><div id="pnBase"></div></fieldset>
+          <fieldset><legend>Camada de dados</legend><div id="pnOverlay"></div></fieldset>
+          <fieldset><legend>Referência</legend><div id="pnRef"></div></fieldset>
+          <label class="pn-date">Data <input type="date" id="pnDate"></label>
+          <div class="pn-compare"><button type="button" class="sky-city" id="pnPrevYear">Mesmo dia, há um ano</button><button type="button" class="sky-city" id="pnLatest">Mais recente</button></div>
+          <div id="pnInfo" class="pn-info" aria-live="polite"></div>
+        </div>
+        <div class="pn-map-wrap"><div id="pnMap" class="pn-map" role="region" aria-label="Mapa da Terra com camadas de satélite"></div></div>
+      </div>
+      <div id="pnSrc" class="home-src"></div>
+      <h2 class="sec-h2" id="aprender-terra-universo">O Universo e a Terra</h2>
+      <div class="explain-list"><details class="explain" id="aprender-sol-clima"><summary>O Sol, a radiação e a temperatura da Terra</summary><div class="explain-body">
+  <p>Quase toda a energia que move o clima vem do Sol. No topo da atmosfera chegam, em média, cerca de 1361 W/m² de frente ao Sol; distribuídos por toda a superfície do planeta, dia e noite, são cerca de 340 W/m². Parte é refletida por nuvens, gelo e superfícies claras; o resto aquece a Terra, que devolve energia ao espaço em infravermelho.</p>
+  <p>A atividade solar varia num ciclo de cerca de 11 anos, mas a energia recebida muda apenas cerca de 0,1%. Essa variação não explica o aquecimento observado desde meados do século XX.</p><p class="home-src">Fontes: <a href="https://science.nasa.gov/climate-change/evidence" target="_blank" rel="noopener">NASA · Clima</a> · <a href="https://www.ipcc.ch/report/ar6/wg1/" target="_blank" rel="noopener">IPCC · AR6 Grupo I</a></p></div></details><details class="explain" id="aprender-tempestades-geomagneticas"><summary>Vento solar e tempestades geomagnéticas</summary><div class="explain-body">
+  <p>O Sol emite continuamente partículas carregadas, o vento solar. Erupções e ejeções de massa coronal lançam nuvens de plasma que, ao atingir o campo magnético da Terra, provocam tempestades geomagnéticas: auroras a latitudes mais baixas do que o habitual e perturbações em satélites, GPS, comunicações por rádio e redes elétricas.</p>
+  <p>A intensidade mede-se pelo índice Kp, de 0 a 9. A partir de Kp 5 a NOAA classifica o episódio como tempestade (escala G1 a G5). <span id="terraKp"></span></p><p class="home-src">Fontes: <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA · SWPC</a></p></div></details><details class="explain" id="aprender-mares-lua"><summary>Sol, Lua e marés</summary><div class="explain-body">
+  <p>A Lua puxa com mais força o lado da Terra que está mais perto dela e com menos força o lado oposto: essa diferença cria dois "bojos" de água e, com a rotação da Terra, duas marés altas por dia. O Sol produz o mesmo efeito com cerca de metade da intensidade.</p>
+  <p>Quando Sol e Lua estão alinhados, as marés somam-se (marés vivas); em ângulo reto, compensam-se em parte (marés mortas). As marés vivas costumam ocorrer um a dois dias depois da Lua nova ou cheia. <span id="terraTides"></span></p><p class="home-src">Fontes: <a href="https://www.noaa.gov/education/resource-collections" target="_blank" rel="noopener">NOAA · Recursos educativos</a></p></div></details><details class="explain" id="aprender-satelites-meteo"><summary>Satélites meteorológicos e observação da Terra</summary><div class="explain-body">
+  <p>Os satélites geoestacionários, como os Meteosat da EUMETSAT, ficam a cerca de 36 000 km de altitude sobre o equador e observam o mesmo disco da Terra a cada poucos minutos: são eles que mostram o movimento das nuvens. Os satélites de órbita polar passam a cerca de 800 km e cobrem todo o planeta com mais detalhe, uma ou duas vezes por dia.</p>
+  <p>Os dados de satélite alimentam os modelos de previsão do tempo e permitem medir, à escala global, a temperatura do mar, o gelo, a vegetação, os incêndios e o nível do mar.</p><p class="home-src">Fontes: <a href="https://www.eumetsat.int/" target="_blank" rel="noopener">EUMETSAT</a> · <a href="https://science.nasa.gov/climate-change/evidence" target="_blank" rel="noopener">NASA · Clima</a></p></div></details><details class="explain" id="aprender-clima-espaco"><summary>Alterações climáticas vistas do espaço</summary><div class="explain-body">
+  <p>Desde 1979, satélites de micro-ondas medem a extensão do gelo marinho do Ártico: o mínimo de setembro tem diminuído cerca de 13% por década. Desde 1993, altímetros por satélite medem o nível médio do mar, que subiu em média mais de 3 mm por ano, com tendência para acelerar.</p>
+  <p>Estas séries só existem graças à observação contínua a partir do espaço, com satélites sucessivos calibrados entre si.</p><p class="home-src">Fontes: <a href="https://science.nasa.gov/climate-change/evidence" target="_blank" rel="noopener">NASA · Clima</a></p></div></details></div>
+    </div>
+  </section>
+
+  <!-- ==================== ACADEMIA ==================== -->
+  <section class="page" id="page-academia" hidden>
+    <div class="container">
+      <div class="page-header">
+        <span class="eyebrow">Academia COSMOS</span>
+        <h1 class="page-h1">Aprender <em>o Universo e a Terra</em></h1>
+        <p class="page-intro">Explicações curtas, escritas para o público geral e para o ensino secundário, cada uma com as fontes científicas indicadas. Começa por onde a curiosidade te levar: cada tema abre na página onde estão também os dados ao vivo.</p>
+      </div>
+      <div class="hgrid"><div class="hcard"><span class="when">Atmosfera</span><ul class="acad-list"><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-nuvens">Formação das nuvens e ciclo da água</a></li><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-pressao">Pressão, anticiclones e frentes</a></li><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-tempestades">Trovoadas, furacões e tornados</a></li><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-circulacao">Circulação geral da atmosfera</a></li><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-clima">Alterações climáticas</a></li></ul></div><div class="hcard"><span class="when">Oceanos</span><ul class="acad-list"><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-correntes">Circulação oceânica e Corrente do Golfo</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-ondas">Ondulação e marés</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-tsunamis">Tsunamis</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-enso">El Niño e La Niña</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-aquecimento-oceano">Aquecimento e acidificação</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-ecossistemas">Ecossistemas e interação oceano–atmosfera</a></li></ul></div><div class="hcard"><span class="when">O Universo e a Terra</span><ul class="acad-list"><li><a href="#planeta" data-route="planeta" data-anchor="aprender-sol-clima">O Sol e a temperatura da Terra</a></li><li><a href="#planeta" data-route="planeta" data-anchor="aprender-tempestades-geomagneticas">Vento solar e tempestades geomagnéticas</a></li><li><a href="#planeta" data-route="planeta" data-anchor="aprender-mares-lua">Sol, Lua e marés</a></li><li><a href="#planeta" data-route="planeta" data-anchor="aprender-satelites-meteo">Satélites meteorológicos</a></li><li><a href="#planeta" data-route="planeta" data-anchor="aprender-clima-espaco">O clima visto do espaço</a></li></ul></div><div class="hcard"><span class="when">Céu e observação</span><ul class="acad-list"><li><a href="#observar" data-route="observar">Onde observar em Portugal, escala de Bortle e guia do observador</a></li></ul></div><div class="hcard"><span class="when">Sistema Solar</span><ul class="acad-list"><li><a href="#sistema-solar" data-route="sistema-solar">Os oito planetas, a Lua e a imagem astronómica do dia</a></li></ul></div></div>
+      <p class="sky-note">18 temas disponíveis. Percursos com objetivos, questionários e fichas para professores estão em preparação e só aparecerão aqui quando estiverem completos e revistos.</p>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -2114,7 +2238,7 @@
 // ============================================================
 // ROUTER — supports #calendario, #calendario/eclipses, #calendario/eclipses/2
 // ============================================================
-const routes = ['home', 'controlo', 'calendario', 'satelites', 'missoes', 'sistema-solar', 'observar', 'arquivo', 'comunidade', 'fontes'];
+const routes = ['home', 'controlo', 'calendario', 'satelites', 'missoes', 'sistema-solar', 'observar', 'arquivo', 'comunidade', 'fontes', 'atmosfera', 'oceanos', 'planeta', 'academia'];
 let currentRoute = null;
 
 function parseHash() {
@@ -2159,6 +2283,7 @@ function navigate(hashLike) {
     if (route === 'satelites') { startISSTracker(); }
     if (route === 'sistema-solar') { renderMoon(); loadAPOD(); }
     if (route === 'controlo' && typeof initControl === 'function') initControl();
+    window.dispatchEvent(new CustomEvent('cosmos:route', { detail: route }));
   }
 
   // Handle calendar sub-routes
@@ -2425,6 +2550,19 @@ function showCategoryDetail(catKey) {
 // ============================================================
 // EVENT DETAIL — third-level page
 // ============================================================
+// Referências e próximos eventos da mesma categoria, para cada ficha de evento.
+function relatedAndRefs(cat, idx) {
+  const ev = cat.events[idx];
+  const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const refs = (ev.references || (ev.sourceUrl ? [{ label: ev.source || 'Fonte', url: ev.sourceUrl }] : ev.link ? [{ label: 'Mais informação', url: ev.link }] : []));
+  const t = new Date(ev.date).getTime();
+  const rel = cat.events.map((x, i) => ({ x, i })).filter(o => o.i !== idx && new Date(o.x.date).getTime() > Math.max(t, Date.now())).slice(0, 3);
+  return `<div class="event-related">
+    ${refs.length ? `<h3>Referências</h3><ul>${refs.map(r => `<li><a href="${e(r.url)}" target="_blank" rel="noopener">${e(r.label)}</a></li>`).join('')}</ul>` : ''}
+    ${rel.length ? `<h3>Próximos ${e(cat.name.toLowerCase())}</h3><ul>${rel.map(o => `<li><a href="#calendario/${cat.key}/${o.i}">${e(o.x.title)}</a> · ${new Date(o.x.date).toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Lisbon' })}</li>`).join('')}</ul>` : ''}
+  </div>`;
+}
+
 function showEventDetail(catKey, idx) {
   const cat = CATEGORIES.find(c => c.key === catKey);
   if (!cat) return;
@@ -2441,9 +2579,9 @@ function showEventDetail(catKey, idx) {
   const timeStr = eventTimeLabel(ev);
 
   let html = `<div class="breadcrumb">
-    <a onclick="navigate('calendario')">Calendário</a>
+    <a href="#calendario" data-route="calendario">Calendário</a>
     <span class="breadcrumb-sep">/</span>
-    <a onclick="navigate('#calendario/${cat.key}')">${cat.name}</a>
+    <a href="#calendario/${cat.key}">${cat.name}</a>
     <span class="breadcrumb-sep">/</span>
     <span class="breadcrumb-current">${ev.title}</span>
   </div>`;
@@ -2467,9 +2605,11 @@ function showEventDetail(catKey, idx) {
         <div class="event-actions">
           <button class="event-btn event-btn-primary" onclick="downloadIcs('${cat.key}', ${idx})"><span class="event-btn-glyph">◐</span> Adicionar ao calendário</button>
           <button class="event-btn" onclick="shareEvent('${cat.key}', ${idx})"><span class="event-btn-glyph">↗</span> Partilhar</button>
+          ${ev.map_url ? `<a class="event-btn" href="${ev.map_url}" target="_blank" rel="noopener"><span class="event-btn-glyph">◎</span> Mapa da NASA</a>` : ''}
           ${ev.link ? `<a class="event-btn" href="${ev.link}" target="_blank" rel="noopener"><span class="event-btn-glyph">↗</span> Mais informação</a>` : ''}
         </div>
         ${eventExtras(ev)}
+        ${relatedAndRefs(cat, idx)}
       </div>
       <div>
         <div class="event-mega-cd">
@@ -2612,8 +2752,8 @@ async function shareEvent(catKey, idx) {
   } catch (err) {
     // User cancelled or clipboard failed
     if (err.name !== 'AbortError') {
-      // Fallback: prompt
-      window.prompt('Copia este link:', url);
+      // Sem partilha nem área de transferência (ex.: permissões do browser): mostrar o link para copiar.
+      showToast(`Copia este link: ${url}`);
     }
   }
 }
@@ -2880,5 +3020,6 @@ loadTests();
 <script src="vendor/satellite-5.0.0.min.js" defer></script>
 <script src="js/cosmos-live.js" defer></script>
 <script src="js/home.js" defer></script>
+<script src="js/terra.js" defer></script>
 </body>
 </html>

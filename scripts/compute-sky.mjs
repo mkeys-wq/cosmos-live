@@ -170,6 +170,12 @@ function eclipses() {
       viewing: lis ? (() => { const s = horizontal(A.Body.Sun, lis.t); return { direction: compass(s.az), altitude: `${Math.round(s.alt)}°`, constellation: constelacao(s.ra, s.dec), bestTime: `${hhmm(lis.begin)}–${hhmm(lis.end)}` }; })() : undefined,
       visibleFromPT: visivel,
       link: 'https://eclipse.gsfc.nasa.gov/solar.html',
+      // Mapa da NASA (Fred Espenak) para este eclipse: o parâmetro é a data do máximo (AAAAMMDD).
+      map_url: `https://eclipse.gsfc.nasa.gov/SEsearch/SEsearchmap.php?Ecl=${iso(g.peak).slice(0, 10).replace(/-/g, '')}`,
+      references: [
+        { label: 'NASA · Eclipse Predictions by Fred Espenak', url: `https://eclipse.gsfc.nasa.gov/SEsearch/SEsearchmap.php?Ecl=${iso(g.peak).slice(0, 10).replace(/-/g, '')}` },
+        { label: 'Cálculo COSMOS · Astronomy Engine', url: 'https://github.com/cosinekitty/astronomy' },
+      ],
     }));
   }
   return out;

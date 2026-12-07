@@ -48,6 +48,29 @@ npm test                   # valida o calendário contra eclipses, estações e 
 python3 -m http.server     # pré-visualizar em http://localhost:8000
 ```
 
+## Atmosfera, Oceanos e Planeta Terra
+
+| Dados | Fonte | Script | Frequência |
+|---|---|---|---|
+| Observações (estação mais próxima), previsão a 5 dias, avisos, índice UV | IPMA, dados abertos (api.ipma.pt) | `fetch-ipma.mjs` → `data/atmosfera.json` | 3 h |
+| Estado do mar a 3 dias (ondulação, período, direção, temperatura da água) | IPMA | `fetch-ipma.mjs` → `data/oceanos.json` | 3 h |
+| Camadas de satélite do Planeta Agora (zoom, formato, data mais recente, legenda) | NASA GIBS, documento WMTS | `fetch-gibs.mjs` → `data/gibs.json` | diária |
+| Fases de maré (vivas/mortas) | Cálculo das fases da Lua (Astronomy Engine) | no browser | contínuo |
+
+Sem dados, cada página mostra uma mensagem e ligação para a fonte oficial; nunca dados de exemplo. O mapa usa o Leaflet 1.9.4 (BSD-2), servido de `vendor/`.
+
+Pendentes: previsão horária (não existe na API aberta documentada do IPMA), alturas e horas das marés (Instituto Hidrográfico, sem API aberta), correntes, salinidade e clorofila (Copernicus Marine exige registo).
+
+## Auditoria de navegação
+
+```bash
+python3 -m http.server 8765 &
+python3 tests/e2e/auditoria_navegacao.py http://localhost:8765/            # sem verificar ligações externas
+python3 tests/e2e/auditoria_navegacao.py http://localhost:8765/ --externos # com verificação (precisa de rede)
+```
+
+Percorre todas as rotas e as fichas do calendário, inventaria cada elemento interativo e testa-o (destino existe, o clique produz efeito, acessível por teclado, erros de JavaScript). Relatório em `docs/auditoria/`. A GitHub Action `qualidade.yml` corre-a em cada pull request e às segundas-feiras.
+
 ## Configuração no GitHub
 
 - **Secret** `NASA_API_KEY` (Settings → Secrets and variables → Actions). Sem ela usa-se `DEMO_KEY`, com limites baixos.

@@ -11,7 +11,11 @@
       "title": "Artemis II · lançamento",
       "short": "Primeira missão tripulada à Lua desde 1972",
       "description": "Lançamento do SLS com a cápsula Orion a partir da plataforma 39B do Kennedy Space Center. Tripulação: Reid Wiseman (comandante), Victor Glover (piloto), Christina Koch e Jeremy Hansen (Agência Espacial Canadiana). A missão contornou a Lua e regressou à Terra em 10 dias.",
-      "tags": ["NASA", "Tripulada", "Lua"],
+      "tags": [
+        "NASA",
+        "Tripulada",
+        "Lua"
+      ],
       "source": "Boeing · Artemis II crew back on Earth",
       "sourceUrl": "https://www.boeing.com/features/2026/04/artemis-ii-crew-back-on-earth-after-historic-lunar-flyby"
     },
@@ -21,7 +25,11 @@
       "title": "Artemis II · amaragem",
       "short": "Regresso da tripulação no Pacífico, ao largo de San Diego",
       "description": "A Orion amarou no oceano Pacífico às 20h07 (hora da costa leste dos EUA) de 10 de abril, encerrando a primeira viagem de humanos às imediações da Lua em mais de meio século.",
-      "tags": ["NASA", "Tripulada", "Regresso"],
+      "tags": [
+        "NASA",
+        "Tripulada",
+        "Regresso"
+      ],
       "source": "Boeing · Artemis II crew back on Earth",
       "sourceUrl": "https://www.boeing.com/features/2026/04/artemis-ii-crew-back-on-earth-after-historic-lunar-flyby"
     },
@@ -31,7 +39,11 @@
       "title": "Telescópio Nancy Grace Roman · lançamento",
       "short": "Falcon Heavy, Kennedy Space Center",
       "description": "O Roman partiu num Falcon Heavy da plataforma 39A rumo ao ponto de Lagrange L2, a cerca de 1,5 milhões de km da Terra, numa viagem de três meses seguida de três meses de testes. A NASA prevê as primeiras imagens no início de 2027.",
-      "tags": ["NASA", "Telescópio", "L2"],
+      "tags": [
+        "NASA",
+        "Telescópio",
+        "L2"
+      ],
       "source": "NASA · Roman launches",
       "sourceUrl": "https://www.nasa.gov/news-release/nasas-dark-universe-seeking-nancy-grace-roman-space-telescope-launches/"
     },
@@ -41,9 +53,13 @@
       "title": "Hera chega ao sistema Didymos–Dimorphos",
       "short": "A ESA estuda o resultado do impacto da DART",
       "description": "A sonda Hera da ESA chegou em novembro de 2026 ao asteroide binário onde a missão DART da NASA embateu em 2022. Durante seis meses vai medir a forma, a massa e a superfície de Dimorphos para perceber o efeito do impacto. Os CubeSats Juventas e Milani vão observá-lo de perto e, na fase final, pousar nele.",
-      "tags": ["ESA", "Defesa planetária", "Asteroide"],
-      "source": "DLR · Hera reaches its destination",
-      "sourceUrl": "https://www.dlr.de/en/latest/news/2026/asteroid-defence-hera-spacecraft-reaches-its-destination"
+      "tags": [
+        "ESA",
+        "Defesa planetária",
+        "Asteroide"
+      ],
+      "source": "ESA · Hera antecipa chegada a Didymos",
+      "sourceUrl": "https://www.esa.int/Space_Safety/Hera/ESA_s_Hera_targets_early_arrival_at_Didymos_asteroids"
     },
     {
       "date": "2026-11-21T18:24:00Z",
@@ -51,7 +67,11 @@
       "title": "BepiColombo entra em órbita de Mercúrio",
       "short": "Fim de uma viagem de oito anos",
       "description": "A missão ESA/JAXA entrou em órbita de Mercúrio usando uma captura gravitacional suave, uma estreia numa inserção orbital planetária. Uma falha de software terminou uma queima mais cedo do que o previsto: a órbita inicial ficou com 75 horas em vez de 58, mas a ESA considera a missão segura e dentro do plano.",
-      "tags": ["ESA", "JAXA", "Mercúrio"],
+      "tags": [
+        "ESA",
+        "JAXA",
+        "Mercúrio"
+      ],
       "source": "ESA · BepiColombo arrival updates",
       "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury"
     },
@@ -61,7 +81,11 @@
       "title": "Europa Clipper passa pela Terra",
       "short": "Assistência gravitacional a 3 228 km de altitude",
       "description": "A sonda da NASA passou a 3 228 km da superfície terrestre para ganhar velocidade a caminho de Júpiter, onde deve chegar em abril de 2030 para estudar a lua Europa e o seu oceano subterrâneo.",
-      "tags": ["NASA", "Assistência gravitacional", "Júpiter"],
+      "tags": [
+        "NASA",
+        "Assistência gravitacional",
+        "Júpiter"
+      ],
       "source": "Europa Clipper completes Earth flyby",
       "sourceUrl": "https://casrai.org/news/europa-clipper-completes-earth-flyby-december-2026"
     },
@@ -71,7 +95,11 @@
       "title": "BepiColombo · separação dos dois orbitadores",
       "short": "O MPO europeu e o Mio japonês seguem caminhos próprios",
       "description": "Entre 9 e 10 de dezembro, o orbitador europeu MPO e o orbitador japonês Mio separam-se para entrarem nas respetivas órbitas científicas. O módulo de proteção solar MOSIF separa-se a 16 de dezembro. A fase científica começa em abril de 2027.",
-      "tags": ["ESA", "JAXA", "Mercúrio"],
+      "tags": [
+        "ESA",
+        "JAXA",
+        "Mercúrio"
+      ],
       "source": "ESA · BepiColombo arrival updates",
       "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury"
     },
@@ -81,7 +109,11 @@
       "title": "BepiColombo · início da fase científica",
       "short": "Os dois orbitadores começam a estudar Mercúrio",
       "description": "Depois de ajustarem as órbitas, o MPO e o Mio iniciam as observações científicas de Mercúrio, previstas pela ESA para abril de 2027.",
-      "tags": ["ESA", "JAXA", "Ciência"],
+      "tags": [
+        "ESA",
+        "JAXA",
+        "Ciência"
+      ],
       "source": "ESA · BepiColombo arrival updates",
       "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury"
     }
@@ -94,7 +126,11 @@
       "title": "Asteroide 99942 Apophis passa perto da Terra",
       "short": "~38 000 km do centro da Terra · visível à vista desarmada",
       "description": "O asteroide Apophis (~340 m) passa a cerca de 38 000 km do centro da Terra — mais perto do que os satélites geoestacionários. O JPL excluiu qualquer risco de impacto nesta passagem e nas próximas décadas. Deve atingir magnitude ~3, visível sem instrumentos a partir da Europa e de África.",
-      "tags": ["Apophis", "~0,1 LD", "Visível"],
+      "tags": [
+        "Apophis",
+        "~0,1 LD",
+        "Visível"
+      ],
       "source": "NASA/JPL · CNEOS",
       "sourceUrl": "https://cneos.jpl.nasa.gov/apophis/"
     }
