@@ -406,7 +406,11 @@
       if (im && img) {
         img.src = im.src; img.style.display = 'block'; if (fb) fb.style.display = 'none';
         img.onerror = () => { img.style.display = 'none'; if (fb) fb.style.display = 'flex'; };
-        if (cr) cr.innerHTML = `Imagem: <a href="${esc(im.file_page)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+        if (cr) {
+          const autor = im.author ? `${esc(im.author)} · ` : '';
+          const lic = im.license ? (im.license_url ? `<a href="${esc(im.license_url)}" target="_blank" rel="noopener">${esc(im.license)}</a> · ` : `${esc(im.license)} · `) : '';
+          cr.innerHTML = `Imagem: ${autor}${lic}<a href="${esc(im.file_page)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+        }
       }
     });
     // Voyager: distância real (JPL Horizons) extrapolada com a velocidade radial.

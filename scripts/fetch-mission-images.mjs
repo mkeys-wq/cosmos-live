@@ -37,6 +37,28 @@ await runFeed({
       };
     }
     if (Object.keys(images).length < 4) throw new Error('poucas imagens válidas');
+    // Autor e licença de cada ficheiro (as licenças CC BY e CC BY-SA exigem atribuição junto da imagem).
+    const files = Object.values(images).map(im => `File:${im.file}`);
+    const mq = new URLSearchParams({
+      action: 'query', format: 'json', formatversion: '2', prop: 'imageinfo', iiprop: 'extmetadata',
+      iiextmetadatafilter: 'Artist|LicenseShortName|LicenseUrl', titles: files.join('|'), origin: '*',
+    });
+    const m = await http(`https://commons.wikimedia.org/w/api.php?${mq}`);
+    const norm = Object.fromEntries((m.query?.normalized || []).map(x => [x.to, x.from]));
+    const meta = {};
+    for (const pg of m.query?.pages || []) {
+      const em = pg.imageinfo?.[0]?.extmetadata || {};
+      meta[(norm[pg.title] || pg.title).replace(/^File:/, '')] = {
+        author: (em.Artist?.value || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || null,
+        license: em.LicenseShortName?.value || null,
+        license_url: em.LicenseUrl?.value || null,
+      };
+    }
+    for (const im of Object.values(images)) {
+      const md = meta[im.file] || meta[im.file.replace(/_/g, ' ')] || {};
+      Object.assign(im, md);
+      im.credit = [md.author, md.license].filter(Boolean).join(' · ') || 'Wikimedia Commons — ver licença na página do ficheiro';
+    }
     return { images };
   },
 });
