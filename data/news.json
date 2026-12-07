@@ -4,10 +4,46 @@
     "source": "Spaceflight News API · The Space Devs",
     "source_url": "https://spaceflightnewsapi.net/",
     "kind": "periodico",
-    "fetched_at": "2026-12-07T08:17:04.195Z"
+    "fetched_at": "2026-12-07T17:21:03.819Z"
   },
   "language": "en",
   "articles": [
+    {
+      "id": 41071,
+      "title": "NASA Heliophysics Prize",
+      "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-heliophysics-prize/",
+      "image": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001435/GSFC_20171208_Archive_e001435~large.jpg",
+      "site": "NASA",
+      "summary": "The NASA Heliophysics Prize will recognize recent research breakthroughs in heliophysics and accelerate their continued development. The inaugural prize invites researchers to demonstrate significant advances across three tracks. Award: $1.5 million in planned cash prizes Preregistration Open Date: December 7, 2026 Submission Open Date: January 19, 2027 Submission Deadline: March 5, 2027 For more ",
+      "published_at": "2026-12-07T15:19:57Z"
+    },
+    {
+      "id": 41070,
+      "title": "Live coverage: SpaceX Falcon 9 launch kicks off constellation renewal for satellite internet rival, Eutelsat",
+      "url": "https://spaceflightnow.com/2026/12/07/live-coverage-spacex-falcon-9-launch-kicks-off-constellation-renewal-for-satellite-internet-rival-eutelsat/",
+      "image": "https://spaceflightnow.com/wp-content/uploads/2026/12/20261207_OneWeb-21.jpeg",
+      "site": "Spaceflight Now",
+      "summary": "The OneWeb Launch 21 mission is the first in the company’s refresh of its low Earth orbit constellation. Liftoff from pad 4E at Vandenberg Space Force Base is scheduled for 7:50 a.m. PST (10:50 a.m. EST / 1550 UTC).",
+      "published_at": "2026-12-07T15:08:07Z"
+    },
+    {
+      "id": 41069,
+      "title": "ESA Astronaut Sophie Adenot Awarded French Gold Medal for National Defence",
+      "url": "https://europeanspaceflight.com/esa-astronaut-sophie-adenot-awarded-french-gold-medal-for-national-defence/",
+      "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/ESA-Astronaut-Sophie-Adenot-Awarded-French-Gold-Medal-for-National-Defence.webp",
+      "site": "European Spaceflight",
+      "summary": "French Minister of the Armed Forces Catherine Vautrin has awarded European Space Agency (ESA) astronaut Sophie Adenot the Gold Medal for National Defence in recognition of her record-breaking Epsilon mission aboard the International Space Station (ISS). In a 7 December social media post, Vautrin announced that she had presented Adenot with the decoration during a […]\nThe post ESA Astronaut Sophie ",
+      "published_at": "2026-12-07T14:52:28Z"
+    },
+    {
+      "id": 41068,
+      "title": "SpaceX and Tesla abandon merger, can't agree on how much Tesla is worth",
+      "url": "https://arstechnica.com/space/2026/12/spacex-and-tesla-abandon-merger-cant-agree-on-how-much-tesla-is-worth/",
+      "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/10/tesla-in-space.jpg",
+      "site": "Arstechnica",
+      "summary": "Musk thinks merger \"would be a good idea,\" but Tesla's shareholders might not.",
+      "published_at": "2026-12-07T13:20:40Z"
+    },
     {
       "id": 41067,
       "title": "APOD: 2026 December 7 – Deep Andromeda",
@@ -81,6 +117,15 @@
       "published_at": "2026-12-05T05:05:00Z"
     },
     {
+      "id": 41072,
+      "title": "APOD: 2026 December 5 – MESSENGER’s First Day",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-5-messengers-first-day/",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/mercuryMonoColorMap_messenger.jpg",
+      "site": "NASA",
+      "summary": "APOD Science APOD APOD: 2026 December 5 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. MESSENGER’s First Day […]",
+      "published_at": "2026-12-05T05:05:00Z"
+    },
+    {
       "id": 41059,
       "title": "Blue Origin fires up first New Glenn GS2 on historic B-2 stand",
       "url": "https://www.nasaspaceflight.com/2026/12/blue-origin-new-glenn-gs2-historic-b-2-stand/",
@@ -124,51 +169,6 @@
       "site": "NASASpaceflight",
       "summary": "Less than a month after Flight 15, SpaceX is slated to static-fire Ship 43 for…\nThe post Ship 43 set for static fire as Booster 24 preps for KSC appeared first on NASASpaceFlight.com.",
       "published_at": "2026-12-04T21:08:03Z"
-    },
-    {
-      "id": 41054,
-      "title": "Artemis III Crew Inspects Orion",
-      "url": "https://www.nasa.gov/image-article/artemis-iii-crew-inspects-orion/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/ksc-20261117-ph-kls01-0048orig.jpg",
-      "site": "NASA",
-      "summary": "In this Nov. 17, 2026, photo, NASA astronauts Randy Bresnick (left) and Frank Rubio (middle left), ESA (European Space Agency) astronaut Luca Parmitano (middle right), and NASA astronaut Andre Douglas (right) smile as they inspect an Orion spacecraft window panel. During the Artemis III mission, the crew members will conduct critical rendezvous and docking tests […]",
-      "published_at": "2026-12-04T17:19:39Z"
-    },
-    {
-      "id": 41053,
-      "title": "NASA, Italy to Provide Update on Moon Base Plans",
-      "url": "https://www.nasa.gov/news-release/nasa-italy-to-provide-update-on-moon-base-plans/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/09/cropped-nasa-meatball-1.jpg",
-      "site": "NASA",
-      "summary": "NASA will participate in Italian Space Day, hosted by the Embassy of Italy in Washington on Tuesday, Dec. 8, to share progress toward a sustained presence on the lunar surface with international and commercial partners. The agency’s delegation, led by NASA Administrator Jared Isaacman, will take part in the following activities during the day (all […]",
-      "published_at": "2026-12-04T15:22:27Z"
-    },
-    {
-      "id": 41052,
-      "title": "Spain Awards Hisdesat €2.48 Million Military Satellite Imagery Contract",
-      "url": "https://europeanspaceflight.com/spain-awards-hisdesat-e2-48-million-military-satellite-imagery-contract/",
-      "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/Spain-Awards-Hisdesat-E2.48-Million-Military-Satellite-Imagery-Contract.webp",
-      "site": "European Spaceflight",
-      "summary": "Spain’s Ministry of Defence has awarded a €2.48 million contract to Hisdesat, a Spanish satellite operator in which the ministry indirectly holds a 29.9% stake through the state-owned engineering company ISDEFE. Announced on 3 December, the contract is the first awarded under a €7.44 million framework agreement secured to Hisdesat in early October. The agreement […]\nThe post Spain Awards Hisdesat ",
-      "published_at": "2026-12-04T15:04:15Z"
-    },
-    {
-      "id": 41051,
-      "title": "NASA Volunteers Tracked Artemis II, Could Help Future Missions",
-      "url": "https://www.nasa.gov/technology/space-comms/nasa-volunteers-tracked-artemis-ii-could-help-future-missions/",
-      "image": "https://images-assets.nasa.gov/image/art002e016281/art002e016281~large.jpg",
-      "site": "NASA",
-      "summary": "As NASA prepares for future Artemis missions and a sustained human presence on the Moon, the agency is evaluating new ways to expand the capabilities that keep spacecraft connected to Earth. An analysis of data collected during the Artemis II volunteer tracking campaign shows organizations around the world can successfully track crewed spacecraft traveling beyond […]",
-      "published_at": "2026-12-04T15:01:22Z"
-    },
-    {
-      "id": 41049,
-      "title": "APOD: 2026 December 4 – Northern Mercury from BepiColombo",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-4-northern-mercury-from-bepicolombo/",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Mercury_north_pole_bepicolomboM-CAM_1.jpg",
-      "site": "NASA",
-      "summary": "APOD Science APOD APOD: 2026 December 4 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Northern Mercury from […]",
-      "published_at": "2026-12-04T05:05:00Z"
     }
   ]
 }
