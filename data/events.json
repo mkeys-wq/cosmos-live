@@ -2,9 +2,9 @@
   "_meta": {
     "feed": "sky",
     "kind": "calculo",
-    "generated_at": "2026-12-07T17:21:35.380Z",
+    "generated_at": "2026-12-07T22:54:54.889Z",
     "window": {
-      "from": "2026-09-23T17:21:34.897Z",
+      "from": "2026-09-23T22:54:54.455Z",
       "to": "2029-09-01T00:00:00.000Z"
     },
     "engine": "Astronomy Engine 2.1.19",
@@ -1889,8 +1889,8 @@
         {
           "date": "2026-12-07T15:50:00.000Z",
           "title": "Lançamento · Falcon 9 Block 5 | OneWeb 21",
-          "short": "SpaceX · Em voo",
-          "description": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit. Estado atual: Em voo. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "short": "SpaceX · Sucesso",
+          "description": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit. Estado atual: Sucesso. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
           "tags": [
             "SpaceX",
             "Falcon 9 Block 5",
@@ -1971,10 +1971,27 @@
           "forecast": true
         },
         {
+          "date": "2026-12-11T06:00:00.000Z",
+          "title": "Lançamento · Electron | BlackSky Gen-3 6",
+          "short": "Rocket Lab · A confirmar",
+          "description": "Note: Payload and customer identities are uncertain.\r\n\r\n6th of the BlackSky Gen-3 high resolution Earth-imaging satellites. Estado atual: A confirmar. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "tags": [
+            "Rocket Lab",
+            "Electron",
+            "LEO"
+          ],
+          "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+          "method": "feed",
+          "source": "Launch Library 2 (The Space Devs)",
+          "sourceUrl": "https://thespacedevs.com/llapi",
+          "precision": "hora",
+          "forecast": true
+        },
+        {
           "date": "2026-12-13T00:20:00.000Z",
-          "title": "Lançamento · Falcon 9 Block 5 | USSF-xxx (\"TH-4\")",
-          "short": "SpaceX · A confirmar",
-          "description": "Note: USSF official designation is TBD.\r\n\r\nA classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture. Estado atual: A confirmar. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "title": "Lançamento · Falcon 9 Block 5 | USSF-321",
+          "short": "SpaceX · Confirmado",
+          "description": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture. Estado atual: Confirmado. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
           "tags": [
             "SpaceX",
             "Falcon 9 Block 5",
@@ -2005,6 +2022,23 @@
           "forecast": true
         },
         {
+          "date": "2026-12-16T02:35:00.000Z",
+          "title": "Lançamento · Falcon 9 Block 5 | USSF-xxx (\"R-8\")",
+          "short": "SpaceX · A confirmar",
+          "description": "Note: USSF official designation is TBD.\r\n\r\nA classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions. Estado atual: A confirmar. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "tags": [
+            "SpaceX",
+            "Falcon 9 Block 5",
+            "LEO"
+          ],
+          "location": "Vandenberg SFB, CA, USA",
+          "method": "feed",
+          "source": "Launch Library 2 (The Space Devs)",
+          "sourceUrl": "https://thespacedevs.com/llapi",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
           "date": "2026-12-18T00:36:00.000Z",
           "title": "Lançamento · Ariane 62 | Metop-SG B1",
           "short": "Arianespace · Confirmado",
@@ -2015,6 +2049,23 @@
             "SSO"
           ],
           "location": "Guiana Space Centre, French Guiana",
+          "method": "feed",
+          "source": "Launch Library 2 (The Space Devs)",
+          "sourceUrl": "https://thespacedevs.com/llapi",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2026-12-18T21:14:00.000Z",
+          "title": "Lançamento · Falcon 9 Block 5 | Starlink Group 15-21",
+          "short": "SpaceX · Confirmado",
+          "description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system. Estado atual: Confirmado. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "tags": [
+            "SpaceX",
+            "Falcon 9 Block 5",
+            "LEO"
+          ],
+          "location": "Vandenberg SFB, CA, USA",
           "method": "feed",
           "source": "Launch Library 2 (The Space Devs)",
           "sourceUrl": "https://thespacedevs.com/llapi",
@@ -2049,57 +2100,6 @@
             "LEO"
           ],
           "location": "Cape Canaveral SFS, FL, USA",
-          "method": "feed",
-          "source": "Launch Library 2 (The Space Devs)",
-          "sourceUrl": "https://thespacedevs.com/llapi",
-          "precision": "mês",
-          "forecast": true
-        },
-        {
-          "date": "2026-12-31T00:00:00.000Z",
-          "title": "Lançamento · Falcon 9 Block 5 | NROL-195",
-          "short": "SpaceX · Data por definir",
-          "description": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities. Estado atual: Data por definir. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
-          "tags": [
-            "SpaceX",
-            "Falcon 9 Block 5",
-            "LEO"
-          ],
-          "location": "Vandenberg SFB, CA, USA",
-          "method": "feed",
-          "source": "Launch Library 2 (The Space Devs)",
-          "sourceUrl": "https://thespacedevs.com/llapi",
-          "precision": "mês",
-          "forecast": true
-        },
-        {
-          "date": "2026-12-31T00:00:00.000Z",
-          "title": "Lançamento · Falcon 9 Block 5 | Starlink Group 15-21",
-          "short": "SpaceX · Data por definir",
-          "description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system. Estado atual: Data por definir. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
-          "tags": [
-            "SpaceX",
-            "Falcon 9 Block 5",
-            "LEO"
-          ],
-          "location": "Vandenberg SFB, CA, USA",
-          "method": "feed",
-          "source": "Launch Library 2 (The Space Devs)",
-          "sourceUrl": "https://thespacedevs.com/llapi",
-          "precision": "mês",
-          "forecast": true
-        },
-        {
-          "date": "2026-12-31T00:00:00.000Z",
-          "title": "Lançamento · Starship | Starlink Group 31-3 (Starship Flight 16)",
-          "short": "SpaceX · Data por definir",
-          "description": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Estado atual: Data por definir. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
-          "tags": [
-            "SpaceX",
-            "Starship V3",
-            "LEO"
-          ],
-          "location": "SpaceX Starbase, TX, USA",
           "method": "feed",
           "source": "Launch Library 2 (The Space Devs)",
           "sourceUrl": "https://thespacedevs.com/llapi",
@@ -2355,7 +2355,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2026-11-16T02:21:34.897Z",
+          "date": "2026-11-16T01:54:54.455Z",
           "title": "Conjunção de Marte e Júpiter",
           "short": "1.2° de separação · madrugada",
           "description": "Marte e Júpiter aparecem muito próximos no céu, separados por apenas 1.2° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -2526,7 +2526,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2027-05-07T18:21:34.897Z",
+          "date": "2027-05-07T18:54:54.455Z",
           "title": "Conjunção de Vénus e Saturno",
           "short": "0.6° de separação · madrugada",
           "description": "Vénus e Saturno aparecem muito próximos no céu, separados por apenas 0.6° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -2675,7 +2675,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2027-11-25T00:21:34.897Z",
+          "date": "2027-11-25T00:54:54.455Z",
           "title": "Conjunção de Vénus e Marte",
           "short": "0.3° de separação · anoitecer",
           "description": "Vénus e Marte aparecem muito próximos no céu, separados por apenas 0.3° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto depois do pôr do Sol, a oeste.",
@@ -2718,7 +2718,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2028-01-08T23:21:34.897Z",
+          "date": "2028-01-08T23:54:54.455Z",
           "title": "Conjunção de Mercúrio e Marte",
           "short": "0.7° de separação · anoitecer",
           "description": "Mercúrio e Marte aparecem muito próximos no céu, separados por apenas 0.7° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto depois do pôr do Sol, a oeste.",
@@ -2951,7 +2951,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2028-10-22T13:21:34.897Z",
+          "date": "2028-10-22T12:54:54.455Z",
           "title": "Conjunção de Mercúrio e Júpiter",
           "short": "1.0° de separação · madrugada",
           "description": "Mercúrio e Júpiter aparecem muito próximos no céu, separados por apenas 1.0° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -2994,7 +2994,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2028-11-10T01:21:34.897Z",
+          "date": "2028-11-10T00:54:54.455Z",
           "title": "Conjunção de Vénus e Júpiter",
           "short": "0.6° de separação · madrugada",
           "description": "Vénus e Júpiter aparecem muito próximos no céu, separados por apenas 0.6° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -3144,7 +3144,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2029-05-24T03:21:34.897Z",
+          "date": "2029-05-24T03:54:54.455Z",
           "title": "Conjunção de Mercúrio e Saturno",
           "short": "1.2° de separação · madrugada",
           "description": "Mercúrio e Saturno aparecem muito próximos no céu, separados por apenas 1.2° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -3186,7 +3186,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2029-07-19T14:21:34.897Z",
+          "date": "2029-07-19T14:54:54.455Z",
           "title": "Conjunção de Marte e Júpiter",
           "short": "1.6° de separação · anoitecer",
           "description": "Marte e Júpiter aparecem muito próximos no céu, separados por apenas 1.6° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto depois do pôr do Sol, a oeste.",

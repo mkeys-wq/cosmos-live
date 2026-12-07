@@ -4,17 +4,9 @@
     "source": "NOAA · Space Weather Prediction Center",
     "source_url": "https://www.swpc.noaa.gov/",
     "kind": "periodico",
-    "fetched_at": "2026-12-07T17:21:04.594Z"
+    "fetched_at": "2026-12-07T22:54:52.838Z"
   },
   "kp": [
-    {
-      "time": "2026-12-04T15:00:00.000Z",
-      "kp": 1.67
-    },
-    {
-      "time": "2026-12-04T18:00:00.000Z",
-      "kp": 3.33
-    },
     {
       "time": "2026-12-04T21:00:00.000Z",
       "kp": 2.33
@@ -102,6 +94,14 @@
     {
       "time": "2026-12-07T12:00:00.000Z",
       "kp": 1
+    },
+    {
+      "time": "2026-12-07T15:00:00.000Z",
+      "kp": 1.33
+    },
+    {
+      "time": "2026-12-07T18:00:00.000Z",
+      "kp": 2.67
     }
   ],
   "forecast": [
