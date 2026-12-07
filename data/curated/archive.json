@@ -1,0 +1,396 @@
+{
+  "_meta": {
+    "note": "Arquivo histórico curado. Cada entrada tem fonte, estado editorial e histórico de alterações. Estados: verificado, a_verificar, revisao (revisão científica necessária), corrigido, desatualizado.",
+    "last_review": "2026-12-07",
+    "reviewer": "COSMOS"
+  },
+  "entries": [
+    {
+      "id": "2026-bepicolombo-chega-a-mercrio",
+      "date": "2026-11-21",
+      "date_label": "21 Novembro",
+      "precision": "dia",
+      "glyph": "☿",
+      "category": "Missão",
+      "title": "BepiColombo chega a Mercúrio",
+      "description": "Depois de oito anos e nove passagens por planetas, a missão europeia e japonesa entrou em órbita de Mercúrio. Uma falha de software deixou-a numa órbita inicial de 75 horas em vez de 58, sem pôr a missão em risco.",
+      "sources": [
+        {
+          "label": "ESA · BepiColombo: chegada a Mercúrio",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury"
+        }
+      ],
+      "status": "a_verificar",
+      "last_verified": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "change": "Entrada passada para o arquivo curado com fonte primária."
+        }
+      ],
+      "review_note": "Fonte indicada na revisão de 6 dez; a confirmar na fonte primária na próxima revisão."
+    },
+    {
+      "id": "2026-hera-chega-ao-asteroide-atingido-pela-dart",
+      "date": "2026-11",
+      "date_label": "Novembro",
+      "precision": "mês",
+      "glyph": "◈",
+      "category": "Missão",
+      "title": "Hera chega ao asteroide atingido pela DART",
+      "description": "A sonda da ESA alcançou o sistema Didymos–Dimorphos para medir o efeito do primeiro teste de defesa planetária da história, feito pela NASA em 2022.",
+      "sources": [
+        {
+          "label": "ESA · Hera antecipa chegada a Didymos",
+          "url": "https://www.esa.int/Space_Safety/Hera/ESA_s_Hera_targets_early_arrival_at_Didymos_asteroids"
+        }
+      ],
+      "status": "verificado",
+      "last_verified": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "change": "Entrada passada para o arquivo curado com fonte primária."
+        }
+      ]
+    },
+    {
+      "id": "2026-lanamento-do-telescpio-nancy-grace-roman",
+      "date": "2026-08-30",
+      "date_label": "30 Agosto",
+      "precision": "dia",
+      "glyph": "▲",
+      "category": "Missão",
+      "title": "Lançamento do telescópio Nancy Grace Roman",
+      "description": "Um Falcon Heavy levou o novo observatório da NASA rumo ao ponto L2. O seu campo de visão infravermelho é cerca de 100 vezes maior que o do Hubble.",
+      "sources": [
+        {
+          "label": "NASA · Lançamento do Roman",
+          "url": "https://www.nasa.gov/news-release/nasas-dark-universe-seeking-nancy-grace-roman-space-telescope-launches/"
+        }
+      ],
+      "status": "a_verificar",
+      "last_verified": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "change": "Entrada passada para o arquivo curado com fonte primária."
+        }
+      ],
+      "review_note": "Fonte indicada na revisão de 6 dez; a confirmar na fonte primária na próxima revisão."
+    },
+    {
+      "id": "2026-eclipse-solar-de-portugal",
+      "date": "2026-08-12",
+      "date_label": "12 Agosto",
+      "precision": "dia",
+      "glyph": "☉",
+      "category": "Eclipse",
+      "title": "Eclipse Solar de Portugal",
+      "description": "Primeiro eclipse total a tocar Portugal continental em mais de um século. Totalidade junto a Rio de Onor; 99,9% do Sol coberto em Bragança.",
+      "sources": [
+        {
+          "label": "Rádio Renascença / Ciência Viva · Eclipse total em Portugal",
+          "url": "https://rr.pt/noticia/vida/2025/12/23/eclipse-solar-total-vai-ser-observado-em-2026-em-portugal/452788/"
+        }
+      ],
+      "status": "revisao",
+      "review_note": "Por rever: o Programa Nacional Eclipse 2026 (Ciência Viva) indica cerca de 26 s de totalidade e o próximo eclipse total em Portugal em 2144; o cálculo COSMOS indica ~35 s e 2205 para o continente. Falta reconciliar os critérios (ponto de máxima duração; Sol acima do horizonte).",
+      "last_verified": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "change": "Entrada passada para o arquivo curado com fonte primária."
+        }
+      ]
+    },
+    {
+      "id": "2026-artemis-ii-humanos-regressam-lua",
+      "date": "2026-04-01",
+      "date_label": "1–10 Abril",
+      "precision": "dia",
+      "glyph": "🌕",
+      "category": "Exploração",
+      "title": "Artemis II — humanos regressam à Lua",
+      "description": "Reid Wiseman, Victor Glover, Christina Koch e Jeremy Hansen contornaram a Lua na cápsula Orion, na primeira viagem tripulada para lá da órbita baixa desde a Apollo 17, em 1972.",
+      "sources": [
+        {
+          "label": "NASA · Artemis II: amaragem e recuperação",
+          "url": "https://www.nasa.gov/gallery/artemis-ii-splashdown-and-return/"
+        }
+      ],
+      "status": "verificado",
+      "last_verified": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "change": "Entrada passada para o arquivo curado com fonte primária."
+        }
+      ]
+    },
+    {
+      "id": "2022-primeira-imagem-do-james-webb",
+      "date": "2022-07-11",
+      "date_label": "11 Julho",
+      "precision": "dia",
+      "glyph": "🔭",
+      "category": "Astronomia",
+      "title": "Primeira imagem do James Webb",
+      "description": "A NASA divulgou a \"Webb's First Deep Field\" — na altura, a imagem infravermelha mais profunda e nítida do universo distante (o próprio Webb já a ultrapassou). Milhares de galáxias num pedaço de céu do tamanho de um grão de areia visto ao longe.",
+      "sources": [
+        {
+          "label": "NASA · Webb's First Deep Field",
+          "url": "https://www.nasa.gov/image-feature/goddard/2022/nasa-s-webb-delivers-deepest-infrared-image-of-universe-yet"
+        }
+      ],
+      "status": "verificado",
+      "last_verified": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "change": "Entrada passada para o arquivo curado com fonte primária."
+        }
+      ]
+    },
+    {
+      "id": "2021-lanamento-do-james-webb-space-telescope",
+      "date": "2021-12-25",
+      "date_label": "25 Dezembro",
+      "precision": "dia",
+      "glyph": "▲",
+      "category": "Missão",
+      "title": "Lançamento do James Webb Space Telescope",
+      "description": "Foguete Ariane 5 lançado da Guiana Francesa. Uma viagem de um mês até ao ponto de Lagrange L2, 1,5 milhões de km da Terra. 344 pontos únicos de falha no desdobramento — todos ultrapassados. Sucessor científico do Hubble, que continua em funcionamento.",
+      "sources": [
+        {
+          "label": "NASA NTRS · Gestão de risco do desdobramento do JWST",
+          "url": "https://ntrs.nasa.gov/citations/20220011964"
+        }
+      ],
+      "status": "verificado",
+      "last_verified": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "change": "Entrada passada para o arquivo curado com fonte primária."
+        }
+      ]
+    },
+    {
+      "id": "2019-primeira-imagem-de-um-buraco-negro",
+      "date": "2019-04-10",
+      "date_label": "10 Abril",
+      "precision": "dia",
+      "glyph": "◉",
+      "category": "Descoberta",
+      "title": "Primeira imagem de um buraco negro",
+      "description": "Event Horizon Telescope revelou a silhueta do buraco negro supermassivo no centro da galáxia M87. A primeira imagem direta da sombra de um buraco negro, objeto previsto pela relatividade geral de Einstein — embora o próprio Einstein duvidasse de que existissem.",
+      "sources": [
+        {
+          "label": "ESO · eso1907, primeira imagem de um buraco negro",
+          "url": "https://www.eso.org/public/news/eso1907/"
+        }
+      ],
+      "status": "verificado",
+      "last_verified": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "change": "Entrada passada para o arquivo curado com fonte primária."
+        }
+      ]
+    },
+    {
+      "id": "2015-new-horizons-chega-a-pluto",
+      "date": "2015-07-14",
+      "date_label": "14 Julho",
+      "precision": "dia",
+      "glyph": "◐",
+      "category": "Missão",
+      "title": "New Horizons chega a Plutão",
+      "description": "Depois de 9 anos e 5 mil milhões de km, a sonda New Horizons fez a primeira aproximação a Plutão. Revelou um mundo com montanhas de gelo, planícies de nitrogénio, um coração pintado à superfície.",
+      "sources": [
+        {
+          "label": "NASA Goddard SVS · Welcome to Pluto",
+          "url": "https://svs.gsfc.nasa.gov/11913"
+        }
+      ],
+      "status": "verificado",
+      "last_verified": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "change": "Entrada passada para o arquivo curado com fonte primária."
+        }
+      ]
+    },
+    {
+      "id": "2000-primeira-tripulao-chega-iss",
+      "date": "2000-11-02",
+      "date_label": "2 Novembro",
+      "precision": "dia",
+      "glyph": "◈",
+      "category": "Missão",
+      "title": "Primeira tripulação chega à ISS",
+      "description": "Bill Shepherd, Yuri Gidzenko e Sergei Krikalev. Desde este dia, a Estação Espacial Internacional está permanentemente ocupada — mais de 25 anos sem interrupção.",
+      "sources": [
+        {
+          "label": "NASA · Início da Expedição 1",
+          "url": "https://www.nasa.gov/image-article/looking-back-international-space-station-start-of-expedition-1"
+        }
+      ],
+      "status": "verificado",
+      "last_verified": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "change": "Entrada passada para o arquivo curado com fonte primária."
+        }
+      ]
+    },
+    {
+      "id": "1995-pillars-of-creation-hubble",
+      "date": "1995-04-01",
+      "date_label": "1 Abril",
+      "precision": "dia",
+      "glyph": "🌌",
+      "category": "Astronomia",
+      "title": "Pillars of Creation (Hubble)",
+      "description": "O telescópio Hubble captou colunas de gás e poeira interstellar na Nebulosa da Águia. Uma das imagens mais icónicas da história da astronomia, símbolo da formação estelar.",
+      "sources": [
+        {
+          "label": "NASA · Pillars of Creation (1995)",
+          "url": "https://science.nasa.gov/asset/hubble/hubble-revisits-the-famous-pillars-of-creation-to-celebrate-25th-anniversary"
+        }
+      ],
+      "status": "verificado",
+      "last_verified": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "change": "Entrada passada para o arquivo curado com fonte primária."
+        }
+      ]
+    },
+    {
+      "id": "1990-pale-blue-dot-voyager-1",
+      "date": "1990-02-14",
+      "date_label": "14 Fevereiro",
+      "precision": "dia",
+      "glyph": "✦",
+      "category": "Fotografia",
+      "title": "\"Pale Blue Dot\" (Voyager 1)",
+      "description": "A 6 mil milhões de km, a pedido de Carl Sagan, a Voyager 1 virou-se para trás e fotografou a Terra. Um único pixel azulado numa vasta escuridão. \"That's here. That's home. That's us.\"",
+      "sources": [
+        {
+          "label": "NASA · Voyager 1's Pale Blue Dot",
+          "url": "https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot"
+        }
+      ],
+      "status": "verificado",
+      "last_verified": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "change": "Entrada passada para o arquivo curado com fonte primária."
+        }
+      ]
+    },
+    {
+      "id": "1986-ltima-passagem-do-cometa-halley",
+      "date": "1986-02-09",
+      "date_label": "9 Fevereiro",
+      "precision": "dia",
+      "glyph": "☄",
+      "category": "Cometa",
+      "title": "Última passagem do Cometa Halley",
+      "description": "Halley atingiu o periélio pela última vez no século XX. Milhões de pessoas observaram-no à vista desarmada. Quem o viu talvez não veja outra vez — só volta em 28 de julho de 2061.",
+      "sources": [
+        {
+          "label": "NASA · 1P/Halley",
+          "url": "https://science.nasa.gov/solar-system/comets/1p-halley"
+        }
+      ],
+      "status": "verificado",
+      "last_verified": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "change": "Entrada passada para o arquivo curado com fonte primária."
+        }
+      ]
+    },
+    {
+      "id": "1977-lanamento-da-voyager-1",
+      "date": "1977-09-05",
+      "date_label": "5 Setembro",
+      "precision": "dia",
+      "glyph": "▲",
+      "category": "Missão",
+      "title": "Lançamento da Voyager 1",
+      "description": "Duas semanas depois da Voyager 2. Ambas transportam o \"Golden Record\" — mensagens sonoras e imagens da humanidade. Ambas continuam a transmitir dados desde 1977 e já saíram da heliosfera, a bolha do vento solar (a nuvem de Oort, ainda parte do sistema solar, fica muito mais longe).",
+      "sources": [
+        {
+          "label": "NASA · Voyager 1",
+          "url": "https://science.nasa.gov/mission/voyager1"
+        }
+      ],
+      "status": "verificado",
+      "last_verified": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "change": "Entrada passada para o arquivo curado com fonte primária."
+        }
+      ]
+    },
+    {
+      "id": "1969-apollo-11-primeiro-homem-na-lua",
+      "date": "1969-07-20",
+      "date_label": "20 Julho",
+      "precision": "dia",
+      "glyph": "🌕",
+      "category": "Exploração",
+      "title": "Apollo 11 — primeiro homem na Lua",
+      "description": "Neil Armstrong e Buzz Aldrin pisaram a superfície lunar. \"That's one small step for man, one giant leap for mankind.\" Michael Collins ficou em órbita no módulo de comando. O primeiro humano a caminhar noutro mundo.",
+      "sources": [
+        {
+          "label": "NASA · Apollo 11 Mission Overview",
+          "url": "https://www.nasa.gov/missions/apollo/apollo-11/apollo-11-mission-overview/"
+        }
+      ],
+      "status": "verificado",
+      "last_verified": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "change": "Entrada passada para o arquivo curado com fonte primária."
+        }
+      ]
+    },
+    {
+      "id": "1957-sputnik-1-incio-da-era-espacial",
+      "date": "1957-10-04",
+      "date_label": "4 Outubro",
+      "precision": "dia",
+      "glyph": "◈",
+      "category": "Início",
+      "title": "Sputnik 1 — início da era espacial",
+      "description": "União Soviética lançou o primeiro satélite artificial da Terra. Uma esfera de 58 cm com quatro antenas, a emitir \"beep-beep\" à volta do planeta. O tiro de partida para a corrida ao espaço.",
+      "sources": [
+        {
+          "label": "NASA History · Sputnik",
+          "url": "https://www.nasa.gov/history/sputnik/index.html"
+        }
+      ],
+      "status": "verificado",
+      "last_verified": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "change": "Entrada passada para o arquivo curado com fonte primária."
+        }
+      ]
+    }
+  ]
+}

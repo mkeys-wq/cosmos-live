@@ -54,6 +54,14 @@ python3 -m http.server     # pré-visualizar em http://localhost:8000
 - **Permissões** Settings → Actions → General → Workflow permissions → *Read and write*.
 - Para forçar uma atualização: separador Actions → "Atualizar dados do COSMOS" → *Run workflow*.
 
+## Arquivo histórico (COSMOS SCIENCE TRUST)
+
+A página Arquivo lê `data/curated/archive.json`. Cada entrada tem `sources` (fonte primária, obrigatória), `status` (`verificado`, `a_verificar`, `revisao`, `corrigido`, `desatualizado`), `review_note` (obrigatória se o estado não for `verificado`), `last_verified` e `history` (registo de alterações, nunca apagar linhas). `npm test` falha se alguma destas regras for violada.
+
+Cada entrada tem um botão "Comunicar erro" que envia o relatório para `POST /api/reports` no `cosmos-api`. Os relatórios são revistos no `admin.html`.
+
+Ao corrigir uma entrada: atualizar o texto, mudar `status` para `corrigido`, acrescentar uma linha a `history` com a data, o motivo e a fonte, e atualizar `last_verified`.
+
 ## Acrescentar um marco de missão
 
 Editar `data/curated/milestones.json`. Cada entrada precisa de `date`, `precision` (minuto, dia ou mês), `title`, `description`, `source` e `sourceUrl`. Não entram eventos sem fonte.

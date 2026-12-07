@@ -620,12 +620,68 @@
     }
   }
 
+  // ================================================================ ARQUIVO (curado, com fonte e estado)
+  const ST_LABEL = { verificado: '', a_verificar: 'A verificar', revisao: 'Revisão científica necessária', corrigido: 'Corrigido', desatualizado: 'Desatualizado' };
+  function renderArchive(arc) {
+    const el = document.getElementById('archiveList');
+    if (!el) return;
+    if (!arc?.entries?.length) { el.innerHTML = '<li class="historic-entry"><div class="historic-content"><p>Não foi possível carregar o arquivo. Recarrega a página.</p></div></li>'; return; }
+    const list = [...arc.entries].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    el.innerHTML = list.map(e => {
+      const st = ST_LABEL[e.status] ? `<span class="archive-status st-${esc(e.status)}" title="${esc(e.review_note || '')}">${esc(ST_LABEL[e.status])}</span>` : '';
+      const src = (e.sources || []).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join(' · ');
+      const hist = (e.history || []).at(-1);
+      return `<li class="historic-entry" id="arquivo-${esc(e.id)}">
+        <div class="historic-year">${esc(String(e.date).slice(0, 4))}<span>${esc(e.date_label || '')}</span></div>
+        <div class="historic-glyph">${esc(e.glyph || '•')}</div>
+        <div class="historic-content"><h4>${esc(e.title)}${st}</h4><p>${esc(e.description)}</p>
+          <div class="archive-src">Fonte: ${src || '—'} · revisto a ${esc(e.last_verified || '—')}${hist ? ` · <span title="${esc(hist.change)}">última alteração ${esc(hist.date)}</span>` : ''}<button type="button" class="report-link" data-report="${esc(e.id)}" data-title="${esc(e.title)}">Comunicar erro</button></div></div>
+        <div class="historic-cat">${esc(e.category || '')}</div>
+      </li>`;
+    }).join('');
+    const lg = document.getElementById('archiveLegend');
+    if (lg) lg.textContent = `Arquivo curado à mão · ${list.length} entradas · revisto a ${arc._meta?.last_review || '—'}. Cada entrada indica a fonte primária e o estado de verificação.`;
+  }
+
+  // ================================================================ COMUNICAR ERRO
+  function setupReports() {
+    const dlg = document.getElementById('reportDialog');
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    const form = document.getElementById('reportForm'), st = document.getElementById('reportStatus'), btn = document.getElementById('reportSend');
+    let target = null;
+    document.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-report]');
+      if (!b) return;
+      target = { ref: b.dataset.report, title: b.dataset.title, page: location.hash.slice(1) || 'home' };
+      document.getElementById('reportAbout').textContent = `Sobre: ${target.title}`;
+      st.textContent = ''; form.reset(); btn.disabled = false; dlg.showModal();
+    });
+    document.getElementById('reportCancel').addEventListener('click', () => dlg.close());
+    form.addEventListener('submit', async ev => {
+      ev.preventDefault();
+      if (!target || typeof API_BASE === 'undefined') return;
+      btn.disabled = true; st.textContent = 'A enviar…';
+      try {
+        const r = await fetch(`${API_BASE}/api/reports`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ref: target.ref, page: target.page, title: target.title, message: document.getElementById('reportText').value.trim(), source_url: document.getElementById('reportUrl').value.trim() || null }),
+        });
+        if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `HTTP ${r.status}`);
+        st.textContent = 'Obrigado. O relatório foi registado para revisão editorial.';
+        setTimeout(() => dlg.close(), 1800);
+      } catch (err) {
+        st.textContent = err.message === 'too_many_reports' ? 'Demasiados relatórios seguidos. Tenta daqui a uns minutos.' : 'Não foi possível enviar agora. Tenta mais tarde.';
+        btn.disabled = false;
+      }
+    });
+  }
+
   // ================================================================ ARRANQUE
   async function boot() {
-    const [events, sat, apod, tle, launches, news, sw, ca, probes, mars, mimg, status] = await Promise.all([
+    const [events, sat, apod, tle, launches, news, sw, ca, probes, mars, mimg, status, archive] = await Promise.all([
       getJson('events.json'), getJson('satellites.json'), getJson('apod.json'), getJson('tle.json'), getJson('launches.json'),
       getJson('news.json'), getJson('space-weather.json'), getJson('close-approaches.json'), getJson('probes.json'),
-      getJson('mars-photos.json'), getJson('mission-images.json'), getJson('status.json'),
+      getJson('mars-photos.json'), getJson('mission-images.json'), getJson('status.json'), getJson('curated/archive.json'),
     ]);
     Object.assign(DATA, { events, sat, apod, tle, launches, news, spaceWeather: sw, closeApproaches: ca, probes, mars, missionImages: mimg, status });
     if (events?.categories) { CATEGORIES.length = 0; events.categories.forEach(c => CATEGORIES.push(c)); }
@@ -635,7 +691,7 @@
     }
     if (typeof window.renderCategoryGrid === 'function') window.renderCategoryGrid();
     renderNextEvent(); renderUpcoming(); updateCountdown();
-    updateSatelliteUI(sat); updateMissions(); renderNowStrip();
+    updateSatelliteUI(sat); updateMissions(); renderNowStrip(); renderArchive(archive); setupReports();
     const calSrc = document.getElementById('calSource');
     if (calSrc && events?._meta) calSrc.innerHTML = `${badge('calculo')} Gerado ${ago(events._meta.generated_at)} com ${esc(events._meta.engine)} para ${esc(events._meta.reference_observer)}. Lançamentos e asteroides vêm de fontes oficiais, indicadas em cada evento.`;
     window.navigate(); // renderiza a rota atual já com os dados (inclui ligações diretas a eventos)

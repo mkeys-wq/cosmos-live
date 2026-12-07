@@ -1336,6 +1336,19 @@
     .page-h1 { font-size: 2.25rem; }
     .missions-grid { grid-template-columns: 1fr; }
   }
+  .archive-legend { font-size: .8rem; color: var(--text-muted); margin-top: 18px; }
+  .archive-status { display: inline-block; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px; border: 1px solid currentColor; margin-left: 8px; vertical-align: middle; }
+  .archive-status.st-revisao { color: #e8b878; } .archive-status.st-a_verificar { color: var(--text-muted); }
+  .archive-src { font-size: .8rem; margin-top: 6px; color: var(--text-muted); }
+  .archive-src a, .report-link { color: var(--corona); }
+  .report-link { background: none; border: 0; padding: 0; font: inherit; font-size: .8rem; cursor: pointer; text-decoration: underline; margin-left: 10px; }
+  .report-dialog { max-width: 520px; width: calc(100% - 32px); background: var(--bg); color: var(--text); border: 1px solid rgba(123,180,227,.35); padding: 24px; }
+  .report-dialog::backdrop { background: rgba(0,0,0,.6); }
+  .report-dialog textarea, .report-dialog input { width: 100%; }
+  .report-about { font-size: .85rem; color: var(--text-muted); }
+  .report-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 12px; }
+  .report-cancel { background: none; border: 1px solid rgba(255,255,255,.25); color: var(--text); padding: 10px 18px; cursor: pointer; }
+  .report-status { font-size: .85rem; min-height: 1.2em; }
 </style>
 </head>
 <body>
@@ -1565,104 +1578,22 @@
         <h2>Marcos da história do cosmos</h2>
         <span>Ordem cronológica inversa</span>
       </div>
-      <ul class="historic-list">
-        <li class="historic-entry">
-          <div class="historic-year">2026<span>21 · Novembro</span></div>
-          <div class="historic-glyph">☿</div>
-          <div class="historic-content"><h4>BepiColombo chega a Mercúrio</h4><p>Depois de oito anos e nove passagens por planetas, a missão europeia e japonesa entrou em órbita de Mercúrio. Uma falha de software deixou-a numa órbita inicial de 75 horas em vez de 58, sem pôr a missão em risco. <a href="https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury" target="_blank" rel="noopener" style="color:var(--corona)">Fonte: ESA</a></p></div>
-          <div class="historic-cat">Missão</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">2026<span>Novembro</span></div>
-          <div class="historic-glyph">◈</div>
-          <div class="historic-content"><h4>Hera chega ao asteroide atingido pela DART</h4><p>A sonda da ESA alcançou o sistema Didymos–Dimorphos para medir o efeito do primeiro teste de defesa planetária da história, feito pela NASA em 2022. <a href="https://www.esa.int/Space_Safety/Hera/ESA_s_Hera_targets_early_arrival_at_Didymos_asteroids" target="_blank" rel="noopener" style="color:var(--corona)">Fonte: ESA</a></p></div>
-          <div class="historic-cat">Missão</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">2026<span>30 · Agosto</span></div>
-          <div class="historic-glyph">▲</div>
-          <div class="historic-content"><h4>Lançamento do telescópio Nancy Grace Roman</h4><p>Um Falcon Heavy levou o novo observatório da NASA rumo ao ponto L2. O seu campo de visão infravermelho é cerca de 100 vezes maior que o do Hubble. <a href="https://www.nasa.gov/news-release/nasas-dark-universe-seeking-nancy-grace-roman-space-telescope-launches/" target="_blank" rel="noopener" style="color:var(--corona)">Fonte: NASA</a></p></div>
-          <div class="historic-cat">Missão</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">2026<span>12 · Agosto</span></div>
-          <div class="historic-glyph">☉</div>
-          <div class="historic-content"><h4>Eclipse Solar de Portugal</h4><p>Primeiro eclipse total a tocar Portugal continental em mais de um século. Totalidade junto a Rio de Onor; 99,9% do Sol coberto em Bragança.</p></div>
-          <div class="historic-cat">Eclipse</div>
-        </li>
+      <ul class="historic-list" id="archiveList"><li class="historic-entry"><div class="historic-content"><p>A carregar o arquivo…</p></div></li></ul>
+      <p class="archive-legend" id="archiveLegend"></p>
 
-        <li class="historic-entry">
-          <div class="historic-year">2026<span>1–10 · Abril</span></div>
-          <div class="historic-glyph">🌕</div>
-          <div class="historic-content"><h4>Artemis II — humanos regressam à Lua</h4><p>Reid Wiseman, Victor Glover, Christina Koch e Jeremy Hansen contornaram a Lua na cápsula Orion, na primeira viagem tripulada para lá da órbita baixa desde a Apollo 17, em 1972. <a href="https://www.boeing.com/features/2026/04/artemis-ii-crew-back-on-earth-after-historic-lunar-flyby" target="_blank" rel="noopener" style="color:var(--corona)">Fonte</a></p></div>
-          <div class="historic-cat">Exploração</div>
-        </li>        <li class="historic-entry">
-          <div class="historic-year">2022<span>11 · Julho</span></div>
-          <div class="historic-glyph">🔭</div>
-          <div class="historic-content"><h4>Primeira imagem do James Webb</h4><p>A NASA divulgou a "Webb's First Deep Field" — na altura, a imagem infravermelha mais profunda e nítida do universo distante (o próprio Webb já a ultrapassou). Milhares de galáxias num pedaço de céu do tamanho de um grão de areia visto ao longe.</p></div>
-          <div class="historic-cat">Astronomia</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">2021<span>25 · Dezembro</span></div>
-          <div class="historic-glyph">▲</div>
-          <div class="historic-content"><h4>Lançamento do James Webb Space Telescope</h4><p>Foguete Ariane 5 lançado da Guiana Francesa. Uma viagem de um mês até ao ponto de Lagrange L2, 1,5 milhões de km da Terra. 344 pontos únicos de falha no desdobramento — todos ultrapassados. Sucessor científico do Hubble, que continua em funcionamento. <a href="https://ntrs.nasa.gov/citations/20220011964" target="_blank" rel="noopener" style="color:var(--corona)">Fonte: NASA</a></p></div>
-          <div class="historic-cat">Missão</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">2019<span>10 · Abril</span></div>
-          <div class="historic-glyph">◉</div>
-          <div class="historic-content"><h4>Primeira imagem de um buraco negro</h4><p>Event Horizon Telescope revelou a silhueta do buraco negro supermassivo no centro da galáxia M87. A primeira imagem direta da sombra de um buraco negro, objeto previsto pela relatividade geral de Einstein — embora o próprio Einstein duvidasse de que existissem.</p></div>
-          <div class="historic-cat">Descoberta</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">2015<span>14 · Julho</span></div>
-          <div class="historic-glyph">◐</div>
-          <div class="historic-content"><h4>New Horizons chega a Plutão</h4><p>Depois de 9 anos e 5 mil milhões de km, a sonda New Horizons fez a primeira aproximação a Plutão. Revelou um mundo com montanhas de gelo, planícies de nitrogénio, um coração pintado à superfície.</p></div>
-          <div class="historic-cat">Missão</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">2000<span>2 · Novembro</span></div>
-          <div class="historic-glyph">◈</div>
-          <div class="historic-content"><h4>Primeira tripulação chega à ISS</h4><p>Bill Shepherd, Yuri Gidzenko e Sergei Krikalev. Desde este dia, a Estação Espacial Internacional está permanentemente ocupada — mais de 25 anos sem interrupção.</p></div>
-          <div class="historic-cat">Missão</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">1995<span>1 · Abril</span></div>
-          <div class="historic-glyph">🌌</div>
-          <div class="historic-content"><h4>Pillars of Creation (Hubble)</h4><p>O telescópio Hubble captou colunas de gás e poeira interstellar na Nebulosa da Águia. Uma das imagens mais icónicas da história da astronomia, símbolo da formação estelar.</p></div>
-          <div class="historic-cat">Astronomia</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">1990<span>14 · Fevereiro</span></div>
-          <div class="historic-glyph">✦</div>
-          <div class="historic-content"><h4>"Pale Blue Dot" (Voyager 1)</h4><p>A 6 mil milhões de km, a pedido de Carl Sagan, a Voyager 1 virou-se para trás e fotografou a Terra. Um único pixel azulado numa vasta escuridão. "That's here. That's home. That's us."</p></div>
-          <div class="historic-cat">Fotografia</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">1986<span>9 · Fevereiro</span></div>
-          <div class="historic-glyph">☄</div>
-          <div class="historic-content"><h4>Última passagem do Cometa Halley</h4><p>Halley atingiu o periélio pela última vez no século XX. Milhões de pessoas observaram-no à vista desarmada. Quem o viu talvez não veja outra vez — só volta em 28 de julho de 2061.</p></div>
-          <div class="historic-cat">Cometa</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">1977<span>5 · Setembro</span></div>
-          <div class="historic-glyph">▲</div>
-          <div class="historic-content"><h4>Lançamento da Voyager 1</h4><p>Duas semanas depois da Voyager 2. Ambas transportam o "Golden Record" — mensagens sonoras e imagens da humanidade. Ambas continuam a transmitir dados desde 1977 e já saíram da heliosfera, a bolha do vento solar (a nuvem de Oort, ainda parte do sistema solar, fica muito mais longe).</p></div>
-          <div class="historic-cat">Missão</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">1969<span>20 · Julho</span></div>
-          <div class="historic-glyph">🌕</div>
-          <div class="historic-content"><h4>Apollo 11 — primeiro homem na Lua</h4><p>Neil Armstrong e Buzz Aldrin pisaram a superfície lunar. "That's one small step for man, one giant leap for mankind." Michael Collins ficou em órbita no módulo de comando. O primeiro humano a caminhar noutro mundo.</p></div>
-          <div class="historic-cat">Exploração</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">1957<span>4 · Outubro</span></div>
-          <div class="historic-glyph">◈</div>
-          <div class="historic-content"><h4>Sputnik 1 — início da era espacial</h4><p>União Soviética lançou o primeiro satélite artificial da Terra. Uma esfera de 58 cm com quatro antenas, a emitir "beep-beep" à volta do planeta. O tiro de partida para a corrida ao espaço.</p></div>
-          <div class="historic-cat">Início</div>
-        </li>
-      </ul>
+      <dialog id="reportDialog" class="report-dialog">
+        <form id="reportForm" method="dialog">
+          <h3>Comunicar um erro científico</h3>
+          <p class="report-about" id="reportAbout"></p>
+          <label class="form-group">O que está errado e qual a fonte certa?
+            <textarea id="reportText" required minlength="10" maxlength="1500" rows="5"></textarea></label>
+          <label class="form-group">Ligação para a fonte (opcional)
+            <input id="reportUrl" type="url" maxlength="300" placeholder="https://"></label>
+          <p class="notice">Guardamos só o texto e a ligação, para revisão editorial. Não pedimos nome nem email.</p>
+          <div class="report-actions"><button type="button" class="report-cancel" id="reportCancel">Cancelar</button><button type="submit" class="submit-btn" id="reportSend">Enviar</button></div>
+          <p class="report-status" id="reportStatus" role="status"></p>
+        </form>
+      </dialog>
     </div>
   </section>
 
