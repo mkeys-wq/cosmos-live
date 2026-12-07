@@ -1,0 +1,161 @@
+/* COSMOS · página inicial, navegação e páginas novas (Comunidade, Fontes).
+   Usa as variáveis de cor definidas em index.html (:root). */
+
+/* ---------- navegação ---------- */
+.nav-links a { cursor: pointer; }
+.nav-links a:focus-visible, .home-link:focus-visible, .planet-btn:focus-visible, .subnav a:focus-visible, .sky-city:focus-visible {
+  outline: 2px solid var(--corona); outline-offset: 3px;
+}
+.subnav { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 40px; border-bottom: 1px solid var(--hairline); }
+.subnav a { font-family: 'Space Mono', monospace; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted);
+  padding: 12px 16px; text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.subnav a:hover { color: var(--text); }
+.subnav a[aria-current="page"] { color: var(--corona); border-bottom-color: var(--corona); }
+
+/* ---------- estrutura das secções da página inicial ---------- */
+.home-sec { padding: 88px 0 0; }
+.home-sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+.home-kicker { font-family: 'Space Mono', monospace; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--corona); display: block; margin-bottom: 10px; }
+.home-sec-head h2 { font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.05; letter-spacing: -.015em; text-transform: uppercase; }
+.home-sec-head h2 em { font-style: normal; color: var(--corona); }
+.home-sec-lead { max-width: 62ch; color: var(--text); opacity: .82; line-height: 1.65; margin-top: 10px; }
+.home-link { font-family: 'Space Mono', monospace; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--corona); text-decoration: none; white-space: nowrap; }
+.home-link:hover { text-decoration: underline; }
+.home-src { font-family: 'Space Mono', monospace; font-size: .68rem; color: var(--text-muted); margin-top: 14px; line-height: 1.6; }
+.home-src a { color: var(--text-muted); }
+.home-empty { color: var(--text-muted); padding: 28px; border: 1px dashed var(--hairline); font-size: .9rem; }
+
+/* ---------- 1. hero ---------- */
+.hero-cosmos { position: relative; min-height: min(92vh, 860px); display: flex; align-items: flex-end; overflow: hidden; isolation: isolate;
+  margin-top: -1px; background: radial-gradient(ellipse at 70% 20%, #1b2340 0%, var(--bg) 60%); }
+.hero-media { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.2s ease; transform: scale(1.04); }
+.hero-media.ready { opacity: .78; animation: hero-drift 40s ease-in-out infinite alternate; }
+@keyframes hero-drift { from { transform: scale(1.04) translate3d(0,0,0); } to { transform: scale(1.1) translate3d(-1.5%, -1%, 0); } }
+.hero-cosmos::after { content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(11,13,20,.35) 0%, rgba(11,13,20,.15) 35%, rgba(11,13,20,.85) 78%, var(--bg) 100%),
+              linear-gradient(90deg, rgba(11,13,20,.85) 0%, rgba(11,13,20,.2) 60%); }
+.hero-inner { width: 100%; padding: 140px 0 48px; }
+.hero-sig { font-family: 'Space Mono', monospace; font-size: .74rem; letter-spacing: .28em; text-transform: uppercase; color: var(--corona); margin-bottom: 18px; display: inline-flex; gap: 12px; align-items: center; }
+.hero-sig::before { content: ''; width: 36px; height: 1px; background: var(--corona); }
+.hero-title { font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: clamp(2.4rem, 7vw, 5.6rem); line-height: .98; letter-spacing: -.025em; text-transform: uppercase; max-width: 15ch; }
+.hero-title em { font-style: normal; color: var(--corona); }
+.hero-lead { max-width: 56ch; font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.6; margin: 22px 0 30px; color: var(--text); opacity: .9; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-cosmos { display: inline-flex; align-items: center; gap: 10px; font-family: 'Space Mono', monospace; font-size: .76rem; letter-spacing: .16em; text-transform: uppercase;
+  padding: 15px 24px; border: 1px solid var(--corona); color: var(--bg); background: var(--corona); text-decoration: none; cursor: pointer; transition: background .2s, color .2s; }
+.btn-cosmos:hover { background: transparent; color: var(--corona); }
+.btn-cosmos.ghost { background: rgba(11,13,20,.4); color: var(--text); border-color: rgba(242,236,224,.35); }
+.btn-cosmos.ghost:hover { border-color: var(--corona); color: var(--corona); }
+.hero-credit { position: absolute; right: 24px; bottom: 14px; font-family: 'Space Mono', monospace; font-size: .64rem; color: rgba(242,236,224,.6); max-width: 46ch; text-align: right; }
+.hero-credit a { color: inherit; }
+.hero-next { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1.3fr) auto; gap: 24px; align-items: end; padding: 22px 24px;
+  background: rgba(18,21,30,.72); border: 1px solid var(--hairline-bright); backdrop-filter: blur(6px); max-width: 920px; }
+.hero-next h2 { font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: 1.35rem; line-height: 1.2; margin: 6px 0; }
+.hero-next h2 a { color: inherit; text-decoration: none; }
+.hero-next p { color: var(--text-muted); font-size: .88rem; line-height: 1.5; }
+.hero-next .featured-next-meta { margin-top: 10px; }
+.hero-next .countdown { gap: 10px; }
+.hero-now { margin-top: 28px; }
+.hero-now .now-grid { background: transparent; }
+
+/* ---------- 2. descoberta ---------- */
+.disc { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0; border: 1px solid var(--hairline); background: var(--bg-elev); }
+.disc-img { min-height: 320px; background: var(--bg-elev-2) center/cover no-repeat; }
+.disc-body { padding: 36px; display: flex; flex-direction: column; gap: 14px; }
+.disc-body h3 { font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: clamp(1.3rem, 2.4vw, 1.8rem); line-height: 1.2; }
+.disc-body p { line-height: 1.65; opacity: .85; }
+.disc-tag { font-family: 'Space Mono', monospace; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
+
+/* ---------- 3. explora: planetas ---------- */
+.planets-row { display: flex; align-items: flex-end; gap: clamp(6px, 1.5vw, 18px); overflow-x: auto; padding: 18px 4px 10px; scrollbar-width: thin; }
+.planet-btn { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px; background: none; border: 0; color: var(--text-muted); cursor: pointer; padding: 6px; font: inherit; }
+.planet-btn span { font-family: 'Space Mono', monospace; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; }
+.planet-btn[aria-pressed="true"] span { color: var(--corona); }
+.planet-btn[aria-pressed="true"] .planet-disc { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--corona); }
+.planet-disc { border-radius: 50%; display: block; transition: transform .25s; }
+.planet-btn:hover .planet-disc { transform: translateY(-3px); }
+.planet-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px; margin-top: 18px; padding: 28px; border: 1px solid var(--hairline); background: var(--bg-elev); }
+.planet-card h3 { font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: 2rem; text-transform: uppercase; }
+.planet-card p { line-height: 1.65; opacity: .85; margin-top: 10px; }
+.planet-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); align-self: start; }
+.planet-facts div { background: var(--bg); padding: 14px 16px; }
+.planet-facts dt { font-family: 'Space Mono', monospace; font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+.planet-facts dd { font-family: 'Chakra Petch', sans-serif; font-size: 1.15rem; margin-top: 4px; }
+.planet-facts dd small { font-size: .7rem; color: var(--text-muted); font-family: 'Space Mono', monospace; margin-left: 6px; }
+
+/* ---------- 4/7/8/9. grelhas de cartões ---------- */
+.hgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); }
+.hcard { background: var(--bg); padding: 26px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.hcard h3 { font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: 1.15rem; line-height: 1.25; }
+.hcard .big { font-family: 'Chakra Petch', sans-serif; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--text); line-height: 1.1; }
+.hcard .muted { color: var(--text-muted); font-size: .85rem; line-height: 1.5; }
+.hcard .when { font-family: 'Space Mono', monospace; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--corona); }
+
+/* ---------- 5. céu esta noite ---------- */
+.sky-cities { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+.sky-city { font-family: 'Space Mono', monospace; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; padding: 9px 14px; border: 1px solid var(--hairline-bright); background: none; color: var(--text-muted); cursor: pointer; }
+.sky-city[aria-pressed="true"] { border-color: var(--corona); color: var(--corona); }
+.sky-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); }
+.sky-grid > div { background: var(--bg); padding: 26px; }
+.sky-times { display: grid; gap: 12px; }
+.sky-times div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--hairline); padding-bottom: 10px; }
+.sky-times span:first-child { color: var(--text-muted); font-size: .85rem; }
+.sky-times span:last-child { font-family: 'Chakra Petch', sans-serif; font-size: 1.1rem; }
+.sky-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.sky-table th { text-align: left; font-family: 'Space Mono', monospace; font-weight: 400; font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); padding: 0 8px 10px 0; border-bottom: 1px solid var(--hairline); }
+.sky-table td { padding: 11px 8px 11px 0; border-bottom: 1px solid var(--hairline); }
+.sky-table td.num { font-family: 'Chakra Petch', sans-serif; }
+.sky-note { font-size: .8rem; color: var(--text-muted); margin-top: 12px; line-height: 1.5; }
+
+/* ---------- 10. comunidade (pré-visualização) ---------- */
+.comm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+
+/* ---------- página Fontes ---------- */
+.method { max-width: 860px; }
+.method h2 { font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: 1.6rem; text-transform: uppercase; margin: 56px 0 16px; }
+.method p, .method li { line-height: 1.7; opacity: .88; }
+.method ul, .method ol { padding-left: 1.2em; display: grid; gap: 8px; }
+.method table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: 8px; }
+.method th, .method td { text-align: left; padding: 10px 10px 10px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+.method th { font-family: 'Space Mono', monospace; font-weight: 400; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+.method a { color: var(--corona); }
+
+/* ---------- rodapé ---------- */
+footer.site-footer { margin-top: 120px; padding: 48px 24px; border-top: 1px solid var(--hairline); display: grid; gap: 18px; justify-items: center; text-align: center; font-family: 'Space Mono', monospace; font-size: .72rem; letter-spacing: .12em; color: var(--text-muted); }
+footer.site-footer nav { all: unset; display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+footer.site-footer a { color: var(--text-muted); text-decoration: none; text-transform: uppercase; cursor: pointer; }
+footer.site-footer a:hover { color: var(--corona); }
+footer.site-footer .sig { color: var(--text); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; }
+
+/* ---------- responsivo ---------- */
+@media (max-width: 900px) {
+  .disc, .planet-card, .sky-grid { grid-template-columns: 1fr; }
+  .disc-img { min-height: 220px; }
+  .hgrid { grid-template-columns: 1fr; }
+  .comm-grid { grid-template-columns: 1fr; }
+  .hero-next { grid-template-columns: 1fr; }
+  .hero-credit { position: static; text-align: left; padding: 0 0 12px; max-width: none; }
+  .hero-cosmos { flex-direction: column; justify-content: flex-end; }
+}
+@media (max-width: 560px) {
+  .home-sec { padding-top: 64px; }
+  .disc-body, .planet-card, .hcard, .sky-grid > div { padding: 20px; }
+  .planet-facts { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-media.ready { animation: none; }
+  .planet-disc, .hero-media { transition: none; }
+}
+
+/* ---------- ajustes após revisão visual ---------- */
+.hero-title { font-size: clamp(2.2rem, 5.6vw, 4.6rem); max-width: 18ch; }
+.hero-next .featured-next-info h2, .hero-next h2 { font-size: clamp(1.2rem, 2.2vw, 1.6rem); line-height: 1.2; letter-spacing: -.005em; }
+.hcard > .kbadge, .disc-body .kbadge { align-self: flex-start; }
+.planet-facts > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 560px) {
+  .hero-inner { padding-top: 96px; }
+  .hero-next { padding: 18px; }
+  .hero-next .count-num { font-size: 1.6rem; }
+}
+.disc-body .home-src, .method .sky-note, .test-form .notice { opacity: 1; color: var(--text-muted); }
+.mission-credit a { color: var(--text-muted); }

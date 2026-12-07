@@ -694,6 +694,8 @@
     updateSatelliteUI(sat); updateMissions(); renderNowStrip(); renderArchive(archive); setupReports();
     const calSrc = document.getElementById('calSource');
     if (calSrc && events?._meta) calSrc.innerHTML = `${badge('calculo')} Gerado ${ago(events._meta.generated_at)} com ${esc(events._meta.engine)} para ${esc(events._meta.reference_observer)}. Lançamentos e asteroides vêm de fontes oficiais, indicadas em cada evento.`;
+    window.__COSMOS_UTIL = { esc, nf, fmtDate, fmtShort, fmtTime, ago, countdown, badge, TZ };
+    window.dispatchEvent(new Event('cosmos:data'));
     window.navigate(); // renderiza a rota atual já com os dados (inclui ligações diretas a eventos)
     setInterval(() => { updateCountdown(); tickNow(); }, 1000);
   }

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>COSMOS · almanaque celeste</title>
-<meta name="description" content="Almanaque celeste em português: calendário astronómico calculado para Portugal, Centro de Controlo com a ISS em tempo real, lançamentos, clima espacial, missões e imagens da NASA atualizadas automaticamente.">
+<title>COSMOS · O conhecimento do Universo, ao alcance de todos</title>
+<meta name="description" content="COSMOS: plataforma em português de descoberta e aprendizagem sobre astronomia e exploração espacial. O céu desta noite calculado para Portugal, missões, calendário astronómico, arquivo histórico com fontes primárias.">
 <meta name="theme-color" content="#0B0D14">
 <meta property="og:type" content="website">
-<meta property="og:title" content="COSMOS · almanaque celeste">
+<meta property="og:title" content="COSMOS · O conhecimento do Universo, ao alcance de todos">
 <meta property="og:description" content="O que acontece no céu — calculado para Portugal e atualizado automaticamente a partir de fontes científicas oficiais.">
 <meta property="og:url" content="https://cosmos-mzht.onrender.com/">
 <meta property="og:locale" content="pt_PT">
@@ -17,6 +17,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Michroma&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/cosmos-live.css">
+<link rel="stylesheet" href="css/home.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"COSMOS","url":"https://cosmos-mzht.onrender.com/","inLanguage":"pt-PT","description":"O conhecimento do Universo, ao alcance de todos."}</script>
 <style>
   :root {
     --bg: #0B0D14;
@@ -25,8 +27,8 @@
     --hairline: #23262F;
     --hairline-bright: #33374A;
     --text: #F2ECE0;
-    --text-muted: #8B8578;
-    --text-faint: #4A4A50;
+    --text-muted: #A39D90;
+    --text-faint: #8F897C;
     --corona: #E8975E;
     --corona-dim: #B47548;
     --corona-bright: #FFB577;
@@ -1353,144 +1355,128 @@
 </head>
 <body>
 <nav>
-  <a class="brand" data-route="home">
+  <a class="brand" href="#home" data-route="home" aria-label="COSMOS, página inicial">
     <span class="brand-dot"></span>
     COSMOS
   </a>
   <div class="nav-links" id="navLinks">
-    <a data-route="home" class="active">Início</a>
-    <a data-route="controlo">Controlo</a>
-    <a data-route="calendario">Calendário</a>
-    <a data-route="satelites">Satélites</a>
-    <a data-route="missoes">Missões</a>
-    <a data-route="sistema-solar">Sistema Solar</a>
-    <a data-route="observar">Observar</a>
-    <a data-route="arquivo">Arquivo</a>
+    <a href="#home" data-route="home" class="active">Início</a>
+    <a href="#sistema-solar" data-route="sistema-solar">Sistema Solar</a>
+    <a href="#missoes" data-route="missoes" data-group="missoes controlo satelites">Exploração Espacial</a>
+    <a href="#observar" data-route="observar">Céu e Observação</a>
+    <a href="#calendario" data-route="calendario">Calendário</a>
+    <a href="#arquivo" data-route="arquivo">Arquivo</a>
+    <a href="#comunidade" data-route="comunidade">Comunidade</a>
   </div>
-  <button class="mobile-menu-toggle" id="menuToggle">Menu</button>
+  <button class="mobile-menu-toggle" id="menuToggle" aria-controls="navLinks" aria-expanded="false">Menu</button>
 </nav>
 
 <main>
   <!-- ==================== HOME ==================== -->
   <section class="page" id="page-home">
+    <!-- 1 · O UNIVERSO AGORA -->
+    <header class="hero-cosmos" aria-labelledby="heroTitle">
+      <div class="hero-media" id="heroMedia" role="img" aria-label=""></div>
+      <div class="container hero-inner">
+        <span class="hero-sig">O Universo agora</span>
+        <h1 class="hero-title" id="heroTitle">O conhecimento do <em>Universo</em>, ao alcance de todos</h1>
+        <p class="hero-lead">Descobre o que está a acontecer no céu e no espaço neste momento: eventos calculados para Portugal, missões em curso e a história da exploração, sempre com a fonte à vista.</p>
+        <div class="hero-cta">
+          <a class="btn-cosmos" href="#ceu-esta-noite" id="ctaSky">O que ver esta noite</a>
+          <a class="btn-cosmos ghost" href="#controlo" data-route="controlo">Centro de Controlo</a>
+        </div>
+        <div class="hero-next featured-next">
+          <div class="featured-next-info">
+            <span class="home-kicker">Próximo acontecimento no céu</span>
+            <h2 id="nextEventTitle">A carregar…</h2>
+            <p id="nextEventDesc">A determinar o próximo acontecimento celeste…</p>
+            <div class="featured-next-meta" id="nextEventMeta"></div>
+          </div>
+          <div class="featured-next-countdown" aria-label="Contagem decrescente">
+            <div class="countdown" id="countdown">
+              <div class="count-unit"><span class="count-num" id="c-days">00</span><span class="count-label">Dias</span></div>
+              <div class="count-unit"><span class="count-num" id="c-hours">00</span><span class="count-label">Horas</span></div>
+              <div class="count-unit"><span class="count-num" id="c-mins">00</span><span class="count-label">Min</span></div>
+              <div class="count-unit"><span class="count-num" id="c-secs">00</span><span class="count-label">Seg</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="now-strip hero-now">
+          <div class="now-grid" id="nowStrip"><div class="panel-empty" style="grid-column:1/-1">A carregar dados…</div></div>
+        </div>
+      </div>
+      <p class="hero-credit" id="heroCredit"></p>
+    </header>
+
     <div class="container">
-      <div class="home-welcome">
-        <span class="eyebrow">Almanaque celeste · Portugal</span>
-        <h1 class="page-h1">O que acontece <em>no céu</em></h1>
-        <p>Um portal para os acontecimentos do cosmos. <strong>Eventos com data marcada</strong>, satélites em órbita, missões em curso, e um guia prático para observar o céu do sítio onde vives.</p>
-      </div>
+      <!-- 2 · DESCOBERTA EM DESTAQUE -->
+      <section class="home-sec" aria-labelledby="h-disc">
+        <div class="home-sec-head"><div><span class="home-kicker">Descoberta em destaque</span><h2 id="h-disc">Do espaço, <em>esta semana</em></h2></div></div>
+        <article class="disc" id="discovery"><div class="home-empty">A carregar…</div></article>
+      </section>
 
-      <div class="featured-next">
-        <div class="featured-next-info">
-          <span class="eyebrow">Próximo evento</span>
-          <h2 id="nextEventTitle">A carregar…</h2>
-          <p id="nextEventDesc">A determinar o próximo acontecimento celeste…</p>
-          <div class="featured-next-meta" id="nextEventMeta"></div>
+      <!-- 3 · EXPLORA O UNIVERSO -->
+      <section class="home-sec" aria-labelledby="h-explore">
+        <div class="home-sec-head">
+          <div><span class="home-kicker">Explora o Universo</span><h2 id="h-explore">Oito planetas, <em>à escala</em></h2>
+          <p class="home-sec-lead">Os discos estão desenhados à escala dos diâmetros reais. Escolhe um planeta para ver os números e a distância a que está de nós neste instante.</p></div>
+          <a class="home-link" href="#sistema-solar" data-route="sistema-solar">Sistema Solar →</a>
         </div>
-        <div class="featured-next-countdown">
-          <div class="countdown" id="countdown">
-            <div class="count-unit"><span class="count-num" id="c-days">00</span><span class="count-label">Dias</span></div>
-            <div class="count-unit"><span class="count-num" id="c-hours">00</span><span class="count-label">Horas</span></div>
-            <div class="count-unit"><span class="count-num" id="c-mins">00</span><span class="count-label">Min</span></div>
-            <div class="count-unit"><span class="count-num" id="c-secs">00</span><span class="count-label">Seg</span></div>
-          </div>
-        </div>
-      </div>
+        <div class="planets-row" id="planetsRow" role="group" aria-label="Escolher planeta"></div>
+        <div class="planet-card" id="planetCard" aria-live="polite"></div>
+        <p class="home-src">Dados físicos: <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank" rel="noopener">NASA · Planetary Fact Sheet</a>. Distâncias atuais: cálculo no teu browser com o Astronomy Engine.</p>
+      </section>
 
-      <div class="now-strip">
-        <div class="now-head"><h2>Agora <em>no cosmos</em></h2><a data-route="controlo">Abrir o Centro de Controlo →</a></div>
-        <div class="now-grid" id="nowStrip"><div class="panel-empty" style="grid-column:1/-1">A carregar dados…</div></div>
-      </div>
+      <!-- 4 · MISSÕES ESPACIAIS -->
+      <section class="home-sec" aria-labelledby="h-miss">
+        <div class="home-sec-head"><div><span class="home-kicker">Missões espaciais</span><h2 id="h-miss">Para onde vamos <em>a seguir</em></h2></div>
+          <a class="home-link" href="#missoes" data-route="missoes">Exploração Espacial →</a></div>
+        <div class="hgrid" id="homeMissions"><div class="hcard"><p class="muted">A carregar…</p></div></div>
+      </section>
 
-      <div class="explore">
-        <div class="explore-head">
-          <h2>O que podes explorar</h2>
-          <span>Oito camadas do almanaque</span>
-        </div>
-        <div class="explore-grid">
-          <a class="explore-card" data-route="controlo">
-            <span class="explore-glyph">◎</span>
-            <span class="explore-num">00 · Controlo</span>
-            <h3>Centro de Controlo</h3>
-            <p>A ISS em tempo real, próximos lançamentos, clima espacial, sondas, asteroides e notícias — cada dado com a sua fonte e hora.</p>
-            <span class="explore-arrow">→</span>
-          </a>
-          <a class="explore-card" data-route="calendario">
-            <span class="explore-glyph">◐</span>
-            <span class="explore-num">01 · Calendário</span>
-            <h3>Calendário Celeste</h3>
-            <p>Todos os eventos astronómicos dos próximos 24 meses — eclipses, chuvas de meteoros, superluas, equinócios. Com contexto, dados técnicos e dicas de observação.</p>
-            <span class="explore-arrow">→</span>
-          </a>
-          <a class="explore-card" data-route="satelites">
-            <span class="explore-glyph">◈</span>
-            <span class="explore-num">02 · Satélites</span>
-            <h3>Satélites em Órbita</h3>
-            <p>Rastreador ao vivo da Estação Espacial Internacional. Mais de 11.500 satélites artificiais no céu neste momento.</p>
-            <span class="explore-arrow">→</span>
-          </a>
-          <a class="explore-card" data-route="missoes">
-            <span class="explore-glyph">▲</span>
-            <span class="explore-num">03 · Missões</span>
-            <h3>Missões em Curso</h3>
-            <p>Sondas, rovers e telescópios ativos. Onde estão neste momento, o que estão a fazer, e o que vem aí.</p>
-            <span class="explore-arrow">→</span>
-          </a>
-          <a class="explore-card" data-route="sistema-solar">
-            <span class="explore-glyph">☉</span>
-            <span class="explore-num">04 · Sistema Solar</span>
-            <h3>Sistema Solar</h3>
-            <p>Orrery animado dos oito planetas. Fase da Lua calculada em tempo real. Imagem astronómica do dia da NASA.</p>
-            <span class="explore-arrow">→</span>
-          </a>
-          <a class="explore-card" data-route="observar">
-            <span class="explore-glyph">✧</span>
-            <span class="explore-num">05 · Observar</span>
-            <h3>Onde Observar</h3>
-            <p>Céus escuros em Portugal, escala de Bortle, guia prático do observador e os melhores sítios para ver o céu.</p>
-            <span class="explore-arrow">→</span>
-          </a>
-          <a class="explore-card" data-route="observar">
-            <span class="explore-glyph">◇</span>
-            <span class="explore-num">06 · Testemunhos</span>
-            <h3>Testemunhos Partilhados</h3>
-            <p>As memórias de quem observou os grandes eventos. Deixa a tua para os que vierem depois.</p>
-            <span class="explore-arrow">→</span>
-          </a>
-          <a class="explore-card" data-route="arquivo">
-            <span class="explore-glyph">◨</span>
-            <span class="explore-num">07 · Arquivo</span>
-            <h3>Eventos Históricos</h3>
-            <p>Os grandes momentos do cosmos que já aconteceram — do eclipse de agosto de 2026 até à Apollo 11 e ao lançamento do Hubble.</p>
-            <span class="explore-arrow">→</span>
-          </a>
-        </div>
-      </div>
+      <!-- 5 · O CÉU ESTA NOITE -->
+      <section class="home-sec" id="ceu-esta-noite" aria-labelledby="h-sky" tabindex="-1">
+        <div class="home-sec-head"><div><span class="home-kicker">O céu esta noite</span><h2 id="h-sky">O que podes ver <em>daqui</em></h2></div>
+          <a class="home-link" href="#observar" data-route="observar">Céu e Observação →</a></div>
+        <div class="sky-cities" id="skyCities" role="group" aria-label="Escolher local"></div>
+        <div class="sky-grid" id="skyTonight"><div><p class="muted">A calcular…</p></div><div></div></div>
+        <p class="home-src">Cálculo no teu browser com o <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>. Não inclui nebulosidade: confirma a previsão meteorológica antes de sair.</p>
+      </section>
 
-      <div class="lower-grid">
-        <div class="upcoming-peek">
-          <div class="upcoming-peek-head">
-            <h3>Próximos meses</h3>
-            <a data-route="calendario">Ver calendário completo →</a>
-          </div>
-          <ul class="upcoming-list" id="upcomingList"></ul>
-        </div>
+      <!-- 7 · CALENDÁRIO CELESTE -->
+      <section class="home-sec" aria-labelledby="h-cal">
+        <div class="home-sec-head"><div><span class="home-kicker">Calendário celeste</span><h2 id="h-cal">Os próximos <em>meses</em></h2></div>
+          <a class="home-link" href="#calendario" data-route="calendario">Calendário completo →</a></div>
+        <ul class="upcoming-list" id="upcomingList"></ul>
+      </section>
 
-        <div class="archive-callout">
-          <div>
-            <span class="eyebrow">Neste mês no arquivo</span>
-            <h3>Eclipse solar de 12 de agosto de 2026</h3>
-            <p>O primeiro eclipse total a tocar Portugal continental em <strong style="color:var(--corona)">mais de um século</strong>: totalidade num canto do nordeste transmontano e 99,9% do Sol coberto em Bragança.</p>
-          </div>
-          <a class="archive-link" data-route="arquivo">Ver Arquivo completo →</a>
-        </div>
-      </div>
+      <!-- 8 · TERRA E ESPAÇO -->
+      <section class="home-sec" aria-labelledby="h-earth">
+        <div class="home-sec-head"><div><span class="home-kicker">Terra e espaço</span><h2 id="h-earth">À volta do <em>nosso planeta</em></h2></div>
+          <a class="home-link" href="#satelites" data-route="satelites">Satélites e ISS →</a></div>
+        <div class="hgrid" id="homeEarth"><div class="hcard"><p class="muted">A carregar…</p></div></div>
+      </section>
+
+      <!-- 9 · HISTÓRIA -->
+      <section class="home-sec" aria-labelledby="h-hist">
+        <div class="home-sec-head"><div><span class="home-kicker">História do Universo e da exploração</span><h2 id="h-hist">Marcos <em>recentes</em></h2></div>
+          <a class="home-link" href="#arquivo" data-route="arquivo">Arquivo completo →</a></div>
+        <div class="hgrid" id="homeHistory"><div class="hcard"><p class="muted">A carregar…</p></div></div>
+      </section>
+
+      <!-- 10 · COMUNIDADE -->
+      <section class="home-sec" aria-labelledby="h-comm">
+        <div class="home-sec-head"><div><span class="home-kicker">Comunidade COSMOS</span><h2 id="h-comm">Quem olhou <em>para cima</em></h2></div>
+          <a class="home-link" href="#comunidade" data-route="comunidade">Deixar testemunho →</a></div>
+        <div class="comm-grid" id="homeCommunity"><div class="home-empty">A carregar testemunhos…</div></div>
+      </section>
     </div>
   </section>
 
   <!-- ==================== CENTRO DE CONTROLO ==================== -->
   <section class="page" id="page-controlo" hidden>
     <div class="container">
+      <nav class="subnav" aria-label="Exploração Espacial"><a href="#missoes" data-route="missoes">Missões</a><a href="#controlo" data-route="controlo" aria-current="page">Centro de Controlo</a><a href="#satelites" data-route="satelites">Satélites e ISS</a></nav>
       <div class="page-header">
         <span class="eyebrow">O que está a acontecer agora</span>
         <h1 class="page-h1">Centro de <em>Controlo</em></h1>
@@ -1529,7 +1515,7 @@
               <div class="quick-stat"><span class="quick-stat-label">Primeiro contacto</span><span class="quick-stat-value">18:33</span><span class="quick-stat-foot">Hora local · WEST</span></div>
               <div class="quick-stat"><span class="quick-stat-label">Máximo</span><span class="quick-stat-value">19:30</span><span class="quick-stat-foot">Rio de Onor</span></div>
               <div class="quick-stat"><span class="quick-stat-label">Fim</span><span class="quick-stat-value">20:23</span><span class="quick-stat-foot">Ao pôr-do-sol</span></div>
-              <div class="quick-stat"><span class="quick-stat-label">Totalidade PT</span><span class="quick-stat-value">~35<span style="font-size:1.1rem">s</span></span><span class="quick-stat-foot">Rio de Onor (cálculo)</span></div>
+              <div class="quick-stat"><span class="quick-stat-label">Totalidade PT</span><span class="quick-stat-value">26–36<span style="font-size:1.1rem">s</span></span><span class="quick-stat-foot">Rio de Onor · Guadramil (estimativas)</span></div>
             </div>
           </div>
           <div class="eclipse-frame">
@@ -1636,6 +1622,7 @@
   <!-- ==================== SATÉLITES ==================== -->
   <section class="page" id="page-satelites" hidden>
     <div class="container">
+      <nav class="subnav" aria-label="Exploração Espacial"><a href="#missoes" data-route="missoes">Missões</a><a href="#controlo" data-route="controlo">Centro de Controlo</a><a href="#satelites" data-route="satelites" aria-current="page">Satélites e ISS</a></nav>
       <div class="page-header">
         <span class="eyebrow">Órbita terrestre</span>
         <h1 class="page-h1">Um Céu <em class="blue">Conectado</em></h1>
@@ -1704,6 +1691,7 @@
   <!-- ==================== MISSÕES ==================== -->
   <section class="page" id="page-missoes" hidden>
     <div class="container">
+      <nav class="subnav" aria-label="Exploração Espacial"><a href="#missoes" data-route="missoes" aria-current="page">Missões</a><a href="#controlo" data-route="controlo">Centro de Controlo</a><a href="#satelites" data-route="satelites">Satélites e ISS</a></nav>
       <div class="page-header">
         <span class="eyebrow">Sondas · rovers · telescópios</span>
         <h1 class="page-h1">Missões <em>em Curso</em></h1>
@@ -2011,6 +1999,18 @@
         <div class="tip"><div class="tip-num">Nº 06</div><h4>Começa sem equipamento</h4><p>Antes de gastar em telescópio, aprende o céu à vista desarmada. Depois binóculos 10×50 (~100€). Só depois telescópio.</p></div>
       </div>
 
+      <p class="sky-note">Viste algo memorável no céu? <a href="#comunidade" data-route="comunidade" style="color:var(--corona)">Partilha na Comunidade →</a></p>
+    </div>
+  </section>
+
+  <!-- ==================== COMUNIDADE ==================== -->
+  <section class="page" id="page-comunidade" hidden>
+    <div class="container">
+      <div class="page-header">
+        <span class="eyebrow">Comunidade COSMOS</span>
+        <h1 class="page-h1">Testemunhos <em>partilhados</em></h1>
+        <p class="page-intro">Os grandes acontecimentos do céu vivem-se em conjunto. Aqui ficam as memórias de quem os observou, a começar pelo eclipse de 12 de agosto de 2026. Os testemunhos são públicos e podem ser retirados a pedido.</p>
+      </div>
       <div class="testimonials-section">
         <h2>Testemunhos</h2>
         <p class="test-intro">Um eclipse é um acontecimento partilhado — milhões de pessoas a olhar para o mesmo céu ao mesmo tempo. Deixa a tua memória do dia: onde estavas, com quem, o que sentiste quando a luz mudou.</p>
@@ -2028,17 +2028,93 @@
       </div>
     </div>
   </section>
+
+  <!-- ==================== FONTES E METODOLOGIA ==================== -->
+  <section class="page" id="page-fontes" hidden>
+    <div class="container method">
+      <div class="page-header">
+        <span class="eyebrow">Rigor científico</span>
+        <h1 class="page-h1">Fontes e <em>metodologia</em></h1>
+        <p class="page-intro">Como o COSMOS recolhe, calcula, verifica e corrige a informação que publica. Revisto a 7 de dezembro de 2026.</p>
+      </div>
+
+      <h2>Princípios</h2>
+      <ol>
+        <li>Fontes primárias primeiro: agências espaciais (NASA, ESA, JAXA), laboratórios e observatórios (JPL, ESO, NOAA), catálogos científicos (CelesTrak, Minor Planet Center) e publicações com revisão por pares.</li>
+        <li>Cada dado mostra a fonte, a hora da recolha e o tipo de informação.</li>
+        <li>Nada é publicado só porque veio de uma API ou de uma ferramenta de inteligência artificial: o texto editorial é escrito e revisto por pessoas.</li>
+        <li>Simulações e ilustrações são sempre rotuladas como tal e nunca apresentadas como observações.</li>
+        <li>Quando duas fontes credíveis discordam, o COSMOS mostra ambas e assinala o ponto como em revisão.</li>
+      </ol>
+
+      <h2>Tipos de informação</h2>
+      <table>
+        <thead><tr><th>Etiqueta</th><th>O que significa</th></tr></thead>
+        <tbody>
+          <tr><td><span class="kbadge kbadge-live">Ao vivo</span></td><td>Calculado agora, no teu browser, a partir de dados orbitais publicados (ex.: posição da ISS).</td></tr>
+          <tr><td><span class="kbadge kbadge-calc">Cálculo</span></td><td>Resultado de cálculo astronómico com o Astronomy Engine (eclipses, fases da Lua, planetas visíveis). Precisão típica de ±1 minuto.</td></tr>
+          <tr><td><span class="kbadge kbadge-periodic">Periódico</span></td><td>Recolhido automaticamente de uma fonte oficial, a cada 3 horas ou diariamente.</td></tr>
+          <tr><td><span class="kbadge kbadge-forecast">Previsão</span></td><td>Data ou valor previsto, que pode mudar (lançamentos, aproximações de asteroides).</td></tr>
+          <tr><td><span class="kbadge kbadge-sim">Simulação</span></td><td>Modelo ilustrativo simplificado, fora de escala (ex.: orrery).</td></tr>
+          <tr><td><span class="kbadge kbadge-hist">Histórico</span></td><td>Acontecimento passado, documentado no Arquivo com fonte primária.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Fontes de dados automáticas</h2>
+      <table>
+        <thead><tr><th>Dados</th><th>Fonte</th><th>Frequência</th></tr></thead>
+        <tbody>
+          <tr><td>Calendário (eclipses, Lua, estações, planetas)</td><td>Cálculo com o <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>; meteoros segundo a <a href="https://www.imo.net/" target="_blank" rel="noopener">IMO</a></td><td>3 h</td></tr>
+          <tr><td>ISS, Tiangong, Hubble</td><td><a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a> (elementos orbitais) + SGP4</td><td>3 h</td></tr>
+          <tr><td>Imagem do dia</td><td><a href="https://science.nasa.gov/apod/" target="_blank" rel="noopener">NASA APOD</a></td><td>3 h</td></tr>
+          <tr><td>Lançamentos e notícias</td><td><a href="https://thespacedevs.com/" target="_blank" rel="noopener">The Space Devs</a></td><td>3 h</td></tr>
+          <tr><td>Clima espacial</td><td><a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a></td><td>3 h</td></tr>
+          <tr><td>Asteroides próximos, distância das sondas</td><td><a href="https://ssd.jpl.nasa.gov/" target="_blank" rel="noopener">NASA/JPL</a></td><td>3 h / diária</td></tr>
+          <tr><td>Imagens de Marte</td><td>Feeds de imagens em bruto da NASA/JPL</td><td>3 h</td></tr>
+          <tr><td>Imagens das missões</td><td><a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, com autor e licença junto da imagem</td><td>diária</td></tr>
+        </tbody>
+      </table>
+      <p class="sky-note">O estado de cada fonte (último sucesso e falhas) está no <a href="#controlo" data-route="controlo">Centro de Controlo</a>. Se uma fonte falha, mantém-se o último dado válido.</p>
+
+      <h2>Conteúdo curado e estados editoriais</h2>
+      <p>O Arquivo e os marcos das missões são escritos à mão. Cada entrada tem fonte primária, data da última revisão e histórico de alterações, e um destes estados:</p>
+      <ul>
+        <li><strong>Verificado</strong>: confirmado na fonte primária.</li>
+        <li><strong>A verificar</strong>: tem fonte, mas ainda não foi reconfirmada.</li>
+        <li><strong>Revisão científica necessária</strong>: há fontes credíveis em desacordo; a nota explica o quê.</li>
+        <li><strong>Corrigido</strong> e <strong>desatualizado</strong>: a versão anterior fica registada no histórico.</li>
+      </ul>
+
+      <h2>Correções</h2>
+      <p>Qualquer leitor pode usar o botão <strong>Comunicar erro</strong> em cada entrada do Arquivo. Os relatórios não pedem dados pessoais e são revistos pela equipa editorial; quando uma correção é feita, a entrada passa a "corrigido" e o histórico regista a data, o motivo e a fonte.</p>
+
+      <h2>Limitações conhecidas</h2>
+      <ul>
+        <li>As notícias vêm em inglês: não são traduzidas automaticamente, para não introduzir erros.</li>
+        <li>Eclipse de 12 de agosto de 2026: a duração da totalidade em Portugal (26 s segundo a Ciência Viva, 32–36 s no cálculo COSMOS) e a data do próximo eclipse total aguardam revisão por um astrónomo.</li>
+        <li>Os cálculos não incluem nebulosidade nem o relevo do horizonte local.</li>
+        <li>Para datas além de ~2150, a incerteza na rotação da Terra limita a precisão dos eclipses.</li>
+      </ul>
+    </div>
+  </section>
 </main>
 
-<footer>
-  COSMOS · ALMANAQUE CELESTE · CONSTRUÍDO NO DIA DO ECLIPSE · 12.08.2026 · <em>OLHA PARA CIMA</em>
+<footer class="site-footer">
+  <span class="sig">COSMOS · O conhecimento do Universo, ao alcance de todos</span>
+  <nav aria-label="Rodapé">
+    <a href="#fontes" data-route="fontes">Fontes e metodologia</a>
+    <a href="#arquivo" data-route="arquivo">Arquivo</a>
+    <a href="#comunidade" data-route="comunidade">Comunidade</a>
+    <a href="#controlo" data-route="controlo">Estado das fontes</a>
+  </nav>
+  <span>Nascido no dia do eclipse · 12.08.2026 · <em>Olha para cima</em></span>
 </footer>
 
 <script>
 // ============================================================
 // ROUTER — supports #calendario, #calendario/eclipses, #calendario/eclipses/2
 // ============================================================
-const routes = ['home', 'controlo', 'calendario', 'satelites', 'missoes', 'sistema-solar', 'observar', 'arquivo'];
+const routes = ['home', 'controlo', 'calendario', 'satelites', 'missoes', 'sistema-solar', 'observar', 'arquivo', 'comunidade', 'fontes'];
 let currentRoute = null;
 
 function parseHash() {
@@ -2070,10 +2146,15 @@ function navigate(hashLike) {
       const p = document.getElementById(`page-${r}`);
       if (p) p.hidden = (r !== route);
     });
-    document.querySelectorAll('[data-route]').forEach(el =>
-      el.classList.toggle('active', el.dataset.route === route)
-    );
+    document.querySelectorAll('#navLinks [data-route], nav > .brand').forEach(el => {
+      const on = el.dataset.route === route || (el.dataset.group || '').split(' ').includes(route);
+      el.classList.toggle('active', on);
+      if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+    });
     document.getElementById('navLinks').classList.remove('open');
+    document.getElementById('menuToggle').setAttribute('aria-expanded', 'false');
+    const h1 = document.querySelector(`#page-${route} h1`);
+    document.title = route === 'home' ? 'COSMOS · O conhecimento do Universo, ao alcance de todos' : `${h1 ? h1.textContent.trim() : ({ calendario: 'Calendário celeste' })[route] || 'COSMOS'} · COSMOS`;
     window.scrollTo({ top: 0, behavior: 'auto' });
     if (route === 'satelites') { startISSTracker(); }
     if (route === 'sistema-solar') { renderMoon(); loadAPOD(); }
@@ -2103,7 +2184,7 @@ document.addEventListener('click', (e) => {
 });
 window.addEventListener('hashchange', () => navigate());
 // navigate() inicial é chamado por js/cosmos-live.js depois de carregar os dados
-document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
+document.getElementById('menuToggle').addEventListener('click', (ev) => { const open = document.getElementById('navLinks').classList.toggle('open'); ev.currentTarget.setAttribute('aria-expanded', String(open)); });
 
 // Próximo evento, lista "próximos meses" e contagem: ver js/cosmos-live.js
 
@@ -2798,5 +2879,6 @@ loadTests();
 <script src="vendor/astronomy-2.1.19.min.js" defer></script>
 <script src="vendor/satellite-5.0.0.min.js" defer></script>
 <script src="js/cosmos-live.js" defer></script>
+<script src="js/home.js" defer></script>
 </body>
 </html>
