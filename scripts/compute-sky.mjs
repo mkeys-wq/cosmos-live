@@ -334,7 +334,7 @@ function planetas() {
 
 // ================================================================ METEOROS
 // Parâmetros da IMO Meteor Shower Working List (longitude solar do pico em J2000,
-// radiante em graus, ZHR, velocidade, corpo progenitor). Fonte: https://www.imo.net/resources/calendar/
+// radiante em graus, ZHR, velocidade, corpo progenitor). Fonte: https://www.imo.net/
 const CHUVAS = [
   { nome: 'Quadrântidas', ls: 283.15, ra: 230, dec: 49, zhr: 80, v: 41, pai: 'asteroide 2003 EH1', nota: 'Pico muito curto (poucas horas).' },
   { nome: 'Líridas', ls: 32.32, ra: 271, dec: 34, zhr: 18, v: 49, pai: 'cometa C/1861 G1 (Thatcher)', nota: 'Uma das chuvas registadas há mais tempo.' },
@@ -382,7 +382,7 @@ function meteoros() {
         precision: 'horas',
         method: 'calculo',
         source: 'IMO (parâmetros) + Astronomy Engine (cálculo)',
-        sourceUrl: 'https://www.imo.net/resources/calendar/',
+        sourceUrl: 'https://www.imo.net/',
         viewing: best ? { direction: compass(best.az), altitude: `${Math.round(best.alt)}°`, constellation: constelacao(c.ra / 15, c.dec), bestTime: hhmm(best.t) } : undefined,
         moonIllumination: Math.round(lua * 100) / 100,
       }));
