@@ -69,8 +69,22 @@
         </tbody></table></div><p class="sky-note">Previsão do IPMA atualizada ${c.forecast_updated ? ago(c.forecast_updated) : '—'}. Temperaturas em °C; "chuva" é a probabilidade de precipitação.</p>` : '<p class="muted">Previsão indisponível para esta cidade.</p>'}
       </div></div>`;
   }
+  const DIR8 = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
+  const dir8 = deg => deg == null ? '' : DIR8[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
+  function hourlyHtml(name, om) {
+    const c = om?.cities?.find(x => x.name === name);
+    if (!c) return '';
+    const tz = tzOf(name), now = Date.now() - 3600e3;
+    const H = c.hourly.filter(h => new Date(h.t).getTime() >= now).slice(0, 24);
+    if (!H.length) return '';
+    return `<div class="atm-hourly" style="margin-top:28px"><span class="home-kicker">Próximas 24 horas · ${esc(name)}</span> <span class="kbadge kbadge-forecast">Previsão de modelo</span>
+      <div class="hourly" role="list" tabindex="0" aria-label="Previsão hora a hora; desliza para ver mais horas">${H.map(h => `<div role="listitem"><span class="h">${hm(h.t, tz)}</span><span class="t">${nf(h.temp)}°</span>
+        <span class="w">${esc(h.weather || '')}</span><span title="Probabilidade de precipitação">${h.pop != null ? `☂ ${nf(h.pop)}%` : ''}</span>
+        <span title="Vento médio e rajada">${nf(h.wind)}${h.gust != null ? `/${nf(h.gust)}` : ''} km/h ${dir8(h.wdir)}</span>${h.uv >= 1 ? `<span title="Índice UV">UV ${nf(h.uv)}</span>` : ''}</div>`).join('')}</div>
+      <p class="sky-note">Previsão automática de modelos numéricos (ECMWF e serviços meteorológicos nacionais, combinados pelo <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>, CC BY 4.0), recolhida ${ago(om._meta?.fetched_at)}. Não é a previsão oficial do IPMA, que está na tabela acima. Vento: médio / rajada.</p></div>`;
+  }
   async function renderAtmosfera() {
-    const atm = await get('atmosfera.json');
+    const [atm, om] = await Promise.all([get('atmosfera.json'), get('openmeteo.json')]);
     $('atmWarnings').innerHTML = atm ? warningsHtml(atm) : '';
     if (!atm?.cities?.length) { $('atmCity').innerHTML = `<div class="home-empty">${PENDING}</div>`; $('atmCities').innerHTML = ''; return; }
     let idx = 0;
@@ -82,9 +96,9 @@
       bar.querySelectorAll('.sky-city').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       const c = atm.cities[+b.dataset.i];
       try { localStorage.setItem('cosmos-atm-city', c.name); } catch { /* ignora */ }
-      $('atmCity').innerHTML = cityHtml(c, atm);
+      $('atmCity').innerHTML = cityHtml(c, atm) + hourlyHtml(c.name, om);
     };
-    $('atmCity').innerHTML = cityHtml(atm.cities[idx], atm);
+    $('atmCity').innerHTML = cityHtml(atm.cities[idx], atm) + hourlyHtml(atm.cities[idx].name, om);
     $('atmSrc').innerHTML = `Fonte: <a href="https://api.ipma.pt/" target="_blank" rel="noopener">IPMA · dados abertos</a> · recolhido ${ago(atm._meta?.fetched_at)}. Observações de estações automáticas (dados não validados); previsões e avisos oficiais. Horas na hora local de cada região.`;
   }
 
@@ -101,9 +115,48 @@
         <h3>${spring ? 'Marés vivas' : 'Marés mortas'}</h3><p class="muted">${spring ? 'Maior amplitude de maré, em regra um a dois dias depois desta data.' : 'Menor amplitude de maré, por volta desta data.'}</p></div>`;
     }).join('') + `<div class="hcard"><span class="when">Alturas e horas das marés</span><p class="muted">As tabelas de marés oficiais para os portos portugueses são publicadas pelo <a href="https://www.hidrografico.pt/" target="_blank" rel="noopener" style="color:var(--corona)">Instituto Hidrográfico</a>, sem uma API aberta que o COSMOS possa usar. Aqui só se indicam as fases, calculadas a partir da posição da Lua.</p></div>`;
   }
+  function tideBox(c) {
+    const tz = tzOf(c.name), now = Date.now();
+    const next = c.tides.filter(t => new Date(t.time).getTime() > now - 3600e3).slice(0, 8);
+    const cur = c.hourly.filter(h => new Date(h.t).getTime() <= now).at(-1) || c.hourly[0];
+    const L = c.hourly.filter(h => h.level != null);
+    let chart = '';
+    if (L.length > 6) {
+      const W = 600, Hh = 120, t0 = new Date(L[0].t).getTime(), t1 = new Date(L.at(-1).t).getTime();
+      const lo = Math.min(...L.map(h => h.level)), hi = Math.max(...L.map(h => h.level));
+      const X = t => ((new Date(t).getTime() - t0) / (t1 - t0) * W).toFixed(1), Y = v => (Hh - 8 - (v - lo) / ((hi - lo) || 1) * (Hh - 16)).toFixed(1);
+      const nx = ((now - t0) / (t1 - t0) * W).toFixed(1);
+      chart = `<svg class="atm-spark" style="height:120px" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" role="img" aria-label="Nível do mar previsto em ${esc(c.name)} durante três dias, entre ${nf(lo, 1)} e ${nf(hi, 1)} metros">
+        <polyline points="${L.map(h => `${X(h.t)},${Y(h.level)}`).join(' ')}" fill="none" stroke="#7bb4e3" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        ${now > t0 && now < t1 ? `<line x1="${nx}" x2="${nx}" y1="0" y2="${Hh}" stroke="var(--corona)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>` : ''}</svg>`;
+    }
+    return `<div class="atm-grid"><div>
+        <span class="home-kicker">Ao largo de ${esc(c.name)}</span> <span class="kbadge kbadge-forecast">Modelo</span>
+        ${cur ? `<dl class="atm-now"><div><dt>Corrente à superfície</dt><dd>${nf(cur.cur != null ? cur.cur / 3.6 : null, 2)}<small>m/s</small> ${cur.cdir != null ? `para ${dir8(cur.cdir)}` : ''}</dd></div>
+          <div><dt>Temperatura da água</dt><dd>${nf(cur.sst, 1)}<small>°C</small></dd></div></dl>` : ''}
+        ${chart}<p class="sky-note">Linha tracejada: agora. A corrente indica para onde a água se desloca.</p></div>
+      <div><span class="home-kicker">Próximas preia-mares e baixa-mares</span>
+        ${next.length ? `<table class="data-table" style="margin-top:12px"><thead><tr><th>Dia</th><th>Hora</th><th>Maré</th><th>Altura*</th></tr></thead><tbody>
+          ${next.map(t => `<tr><td>${dm(t.time, tz)}</td><td class="num">${hm(t.time, tz)}</td><td>${t.type === 'preia-mar' ? 'Preia-mar' : 'Baixa-mar'}</td><td class="num">${nf(t.height_m, 2)} m</td></tr>`).join('')}
+        </tbody></table><p class="sky-note">* Altura em relação ao nível médio do mar, não ao zero hidrográfico das tabelas de marés. Horas estimadas com cerca de 15 minutos de incerteza na interpolação, mais o erro do modelo.</p>`
+        : '<p class="muted">O modelo não tem nível do mar para este ponto.</p>'}
+      </div></div>`;
+  }
+  async function renderTidesModel() {
+    const om = await get('openmeteo.json');
+    const sel = $('ocTideLoc'), box = $('ocTideBox');
+    const list = (om?.coast || []).filter(c => c.hourly?.length);
+    if (!list.length) { sel.closest('label').hidden = true; box.innerHTML = `<div class="home-empty">O modelo de marés e correntes fica disponível depois da próxima atualização automática (a cada 3 horas).</div>`; return; }
+    sel.innerHTML = list.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join('');
+    const def = list.findIndex(c => c.name === 'Lisboa');
+    sel.value = String(def >= 0 ? def : 0);
+    const show = () => { box.innerHTML = tideBox(list[+sel.value]) + `<p class="home-src">Fonte: <a href="https://open-meteo.com/en/docs/marine-weather-api" target="_blank" rel="noopener">Open-Meteo.com</a> (modelos Copernicus Marine e ECMWF, CC BY 4.0), recolhido ${ago(om._meta?.fetched_at)}. Não serve para navegação costeira.</p>`; };
+    sel.onchange = show; show();
+  }
   async function renderOceanos() {
     const oc = await get('oceanos.json');
     $('ocTides').innerHTML = tidesHtml();
+    renderTidesModel();
     if (!oc?.locations?.length) { $('ocTable').innerHTML = `<div class="home-empty">${PENDING}</div>`; $('ocDays').innerHTML = ''; return; }
     const dates = [...new Set(oc.locations.flatMap(l => l.days.map(d => d.date)))].sort();
     const bar = $('ocDays');
@@ -154,12 +207,14 @@
     for (const [id, lay] of Object.entries(refL)) { lay.remove(); delete refL[id]; }
     for (const id of state.refs) { const r = gibs.layers.find(l => l.id === id); if (r) refL[id] = tile(r, state.date).addTo(map); }
     $('pnInfo').innerHTML = infoHtml();
+    if (globe && !$('pnGlobe').hidden) { stopAnim(); showGlobe(state.date); }
   }
   async function renderPlaneta() {
     gibs = await get('gibs.json');
     const wrap = document.querySelector('.pn-map-wrap');
     if (!gibs?.layers?.length) {
       document.querySelector('.pn-controls').hidden = true;
+      document.querySelector('.pn-view')?.remove();
       document.querySelector('.planet-now').style.gridTemplateColumns = '1fr';
       wrap.innerHTML = '<div class="pn-msg">As camadas de satélite ficam disponíveis depois da próxima atualização diária dos dados.<br>Entretanto, podes explorá-las no <a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener" style="color:var(--corona)">NASA Worldview</a>.</div>';
       return;
@@ -193,8 +248,63 @@
     $('pnPrevYear').onclick = () => { const d = new Date(state.date + 'T12:00:00Z'); d.setUTCFullYear(d.getUTCFullYear() - 1); state.date = iso(d); di.value = state.date; apply(); };
     $('pnLatest').onclick = () => { state.date = latest; di.value = latest; apply(); };
     apply();
+    setupGlobeControls();
     $('pnSrc').innerHTML = `Imagens e camadas: <a href="https://www.earthdata.nasa.gov/" target="_blank" rel="noopener">NASA Global Imagery Browse Services (GIBS)</a>, lista de camadas atualizada ${ago(gibs._meta?.fetched_at)}. As imagens diárias têm lacunas entre passagens do satélite e zonas sem dados por causa das nuvens.`;
   }
+  let globe = null, globeMod = null, anim = null;
+  function wmsUrl(date, w = 2048) {
+    const b = gibs.layers.find(l => l.id === state.base), o = gibs.layers.find(l => l.id === state.overlay);
+    const lim = [b, o].filter(Boolean).map(l => l.default_date).filter(Boolean).sort()[0];
+    const d = lim && date > lim ? lim : date;
+    const layers = [b.id, o?.id].filter(Boolean).join(',');
+    return { url: gibs.wms.url.replace('{layers}', layers).replace('{w}', String(w)).replace('{h}', String(w / 2)).replace('{time}', d), date: d };
+  }
+  async function showGlobe(date) {
+    const { url, date: d } = wmsUrl(date);
+    $('pnAnimDate').textContent = `Imagem de ${d}`;
+    const ok = await globe.show(url);
+    if (!ok) $('pnAnimDate').textContent = `Não foi possível obter a imagem de ${d}.`;
+  }
+  async function setView(three) {
+    $('pnView2d').setAttribute('aria-pressed', String(!three)); $('pnView3d').setAttribute('aria-pressed', String(three));
+    $('pnMap').hidden = three; $('pnGlobe').hidden = !three; $('pnAnim').hidden = !three;
+    stopAnim();
+    if (!three) { map?.invalidateSize(); return; }
+    if (!globe) {
+      try { globeMod = globeMod || await import('./globe.js'); }
+      catch { $('pnGlobe').innerHTML = '<div class="pn-msg">O globo 3D precisa de um browser com WebGL e módulos JavaScript.</div>'; return; }
+      try { globe = globeMod.createGlobe($('pnGlobe'), { onError: () => {} }); }
+      catch { $('pnGlobe').innerHTML = '<div class="pn-msg">Este dispositivo não suporta WebGL. Usa a vista de mapa.</div>'; return; }
+    }
+    showGlobe(state.date);
+  }
+  function stopAnim() { if (anim) { clearInterval(anim); anim = null; } const b = $('pnPlay'); if (b) { b.setAttribute('aria-pressed', 'false'); b.textContent = '▶ Animar os últimos 10 dias'; } }
+  async function toggleAnim() {
+    if (anim) { stopAnim(); showGlobe(state.date); return; }
+    const b = $('pnPlay'); b.setAttribute('aria-pressed', 'true'); b.textContent = '❚❚ Parar animação';
+    const end = new Date(state.date + 'T12:00:00Z');
+    const days = Array.from({ length: 10 }, (_, i) => iso(new Date(end.getTime() - (9 - i) * 86400e3)));
+    $('pnAnimDate').textContent = 'A carregar 10 imagens…';
+    const urls = days.map(d => wmsUrl(d, 1024));
+    const okd = await Promise.all(urls.map(u => globe.preload(u.url).then(() => true, () => false)));
+    if (!anim && b.getAttribute('aria-pressed') !== 'true') return;
+    const frames = urls.filter((_, i) => okd[i]);
+    if (!frames.length) { stopAnim(); $('pnAnimDate').textContent = 'Não foi possível carregar as imagens.'; return; }
+    let k = 0;
+    const step = async () => { const f = frames[k++ % frames.length]; await globe.show(f.url); $('pnAnimDate').textContent = `Imagem de ${f.date} (${(k - 1) % frames.length + 1}/${frames.length})`; };
+    step(); anim = setInterval(step, 1100);
+  }
+  function setupGlobeControls() {
+    if (!gibs?.wms?.ok) { $('pnView3d').hidden = true; $('pnView2d').hidden = true; return; }
+    $('pnView2d').onclick = () => setView(false);
+    $('pnView3d').onclick = () => setView(true);
+    $('pnPlay').onclick = toggleAnim;
+    const zl = v => { if (v) $('pnZoomLvl').textContent = `Aproximação ${nf(v, 1)}×`; };
+    $('pnZoomIn').onclick = () => zl(globe?.zoom(0.85));
+    $('pnZoomOut').onclick = () => zl(globe?.zoom(1.18));
+    $('pnGlobe').addEventListener('wheel', () => setTimeout(() => zl(globe?.level()), 50), { passive: true });
+  }
+
   async function renderTerraLinks() {
     const sw = await get('space-weather.json');
     const kp = sw?.kp?.at?.(-1);
@@ -237,11 +347,99 @@
     setTimeout(() => { const d = document.getElementById(id); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary')?.focus({ preventScroll: true }); } }, 120);
   });
 
+  // ================================================================ ACADEMIA: percursos, questionários, progresso
+  const PKEY = 'cosmos-academia-v1';
+  const prog = () => { try { return JSON.parse(localStorage.getItem(PKEY) || '{}'); } catch { return {}; } };
+  const saveProg = p => { try { localStorage.setItem(PKEY, JSON.stringify(p)); return true; } catch { return false; } };
+  const pathState = id => prog()[id] || { done: [], best: null, last: null };
+  function setPathState(id, st) { const p = prog(); p[id] = st; return saveProg(p); }
+
+  async function renderAcademia() {
+    const A = await get('curated/academia.json');
+    const parts = location.hash.slice(1).split('/').filter(Boolean);
+    const idx = $('acadIndex'), view = $('acadPath');
+    if (!A?.paths) { $('acadPaths').innerHTML = '<div class="hcard"><p class="muted">Não foi possível carregar os percursos. Recarrega a página.</p></div>'; return; }
+    const path = parts[1] && A.paths.find(p => p.id === parts[1]);
+    if (!path) {
+      idx.hidden = false; view.hidden = true;
+      $('acadPaths').innerHTML = A.paths.map(p => {
+        const st = pathState(p.id);
+        const pct = Math.round(st.done.length / p.steps.length * 100);
+        return `<div class="hcard"><span class="when">${esc(p.level)} · cerca de ${p.duration_min} min</span>
+          <h3><a href="#academia/${esc(p.id)}" style="color:inherit;text-decoration:none">${esc(p.title)}</a></h3>
+          <p class="muted">${esc(p.summary)}</p>
+          <div class="acad-bar" role="progressbar" aria-label="Progresso em ${esc(p.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
+          <p class="muted">${st.done.length}/${p.steps.length} temas lidos${st.best != null ? ` · melhor resultado no questionário: ${st.best}/${p.quiz.length}` : ''}</p>
+          <p><a class="home-link" href="#academia/${esc(p.id)}">${st.done.length ? 'Continuar' : 'Começar'} →</a> &nbsp; <a class="home-link" href="#academia/${esc(p.id)}/professor">Ficha para professores</a></p></div>`;
+      }).join('');
+      return;
+    }
+    idx.hidden = true; view.hidden = false;
+    document.title = `${path.title} · Academia COSMOS`;
+    if (parts[2] === 'professor') { view.innerHTML = teacherHtml(path); view.querySelector('#acadPrint').onclick = () => window.print(); view.querySelector('h2')?.focus(); return; }
+    const st = pathState(path.id);
+    view.innerHTML = `<nav class="breadcrumb" aria-label="Caminho"><a href="#academia">Academia</a> <span class="breadcrumb-sep">/</span> <span>${esc(path.title)}</span></nav>
+      <h2 class="sec-h2" style="margin-top:12px" tabindex="-1">${esc(path.title)}</h2>
+      <p class="page-intro">${esc(path.summary)} <span class="muted">(${esc(path.level)} · cerca de ${path.duration_min} min)</span></p>
+      <div class="atm-grid" style="margin-top:24px"><div>
+        <span class="home-kicker">Objetivos</span><ul class="acad-obj">${path.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
+        <p style="margin-top:18px"><a class="home-link" href="#academia/${esc(path.id)}/professor">Ficha para professores →</a></p>
+      </div><div>
+        <span class="home-kicker">Temas, por esta ordem</span>
+        <ol class="acad-steps">${path.steps.map((x, i) => `<li><label><input type="checkbox" data-step="${i}" ${st.done.includes(i) ? 'checked' : ''}> <span class="sr-only">Marcar como lido:</span></label>
+          <a href="#${esc(x.route)}" data-route="${esc(x.route)}" data-anchor="${esc(x.anchor)}" data-step-open="${i}">${esc(x.title)}</a></li>`).join('')}</ol>
+        <p class="sky-note">Abrir um tema marca-o como lido. Podes desmarcar.</p>
+      </div></div>
+      <h2 class="sec-h2" id="acadQuiz">Questionário</h2>
+      <form class="acad-quiz" id="acadForm">${path.quiz.map((q, i) => `<fieldset class="acad-q" data-q="${i}"><legend>${i + 1}. ${esc(q.q)}</legend>
+        ${q.options.map((o, k) => `<label><input type="radio" name="q${i}" value="${k}" required> <span>${esc(o)}</span></label>`).join('')}
+        <p class="acad-fb" aria-live="polite"></p></fieldset>`).join('')}
+        <div class="hero-cta"><button type="submit" class="btn-cosmos">Verificar respostas</button><button type="button" class="btn-cosmos ghost" id="acadReset">Recomeçar percurso</button></div>
+        <p class="acad-score" id="acadScore" role="status">${st.best != null ? `Melhor resultado até agora: ${st.best}/${path.quiz.length}.` : ''}</p>
+      </form>`;
+    view.querySelector('h2').focus({ preventScroll: true });
+    const mark = (i, on) => { const s2 = pathState(path.id); const set = new Set(s2.done); on ? set.add(i) : set.delete(i); s2.done = [...set].sort((a, b) => a - b); setPathState(path.id, s2); };
+    view.querySelectorAll('[data-step]').forEach(cb => cb.onchange = () => mark(+cb.dataset.step, cb.checked));
+    view.querySelectorAll('[data-step-open]').forEach(a => a.addEventListener('click', () => mark(+a.dataset.stepOpen, true)));
+    $('acadForm').onsubmit = e => {
+      e.preventDefault();
+      let score = 0;
+      path.quiz.forEach((q, i) => {
+        const fs = view.querySelector(`[data-q="${i}"]`), sel = fs.querySelector('input:checked'), fb = fs.querySelector('.acad-fb');
+        const ok = sel && +sel.value === q.answer; if (ok) score++;
+        fs.classList.toggle('ok', !!ok); fs.classList.toggle('bad', !ok);
+        fb.innerHTML = `${ok ? '<strong>Certo.</strong>' : `<strong>Não é bem assim.</strong> Resposta certa: ${esc(q.options[q.answer])}.`} ${esc(q.explanation)} <a href="${esc(q.source)}" target="_blank" rel="noopener">Fonte</a>`;
+      });
+      const s2 = pathState(path.id); s2.best = Math.max(score, s2.best ?? 0); s2.last = { score, date: new Date().toISOString() }; const saved = setPathState(path.id, s2);
+      $('acadScore').textContent = `Acertaste ${score} de ${path.quiz.length}.${score === path.quiz.length ? ' Percurso concluído!' : ' Revê os temas das perguntas que falhaste e tenta de novo.'}${saved ? '' : ' (Este browser não permite guardar o progresso.)'}`;
+      $('acadScore').scrollIntoView({ block: 'nearest' });
+    };
+    $('acadReset').onclick = () => { setPathState(path.id, { done: [], best: null, last: null }); renderAcademia(); };
+  }
+  function teacherHtml(p) {
+    const letters = 'ABCDEFG';
+    return `<nav class="breadcrumb no-print" aria-label="Caminho"><a href="#academia">Academia</a> <span class="breadcrumb-sep">/</span> <a href="#academia/${esc(p.id)}">${esc(p.title)}</a> <span class="breadcrumb-sep">/</span> <span>Ficha para professores</span></nav>
+      <article class="teacher-sheet">
+        <h2 class="sec-h2" style="margin-top:12px" tabindex="-1">Ficha para professores · ${esc(p.title)}</h2>
+        <p><strong>Destinatários:</strong> ${esc(p.level)}. <strong>Duração sugerida:</strong> cerca de ${p.duration_min} minutos, mais as atividades. Adaptar ao programa e às aprendizagens da disciplina.</p>
+        <h3>Objetivos de aprendizagem</h3><ul>${p.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
+        <h3>Sequência</h3><ol>${p.steps.map(x => `<li>${esc(x.title)} (COSMOS, página ${esc(x.route)})</li>`).join('')}</ol>
+        <h3>Atividades propostas</h3><ol>${p.teacher.activities.map(a => `<li>${esc(a)}</li>`).join('')}</ol>
+        <h3>Questões para discussão</h3><ul>${p.teacher.discussion.map(d => `<li>${esc(d)}</li>`).join('')}</ul>
+        <h3>Materiais</h3><p>${esc(p.teacher.materials)}</p>
+        <h3>Questionário: soluções</h3><ol>${p.quiz.map(q => `<li>${esc(q.q)}<br><strong>${letters[q.answer]}) ${esc(q.options[q.answer])}</strong>. ${esc(q.explanation)}</li>`).join('')}</ol>
+        <p class="muted">COSMOS · cosmos-mzht.onrender.com/#academia/${esc(p.id)} · fontes indicadas em cada tema e pergunta.</p>
+      </article>
+      <p class="no-print"><button type="button" class="btn-cosmos" id="acadPrint">Imprimir ou guardar em PDF</button></p>`;
+  }
+  window.addEventListener('hashchange', () => { if (location.hash.startsWith('#academia')) renderAcademia(); });
+
   // ================================================================ ROTAS
   const done = {};
   const onRoute = r => {
     if (r === 'atmosfera' && !done.atm) { done.atm = 1; renderAtmosfera(); }
     if (r === 'oceanos' && !done.oc) { done.oc = 1; renderOceanos(); }
+    if (r === 'academia') renderAcademia();
     if (r === 'planeta') { done.pn = done.pn || renderPlaneta(); if (map) map.invalidateSize(); if (!done.tl) { done.tl = 1; renderTerraLinks(); } }
   };
   window.addEventListener('cosmos:route', e => onRoute(e.detail));

@@ -38,7 +38,7 @@ jobs:
       - name: Recolhas frequentes
         env:
           NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
-        run: node scripts/update-all.mjs apod launches news space-weather close-approaches tle mars ipma
+        run: node scripts/update-all.mjs apod launches news space-weather close-approaches tle mars ipma openmeteo
 
       - name: Recolhas diárias
         if: github.event.schedule == '23 5 * * *' || (github.event_name == 'workflow_dispatch' && inputs.completo)

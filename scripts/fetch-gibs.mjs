@@ -15,6 +15,10 @@ const CAMADAS = [
   { id: 'IMERG_Precipitation_Rate', title: 'Precipitação', group: 'overlay', kind: 'estimativa', what: 'Estimativa da intensidade de precipitação a partir da constelação GPM (IMERG).' },
   { id: 'MODIS_Terra_NDSI_Snow_Cover', title: 'Neve', group: 'overlay', kind: 'observacao', what: 'Cobertura de neve detetada pelo MODIS (índice NDSI).' },
   { id: 'AMSRU2_Sea_Ice_Concentration_12km', title: 'Gelo marinho', group: 'overlay', kind: 'observacao', what: 'Concentração de gelo marinho medida por micro-ondas (AMSR2).' },
+  { id: null, match: [/^MODIS_Aqua_L2_Chlorophyll_A$/, /^MODIS_Aqua_Chlorophyll_A$/, /^VIIRS_NOAA20_Chlorophyll_a$/i, /Chlorophyll_A/i],
+    title: 'Clorofila (fitoplâncton)', group: 'overlay', kind: 'observacao', what: 'Concentração de clorofila-a estimada pela cor do oceano; indica a abundância de fitoplâncton. Muitas lacunas por causa das nuvens.' },
+  { id: null, match: [/^SMAP_L3_Sea_Surface_Salinity_CAP_8Day_RunningMean$/, /^SMAP_L3_Sea_Surface_Salinity_REMSS_8Day_RunningMean$/, /SMAP.*Sea_Surface_Salinity/i, /Sea_Surface_Salinity/i],
+    title: 'Salinidade da superfície do mar', group: 'overlay', kind: 'observacao', what: 'Salinidade medida por micro-ondas a partir do satélite SMAP (média móvel de 8 dias, baixa resolução).' },
   { id: 'Coastlines_15m', title: 'Linhas de costa', group: 'ref', kind: 'referencia', what: 'Contornos da costa (OpenStreetMap, via GIBS).' },
   { id: 'Reference_Labels_15m', title: 'Nomes de lugares', group: 'ref', kind: 'referencia', what: 'Etiquetas de referência (OpenStreetMap, via GIBS).' },
   { id: 'VIIRS_SNPP_Thermal_Anomalies_375m_All', title: 'Incêndios e anomalias térmicas', group: 'overlay', kind: 'observacao', what: 'Pontos quentes detetados pelo VIIRS; podem incluir fontes industriais.' },
@@ -48,11 +52,27 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     run: async () => {
       const xml = await http(CAPS, { as: 'text', timeoutMs: 60000 });
       const caps = parseCaps(xml);
-      const layers = CAMADAS.filter(c => caps[c.id]?.matrix_set && caps[c.id]?.ext).map(c => ({ ...c, ...caps[c.id],
+      const ids = Object.keys(caps).filter(k => caps[k].matrix_set && caps[k].ext);
+      // Camadas indicadas por padrão: escolher o primeiro identificador existente (com data, de preferência).
+      for (const c of CAMADAS) {
+        if (c.id || !c.match) continue;
+        for (const re of c.match) { const hit = ids.filter(k => re.test(k)).sort((a, b) => !!caps[b].default_date - !!caps[a].default_date)[0]; if (hit) { c.id = hit; break; } }
+        delete c.match;
+      }
+      const layers = CAMADAS.filter(c => c.id && caps[c.id]?.matrix_set && caps[c.id]?.ext).map(c => ({ ...c, ...caps[c.id],
         url: `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${c.id}/default/${caps[c.id].default_date ? '{time}/' : ''}${caps[c.id].matrix_set}/{z}/{y}/{x}.${caps[c.id].ext}` }));
       if (!layers.some(l => l.group === 'base')) throw new Error('nenhuma camada de base disponível no GIBS');
-      const em_falta = CAMADAS.filter(c => !layers.find(l => l.id === c.id)).map(c => c.id);
-      return { layers, missing: em_falta };
+      const em_falta = CAMADAS.filter(c => !layers.find(l => l.id === c.id)).map(c => c.id || c.title);
+      // Globo 3D: imagem global equirretangular pedida ao WMS do GIBS (EPSG:4326). Testar um pedido pequeno.
+      const wms = 'https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&STYLES=&CRS=EPSG:4326&BBOX=-90,-180,90,180&FORMAT=image/jpeg&LAYERS={layers}&WIDTH={w}&HEIGHT={h}&TIME={time}';
+      const base = layers.find(l => l.group === 'base');
+      let wms_ok = false;
+      try {
+        const test = wms.replace('{layers}', base.id).replace('{w}', '64').replace('{h}', '32').replace('{time}', base.default_date || '');
+        const r = await fetch(test, { signal: AbortSignal.timeout(30000) });
+        wms_ok = r.ok && (r.headers.get('content-type') || '').startsWith('image/');
+      } catch { wms_ok = false; }
+      return { layers, missing: em_falta, wms: { url: wms, ok: wms_ok } };
     },
   });
 }

@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="css/cosmos-live.css">
 <link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/terra.css">
+<script type="importmap">{"imports":{"three":"./vendor/three-0.170.0/three.module.min.js"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"COSMOS","url":"https://cosmos-mzht.onrender.com/","inLanguage":"pt-PT","description":"O conhecimento do Universo, ao alcance de todos."}</script>
 <style>
   :root {
@@ -2086,6 +2087,7 @@
           <tr><td>Imagens de Marte</td><td>Feeds de imagens em bruto da NASA/JPL</td><td>3 h</td></tr>
           <tr><td>Tempo: observações, previsões, avisos, índice UV</td><td><a href="https://api.ipma.pt/" target="_blank" rel="noopener">IPMA · dados abertos</a></td><td>3 h</td></tr>
           <tr><td>Estado do mar (ondulação, período, temperatura da água)</td><td><a href="https://www.ipma.pt/pt/maritima/" target="_blank" rel="noopener">IPMA</a></td><td>3 h</td></tr>
+          <tr><td>Previsão hora a hora; marés, correntes e nível do mar (modelo)</td><td><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (ECMWF, serviços meteorológicos nacionais, Copernicus Marine), licença CC BY 4.0</td><td>3 h</td></tr>
           <tr><td>Planeta Agora: imagens e camadas de satélite</td><td><a href="https://www.earthdata.nasa.gov/" target="_blank" rel="noopener">NASA GIBS</a></td><td>diária</td></tr>
           <tr><td>Imagens das missões</td><td><a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, com autor e licença junto da imagem</td><td>diária</td></tr>
         </tbody>
@@ -2109,6 +2111,7 @@
         <li>As notícias vêm em inglês: não são traduzidas automaticamente, para não introduzir erros.</li>
         <li>Eclipse de 12 de agosto de 2026: a duração da totalidade em Portugal (26 s segundo a Ciência Viva, 32–36 s no cálculo COSMOS) e a data do próximo eclipse total aguardam revisão por um astrónomo.</li>
         <li>Os cálculos não incluem nebulosidade nem o relevo do horizonte local.</li>
+        <li>A previsão hora a hora e as marés vêm de modelos numéricos (Open-Meteo), não do IPMA nem do Instituto Hidrográfico: servem para ter uma ideia, não para navegação nem decisões de segurança.</li>
         <li>Para datas além de ~2150, a incerteza na rotação da Terra limita a precisão dos eclipses.</li>
       </ul>
     </div>
@@ -2156,6 +2159,10 @@
       <div class="sky-cities" id="ocDays" role="group" aria-label="Escolher dia"></div>
       <div id="ocTable"><div class="home-empty">A carregar dados do IPMA…</div></div>
       <div id="ocSrc" class="home-src"></div>
+      <h2 class="sec-h2" id="mares-correntes">Marés e correntes</h2>
+      <p class="page-intro" style="margin-bottom:18px">Horas e alturas estimadas por um modelo oceânico global para os próximos três dias, com a corrente à superfície. Servem para perceber o ritmo das marés; para navegação e pesca usa as tabelas oficiais do Instituto Hidrográfico.</p>
+      <label class="pn-date" style="max-width:320px">Local <select id="ocTideLoc"></select></label>
+      <div id="ocTideBox" style="margin-top:16px"><div class="home-empty">A carregar…</div></div>
       <div class="hgrid" style="margin-top:40px" id="ocTides"></div>
       <h2 class="sec-h2" id="aprender-oceanos">Compreender os oceanos</h2>
       <div class="explain-list"><details class="explain" id="aprender-correntes"><summary>Circulação oceânica e a Corrente do Golfo</summary><div class="explain-body">
@@ -2191,7 +2198,21 @@
           <div class="pn-compare"><button type="button" class="sky-city" id="pnPrevYear">Mesmo dia, há um ano</button><button type="button" class="sky-city" id="pnLatest">Mais recente</button></div>
           <div id="pnInfo" class="pn-info" aria-live="polite"></div>
         </div>
-        <div class="pn-map-wrap"><div id="pnMap" class="pn-map" role="region" aria-label="Mapa da Terra com camadas de satélite"></div></div>
+        <div class="pn-map-wrap">
+          <div class="pn-view" role="group" aria-label="Vista">
+            <button type="button" class="sky-city" id="pnView2d" aria-pressed="true">Mapa</button>
+            <button type="button" class="sky-city" id="pnView3d" aria-pressed="false">Globo 3D</button>
+          </div>
+          <div id="pnMap" class="pn-map" role="region" aria-label="Mapa da Terra com camadas de satélite"></div>
+          <div id="pnGlobe" class="pn-map" hidden></div>
+          <div class="pn-anim" id="pnAnim" hidden>
+            <button type="button" class="sky-city" id="pnPlay" aria-pressed="false">▶ Animar os últimos 10 dias</button>
+            <button type="button" class="sky-city" id="pnZoomIn" aria-label="Aproximar">+</button>
+            <button type="button" class="sky-city" id="pnZoomOut" aria-label="Afastar">−</button>
+            <span id="pnZoomLvl" class="pn-anim-date" aria-live="polite">Aproximação 1,0×</span>
+            <span id="pnAnimDate" class="pn-anim-date" aria-live="polite"></span>
+          </div>
+        </div>
       </div>
       <div id="pnSrc" class="home-src"></div>
       <h2 class="sec-h2" id="aprender-terra-universo">O Universo e a Terra</h2>
@@ -2217,8 +2238,15 @@
         <h1 class="page-h1">Aprender <em>o Universo e a Terra</em></h1>
         <p class="page-intro">Explicações curtas, escritas para o público geral e para o ensino secundário, cada uma com as fontes científicas indicadas. Começa por onde a curiosidade te levar: cada tema abre na página onde estão também os dados ao vivo.</p>
       </div>
-      <div class="hgrid"><div class="hcard"><span class="when">Atmosfera</span><ul class="acad-list"><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-nuvens">Formação das nuvens e ciclo da água</a></li><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-pressao">Pressão, anticiclones e frentes</a></li><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-tempestades">Trovoadas, furacões e tornados</a></li><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-circulacao">Circulação geral da atmosfera</a></li><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-clima">Alterações climáticas</a></li></ul></div><div class="hcard"><span class="when">Oceanos</span><ul class="acad-list"><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-correntes">Circulação oceânica e Corrente do Golfo</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-ondas">Ondulação e marés</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-tsunamis">Tsunamis</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-enso">El Niño e La Niña</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-aquecimento-oceano">Aquecimento e acidificação</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-ecossistemas">Ecossistemas e interação oceano–atmosfera</a></li></ul></div><div class="hcard"><span class="when">O Universo e a Terra</span><ul class="acad-list"><li><a href="#planeta" data-route="planeta" data-anchor="aprender-sol-clima">O Sol e a temperatura da Terra</a></li><li><a href="#planeta" data-route="planeta" data-anchor="aprender-tempestades-geomagneticas">Vento solar e tempestades geomagnéticas</a></li><li><a href="#planeta" data-route="planeta" data-anchor="aprender-mares-lua">Sol, Lua e marés</a></li><li><a href="#planeta" data-route="planeta" data-anchor="aprender-satelites-meteo">Satélites meteorológicos</a></li><li><a href="#planeta" data-route="planeta" data-anchor="aprender-clima-espaco">O clima visto do espaço</a></li></ul></div><div class="hcard"><span class="when">Céu e observação</span><ul class="acad-list"><li><a href="#observar" data-route="observar">Onde observar em Portugal, escala de Bortle e guia do observador</a></li></ul></div><div class="hcard"><span class="when">Sistema Solar</span><ul class="acad-list"><li><a href="#sistema-solar" data-route="sistema-solar">Os oito planetas, a Lua e a imagem astronómica do dia</a></li></ul></div></div>
-      <p class="sky-note">18 temas disponíveis. Percursos com objetivos, questionários e fichas para professores estão em preparação e só aparecerão aqui quando estiverem completos e revistos.</p>
+      <div id="acadIndex">
+        <h2 class="sec-h2" style="margin-top:0">Percursos</h2>
+        <p class="page-intro" style="margin-bottom:20px">Cada percurso tem objetivos, uma sequência de temas, um questionário com explicações e uma ficha para professores. O progresso fica guardado só neste browser: não é preciso conta.</p>
+        <div class="hgrid" id="acadPaths"><div class="hcard"><p class="muted">A carregar percursos…</p></div></div>
+        <h2 class="sec-h2">Todos os temas</h2>
+        <div class="hgrid"><div class="hcard"><span class="when">Atmosfera</span><ul class="acad-list"><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-nuvens">Formação das nuvens e ciclo da água</a></li><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-pressao">Pressão, anticiclones e frentes</a></li><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-tempestades">Trovoadas, furacões e tornados</a></li><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-circulacao">Circulação geral da atmosfera</a></li><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-clima">Alterações climáticas</a></li></ul></div><div class="hcard"><span class="when">Oceanos</span><ul class="acad-list"><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-correntes">Circulação oceânica e Corrente do Golfo</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-ondas">Ondulação e marés</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-tsunamis">Tsunamis</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-enso">El Niño e La Niña</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-aquecimento-oceano">Aquecimento e acidificação</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-ecossistemas">Ecossistemas e interação oceano–atmosfera</a></li></ul></div><div class="hcard"><span class="when">O Universo e a Terra</span><ul class="acad-list"><li><a href="#planeta" data-route="planeta" data-anchor="aprender-sol-clima">O Sol e a temperatura da Terra</a></li><li><a href="#planeta" data-route="planeta" data-anchor="aprender-tempestades-geomagneticas">Vento solar e tempestades geomagnéticas</a></li><li><a href="#planeta" data-route="planeta" data-anchor="aprender-mares-lua">Sol, Lua e marés</a></li><li><a href="#planeta" data-route="planeta" data-anchor="aprender-satelites-meteo">Satélites meteorológicos</a></li><li><a href="#planeta" data-route="planeta" data-anchor="aprender-clima-espaco">O clima visto do espaço</a></li></ul></div><div class="hcard"><span class="when">Céu e observação</span><ul class="acad-list"><li><a href="#observar" data-route="observar">Onde observar em Portugal, escala de Bortle e guia do observador</a></li></ul></div><div class="hcard"><span class="when">Sistema Solar</span><ul class="acad-list"><li><a href="#sistema-solar" data-route="sistema-solar">Os oito planetas, a Lua e a imagem astronómica do dia</a></li></ul></div></div>
+      <p class="sky-note">18 temas disponíveis, cada um com fontes científicas.</p>
+      </div>
+      <div id="acadPath" hidden></div>
     </div>
   </section>
 </main>

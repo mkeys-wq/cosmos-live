@@ -1,0 +1,146 @@
+{
+  "_meta": {
+    "note": "Percursos da Academia COSMOS. Cada pergunta tem exatamente uma resposta certa (índice em 'answer', a contar de 0), uma explicação e a fonte. Revisto por: COSMOS.",
+    "last_review": "2026-12-08",
+    "audience": "Público geral, 3.º ciclo e ensino secundário"
+  },
+  "paths": [
+    {
+      "id": "atmosfera",
+      "title": "Como funciona a atmosfera",
+      "level": "3.º ciclo, secundário e público geral",
+      "duration_min": 45,
+      "summary": "Das nuvens às frentes e às tempestades: o que move o tempo em Portugal e a diferença entre tempo e clima.",
+      "objectives": [
+        "Explicar porque é que o ar que sobe arrefece e forma nuvens.",
+        "Relacionar anticiclones e depressões com o tipo de tempo.",
+        "Distinguir frentes frias de frentes quentes pelos seus efeitos.",
+        "Comparar trovoadas, furacões e tornados quanto à escala e à origem.",
+        "Distinguir tempo de clima e interpretar a mudança de temperatura global."
+      ],
+      "steps": [
+        { "route": "atmosfera", "anchor": "aprender-nuvens", "title": "Formação das nuvens e ciclo da água" },
+        { "route": "atmosfera", "anchor": "aprender-pressao", "title": "Pressão, anticiclones e frentes" },
+        { "route": "atmosfera", "anchor": "aprender-tempestades", "title": "Trovoadas, furacões e tornados" },
+        { "route": "atmosfera", "anchor": "aprender-circulacao", "title": "Circulação geral da atmosfera" },
+        { "route": "atmosfera", "anchor": "aprender-clima", "title": "Alterações climáticas" },
+        { "route": "atmosfera", "anchor": "atmCity", "title": "Observar: o tempo agora e a previsão na tua cidade" }
+      ],
+      "quiz": [
+        { "q": "Porque é que o ar arrefece quando sobe na atmosfera?", "options": ["Porque se afasta do Sol", "Porque se expande ao encontrar uma pressão mais baixa", "Porque perde vapor de água", "Porque o vento o arrefece"], "answer": 1, "explanation": "Com a altitude a pressão diminui, o ar expande-se e, ao expandir-se, arrefece: cerca de 10 °C por quilómetro enquanto não está saturado.", "source": "https://www.noaa.gov/jetstream" },
+        { "q": "Que tipo de tempo costuma acompanhar um anticiclone?", "options": ["Tempo estável, com pouca nebulosidade", "Chuva intensa e contínua", "Trovoadas frequentes", "Vento forte de sul"], "answer": 0, "explanation": "Num anticiclone o ar desce e aquece, o que dificulta a formação de nuvens.", "source": "https://www.noaa.gov/jetstream" },
+        { "q": "No hemisfério norte, como roda o vento à volta de uma depressão?", "options": ["No sentido dos ponteiros do relógio", "No sentido contrário ao dos ponteiros do relógio", "Não roda: sopra sempre de oeste", "Depende da estação do ano"], "answer": 1, "explanation": "À volta das baixas pressões, no hemisfério norte, o vento roda no sentido contrário ao dos ponteiros do relógio; à volta das altas, no mesmo sentido.", "source": "https://www.noaa.gov/jetstream" },
+        { "q": "Qual é o efeito típico da passagem de uma frente fria?", "options": ["Chuva fraca e contínua e subida da temperatura", "Nevoeiro persistente durante vários dias", "Aguaceiros fortes, por vezes trovoada, e descida da temperatura", "Céu limpo e calor"], "answer": 2, "explanation": "Na frente fria o ar frio obriga o ar quente a subir depressa, formando nuvens de grande desenvolvimento vertical.", "source": "https://www.noaa.gov/jetstream" },
+        { "q": "O que distingue principalmente um furacão de um tornado?", "options": ["O furacão forma-se sobre terra, o tornado sobre o mar", "O furacão tem centenas de quilómetros e dura dias; o tornado é muito mais pequeno e breve", "O tornado tem sempre ventos mais fracos", "Não há diferença, são nomes regionais do mesmo fenómeno"], "answer": 1, "explanation": "O furacão é um ciclone tropical que se forma sobre oceanos quentes e dura dias; o tornado é uma coluna de ar em rotação, ligada a uma nuvem de trovoada, que dura minutos.", "source": "https://www.noaa.gov/jetstream" },
+        { "q": "Segundo o IPCC, quanto mais quente foi a superfície da Terra em 2011–2020 do que em 1850–1900?", "options": ["Cerca de 0,1 °C", "Cerca de 1,1 °C", "Cerca de 3 °C", "Não houve diferença"], "answer": 1, "explanation": "O sexto relatório do IPCC indica um aquecimento de cerca de 1,1 °C, causado de forma inequívoca pela influência humana.", "source": "https://www.ipcc.ch/report/ar6/wg1/" },
+        { "q": "Um inverno invulgarmente frio em Portugal prova que não há aquecimento global?", "options": ["Sim, porque contradiz a tendência", "Não: o tempo de um dia ou estação não é o clima, que é a média de décadas", "Sim, se acontecer em mais de uma cidade", "Só se a temperatura descer abaixo de 0 °C"], "answer": 1, "explanation": "O clima descreve a estatística do tempo ao longo de décadas; episódios frios continuam a acontecer num clima mais quente.", "source": "https://science.nasa.gov/climate-change/evidence" }
+      ],
+      "teacher": {
+        "activities": [
+          "Diário do tempo (5 dias): cada grupo regista, na página Atmosfera, a temperatura, a pressão e o vento da estação mais próxima à mesma hora e compara com a previsão do IPMA. No fim, discutir quando a previsão acertou e porquê.",
+          "Ler um aviso: escolher um aviso meteorológico em vigor (ou de um dia passado) e identificar a área, o tipo, o nível, o período e o comportamento recomendado.",
+          "Nuvem numa garrafa (com supervisão): uma garrafa com um pouco de água morna; apertar e soltar várias vezes e, com um fósforo apagado como núcleo de condensação, observar a nuvem que aparece quando a pressão baixa.",
+          "Tempo ou clima? Apresentar dez frases de notícias e classificá-las como tempo ou clima, justificando."
+        ],
+        "discussion": [
+          "Porque é que o anticiclone dos Açores é importante para o verão em Portugal?",
+          "Que informação de um aviso meteorológico é mais útil para decidir o que fazer?",
+          "Como se pode explicar a diferença entre tempo e clima a uma criança de 8 anos?"
+        ],
+        "materials": "Computador ou telemóvel com acesso ao COSMOS; garrafa de plástico transparente, água morna e fósforos (atividade com adulto)."
+      }
+    },
+    {
+      "id": "oceanos",
+      "title": "O oceano em movimento",
+      "level": "3.º ciclo, secundário e público geral",
+      "duration_min": 50,
+      "summary": "Correntes, ondas, marés e tsunamis, e o papel do oceano no clima: calor, carbono e vida.",
+      "objectives": [
+        "Distinguir correntes de superfície da circulação termohalina.",
+        "Interpretar a altura significativa e o período das ondas numa previsão.",
+        "Explicar as marés vivas e mortas pela posição do Sol e da Lua.",
+        "Reconhecer os sinais de alerta de um tsunami e o comportamento correto.",
+        "Explicar como o oceano absorve calor e CO2 e as consequências para os ecossistemas."
+      ],
+      "steps": [
+        { "route": "oceanos", "anchor": "aprender-correntes", "title": "Circulação oceânica e Corrente do Golfo" },
+        { "route": "oceanos", "anchor": "aprender-ondas", "title": "Ondulação e marés" },
+        { "route": "oceanos", "anchor": "aprender-tsunamis", "title": "Tsunamis" },
+        { "route": "oceanos", "anchor": "aprender-enso", "title": "El Niño e La Niña" },
+        { "route": "oceanos", "anchor": "aprender-aquecimento-oceano", "title": "Aquecimento e acidificação" },
+        { "route": "oceanos", "anchor": "aprender-ecossistemas", "title": "Ecossistemas e interação oceano–atmosfera" },
+        { "route": "oceanos", "anchor": "mares-correntes", "title": "Observar: marés e correntes previstas" }
+      ],
+      "quiz": [
+        { "q": "O que é a altura significativa das ondas, usada nas previsões?", "options": ["A altura da maior onda prevista", "A média de todas as ondas", "A média do terço mais alto das ondas", "A altura da maré"], "answer": 2, "explanation": "É a média do terço mais alto das ondas; algumas ondas individuais serão maiores do que este valor.", "source": "https://www.noaa.gov/education/resource-collections" },
+        { "q": "Quando ocorrem, em geral, as marés vivas (maior amplitude)?", "options": ["Perto da Lua nova e da Lua cheia", "Perto dos quartos crescente e minguante", "Só no inverno", "Quando há vento forte"], "answer": 0, "explanation": "Na Lua nova e na Lua cheia, Sol, Terra e Lua estão alinhados e os efeitos de maré somam-se; as marés vivas costumam ocorrer um a dois dias depois.", "source": "https://www.noaa.gov/education/resource-collections" },
+        { "q": "Quantas preia-mares há, em regra, por dia na costa portuguesa?", "options": ["Uma", "Duas", "Quatro", "Nenhuma no inverno"], "answer": 1, "explanation": "A maré é semidiurna: duas preia-mares e duas baixa-mares em cerca de 24 h e 50 min.", "source": "https://www.ipma.pt/" },
+        { "q": "A que velocidade aproximada viaja um tsunami em oceano profundo?", "options": ["7 km/h", "70 km/h", "Cerca de 700 km/h", "7000 km/h"], "answer": 2, "explanation": "A velocidade depende da profundidade; com cerca de 4 km de profundidade, ronda os 700 km/h.", "source": "https://www.noaa.gov/education/resource-collections" },
+        { "q": "Qual destes é um sinal natural de alerta de tsunami na praia?", "options": ["Ondas pequenas e regulares", "Um recuo súbito e anormal do mar", "Nevoeiro repentino", "Água mais quente do que o habitual"], "answer": 1, "explanation": "Um recuo rápido e anormal do mar pode anteceder a chegada de um tsunami: deve sair-se de imediato para zonas altas.", "source": "https://www.ipma.pt/" },
+        { "q": "Segundo o IPCC, que parte do excesso de calor do sistema climático foi absorvida pelo oceano?", "options": ["Cerca de 10%", "Cerca de metade", "Mais de 90%", "Nenhuma: o calor fica na atmosfera"], "answer": 2, "explanation": "O oceano absorveu mais de 90% do excesso de calor acumulado nas últimas décadas.", "source": "https://www.ipcc.ch/report/ar6/wg1/" },
+        { "q": "O que aconteceu ao pH da superfície do oceano desde o início da era industrial?", "options": ["Subiu cerca de 1 unidade", "Desceu cerca de 0,1, o que equivale a cerca de 30% mais acidez", "Ficou igual", "Desceu para valores ácidos, abaixo de 7"], "answer": 1, "explanation": "A absorção de CO2 forma ácido carbónico; o pH desceu cerca de 0,1, mas o oceano continua ligeiramente básico.", "source": "https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification" },
+        { "q": "O que é o El Niño?", "options": ["Um furacão do Atlântico", "Um aquecimento anómalo das águas do Pacífico equatorial central e oriental", "Uma corrente fria junto a Portugal", "O nome de uma maré muito alta"], "answer": 1, "explanation": "O El Niño e a La Niña alternam de forma irregular e alteram a circulação atmosférica em grande parte do planeta.", "source": "https://www.noaa.gov/education/resource-collections" }
+      ],
+      "teacher": {
+        "activities": [
+          "Prever marés vivas: a partir das fases da Lua (página Oceanos), prever as próximas datas de marés vivas e confirmar com a tabela oficial do Instituto Hidrográfico para um porto próximo.",
+          "Ler a previsão do mar: comparar a ondulação prevista para três pontos da costa (norte, centro e Algarve) e relacionar as diferenças com a orientação da costa e a direção da ondulação.",
+          "Acidificação numa tina: com indicador de couve roxa em água, soprar com uma palhinha e observar a mudança de cor causada pelo CO2. Relacionar com a absorção de CO2 pelo oceano.",
+          "Mapa da temperatura do mar: no Planeta Agora, comparar a temperatura da superfície do mar de hoje com a do mesmo dia há um ano e descrever as diferenças junto a Portugal."
+        ],
+        "discussion": [
+          "Porque é que a previsão de marés do modelo não serve para navegar perto da costa?",
+          "Que comportamentos salvam vidas perante um aviso ou sinal de tsunami?",
+          "De que forma a acidificação pode afetar a pesca e a economia do mar em Portugal?"
+        ],
+        "materials": "Acesso ao COSMOS; couve roxa, água, copos transparentes e palhinhas; tabela de marés do Instituto Hidrográfico."
+      }
+    },
+    {
+      "id": "universo-terra",
+      "title": "O Universo e a Terra",
+      "level": "Secundário e público geral",
+      "duration_min": 45,
+      "summary": "Como o Sol, a Lua e o espaço influenciam a Terra, e o que os satélites nos mostram sobre o nosso planeta.",
+      "objectives": [
+        "Relacionar a radiação solar com o balanço de energia da Terra.",
+        "Explicar o que são tempestades geomagnéticas e como se medem.",
+        "Explicar a origem das marés pela gravidade da Lua e do Sol.",
+        "Distinguir satélites geoestacionários de satélites de órbita polar.",
+        "Dar exemplos de alterações climáticas medidas a partir do espaço."
+      ],
+      "steps": [
+        { "route": "planeta", "anchor": "aprender-sol-clima", "title": "O Sol e a temperatura da Terra" },
+        { "route": "planeta", "anchor": "aprender-tempestades-geomagneticas", "title": "Vento solar e tempestades geomagnéticas" },
+        { "route": "planeta", "anchor": "aprender-mares-lua", "title": "Sol, Lua e marés" },
+        { "route": "planeta", "anchor": "aprender-satelites-meteo", "title": "Satélites meteorológicos" },
+        { "route": "planeta", "anchor": "aprender-clima-espaco", "title": "O clima visto do espaço" },
+        { "route": "planeta", "anchor": "pnMap", "title": "Observar: a Terra no Planeta Agora" }
+      ],
+      "quiz": [
+        { "q": "Distribuída por toda a superfície do planeta, dia e noite, quanta energia solar chega em média ao topo da atmosfera?", "options": ["Cerca de 34 W/m²", "Cerca de 340 W/m²", "Cerca de 1361 W/m²", "Cerca de 13 610 W/m²"], "answer": 1, "explanation": "De frente para o Sol chegam cerca de 1361 W/m²; dividindo pela área total da esfera (um quarto), obtêm-se cerca de 340 W/m².", "source": "https://science.nasa.gov/climate-change/evidence" },
+        { "q": "Quanto dura, aproximadamente, um ciclo de atividade solar?", "options": ["1 ano", "11 anos", "100 anos", "1000 anos"], "answer": 1, "explanation": "O número de manchas solares e a atividade do Sol variam num ciclo de cerca de 11 anos.", "source": "https://www.swpc.noaa.gov/" },
+        { "q": "A partir de que valor do índice Kp a NOAA considera que há uma tempestade geomagnética?", "options": ["Kp 1", "Kp 3", "Kp 5", "Kp 9"], "answer": 2, "explanation": "A escala da NOAA começa em G1 com Kp 5 e vai até G5 com Kp 9.", "source": "https://www.swpc.noaa.gov/" },
+        { "q": "Porque há marés vivas na Lua nova?", "options": ["Porque a Lua está mais perto da Terra", "Porque o Sol e a Lua estão alinhados com a Terra e os efeitos somam-se", "Porque não há luz lunar", "Porque o oceano está mais quente"], "answer": 1, "explanation": "Na Lua nova e na Lua cheia, Sol, Terra e Lua estão alinhados; a maré solar soma-se à lunar.", "source": "https://www.noaa.gov/education/resource-collections" },
+        { "q": "A que altitude aproximada ficam os satélites meteorológicos geoestacionários?", "options": ["400 km", "800 km", "36 000 km", "384 000 km"], "answer": 2, "explanation": "A cerca de 36 000 km sobre o equador, um satélite dá uma volta por dia e fica parado em relação à Terra.", "source": "https://www.eumetsat.int/" },
+        { "q": "Como evoluiu o mínimo de setembro do gelo marinho do Ártico desde 1979?", "options": ["Aumentou cerca de 13% por década", "Diminuiu cerca de 13% por década", "Manteve-se estável", "Não é possível medir do espaço"], "answer": 1, "explanation": "Os satélites de micro-ondas mostram uma diminuição de cerca de 13% por década.", "source": "https://science.nasa.gov/climate-change/evidence" },
+        { "q": "Quanto subiu, em média, o nível do mar por ano desde 1993, segundo os altímetros por satélite?", "options": ["Menos de 0,1 mm", "Cerca de 1 cm", "Mais de 3 mm", "Mais de 10 cm"], "answer": 2, "explanation": "A subida média é superior a 3 mm por ano e tem vindo a acelerar.", "source": "https://science.nasa.gov/climate-change/evidence" }
+      ],
+      "teacher": {
+        "activities": [
+          "Seguir o Sol: registar o índice Kp durante uma semana no Centro de Controlo e procurar, em notícias, relatos de auroras nos dias com valores mais altos.",
+          "Antes e depois: no Planeta Agora, comparar o mesmo dia em dois anos diferentes (gelo marinho, neve ou temperatura do mar) e descrever o que mudou e o que pode ser só variação natural.",
+          "Fazer as contas: a partir da constante solar (1361 W/m²), mostrar por que razão a média sobre o planeta é um quarto desse valor (área de um círculo comparada com a de uma esfera).",
+          "Satélites à nossa volta: na página Satélites e ISS, contar quantos satélites estão ativos e discutir para que servem os de observação da Terra."
+        ],
+        "discussion": [
+          "Se a atividade solar só varia cerca de 0,1% num ciclo, porque não explica o aquecimento recente?",
+          "Que serviços do dia a dia dependem de satélites?",
+          "Porque são precisas séries longas e contínuas de dados de satélite para estudar o clima?"
+        ],
+        "materials": "Acesso ao COSMOS; calculadora."
+      }
+    }
+  ]
+}
