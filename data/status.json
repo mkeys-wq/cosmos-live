@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "updated": "2026-12-07T17:21:34.848Z",
+    "updated": "2026-12-08T16:57:44.680Z",
     "note": "Estado de cada fonte de dados. \"last_success\" é a data do dado mostrado no site."
   },
   "feeds": {
@@ -10,9 +10,9 @@
       "source_url": "https://science.nasa.gov/apod/",
       "kind": "periodico",
       "file": "data/apod.json",
-      "last_attempt": "2026-12-07T17:20:43.263Z",
+      "last_attempt": "2026-12-08T16:57:11.790Z",
       "ok": true,
-      "last_success": "2026-12-07T17:20:43.263Z",
+      "last_success": "2026-12-08T16:57:11.790Z",
       "error": null
     },
     "launches": {
@@ -21,9 +21,9 @@
       "source_url": "https://thespacedevs.com/llapi",
       "kind": "previsao",
       "file": "data/launches.json",
-      "last_attempt": "2026-12-07T17:21:03.458Z",
+      "last_attempt": "2026-12-08T16:57:32.005Z",
       "ok": true,
-      "last_success": "2026-12-07T17:21:03.458Z",
+      "last_success": "2026-12-08T16:57:32.005Z",
       "error": null,
       "items": 20
     },
@@ -33,9 +33,9 @@
       "source_url": "https://spaceflightnewsapi.net/",
       "kind": "periodico",
       "file": "data/news.json",
-      "last_attempt": "2026-12-07T17:21:03.819Z",
+      "last_attempt": "2026-12-08T16:57:32.992Z",
       "ok": true,
-      "last_success": "2026-12-07T17:21:03.819Z",
+      "last_success": "2026-12-08T16:57:32.992Z",
       "error": null,
       "items": 18
     },
@@ -45,9 +45,9 @@
       "source_url": "https://www.swpc.noaa.gov/",
       "kind": "periodico",
       "file": "data/space-weather.json",
-      "last_attempt": "2026-12-07T17:21:04.594Z",
+      "last_attempt": "2026-12-08T16:57:34.556Z",
       "ok": true,
-      "last_success": "2026-12-07T17:21:04.594Z",
+      "last_success": "2026-12-08T16:57:34.556Z",
       "error": null
     },
     "tle": {
@@ -56,9 +56,9 @@
       "source_url": "https://celestrak.org/",
       "kind": "periodico",
       "file": "data/tle.json",
-      "last_attempt": "2026-12-07T17:21:05.402Z",
+      "last_attempt": "2026-12-08T16:57:35.450Z",
       "ok": true,
-      "last_success": "2026-12-07T17:21:05.402Z",
+      "last_success": "2026-12-08T16:57:35.450Z",
       "error": null,
       "items": 3
     },
@@ -68,9 +68,9 @@
       "source_url": "https://science.nasa.gov/mars/",
       "kind": "periodico",
       "file": "data/mars-photos.json",
-      "last_attempt": "2026-12-07T17:21:24.730Z",
+      "last_attempt": "2026-12-08T16:57:36.742Z",
       "ok": true,
-      "last_success": "2026-12-07T17:21:24.730Z",
+      "last_success": "2026-12-08T16:57:36.742Z",
       "error": null
     },
     "mission-images": {
@@ -79,9 +79,9 @@
       "source_url": "https://commons.wikimedia.org/",
       "kind": "periodico",
       "file": "data/mission-images.json",
-      "last_attempt": "2026-12-07T17:21:31.308Z",
+      "last_attempt": "2026-12-08T16:57:43.402Z",
       "ok": true,
-      "last_success": "2026-12-07T17:21:31.308Z",
+      "last_success": "2026-12-08T16:57:43.402Z",
       "error": null,
       "items": 12
     },
@@ -91,11 +91,11 @@
       "source_url": "https://celestrak.org/NORAD/elements/",
       "kind": "periodico",
       "file": "data/satellites.json",
-      "last_attempt": "2026-12-07T17:21:31.606Z",
+      "last_attempt": "2026-12-08T16:57:43.762Z",
       "ok": true,
-      "last_success": "2026-12-07T17:21:31.606Z",
+      "last_success": "2026-12-08T16:57:43.762Z",
       "error": null,
-      "items": 16930
+      "items": 16923
     },
     "close-approaches": {
       "label": "Asteroides próximos da Terra",
@@ -103,9 +103,9 @@
       "source_url": "https://cneos.jpl.nasa.gov/ca/",
       "kind": "previsao",
       "file": "data/close-approaches.json",
-      "last_attempt": "2026-12-07T17:21:04.896Z",
+      "last_attempt": "2026-12-08T16:57:34.902Z",
       "ok": true,
-      "last_success": "2026-12-07T17:21:04.896Z",
+      "last_success": "2026-12-08T16:57:34.902Z",
       "error": null,
       "items": 138
     },
@@ -115,9 +115,9 @@
       "source_url": "https://ssd.jpl.nasa.gov/horizons/",
       "kind": "periodico",
       "file": "data/probes.json",
-      "last_attempt": "2026-12-07T17:21:25.537Z",
+      "last_attempt": "2026-12-08T16:57:37.585Z",
       "ok": true,
-      "last_success": "2026-12-07T17:21:25.537Z",
+      "last_success": "2026-12-08T16:57:37.585Z",
       "error": null,
       "items": 11
     }
