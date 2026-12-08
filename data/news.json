@@ -4,10 +4,46 @@
     "source": "Spaceflight News API · The Space Devs",
     "source_url": "https://spaceflightnewsapi.net/",
     "kind": "periodico",
-    "fetched_at": "2026-12-07T22:54:51.888Z"
+    "fetched_at": "2026-12-08T10:58:02.632Z"
   },
   "language": "en",
   "articles": [
+    {
+      "id": 41087,
+      "title": "APOD: 2026 December 8 – Carina Nebula Complex from Roman Space Telescope",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-8-carina-nebula-complex-from-roman-space-telescope/",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Carina_Roman_2000.jpg",
+      "site": "NASA",
+      "summary": "APOD Science APOD APOD: 2026 December 8 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Carina Nebula Complex […]",
+      "published_at": "2026-12-08T08:16:43Z"
+    },
+    {
+      "id": 41086,
+      "title": "NASA unveils breathtaking first images from the Nancy Grace Roman Space Telescope",
+      "url": "https://www.nasaspaceflight.com/2026/12/roman-first-images/",
+      "image": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/romanfirstimages.jpg",
+      "site": "NASASpaceflight",
+      "summary": "On Aug. 31, NASA’s Nancy Grace Roman Space Telescope lifted off from the Kennedy Space…\nThe post NASA unveils breathtaking first images from the Nancy Grace Roman Space Telescope appeared first on NASASpaceFlight.com.",
+      "published_at": "2026-12-08T02:45:00Z"
+    },
+    {
+      "id": 41085,
+      "title": "NASA Rejoices in First Images from Roman Space Telescope",
+      "url": "https://spacepolicyonline.com/news/nasa-rejoices-in-first-images-from-roman-space-telescope/",
+      "image": "https://spacepolicyonline.com/wp-content/uploads/2026/12/Roman-collage-300x169.webp",
+      "site": "SpacePolicyOnline.com",
+      "summary": "NASA revealed the first images from the Nancy Grace Roman Space Telescope today, rejoicing not only in what they’ve seen so far, but what lies ahead. Roman just arrived at […]",
+      "published_at": "2026-12-07T23:27:11Z"
+    },
+    {
+      "id": 41084,
+      "title": "NASA’s Roman Space Telescope First Images Revealed",
+      "url": "https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/acd26-0161-022.jpg",
+      "site": "NASA",
+      "summary": "NASA administrator Jared Isaacman presents one of the first images from NASA’s Nancy Grace Roman Space Telescope to the American Geophysical Union (AGU) audience in this Dec. 7, 2026, photo. The billion-pixel image of the Carina Nebula shows how Roman can obtain some of the largest and most detailed views yet of celestial scenes in […]",
+      "published_at": "2026-12-07T23:12:16Z"
+    },
     {
       "id": 41083,
       "title": "First images from NASA’s Roman Telescope capture unprecedented detail of the cosmos",
@@ -133,42 +169,6 @@
       "site": "European Spaceflight",
       "summary": "French Minister of the Armed Forces Catherine Vautrin has awarded European Space Agency (ESA) astronaut Sophie Adenot the Gold Medal for National Defence in recognition of her record-breaking Epsilon mission aboard the International Space Station (ISS). In a 7 December social media post, Vautrin announced that she had presented Adenot with the decoration during a […]\nThe post ESA Astronaut Sophie ",
       "published_at": "2026-12-07T14:52:28Z"
-    },
-    {
-      "id": 41068,
-      "title": "SpaceX and Tesla abandon merger, can't agree on how much Tesla is worth",
-      "url": "https://arstechnica.com/space/2026/12/spacex-and-tesla-abandon-merger-cant-agree-on-how-much-tesla-is-worth/",
-      "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/10/tesla-in-space.jpg",
-      "site": "Arstechnica",
-      "summary": "Musk thinks merger \"would be a good idea,\" but Tesla's shareholders might not.",
-      "published_at": "2026-12-07T13:20:40Z"
-    },
-    {
-      "id": 41067,
-      "title": "APOD: 2026 December 7 – Deep Andromeda",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-7-deep-andromeda/",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/M31Deep_Kayali_1824.jpg",
-      "site": "NASA",
-      "summary": "APOD Science APOD APOD: 2026 December 7… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Deep Andromeda Explanation: What […]",
-      "published_at": "2026-12-07T05:05:00Z"
-    },
-    {
-      "id": 41066,
-      "title": "A Greener Anatahan",
-      "url": "https://science.nasa.gov/earth/earth-observatory/a-greener-anatahan/",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/a-greener-anatahan/ISS074-E-4940.jpg",
-      "site": "NASA",
-      "summary": "More than 20 years after its first recorded eruption, the Northern Mariana Islands’ Anatahan volcano is green again.",
-      "published_at": "2026-12-07T05:00:00Z"
-    },
-    {
-      "id": 41065,
-      "title": "What’s Happening in Space Policy December 6-12, 2026",
-      "url": "https://spacepolicyonline.com/news/whats-happening-in-space-policy-december-6-12-2026/",
-      "image": "https://spacepolicyonline.com/wp-content/uploads/2024/11/John-Thune-240x300.jpg",
-      "site": "SpacePolicyOnline.com",
-      "summary": "Here is SpacePolicyOnline.com’s list of space policy events for the week of December 6-12, 2026 and any insight we can offer about them. The House and Senate are in session […]",
-      "published_at": "2026-12-06T22:40:40Z"
     }
   ]
 }
