@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>COSMOS · almanaque celeste</title>
-<meta name="description" content="Almanaque celeste em português: calendário astronómico calculado para Portugal, Centro de Controlo com a ISS em tempo real, lançamentos, clima espacial, missões e imagens da NASA atualizadas automaticamente.">
+<title>COSMOS · O conhecimento do Universo, ao alcance de todos</title>
+<meta name="description" content="COSMOS: plataforma em português de descoberta e aprendizagem sobre astronomia e exploração espacial. O céu desta noite calculado para Portugal, missões, calendário astronómico, arquivo histórico com fontes primárias.">
 <meta name="theme-color" content="#0B0D14">
 <meta property="og:type" content="website">
-<meta property="og:title" content="COSMOS · almanaque celeste">
+<meta property="og:title" content="COSMOS · O conhecimento do Universo, ao alcance de todos">
 <meta property="og:description" content="O que acontece no céu — calculado para Portugal e atualizado automaticamente a partir de fontes científicas oficiais.">
 <meta property="og:url" content="https://cosmos-mzht.onrender.com/">
 <meta property="og:locale" content="pt_PT">
@@ -17,6 +17,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Michroma&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/cosmos-live.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/terra.css">
+<script type="importmap">{"imports":{"three":"./vendor/three-0.170.0/three.module.min.js"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"COSMOS","url":"https://cosmos-mzht.onrender.com/","inLanguage":"pt-PT","description":"O conhecimento do Universo, ao alcance de todos."}</script>
 <style>
   :root {
     --bg: #0B0D14;
@@ -25,8 +29,8 @@
     --hairline: #23262F;
     --hairline-bright: #33374A;
     --text: #F2ECE0;
-    --text-muted: #8B8578;
-    --text-faint: #4A4A50;
+    --text-muted: #A39D90;
+    --text-faint: #8F897C;
     --corona: #E8975E;
     --corona-dim: #B47548;
     --corona-bright: #FFB577;
@@ -1336,148 +1340,154 @@
     .page-h1 { font-size: 2.25rem; }
     .missions-grid { grid-template-columns: 1fr; }
   }
+  .archive-legend { font-size: .8rem; color: var(--text-muted); margin-top: 18px; }
+  .archive-status { display: inline-block; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px; border: 1px solid currentColor; margin-left: 8px; vertical-align: middle; }
+  .archive-status.st-revisao { color: #e8b878; } .archive-status.st-a_verificar { color: var(--text-muted); }
+  .archive-src { font-size: .8rem; margin-top: 6px; color: var(--text-muted); }
+  .archive-src a, .report-link { color: var(--corona); }
+  .report-link { background: none; border: 0; padding: 0; font: inherit; font-size: .8rem; cursor: pointer; text-decoration: underline; margin-left: 10px; }
+  .report-dialog { max-width: 520px; width: calc(100% - 32px); background: var(--bg); color: var(--text); border: 1px solid rgba(123,180,227,.35); padding: 24px; }
+  .report-dialog::backdrop { background: rgba(0,0,0,.6); }
+  .report-dialog textarea, .report-dialog input { width: 100%; }
+  .report-about { font-size: .85rem; color: var(--text-muted); }
+  .report-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 12px; }
+  .report-cancel { background: none; border: 1px solid rgba(255,255,255,.25); color: var(--text); padding: 10px 18px; cursor: pointer; }
+  .report-status { font-size: .85rem; min-height: 1.2em; }
 </style>
 </head>
 <body>
 <nav>
-  <a class="brand" data-route="home">
+  <a class="brand" href="#home" data-route="home" aria-label="COSMOS, página inicial">
     <span class="brand-dot"></span>
     COSMOS
   </a>
   <div class="nav-links" id="navLinks">
-    <a data-route="home" class="active">Início</a>
-    <a data-route="controlo">Controlo</a>
-    <a data-route="calendario">Calendário</a>
-    <a data-route="satelites">Satélites</a>
-    <a data-route="missoes">Missões</a>
-    <a data-route="sistema-solar">Sistema Solar</a>
-    <a data-route="observar">Observar</a>
-    <a data-route="arquivo">Arquivo</a>
+    <a href="#home" data-route="home" class="active">Início</a>
+    <a href="#sistema-solar" data-route="sistema-solar">Universo</a>
+    <a href="#missoes" data-route="missoes" data-group="missoes controlo satelites">Exploração Espacial</a>
+    <a href="#atmosfera" data-route="atmosfera">Atmosfera</a>
+    <a href="#oceanos" data-route="oceanos">Oceanos</a>
+    <a href="#planeta" data-route="planeta">Planeta Terra</a>
+    <a href="#academia" data-route="academia">Academia</a>
+    <a href="#calendario" data-route="calendario" data-group="calendario observar arquivo">Almanaque</a>
+    <a href="#comunidade" data-route="comunidade">Comunidade</a>
   </div>
-  <button class="mobile-menu-toggle" id="menuToggle">Menu</button>
+  <button class="mobile-menu-toggle" id="menuToggle" aria-controls="navLinks" aria-expanded="false">Menu</button>
 </nav>
 
 <main>
   <!-- ==================== HOME ==================== -->
   <section class="page" id="page-home">
+    <!-- 1 · O UNIVERSO AGORA -->
+    <header class="hero-cosmos" aria-labelledby="heroTitle">
+      <div class="hero-media" id="heroMedia" role="img" aria-label=""></div>
+      <div class="container hero-inner">
+        <span class="hero-sig">O Universo agora</span>
+        <h1 class="hero-title" id="heroTitle">O conhecimento do <em>Universo</em>, ao alcance de todos</h1>
+        <p class="hero-lead">Descobre o que está a acontecer no céu e no espaço neste momento: eventos calculados para Portugal, missões em curso e a história da exploração, sempre com a fonte à vista.</p>
+        <div class="hero-cta">
+          <a class="btn-cosmos" href="#ceu-esta-noite" id="ctaSky">O que ver esta noite</a>
+          <a class="btn-cosmos ghost" href="#controlo" data-route="controlo">Centro de Controlo</a>
+        </div>
+        <div class="hero-next featured-next">
+          <div class="featured-next-info">
+            <span class="home-kicker">Próximo acontecimento no céu</span>
+            <h2 id="nextEventTitle">A carregar…</h2>
+            <p id="nextEventDesc">A determinar o próximo acontecimento celeste…</p>
+            <div class="featured-next-meta" id="nextEventMeta"></div>
+          </div>
+          <div class="featured-next-countdown" aria-label="Contagem decrescente">
+            <div class="countdown" id="countdown">
+              <div class="count-unit"><span class="count-num" id="c-days">00</span><span class="count-label">Dias</span></div>
+              <div class="count-unit"><span class="count-num" id="c-hours">00</span><span class="count-label">Horas</span></div>
+              <div class="count-unit"><span class="count-num" id="c-mins">00</span><span class="count-label">Min</span></div>
+              <div class="count-unit"><span class="count-num" id="c-secs">00</span><span class="count-label">Seg</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="now-strip hero-now">
+          <div class="now-grid" id="nowStrip"><div class="panel-empty" style="grid-column:1/-1">A carregar dados…</div></div>
+        </div>
+      </div>
+      <p class="hero-credit" id="heroCredit"></p>
+    </header>
+
     <div class="container">
-      <div class="home-welcome">
-        <span class="eyebrow">Almanaque celeste · Portugal</span>
-        <h1 class="page-h1">O que acontece <em>no céu</em></h1>
-        <p>Um portal para os acontecimentos do cosmos. <strong>Eventos com data marcada</strong>, satélites em órbita, missões em curso, e um guia prático para observar o céu do sítio onde vives.</p>
-      </div>
+      <!-- PORTUGAL AGORA: tempo, avisos e mar -->
+      <section class="home-sec" aria-labelledby="h-pt">
+        <div class="home-sec-head"><div><span class="home-kicker">Portugal agora</span><h2 id="h-pt">Tempo, avisos <em>e mar</em></h2></div>
+          <a class="home-link" href="#atmosfera" data-route="atmosfera">Atmosfera →</a></div>
+        <div class="hgrid" id="homePT"><div class="hcard"><p class="muted">A carregar dados do IPMA…</p></div></div>
+      </section>
 
-      <div class="featured-next">
-        <div class="featured-next-info">
-          <span class="eyebrow">Próximo evento</span>
-          <h2 id="nextEventTitle">A carregar…</h2>
-          <p id="nextEventDesc">A determinar o próximo acontecimento celeste…</p>
-          <div class="featured-next-meta" id="nextEventMeta"></div>
-        </div>
-        <div class="featured-next-countdown">
-          <div class="countdown" id="countdown">
-            <div class="count-unit"><span class="count-num" id="c-days">00</span><span class="count-label">Dias</span></div>
-            <div class="count-unit"><span class="count-num" id="c-hours">00</span><span class="count-label">Horas</span></div>
-            <div class="count-unit"><span class="count-num" id="c-mins">00</span><span class="count-label">Min</span></div>
-            <div class="count-unit"><span class="count-num" id="c-secs">00</span><span class="count-label">Seg</span></div>
-          </div>
-        </div>
-      </div>
+      <!-- 2 · DESCOBERTA EM DESTAQUE -->
+      <section class="home-sec" aria-labelledby="h-disc">
+        <div class="home-sec-head"><div><span class="home-kicker">Descoberta em destaque</span><h2 id="h-disc">Do espaço, <em>esta semana</em></h2></div></div>
+        <article class="disc" id="discovery"><div class="home-empty">A carregar…</div></article>
+      </section>
 
-      <div class="now-strip">
-        <div class="now-head"><h2>Agora <em>no cosmos</em></h2><a data-route="controlo">Abrir o Centro de Controlo →</a></div>
-        <div class="now-grid" id="nowStrip"><div class="panel-empty" style="grid-column:1/-1">A carregar dados…</div></div>
-      </div>
+      <!-- 3 · EXPLORA O UNIVERSO -->
+      <section class="home-sec" aria-labelledby="h-explore">
+        <div class="home-sec-head">
+          <div><span class="home-kicker">Explora o Universo</span><h2 id="h-explore">Oito planetas, <em>à escala</em></h2>
+          <p class="home-sec-lead">Os discos estão desenhados à escala dos diâmetros reais. Escolhe um planeta para ver os números e a distância a que está de nós neste instante.</p></div>
+          <a class="home-link" href="#sistema-solar" data-route="sistema-solar">Universo →</a>
+        </div>
+        <div class="planets-row" id="planetsRow" role="group" aria-label="Escolher planeta"></div>
+        <div class="planet-card" id="planetCard" aria-live="polite"></div>
+        <p class="home-src">Dados físicos: <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank" rel="noopener">NASA · Planetary Fact Sheet</a>. Distâncias atuais: cálculo no teu browser com o Astronomy Engine.</p>
+      </section>
 
-      <div class="explore">
-        <div class="explore-head">
-          <h2>O que podes explorar</h2>
-          <span>Oito camadas do almanaque</span>
-        </div>
-        <div class="explore-grid">
-          <a class="explore-card" data-route="controlo">
-            <span class="explore-glyph">◎</span>
-            <span class="explore-num">00 · Controlo</span>
-            <h3>Centro de Controlo</h3>
-            <p>A ISS em tempo real, próximos lançamentos, clima espacial, sondas, asteroides e notícias — cada dado com a sua fonte e hora.</p>
-            <span class="explore-arrow">→</span>
-          </a>
-          <a class="explore-card" data-route="calendario">
-            <span class="explore-glyph">◐</span>
-            <span class="explore-num">01 · Calendário</span>
-            <h3>Calendário Celeste</h3>
-            <p>Todos os eventos astronómicos dos próximos 24 meses — eclipses, chuvas de meteoros, superluas, equinócios. Com contexto, dados técnicos e dicas de observação.</p>
-            <span class="explore-arrow">→</span>
-          </a>
-          <a class="explore-card" data-route="satelites">
-            <span class="explore-glyph">◈</span>
-            <span class="explore-num">02 · Satélites</span>
-            <h3>Satélites em Órbita</h3>
-            <p>Rastreador ao vivo da Estação Espacial Internacional. Mais de 11.500 satélites artificiais no céu neste momento.</p>
-            <span class="explore-arrow">→</span>
-          </a>
-          <a class="explore-card" data-route="missoes">
-            <span class="explore-glyph">▲</span>
-            <span class="explore-num">03 · Missões</span>
-            <h3>Missões em Curso</h3>
-            <p>Sondas, rovers e telescópios ativos. Onde estão neste momento, o que estão a fazer, e o que vem aí.</p>
-            <span class="explore-arrow">→</span>
-          </a>
-          <a class="explore-card" data-route="sistema-solar">
-            <span class="explore-glyph">☉</span>
-            <span class="explore-num">04 · Sistema Solar</span>
-            <h3>Sistema Solar</h3>
-            <p>Orrery animado dos oito planetas. Fase da Lua calculada em tempo real. Imagem astronómica do dia da NASA.</p>
-            <span class="explore-arrow">→</span>
-          </a>
-          <a class="explore-card" data-route="observar">
-            <span class="explore-glyph">✧</span>
-            <span class="explore-num">05 · Observar</span>
-            <h3>Onde Observar</h3>
-            <p>Céus escuros em Portugal, escala de Bortle, guia prático do observador e os melhores sítios para ver o céu.</p>
-            <span class="explore-arrow">→</span>
-          </a>
-          <a class="explore-card" data-route="observar">
-            <span class="explore-glyph">◇</span>
-            <span class="explore-num">06 · Testemunhos</span>
-            <h3>Testemunhos Partilhados</h3>
-            <p>As memórias de quem observou os grandes eventos. Deixa a tua para os que vierem depois.</p>
-            <span class="explore-arrow">→</span>
-          </a>
-          <a class="explore-card" data-route="arquivo">
-            <span class="explore-glyph">◨</span>
-            <span class="explore-num">07 · Arquivo</span>
-            <h3>Eventos Históricos</h3>
-            <p>Os grandes momentos do cosmos que já aconteceram — do eclipse de agosto de 2026 até à Apollo 11 e ao lançamento do Hubble.</p>
-            <span class="explore-arrow">→</span>
-          </a>
-        </div>
-      </div>
+      <!-- 4 · MISSÕES ESPACIAIS -->
+      <section class="home-sec" aria-labelledby="h-miss">
+        <div class="home-sec-head"><div><span class="home-kicker">Missões espaciais</span><h2 id="h-miss">Para onde vamos <em>a seguir</em></h2></div>
+          <a class="home-link" href="#missoes" data-route="missoes">Exploração Espacial →</a></div>
+        <div class="hgrid" id="homeMissions"><div class="hcard"><p class="muted">A carregar…</p></div></div>
+      </section>
 
-      <div class="lower-grid">
-        <div class="upcoming-peek">
-          <div class="upcoming-peek-head">
-            <h3>Próximos meses</h3>
-            <a data-route="calendario">Ver calendário completo →</a>
-          </div>
-          <ul class="upcoming-list" id="upcomingList"></ul>
-        </div>
+      <!-- 5 · O CÉU ESTA NOITE -->
+      <section class="home-sec" id="ceu-esta-noite" aria-labelledby="h-sky" tabindex="-1">
+        <div class="home-sec-head"><div><span class="home-kicker">O céu esta noite</span><h2 id="h-sky">O que podes ver <em>daqui</em></h2></div>
+          <a class="home-link" href="#observar" data-route="observar">Céu e Observação →</a></div>
+        <div class="sky-cities" id="skyCities" role="group" aria-label="Escolher local"></div>
+        <div class="sky-grid" id="skyTonight"><div><p class="muted">A calcular…</p></div><div></div></div>
+        <p class="home-src">Cálculo no teu browser com o <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>. Não inclui nebulosidade: confirma a previsão meteorológica antes de sair.</p>
+      </section>
 
-        <div class="archive-callout">
-          <div>
-            <span class="eyebrow">Neste mês no arquivo</span>
-            <h3>Eclipse solar de 12 de agosto de 2026</h3>
-            <p>O primeiro eclipse total a tocar Portugal continental em <strong style="color:var(--corona)">mais de um século</strong>: totalidade num canto do nordeste transmontano e 99,9% do Sol coberto em Bragança.</p>
-          </div>
-          <a class="archive-link" data-route="arquivo">Ver Arquivo completo →</a>
-        </div>
-      </div>
+      <!-- 7 · CALENDÁRIO CELESTE -->
+      <section class="home-sec" aria-labelledby="h-cal">
+        <div class="home-sec-head"><div><span class="home-kicker">Calendário celeste</span><h2 id="h-cal">Os próximos <em>meses</em></h2></div>
+          <a class="home-link" href="#calendario" data-route="calendario">Calendário completo →</a></div>
+        <ul class="upcoming-list" id="upcomingList"></ul>
+      </section>
+
+      <!-- 8 · TERRA E ESPAÇO -->
+      <section class="home-sec" aria-labelledby="h-earth">
+        <div class="home-sec-head"><div><span class="home-kicker">Terra e espaço</span><h2 id="h-earth">À volta do <em>nosso planeta</em></h2></div>
+          <a class="home-link" href="#planeta" data-route="planeta">Planeta Terra →</a></div>
+        <div class="hgrid" id="homeEarth"><div class="hcard"><p class="muted">A carregar…</p></div></div>
+      </section>
+
+      <!-- 9 · HISTÓRIA -->
+      <section class="home-sec" aria-labelledby="h-hist">
+        <div class="home-sec-head"><div><span class="home-kicker">História do Universo e da exploração</span><h2 id="h-hist">Marcos <em>recentes</em></h2></div>
+          <a class="home-link" href="#arquivo" data-route="arquivo">Arquivo completo →</a></div>
+        <div class="hgrid" id="homeHistory"><div class="hcard"><p class="muted">A carregar…</p></div></div>
+      </section>
+
+      <!-- 10 · COMUNIDADE -->
+      <section class="home-sec" aria-labelledby="h-comm">
+        <div class="home-sec-head"><div><span class="home-kicker">Comunidade COSMOS</span><h2 id="h-comm">Quem olhou <em>para cima</em></h2></div>
+          <a class="home-link" href="#comunidade" data-route="comunidade">Deixar testemunho →</a></div>
+        <div class="comm-grid" id="homeCommunity"><div class="home-empty">A carregar testemunhos…</div></div>
+      </section>
     </div>
   </section>
 
   <!-- ==================== CENTRO DE CONTROLO ==================== -->
   <section class="page" id="page-controlo" hidden>
     <div class="container">
+      <nav class="subnav" aria-label="Exploração Espacial"><a href="#missoes" data-route="missoes">Missões</a><a href="#controlo" data-route="controlo" aria-current="page">Centro de Controlo</a><a href="#satelites" data-route="satelites">Satélites e ISS</a></nav>
       <div class="page-header">
         <span class="eyebrow">O que está a acontecer agora</span>
         <h1 class="page-h1">Centro de <em>Controlo</em></h1>
@@ -1497,6 +1507,7 @@
   <!-- ==================== ARQUIVO (eventos históricos) ==================== -->
   <section class="page" id="page-arquivo" hidden>
     <div class="container">
+      <nav class="subnav" aria-label="Almanaque"><a href="#calendario" data-route="calendario">Calendário celeste</a><a href="#observar" data-route="observar">Céu e observação</a><a href="#arquivo" data-route="arquivo" aria-current="page">Arquivo histórico</a></nav>
       <div class="page-header">
         <span class="eyebrow">Arquivo · eventos passados</span>
         <h1 class="page-h1">Eventos <em>Históricos</em></h1>
@@ -1510,13 +1521,13 @@
             <span class="historic-badge">◉ Evento recente · 12 Ago 2026</span>
             <h2 style="font-family:'Chakra Petch',sans-serif;font-weight:500;font-size:clamp(2rem,4.5vw,3.75rem);line-height:1.02;letter-spacing:-0.02em;margin:0 0 20px;text-transform:uppercase">A LUA ECLIPSOU <em style="font-style:normal;color:var(--corona);font-weight:700">QUASE</em> TUDO.</h2>
             <p style="font-size:1.05rem;line-height:1.65;color:var(--text);opacity:0.85;max-width:52ch;margin-bottom:32px">
-              Pela primeira vez em <strong style="color:var(--corona);font-weight:500">mais de um século</strong>, a sombra total da Lua tocou Portugal continental — apenas num pequeno canto do nordeste transmontano, perto de Rio de Onor, durante cerca de meio minuto. O resto do país viu o Sol reduzido a uma foice fina sobre o horizonte poente. Segundo o nosso cálculo, o próximo eclipse total visível no continente só acontece a <strong style="color:var(--corona);font-weight:500">17 de julho de 2205</strong>; antes disso, os Açores terão totalidade em 2142 e 2144. Para datas tão distantes, a incerteza na rotação da Terra pode deslocar as faixas algumas dezenas de quilómetros.
+              Pela primeira vez em <strong style="color:var(--corona);font-weight:500">mais de um século</strong>, a sombra total da Lua tocou Portugal continental — apenas num pequeno canto do nordeste transmontano, perto de Rio de Onor, durante cerca de 26 segundos. O resto do país viu o Sol reduzido a uma foice fina sobre o horizonte poente. Segundo o nosso cálculo, o próximo eclipse total visível no continente só acontece a <strong style="color:var(--corona);font-weight:500">17 de julho de 2205</strong>; antes disso, os Açores terão totalidade em 2142 e 2144. Para datas tão distantes, a incerteza na rotação da Terra pode deslocar as faixas algumas dezenas de quilómetros.
             </p>
             <div class="quick-stats">
               <div class="quick-stat"><span class="quick-stat-label">Primeiro contacto</span><span class="quick-stat-value">18:33</span><span class="quick-stat-foot">Hora local · WEST</span></div>
               <div class="quick-stat"><span class="quick-stat-label">Máximo</span><span class="quick-stat-value">19:30</span><span class="quick-stat-foot">Rio de Onor</span></div>
               <div class="quick-stat"><span class="quick-stat-label">Fim</span><span class="quick-stat-value">20:23</span><span class="quick-stat-foot">Ao pôr-do-sol</span></div>
-              <div class="quick-stat"><span class="quick-stat-label">Totalidade PT</span><span class="quick-stat-value">~35<span style="font-size:1.1rem">s</span></span><span class="quick-stat-foot">Rio de Onor (cálculo)</span></div>
+              <div class="quick-stat"><span class="quick-stat-label">Totalidade PT</span><span class="quick-stat-value">~26<span style="font-size:1.1rem">s</span></span><span class="quick-stat-foot">Montesinho · Ciência Viva</span></div>
             </div>
           </div>
           <div class="eclipse-frame">
@@ -1565,104 +1576,22 @@
         <h2>Marcos da história do cosmos</h2>
         <span>Ordem cronológica inversa</span>
       </div>
-      <ul class="historic-list">
-        <li class="historic-entry">
-          <div class="historic-year">2026<span>21 · Novembro</span></div>
-          <div class="historic-glyph">☿</div>
-          <div class="historic-content"><h4>BepiColombo chega a Mercúrio</h4><p>Depois de oito anos e nove passagens por planetas, a missão europeia e japonesa entrou em órbita de Mercúrio. Uma falha de software deixou-a numa órbita inicial de 75 horas em vez de 58, sem pôr a missão em risco. <a href="https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury" target="_blank" rel="noopener" style="color:var(--corona)">Fonte: ESA</a></p></div>
-          <div class="historic-cat">Missão</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">2026<span>Novembro</span></div>
-          <div class="historic-glyph">◈</div>
-          <div class="historic-content"><h4>Hera chega ao asteroide atingido pela DART</h4><p>A sonda da ESA alcançou o sistema Didymos–Dimorphos para medir o efeito do primeiro teste de defesa planetária da história, feito pela NASA em 2022. <a href="https://www.dlr.de/en/latest/news/2026/asteroid-defence-hera-spacecraft-reaches-its-destination" target="_blank" rel="noopener" style="color:var(--corona)">Fonte: DLR</a></p></div>
-          <div class="historic-cat">Missão</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">2026<span>30 · Agosto</span></div>
-          <div class="historic-glyph">▲</div>
-          <div class="historic-content"><h4>Lançamento do telescópio Nancy Grace Roman</h4><p>Um Falcon Heavy levou o novo observatório da NASA rumo ao ponto L2. O seu campo de visão infravermelho é cerca de 100 vezes maior que o do Hubble. <a href="https://www.nasa.gov/news-release/nasas-dark-universe-seeking-nancy-grace-roman-space-telescope-launches/" target="_blank" rel="noopener" style="color:var(--corona)">Fonte: NASA</a></p></div>
-          <div class="historic-cat">Missão</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">2026<span>12 · Agosto</span></div>
-          <div class="historic-glyph">☉</div>
-          <div class="historic-content"><h4>Eclipse Solar de Portugal</h4><p>Primeiro eclipse total a tocar Portugal continental em mais de um século. Totalidade junto a Rio de Onor; 99,9% do Sol coberto em Bragança.</p></div>
-          <div class="historic-cat">Eclipse</div>
-        </li>
+      <ul class="historic-list" id="archiveList"><li class="historic-entry"><div class="historic-content"><p>A carregar o arquivo…</p></div></li></ul>
+      <p class="archive-legend" id="archiveLegend"></p>
 
-        <li class="historic-entry">
-          <div class="historic-year">2026<span>1–10 · Abril</span></div>
-          <div class="historic-glyph">🌕</div>
-          <div class="historic-content"><h4>Artemis II — humanos regressam à Lua</h4><p>Reid Wiseman, Victor Glover, Christina Koch e Jeremy Hansen contornaram a Lua na cápsula Orion, na primeira viagem tripulada para lá da órbita baixa desde a Apollo 17, em 1972. <a href="https://www.boeing.com/features/2026/04/artemis-ii-crew-back-on-earth-after-historic-lunar-flyby" target="_blank" rel="noopener" style="color:var(--corona)">Fonte</a></p></div>
-          <div class="historic-cat">Exploração</div>
-        </li>        <li class="historic-entry">
-          <div class="historic-year">2022<span>11 · Julho</span></div>
-          <div class="historic-glyph">🔭</div>
-          <div class="historic-content"><h4>Primeira imagem do James Webb</h4><p>A NASA divulgou a "Webb's First Deep Field" — a imagem mais detalhada e distante do universo alguma vez captada. Milhares de galáxias num pedaço de céu do tamanho de um grão de areia visto ao longe.</p></div>
-          <div class="historic-cat">Astronomia</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">2021<span>25 · Dezembro</span></div>
-          <div class="historic-glyph">▲</div>
-          <div class="historic-content"><h4>Lançamento do James Webb Space Telescope</h4><p>Foguete Ariane 5 lançado da Guiana Francesa. Uma viagem de um mês até ao ponto de Lagrange L2, 1,5 milhões de km da Terra. 300 pontos de falha únicos — todos ultrapassados. Substituto do Hubble.</p></div>
-          <div class="historic-cat">Missão</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">2019<span>10 · Abril</span></div>
-          <div class="historic-glyph">◉</div>
-          <div class="historic-content"><h4>Primeira imagem de um buraco negro</h4><p>Event Horizon Telescope revelou a silhueta do buraco negro supermassivo no centro da galáxia M87. A prova visual definitiva de um objeto teorizado por Einstein cem anos antes.</p></div>
-          <div class="historic-cat">Descoberta</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">2015<span>14 · Julho</span></div>
-          <div class="historic-glyph">◐</div>
-          <div class="historic-content"><h4>New Horizons chega a Plutão</h4><p>Depois de 9 anos e 5 mil milhões de km, a sonda New Horizons fez a primeira aproximação a Plutão. Revelou um mundo com montanhas de gelo, planícies de nitrogénio, um coração pintado à superfície.</p></div>
-          <div class="historic-cat">Missão</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">2000<span>2 · Novembro</span></div>
-          <div class="historic-glyph">◈</div>
-          <div class="historic-content"><h4>Primeira tripulação chega à ISS</h4><p>Bill Shepherd, Yuri Gidzenko e Sergei Krikalev. Desde este dia, a Estação Espacial Internacional está permanentemente ocupada — mais de 25 anos sem interrupção.</p></div>
-          <div class="historic-cat">Missão</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">1995<span>1 · Abril</span></div>
-          <div class="historic-glyph">🌌</div>
-          <div class="historic-content"><h4>Pillars of Creation (Hubble)</h4><p>O telescópio Hubble captou colunas de gás e poeira interstellar na Nebulosa da Águia. Uma das imagens mais icónicas da história da astronomia, símbolo da formação estelar.</p></div>
-          <div class="historic-cat">Astronomia</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">1990<span>14 · Fevereiro</span></div>
-          <div class="historic-glyph">✦</div>
-          <div class="historic-content"><h4>"Pale Blue Dot" (Voyager 1)</h4><p>A 6 mil milhões de km, a pedido de Carl Sagan, a Voyager 1 virou-se para trás e fotografou a Terra. Um único pixel azulado numa vasta escuridão. "That's here. That's home. That's us."</p></div>
-          <div class="historic-cat">Fotografia</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">1986<span>9 · Fevereiro</span></div>
-          <div class="historic-glyph">☄</div>
-          <div class="historic-content"><h4>Última passagem do Cometa Halley</h4><p>Halley atingiu o periélio pela última vez no século XX. Milhões de pessoas observaram-no à vista desarmada. Quem o viu talvez não veja outra vez — só volta em 28 de julho de 2061.</p></div>
-          <div class="historic-cat">Cometa</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">1977<span>5 · Setembro</span></div>
-          <div class="historic-glyph">▲</div>
-          <div class="historic-content"><h4>Lançamento da Voyager 1</h4><p>Duas semanas depois da Voyager 2. Ambas transportam o "Golden Record" — mensagens sonoras e imagens da humanidade. Ainda a transmitir dados 48 anos depois. Já saíram do sistema solar.</p></div>
-          <div class="historic-cat">Missão</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">1969<span>20 · Julho</span></div>
-          <div class="historic-glyph">🌕</div>
-          <div class="historic-content"><h4>Apollo 11 — primeiro homem na Lua</h4><p>Neil Armstrong e Buzz Aldrin pisaram a superfície lunar. "That's one small step for man, one giant leap for mankind." Michael Collins ficou em órbita no módulo de comando. O primeiro humano a caminhar noutro mundo.</p></div>
-          <div class="historic-cat">Exploração</div>
-        </li>
-        <li class="historic-entry">
-          <div class="historic-year">1957<span>4 · Outubro</span></div>
-          <div class="historic-glyph">◈</div>
-          <div class="historic-content"><h4>Sputnik 1 — início da era espacial</h4><p>União Soviética lançou o primeiro satélite artificial da Terra. Uma esfera de 58 cm com quatro antenas, a emitir "beep-beep" à volta do planeta. O tiro de partida para a corrida ao espaço.</p></div>
-          <div class="historic-cat">Início</div>
-        </li>
-      </ul>
+      <dialog id="reportDialog" class="report-dialog">
+        <form id="reportForm" method="dialog">
+          <h3>Comunicar um erro científico</h3>
+          <p class="report-about" id="reportAbout"></p>
+          <label class="form-group">O que está errado e qual a fonte certa?
+            <textarea id="reportText" required minlength="10" maxlength="1500" rows="5"></textarea></label>
+          <label class="form-group">Ligação para a fonte (opcional)
+            <input id="reportUrl" type="url" maxlength="300" placeholder="https://"></label>
+          <p class="notice">Guardamos só o texto e a ligação, para revisão editorial. Não pedimos nome nem email.</p>
+          <div class="report-actions"><button type="button" class="report-cancel" id="reportCancel">Cancelar</button><button type="submit" class="submit-btn" id="reportSend">Enviar</button></div>
+          <p class="report-status" id="reportStatus" role="status"></p>
+        </form>
+      </dialog>
     </div>
   </section>
 
@@ -1689,7 +1618,8 @@
         </div>
       </div>
 
-      <div class="container"><div class="src-line" id="calSource" style="margin:0 0 18px"></div></div>
+      <div class="container">
+      <nav class="subnav" aria-label="Almanaque"><a href="#calendario" data-route="calendario" aria-current="page">Calendário celeste</a><a href="#observar" data-route="observar">Céu e observação</a><a href="#arquivo" data-route="arquivo">Arquivo histórico</a></nav><div class="src-line" id="calSource" style="margin:0 0 18px"></div></div>
       <div class="cat-bento" id="catBento">
         <!-- Populated by JS -->
       </div>
@@ -1705,6 +1635,7 @@
   <!-- ==================== SATÉLITES ==================== -->
   <section class="page" id="page-satelites" hidden>
     <div class="container">
+      <nav class="subnav" aria-label="Exploração Espacial"><a href="#missoes" data-route="missoes">Missões</a><a href="#controlo" data-route="controlo">Centro de Controlo</a><a href="#satelites" data-route="satelites" aria-current="page">Satélites e ISS</a></nav>
       <div class="page-header">
         <span class="eyebrow">Órbita terrestre</span>
         <h1 class="page-h1">Um Céu <em class="blue">Conectado</em></h1>
@@ -1773,6 +1704,7 @@
   <!-- ==================== MISSÕES ==================== -->
   <section class="page" id="page-missoes" hidden>
     <div class="container">
+      <nav class="subnav" aria-label="Exploração Espacial"><a href="#missoes" data-route="missoes" aria-current="page">Missões</a><a href="#controlo" data-route="controlo">Centro de Controlo</a><a href="#satelites" data-route="satelites">Satélites e ISS</a></nav>
       <div class="page-header">
         <span class="eyebrow">Sondas · rovers · telescópios</span>
         <h1 class="page-h1">Missões <em>em Curso</em></h1>
@@ -1933,7 +1865,7 @@
       <div class="page-header">
         <span class="eyebrow">Planetas · Lua · APOD</span>
         <h1 class="page-h1">Sistema <em>Solar</em></h1>
-        <p class="page-intro">Um orrery é um modelo mecânico do sistema solar. Este é digital, com períodos orbitais relativos comprimidos — <em>Mercúrio faz uma volta em 6 segundos, Neptuno em 2 minutos e meio</em>. Em baixo: a fase da Lua para hoje, calculada em tempo real, e a imagem astronómica do dia da NASA.</p>
+        <p class="page-intro">Um orrery é um modelo mecânico do sistema solar. Este é digital e <em>ilustrativo, fora de escala</em>: Mercúrio dá uma volta em 6 segundos e Neptuno em 2 minutos e meio, mas na realidade Neptuno demora 684 vezes mais do que Mercúrio. Em baixo: a fase da Lua para hoje, calculada em tempo real, e a imagem astronómica do dia da NASA.</p>
       </div>
 
       <div class="orrery-section">
@@ -1987,7 +1919,7 @@
           </svg>
         </div>
 
-        <div class="sim-note">◇ Simulação ilustrativa: os períodos orbitais estão comprimidos e as distâncias não estão à escala. Para posições reais, vê o calendário calculado.</div>
+        <div class="sim-note">◇ Simulação ilustrativa: nem os períodos orbitais nem as distâncias respeitam as proporções reais. Para posições reais, vê o calendário calculado.</div>
         <div class="planets-strip">
           <div class="planet-info"><div class="planet-name">Mercúrio</div><div class="planet-data">Órbita: <strong>88 d</strong><br>Ø: 4.879 km</div></div>
           <div class="planet-info"><div class="planet-name">Vénus</div><div class="planet-data">Órbita: <strong>225 d</strong><br>Ø: 12.104 km</div></div>
@@ -2033,19 +1965,20 @@
   <!-- ==================== OBSERVAR ==================== -->
   <section class="page" id="page-observar" hidden>
     <div class="container">
+      <nav class="subnav" aria-label="Almanaque"><a href="#calendario" data-route="calendario">Calendário celeste</a><a href="#observar" data-route="observar" aria-current="page">Céu e observação</a><a href="#arquivo" data-route="arquivo">Arquivo histórico</a></nav>
       <div class="page-header">
         <span class="eyebrow">Portugal · céus escuros</span>
         <h1 class="page-h1">Onde <em>Observar</em></h1>
-        <p class="page-intro">Portugal tem uma vantagem invisível: <strong>algumas das mais escuras noites do sul da Europa</strong>. O Alqueva foi a primeira Reserva Dark Sky certificada do mundo. Aqui estão os melhores sítios, uma explicação da escala de escuridão, e o guia prático do observador.</p>
+        <p class="page-intro">Portugal tem uma vantagem invisível: <strong>algumas das mais escuras noites do sul da Europa</strong>. O Alqueva foi o primeiro Destino Turístico Starlight do mundo. Aqui estão os melhores sítios, uma explicação da escala de escuridão, e o guia prático do observador.</p>
       </div>
 
       <div class="darksky-grid">
-        <div class="spot"><div class="spot-badge">★★★★★ · Bortle 2</div><h3>Alqueva</h3><p class="spot-desc">A primeira Dark Sky Reserve certificada do mundo (2011). 3.000 km² à volta do lago Alqueva com iluminação regulamentada. Alojamentos com telescópios, observatório dedicado, experiências guiadas.</p><div class="spot-meta"><span>Alentejo</span><span>Cert. <strong>DarkSky</strong></span></div></div>
-        <div class="spot"><div class="spot-badge">★★★★★ · Bortle 2</div><h3>Vale do Tua</h3><p class="spot-desc">Reserva Dark Sky no norte transmontano. Vales profundos que bloqueiam a luz das cidades vizinhas. Astroturismo em crescimento em Alijó e Murça.</p><div class="spot-meta"><span>Trás-os-Montes</span><span>Perto de <strong>Bragança</strong></span></div></div>
+        <div class="spot"><div class="spot-badge">★★★★★ · Bortle 2</div><h3>Alqueva</h3><p class="spot-desc">Primeiro Destino Turístico Starlight do mundo, certificado em 2011 pela <a href="https://fundacionstarlight.org/docs/files/255_255-1-listado-certificaciones-dtrs-actualizado.pdf" target="_blank" rel="noopener" style="color:var(--corona)">Fundação Starlight</a>. Cerca de 10 000 km² à volta do lago Alqueva, dos dois lados da fronteira. Alojamentos com telescópios, observatório dedicado, experiências guiadas.</p><div class="spot-meta"><span>Alentejo</span><span>Cert. <strong>Starlight</strong></span></div></div>
+        <div class="spot"><div class="spot-badge">★★★★★ · Bortle 2</div><h3>Vale do Tua</h3><p class="spot-desc">Destino Turístico Starlight desde 2020, a primeira área protegida portuguesa com esta certificação. Vales profundos que bloqueiam a luz das cidades vizinhas. Astroturismo em crescimento em Alijó e Murça.</p><div class="spot-meta"><span>Trás-os-Montes</span><span>Perto de <strong>Bragança</strong></span></div></div>
         <div class="spot"><div class="spot-badge">★★★★ · Bortle 3</div><h3>Serra da Estrela</h3><p class="spot-desc">Altitude é o maior aliado do observador — 1.993 m na Torre. Menos atmosfera, menos turbulência, ar seco no inverno.</p><div class="spot-meta"><span>Centro</span><span>Alt: <strong>1.993 m</strong></span></div></div>
         <div class="spot"><div class="spot-badge">★★★★ · Bortle 3</div><h3>Parque Natural de Montesinho</h3><p class="spot-desc">Ficou dentro da faixa de totalidade do eclipse de 12 de agosto de 2026, junto a Rio de Onor. Céus escuros de referência no norte do país.</p><div class="spot-meta"><span>Bragança</span><span>Cert. <strong>não</strong></span></div></div>
-        <div class="spot"><div class="spot-badge">★★★★ · Bortle 3</div><h3>Costa Vicentina</h3><p class="spot-desc">Alto Alentejo litoral. Praticamente desabitado a sul de Odeceixe. Horizonte marítimo a oeste, ideal para nascer/pôr da Lua e planetas baixos.</p><div class="spot-meta"><span>SW Portugal</span><span>Horizonte <strong>marítimo</strong></span></div></div>
-        <div class="spot"><div class="spot-badge">★★★★★ · Bortle 1-2</div><h3>Corvo · Açores</h3><p class="spot-desc">A ilha mais pequena e isolada do arquipélago. Sem poluição luminosa em todo o horizonte. Com tempo claro, magnitude limite até 7.0 à vista desarmada.</p><div class="spot-meta"><span>Açores</span><span>Pop: <strong>~430</strong></span></div></div>
+        <div class="spot"><div class="spot-badge">★★★★ · Bortle 3</div><h3>Costa Vicentina</h3><p class="spot-desc">Litoral alentejano e costa oeste do Algarve. Pouco povoado a sul de Odeceixe. Horizonte marítimo a oeste, ideal para nascer/pôr da Lua e planetas baixos.</p><div class="spot-meta"><span>SW Portugal</span><span>Horizonte <strong>marítimo</strong></span></div></div>
+        <div class="spot"><div class="spot-badge">★★★★★ · Bortle 1-2</div><h3>Corvo · Açores</h3><p class="spot-desc">A ilha mais pequena e isolada do arquipélago. Sem poluição luminosa em todo o horizonte.</p><div class="spot-meta"><span>Açores</span><span>Pop: <strong>~430</strong></span></div></div>
       </div>
 
       <div class="bortle-scale">
@@ -2063,10 +1996,10 @@
           <div class="bortle-cell" style="background:#f5d9a8">9</div>
         </div>
         <div class="bortle-descriptions">
-          <div class="bortle-desc" style="border-color:#000"><div class="bortle-desc-num">Nível 1-2</div><h4>Céu de referência</h4><p>Via Láctea projeta sombras no chão. Banda zodiacal visível. ~7500 estrelas. Desertos remotos, Corvo com tempo perfeito.</p></div>
-          <div class="bortle-desc" style="border-color:#2d2d4a"><div class="bortle-desc-num">Nível 3-4</div><h4>Céu rural</h4><p>Via Láctea rica e detalhada. ~2500 estrelas visíveis. Alqueva, Serra da Estrela, Montesinho.</p></div>
-          <div class="bortle-desc" style="border-color:#7a7a8f"><div class="bortle-desc-num">Nível 5-6</div><h4>Subúrbios</h4><p>Via Láctea ténue. ~500 estrelas. Cidades pequenas, arredores de Lisboa/Porto.</p></div>
-          <div class="bortle-desc" style="border-color:#e8b878"><div class="bortle-desc-num">Nível 7-9</div><h4>Cidade</h4><p>Sem Via Láctea. Menos de 100 estrelas visíveis. Lisboa, Porto. Só Lua, planetas e estrelas brilhantes.</p></div>
+          <div class="bortle-desc" style="border-color:#000"><div class="bortle-desc-num">Nível 1-2</div><h4>Céu de referência</h4><p>Via Láctea projeta sombras no chão. Banda zodiacal visível. Desertos remotos, Corvo com tempo perfeito.</p></div>
+          <div class="bortle-desc" style="border-color:#2d2d4a"><div class="bortle-desc-num">Nível 3-4</div><h4>Céu rural</h4><p>Via Láctea rica e detalhada. Alqueva, Serra da Estrela, Montesinho.</p></div>
+          <div class="bortle-desc" style="border-color:#7a7a8f"><div class="bortle-desc-num">Nível 5-6</div><h4>Subúrbios</h4><p>Via Láctea ténue. Cidades pequenas, arredores de Lisboa/Porto.</p></div>
+          <div class="bortle-desc" style="border-color:#e8b878"><div class="bortle-desc-num">Nível 7-9</div><h4>Cidade</h4><p>Sem Via Láctea. Lisboa, Porto. Só Lua, planetas e estrelas brilhantes.</p></div>
         </div>
       </div>
 
@@ -2080,6 +2013,18 @@
         <div class="tip"><div class="tip-num">Nº 06</div><h4>Começa sem equipamento</h4><p>Antes de gastar em telescópio, aprende o céu à vista desarmada. Depois binóculos 10×50 (~100€). Só depois telescópio.</p></div>
       </div>
 
+      <p class="sky-note">Viste algo memorável no céu? <a href="#comunidade" data-route="comunidade" style="color:var(--corona)">Partilha na Comunidade →</a></p>
+    </div>
+  </section>
+
+  <!-- ==================== COMUNIDADE ==================== -->
+  <section class="page" id="page-comunidade" hidden>
+    <div class="container">
+      <div class="page-header">
+        <span class="eyebrow">Comunidade COSMOS</span>
+        <h1 class="page-h1">Testemunhos <em>partilhados</em></h1>
+        <p class="page-intro">Os grandes acontecimentos do céu vivem-se em conjunto. Aqui ficam as memórias de quem os observou, a começar pelo eclipse de 12 de agosto de 2026. Os testemunhos são públicos e podem ser retirados a pedido.</p>
+      </div>
       <div class="testimonials-section">
         <h2>Testemunhos</h2>
         <p class="test-intro">Um eclipse é um acontecimento partilhado — milhões de pessoas a olhar para o mesmo céu ao mesmo tempo. Deixa a tua memória do dia: onde estavas, com quem, o que sentiste quando a luz mudou.</p>
@@ -2091,23 +2036,237 @@
           <div class="form-group"><label for="story">A tua memória</label><textarea id="story" maxlength="600" required placeholder="Escreve as frases que quiseres guardar deste dia..."></textarea></div>
           <label class="form-group" style="display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--text-muted);text-transform:none;letter-spacing:0"><input type="checkbox" id="consent" required style="margin-top:3px;width:auto"> Aceito que este texto seja publicado no COSMOS com o nome e o local que indiquei (podes usar só uma inicial). Para corrigir ou apagar um testemunho, contacta-nos.</label>
           <button type="submit" class="submit-btn" id="submitBtn">Deixar testemunho</button>
-          <p class="notice">Os testemunhos são públicos. Não recolhemos email nem outros dados pessoais.</p>
+          <p class="notice">Os testemunhos são públicos. Guardamos apenas o nome ou inicial, o local e o texto que escreveres; não pedimos email.</p>
         </form>
         <div class="test-list" id="testList"><div class="test-loading">A carregar testemunhos&hellip;</div></div>
       </div>
     </div>
   </section>
+
+  <!-- ==================== FONTES E METODOLOGIA ==================== -->
+  <section class="page" id="page-fontes" hidden>
+    <div class="container method">
+      <div class="page-header">
+        <span class="eyebrow">Rigor científico</span>
+        <h1 class="page-h1">Fontes e <em>metodologia</em></h1>
+        <p class="page-intro">Como o COSMOS recolhe, calcula, verifica e corrige a informação que publica. Revisto a 7 de dezembro de 2026.</p>
+      </div>
+
+      <h2>Princípios</h2>
+      <ol>
+        <li>Fontes primárias primeiro: agências espaciais (NASA, ESA, JAXA), laboratórios e observatórios (JPL, ESO, NOAA), catálogos científicos (CelesTrak, Minor Planet Center) e publicações com revisão por pares.</li>
+        <li>Cada dado mostra a fonte, a hora da recolha e o tipo de informação.</li>
+        <li>Nada é publicado só porque veio de uma API ou de uma ferramenta de inteligência artificial: o texto editorial é escrito e revisto por pessoas.</li>
+        <li>Simulações e ilustrações são sempre rotuladas como tal e nunca apresentadas como observações.</li>
+        <li>Quando duas fontes credíveis discordam, o COSMOS mostra ambas e assinala o ponto como em revisão.</li>
+      </ol>
+
+      <h2>Tipos de informação</h2>
+      <table>
+        <thead><tr><th>Etiqueta</th><th>O que significa</th></tr></thead>
+        <tbody>
+          <tr><td><span class="kbadge kbadge-live">Ao vivo</span></td><td>Calculado agora, no teu browser, a partir de dados orbitais publicados (ex.: posição da ISS).</td></tr>
+          <tr><td><span class="kbadge kbadge-calc">Cálculo</span></td><td>Resultado de cálculo astronómico com o Astronomy Engine (eclipses, fases da Lua, planetas visíveis). Precisão típica de ±1 minuto.</td></tr>
+          <tr><td><span class="kbadge kbadge-periodic">Periódico</span></td><td>Recolhido automaticamente de uma fonte oficial, a cada 3 horas ou diariamente.</td></tr>
+          <tr><td><span class="kbadge kbadge-forecast">Previsão</span></td><td>Data ou valor previsto, que pode mudar (lançamentos, aproximações de asteroides).</td></tr>
+          <tr><td><span class="kbadge kbadge-sim">Simulação</span></td><td>Modelo ilustrativo simplificado, fora de escala (ex.: orrery).</td></tr>
+          <tr><td><span class="kbadge kbadge-hist">Histórico</span></td><td>Acontecimento passado, documentado no Arquivo com fonte primária.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Fontes de dados automáticas</h2>
+      <table>
+        <thead><tr><th>Dados</th><th>Fonte</th><th>Frequência</th></tr></thead>
+        <tbody>
+          <tr><td>Calendário (eclipses, Lua, estações, planetas)</td><td>Cálculo com o <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>; meteoros segundo a <a href="https://www.imo.net/" target="_blank" rel="noopener">IMO</a></td><td>3 h</td></tr>
+          <tr><td>ISS, Tiangong, Hubble</td><td><a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a> (elementos orbitais) + SGP4</td><td>3 h</td></tr>
+          <tr><td>Imagem do dia</td><td><a href="https://science.nasa.gov/apod/" target="_blank" rel="noopener">NASA APOD</a></td><td>3 h</td></tr>
+          <tr><td>Lançamentos e notícias</td><td><a href="https://thespacedevs.com/" target="_blank" rel="noopener">The Space Devs</a></td><td>3 h</td></tr>
+          <tr><td>Clima espacial</td><td><a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a></td><td>3 h</td></tr>
+          <tr><td>Asteroides próximos, distância das sondas</td><td><a href="https://ssd.jpl.nasa.gov/" target="_blank" rel="noopener">NASA/JPL</a></td><td>3 h / diária</td></tr>
+          <tr><td>Imagens de Marte</td><td>Feeds de imagens em bruto da NASA/JPL</td><td>3 h</td></tr>
+          <tr><td>Tempo: observações, previsões, avisos, índice UV</td><td><a href="https://api.ipma.pt/" target="_blank" rel="noopener">IPMA · dados abertos</a></td><td>3 h</td></tr>
+          <tr><td>Estado do mar (ondulação, período, temperatura da água)</td><td><a href="https://www.ipma.pt/pt/maritima/" target="_blank" rel="noopener">IPMA</a></td><td>3 h</td></tr>
+          <tr><td>Previsão hora a hora; marés, correntes e nível do mar (modelo)</td><td><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (ECMWF, serviços meteorológicos nacionais, Copernicus Marine), licença CC BY 4.0</td><td>3 h</td></tr>
+          <tr><td>Planeta Agora: imagens e camadas de satélite</td><td><a href="https://www.earthdata.nasa.gov/" target="_blank" rel="noopener">NASA GIBS</a></td><td>diária</td></tr>
+          <tr><td>Imagens das missões</td><td><a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, com autor e licença junto da imagem</td><td>diária</td></tr>
+        </tbody>
+      </table>
+      <p class="sky-note">O estado de cada fonte (último sucesso e falhas) está no <a href="#controlo" data-route="controlo">Centro de Controlo</a>. Se uma fonte falha, mantém-se o último dado válido.</p>
+
+      <h2>Conteúdo curado e estados editoriais</h2>
+      <p>O Arquivo e os marcos das missões são escritos à mão. Cada entrada tem fonte primária, data da última revisão e histórico de alterações, e um destes estados:</p>
+      <ul>
+        <li><strong>Verificado</strong>: confirmado na fonte primária.</li>
+        <li><strong>A verificar</strong>: tem fonte, mas ainda não foi reconfirmada.</li>
+        <li><strong>Revisão científica necessária</strong>: há fontes credíveis em desacordo; a nota explica o quê.</li>
+        <li><strong>Corrigido</strong> e <strong>desatualizado</strong>: a versão anterior fica registada no histórico.</li>
+      </ul>
+
+      <h2>Correções</h2>
+      <p>Qualquer leitor pode usar o botão <strong>Comunicar erro</strong> em cada entrada do Arquivo. Os relatórios não pedem dados pessoais e são revistos pela equipa editorial; quando uma correção é feita, a entrada passa a "corrigido" e o histórico regista a data, o motivo e a fonte.</p>
+
+      <h2>Limitações conhecidas</h2>
+      <ul>
+        <li>As notícias vêm em inglês: não são traduzidas automaticamente, para não introduzir erros.</li>
+        <li>Durações de totalidade junto ao limite da faixa: o cálculo COSMOS usa um disco lunar liso e sobrestima-as. No eclipse de 2026 deu 32–36 s, contra os cerca de 26 s publicados pela Ciência Viva, que o COSMOS adota.</li>
+        <li>Os cálculos não incluem nebulosidade nem o relevo do horizonte local.</li>
+        <li>A previsão hora a hora e as marés vêm de modelos numéricos (Open-Meteo), não do IPMA nem do Instituto Hidrográfico: servem para ter uma ideia, não para navegação nem decisões de segurança.</li>
+        <li>Para datas além de ~2150, a incerteza na rotação da Terra limita a precisão dos eclipses.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== ATMOSFERA ==================== -->
+  <section class="page" id="page-atmosfera" hidden>
+    <div class="container">
+      <div class="page-header">
+        <span class="eyebrow">Atmosfera · Portugal</span>
+        <h1 class="page-h1">O tempo <em>agora</em></h1>
+        <p class="page-intro">Observações das estações automáticas e previsões oficiais do IPMA para dez cidades, com os avisos meteorológicos em vigor. Cada valor indica a estação, a hora da observação e se é medição ou previsão.</p>
+      </div>
+      <div id="atmWarnings" class="atm-warnings" aria-live="polite"></div>
+      <div class="sky-cities" id="atmCities" role="group" aria-label="Escolher cidade"></div>
+      <div id="atmCity"><div class="home-empty">A carregar dados do IPMA…</div></div>
+      <div id="atmSrc" class="home-src"></div>
+      <h2 class="sec-h2" id="aprender-atmosfera">Compreender a atmosfera</h2>
+      <div class="explain-list"><details class="explain" id="aprender-nuvens"><summary>Como se formam as nuvens e o ciclo da água</summary><div class="explain-body">
+  <p>Quando o ar sobe, expande-se e arrefece: cerca de 10 °C por quilómetro enquanto não está saturado. Ao arrefecer, o vapor de água condensa em gotículas minúsculas à volta de partículas suspensas, como poeiras ou sal marinho. Milhões dessas gotículas formam uma nuvem.</p>
+  <p>O ar sobe por três razões principais: aquecimento do solo (nuvens de convecção, como os cúmulos), relevo que obriga o ar a subir, e frentes, onde uma massa de ar desliza sobre outra.</p>
+  <p>As nuvens são uma etapa do ciclo da água: a água evapora, sobretudo dos oceanos, condensa em nuvens, cai como precipitação e regressa ao mar pelos rios ou infiltra-se no solo.</p><p class="home-src">Fontes: <a href="https://www.noaa.gov/jetstream" target="_blank" rel="noopener">NOAA · JetStream</a> · <a href="https://www.usgs.gov/special-topics/water-science-school/science/water-cycle" target="_blank" rel="noopener">USGS · Ciclo da água</a></p></div></details><details class="explain" id="aprender-pressao"><summary>Pressão atmosférica, anticiclones e frentes</summary><div class="explain-body">
+  <p>A pressão atmosférica é o peso da coluna de ar sobre um ponto. Ao nível do mar vale, em média, cerca de 1013 hPa. Nos anticiclones (altas pressões) o ar desce e aquece, o que dificulta a formação de nuvens: o tempo tende a ser estável. Nas depressões (baixas pressões) o ar sobe e forma nuvens e chuva.</p>
+  <p>No hemisfério norte o vento roda no sentido dos ponteiros do relógio à volta das altas e no sentido contrário à volta das baixas. O anticiclone dos Açores é peça central do tempo em Portugal, sobretudo no verão.</p>
+  <p>Uma <strong>frente fria</strong> é a fronteira onde ar frio empurra ar quente e o obriga a subir depressa: aguaceiros fortes, por vezes trovoada, e descida de temperatura. Numa <strong>frente quente</strong> o ar quente sobe suavemente sobre o frio: nuvens extensas e chuva mais contínua e fraca.</p><p class="home-src">Fontes: <a href="https://www.noaa.gov/jetstream" target="_blank" rel="noopener">NOAA · JetStream</a> · <a href="https://www.ipma.pt/" target="_blank" rel="noopener">IPMA</a></p></div></details><details class="explain" id="aprender-tempestades"><summary>Trovoadas, furacões e tornados</summary><div class="explain-body">
+  <p><strong>Trovoadas</strong> nascem em cumulonimbos, nuvens que podem ultrapassar 10 km de altura, onde correntes de ar ascendentes e descendentes separam cargas elétricas até que se descarregam em relâmpagos.</p>
+  <p>Um <strong>furacão</strong> é um ciclone tropical com vento sustentado de pelo menos 119 km/h. Forma-se sobre oceanos quentes, com água à superfície acima de cerca de 26 °C, e enfraquece sobre terra ou água fria. Os Açores e, mais raramente, o continente podem ser atingidos por ciclones já em transição para tempestades de latitudes médias.</p>
+  <p>Um <strong>tornado</strong> é uma coluna de ar em rotação violenta, ligada à base de uma nuvem de trovoada e em contacto com o solo. É muito mais pequeno e curto do que um furacão, mas os ventos podem ser ainda mais fortes. Também ocorrem em Portugal, em geral de baixa intensidade.</p><p class="home-src">Fontes: <a href="https://www.noaa.gov/jetstream" target="_blank" rel="noopener">NOAA · JetStream</a> · <a href="https://www.ipma.pt/" target="_blank" rel="noopener">IPMA</a></p></div></details><details class="explain" id="aprender-circulacao"><summary>A circulação geral da atmosfera</summary><div class="explain-body">
+  <p>O Sol aquece mais o equador do que os polos. A atmosfera e os oceanos redistribuem esse calor. Em cada hemisfério, o ar organiza-se em três grandes células: a de Hadley, junto aos trópicos, a de Ferrel, nas latitudes médias, e a polar.</p>
+  <p>Dessas células resultam os ventos alísios nos trópicos e os ventos de oeste nas latitudes médias, onde fica Portugal. Na fronteira entre o ar polar e o ar subtropical, a vários quilómetros de altitude, corre a corrente de jato, que orienta o percurso das depressões.</p><p class="home-src">Fontes: <a href="https://www.noaa.gov/jetstream" target="_blank" rel="noopener">NOAA · JetStream</a></p></div></details><details class="explain" id="aprender-clima"><summary>Alterações climáticas</summary><div class="explain-body">
+  <p>Segundo o IPCC, a temperatura média da superfície da Terra em 2011–2020 foi cerca de 1,1 °C superior à de 1850–1900, e é inequívoco que a influência humana aqueceu a atmosfera, o oceano e a terra. A principal causa é a acumulação de gases com efeito de estufa, sobretudo dióxido de carbono da queima de combustíveis fósseis.</p>
+  <p>Tempo e clima são escalas diferentes: o tempo é o estado da atmosfera num dado momento; o clima é a estatística desse tempo ao longo de décadas. Um dia frio não contradiz o aquecimento global, tal como um dia quente não o prova.</p><p class="home-src">Fontes: <a href="https://www.ipcc.ch/report/ar6/wg1/" target="_blank" rel="noopener">IPCC · AR6 Grupo I</a> · <a href="https://science.nasa.gov/climate-change/evidence" target="_blank" rel="noopener">NASA · Clima</a></p></div></details></div>
+      <p class="sky-note">Imagens de satélite, mapas de nuvens, precipitação e temperatura: <a href="#planeta" data-route="planeta">Planeta Agora →</a></p>
+    </div>
+  </section>
+
+  <!-- ==================== OCEANOS ==================== -->
+  <section class="page" id="page-oceanos" hidden>
+    <div class="container">
+      <div class="page-header">
+        <span class="eyebrow">Oceanos · costa portuguesa</span>
+        <h1 class="page-h1">O estado <em>do mar</em></h1>
+        <p class="page-intro">Previsão oficial do IPMA para a ondulação, o período das ondas e a temperatura da água em quinze pontos da costa do continente e das ilhas, para hoje e os dois dias seguintes. A temperatura da superfície do mar à escala global está no Planeta Agora.</p>
+      </div>
+      <div class="sky-cities" id="ocDays" role="group" aria-label="Escolher dia"></div>
+      <div id="ocTable"><div class="home-empty">A carregar dados do IPMA…</div></div>
+      <div id="ocSrc" class="home-src"></div>
+      <h2 class="sec-h2" id="mares-correntes">Marés e correntes</h2>
+      <p class="page-intro" style="margin-bottom:18px">Horas e alturas estimadas por um modelo oceânico global para os próximos três dias, com a corrente à superfície. Servem para perceber o ritmo das marés; para navegação e pesca usa as tabelas oficiais do Instituto Hidrográfico.</p>
+      <label class="pn-date" style="max-width:320px">Local <select id="ocTideLoc"></select></label>
+      <div id="ocTideBox" style="margin-top:16px"><div class="home-empty">A carregar…</div></div>
+      <div class="hgrid" style="margin-top:40px" id="ocTides"></div>
+      <h2 class="sec-h2" id="aprender-oceanos">Compreender os oceanos</h2>
+      <div class="explain-list"><details class="explain" id="aprender-correntes"><summary>Circulação oceânica e a Corrente do Golfo</summary><div class="explain-body">
+  <p>As correntes de superfície são movidas sobretudo pelo vento. Em profundidade, a circulação depende da densidade da água, que aumenta quando a água arrefece ou fica mais salgada: é a circulação termohalina, que liga todos os oceanos e leva séculos a completar um ciclo.</p>
+  <p>A Corrente do Golfo transporta água quente do golfo do México e das Caraíbas para nordeste através do Atlântico. Faz parte de um sistema maior, a circulação meridional de revolvimento do Atlântico, que ajuda a tornar o inverno do noroeste da Europa mais ameno do que noutras regiões à mesma latitude.</p><p class="home-src">Fontes: <a href="https://www.noaa.gov/education/resource-collections" target="_blank" rel="noopener">NOAA · Recursos educativos</a></p></div></details><details class="explain" id="aprender-ondas"><summary>Ondulação e marés</summary><div class="explain-body">
+  <p>As ondas do mar são criadas pelo vento. A <strong>altura significativa</strong>, o valor usado nas previsões, é a média do terço mais alto das ondas: algumas ondas individuais serão maiores. O <strong>período</strong> é o tempo entre duas cristas: períodos longos indicam ondulação gerada longe, com mais energia.</p>
+  <p>As <strong>marés</strong> resultam da atração gravitacional da Lua e, em menor grau, do Sol. Quando os dois estão alinhados, perto da Lua nova e da Lua cheia, as marés têm maior amplitude (marés vivas). Perto dos quartos crescente e minguante, a amplitude é menor (marés mortas). Na costa portuguesa há, em regra, duas preia-mares e duas baixa-mares por dia.</p><p class="home-src">Fontes: <a href="https://www.noaa.gov/education/resource-collections" target="_blank" rel="noopener">NOAA · Recursos educativos</a> · <a href="https://www.ipma.pt/" target="_blank" rel="noopener">IPMA</a></p></div></details><details class="explain" id="aprender-tsunamis"><summary>Tsunamis</summary><div class="explain-body">
+  <p>Um tsunami é uma série de ondas causadas pela deslocação súbita de um grande volume de água, quase sempre por um sismo submarino; deslizamentos de terra e erupções vulcânicas também os podem provocar. Em oceano profundo viajam a cerca de 700 km/h com pouca altura; ao chegar a águas pouco profundas abrandam e crescem.</p>
+  <p>Portugal tem registo histórico, como o tsunami que se seguiu ao sismo de 1 de novembro de 1755. Um recuo súbito e anormal do mar é sinal de alerta: deve sair-se de imediato da praia para zonas altas e seguir as indicações da Proteção Civil.</p><p class="home-src">Fontes: <a href="https://www.noaa.gov/education/resource-collections" target="_blank" rel="noopener">NOAA · Recursos educativos</a> · <a href="https://www.ipma.pt/" target="_blank" rel="noopener">IPMA</a></p></div></details><details class="explain" id="aprender-enso"><summary>El Niño e La Niña</summary><div class="explain-body">
+  <p>O El Niño é um aquecimento anómalo das águas do Pacífico equatorial central e oriental; La Niña é o arrefecimento correspondente. Alternam de forma irregular, a cada dois a sete anos, e alteram a circulação atmosférica em grande parte do planeta: secas e cheias em vários continentes e influência na temperatura média global.</p>
+  <p>Na Europa e em Portugal o efeito é fraco e pouco previsível quando comparado com outros fatores, como a Oscilação do Atlântico Norte.</p><p class="home-src">Fontes: <a href="https://www.noaa.gov/education/resource-collections" target="_blank" rel="noopener">NOAA · Recursos educativos</a> · <a href="https://www.ipma.pt/" target="_blank" rel="noopener">IPMA</a></p></div></details><details class="explain" id="aprender-aquecimento-oceano"><summary>Aquecimento e acidificação dos oceanos</summary><div class="explain-body">
+  <p>O oceano absorveu mais de 90% do excesso de calor acumulado no sistema climático nas últimas décadas, segundo o IPCC. A água mais quente expande-se, o que, junto com o degelo, faz subir o nível do mar.</p>
+  <p>O oceano absorve também cerca de um quarto a um terço do dióxido de carbono emitido pela atividade humana. Ao dissolver-se, o CO<sub>2</sub> forma ácido carbónico: desde o início da era industrial, o pH da superfície do oceano desceu cerca de 0,1, o que corresponde a um aumento de cerca de 30% da acidez. Corais, moluscos e outros organismos com esqueleto de carbonato são particularmente afetados.</p><p class="home-src">Fontes: <a href="https://www.ipcc.ch/report/ar6/wg1/" target="_blank" rel="noopener">IPCC · AR6 Grupo I</a> · <a href="https://www.noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification" target="_blank" rel="noopener">NOAA · Acidificação dos oceanos</a></p></div></details><details class="explain" id="aprender-ecossistemas"><summary>Ecossistemas marinhos e interação oceano–atmosfera</summary><div class="explain-body">
+  <p>O fitoplâncton, algas microscópicas à superfície, faz fotossíntese, produz uma grande parte do oxigénio do planeta e é a base da cadeia alimentar marinha. A concentração de clorofila, medida por satélite pela cor do mar, é usada para estimar a sua abundância.</p>
+  <p>Oceano e atmosfera trocam constantemente calor, água e gases. A evaporação do mar alimenta as nuvens e as tempestades; o vento move as correntes e cria ondas; zonas de afloramento costeiro, como a costa ocidental portuguesa no verão, trazem à superfície água fria e rica em nutrientes.</p><p class="home-src">Fontes: <a href="https://www.noaa.gov/education/resource-collections" target="_blank" rel="noopener">NOAA · Recursos educativos</a></p></div></details></div>
+    </div>
+  </section>
+
+  <!-- ==================== PLANETA TERRA ==================== -->
+  <section class="page" id="page-planeta" hidden>
+    <div class="container">
+      <div class="page-header">
+        <span class="eyebrow">Planeta Terra</span>
+        <h1 class="page-h1">Planeta <em>agora</em></h1>
+        <p class="page-intro">A Terra vista pelos satélites da NASA, dia a dia. Escolhe uma camada e uma data, aproxima e arrasta o mapa. Cada camada indica se é uma observação direta, uma estimativa por satélite ou uma análise que combina várias fontes.</p>
+      </div>
+      <div class="planet-now">
+        <div class="pn-controls">
+          <fieldset><legend>Imagem de fundo</legend><div id="pnBase"></div></fieldset>
+          <fieldset><legend>Camada de dados</legend><div id="pnOverlay"></div></fieldset>
+          <fieldset><legend>Referência</legend><div id="pnRef"></div></fieldset>
+          <label class="pn-date">Data <input type="date" id="pnDate"></label>
+          <div class="pn-compare"><button type="button" class="sky-city" id="pnPrevYear">Mesmo dia, há um ano</button><button type="button" class="sky-city" id="pnLatest">Mais recente</button></div>
+          <div id="pnInfo" class="pn-info" aria-live="polite"></div>
+        </div>
+        <div class="pn-map-wrap">
+          <div class="pn-view" role="group" aria-label="Vista">
+            <button type="button" class="sky-city" id="pnView2d" aria-pressed="true">Mapa</button>
+            <button type="button" class="sky-city" id="pnView3d" aria-pressed="false">Globo 3D</button>
+          </div>
+          <div id="pnMap" class="pn-map" role="region" aria-label="Mapa da Terra com camadas de satélite"></div>
+          <div id="pnGlobe" class="pn-map" hidden></div>
+          <div class="pn-anim" id="pnAnim" hidden>
+            <button type="button" class="sky-city" id="pnPlay" aria-pressed="false">▶ Animar os últimos 10 dias</button>
+            <button type="button" class="sky-city" id="pnZoomIn" aria-label="Aproximar">+</button>
+            <button type="button" class="sky-city" id="pnZoomOut" aria-label="Afastar">−</button>
+            <span id="pnZoomLvl" class="pn-anim-date" aria-live="polite">Aproximação 1,0×</span>
+            <span id="pnAnimDate" class="pn-anim-date" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+      <div id="pnSrc" class="home-src"></div>
+      <h2 class="sec-h2" id="aprender-terra-universo">O Universo e a Terra</h2>
+      <div class="explain-list"><details class="explain" id="aprender-sol-clima"><summary>O Sol, a radiação e a temperatura da Terra</summary><div class="explain-body">
+  <p>Quase toda a energia que move o clima vem do Sol. No topo da atmosfera chegam, em média, cerca de 1361 W/m² de frente ao Sol; distribuídos por toda a superfície do planeta, dia e noite, são cerca de 340 W/m². Parte é refletida por nuvens, gelo e superfícies claras; o resto aquece a Terra, que devolve energia ao espaço em infravermelho.</p>
+  <p>A atividade solar varia num ciclo de cerca de 11 anos, mas a energia recebida muda apenas cerca de 0,1%. Essa variação não explica o aquecimento observado desde meados do século XX.</p><p class="home-src">Fontes: <a href="https://science.nasa.gov/climate-change/evidence" target="_blank" rel="noopener">NASA · Clima</a> · <a href="https://www.ipcc.ch/report/ar6/wg1/" target="_blank" rel="noopener">IPCC · AR6 Grupo I</a></p></div></details><details class="explain" id="aprender-tempestades-geomagneticas"><summary>Vento solar e tempestades geomagnéticas</summary><div class="explain-body">
+  <p>O Sol emite continuamente partículas carregadas, o vento solar. Erupções e ejeções de massa coronal lançam nuvens de plasma que, ao atingir o campo magnético da Terra, provocam tempestades geomagnéticas: auroras a latitudes mais baixas do que o habitual e perturbações em satélites, GPS, comunicações por rádio e redes elétricas.</p>
+  <p>A intensidade mede-se pelo índice Kp, de 0 a 9. A partir de Kp 5 a NOAA classifica o episódio como tempestade (escala G1 a G5). <span id="terraKp"></span></p><p class="home-src">Fontes: <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA · SWPC</a></p></div></details><details class="explain" id="aprender-mares-lua"><summary>Sol, Lua e marés</summary><div class="explain-body">
+  <p>A Lua puxa com mais força o lado da Terra que está mais perto dela e com menos força o lado oposto: essa diferença cria dois "bojos" de água e, com a rotação da Terra, duas marés altas por dia. O Sol produz o mesmo efeito com cerca de metade da intensidade.</p>
+  <p>Quando Sol e Lua estão alinhados, as marés somam-se (marés vivas); em ângulo reto, compensam-se em parte (marés mortas). As marés vivas costumam ocorrer um a dois dias depois da Lua nova ou cheia. <span id="terraTides"></span></p><p class="home-src">Fontes: <a href="https://www.noaa.gov/education/resource-collections" target="_blank" rel="noopener">NOAA · Recursos educativos</a></p></div></details><details class="explain" id="aprender-satelites-meteo"><summary>Satélites meteorológicos e observação da Terra</summary><div class="explain-body">
+  <p>Os satélites geoestacionários, como os Meteosat da EUMETSAT, ficam a cerca de 36 000 km de altitude sobre o equador e observam o mesmo disco da Terra a cada poucos minutos: são eles que mostram o movimento das nuvens. Os satélites de órbita polar passam a cerca de 800 km e cobrem todo o planeta com mais detalhe, uma ou duas vezes por dia.</p>
+  <p>Os dados de satélite alimentam os modelos de previsão do tempo e permitem medir, à escala global, a temperatura do mar, o gelo, a vegetação, os incêndios e o nível do mar.</p><p class="home-src">Fontes: <a href="https://www.eumetsat.int/" target="_blank" rel="noopener">EUMETSAT</a> · <a href="https://science.nasa.gov/climate-change/evidence" target="_blank" rel="noopener">NASA · Clima</a></p></div></details><details class="explain" id="aprender-clima-espaco"><summary>Alterações climáticas vistas do espaço</summary><div class="explain-body">
+  <p>Desde 1979, satélites de micro-ondas medem a extensão do gelo marinho do Ártico: o mínimo de setembro tem diminuído cerca de 13% por década. Desde 1993, altímetros por satélite medem o nível médio do mar, que subiu em média mais de 3 mm por ano, com tendência para acelerar.</p>
+  <p>Estas séries só existem graças à observação contínua a partir do espaço, com satélites sucessivos calibrados entre si.</p><p class="home-src">Fontes: <a href="https://science.nasa.gov/climate-change/evidence" target="_blank" rel="noopener">NASA · Clima</a></p></div></details></div>
+    </div>
+  </section>
+
+  <!-- ==================== ACADEMIA ==================== -->
+  <section class="page" id="page-academia" hidden>
+    <div class="container">
+      <div class="page-header">
+        <span class="eyebrow">Academia COSMOS</span>
+        <h1 class="page-h1">Aprender <em>o Universo e a Terra</em></h1>
+        <p class="page-intro">Explicações curtas, escritas para o público geral e para o ensino secundário, cada uma com as fontes científicas indicadas. Começa por onde a curiosidade te levar: cada tema abre na página onde estão também os dados ao vivo.</p>
+      </div>
+      <div id="acadIndex">
+        <h2 class="sec-h2" style="margin-top:0">Percursos</h2>
+        <p class="page-intro" style="margin-bottom:20px">Cada percurso tem objetivos, uma sequência de temas, um questionário com explicações e uma ficha para professores. O progresso fica guardado só neste browser: não é preciso conta.</p>
+        <div class="hgrid" id="acadPaths"><div class="hcard"><p class="muted">A carregar percursos…</p></div></div>
+        <h2 class="sec-h2">Todos os temas</h2>
+        <div class="hgrid"><div class="hcard"><span class="when">Atmosfera</span><ul class="acad-list"><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-nuvens">Formação das nuvens e ciclo da água</a></li><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-pressao">Pressão, anticiclones e frentes</a></li><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-tempestades">Trovoadas, furacões e tornados</a></li><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-circulacao">Circulação geral da atmosfera</a></li><li><a href="#atmosfera" data-route="atmosfera" data-anchor="aprender-clima">Alterações climáticas</a></li></ul></div><div class="hcard"><span class="when">Oceanos</span><ul class="acad-list"><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-correntes">Circulação oceânica e Corrente do Golfo</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-ondas">Ondulação e marés</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-tsunamis">Tsunamis</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-enso">El Niño e La Niña</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-aquecimento-oceano">Aquecimento e acidificação</a></li><li><a href="#oceanos" data-route="oceanos" data-anchor="aprender-ecossistemas">Ecossistemas e interação oceano–atmosfera</a></li></ul></div><div class="hcard"><span class="when">O Universo e a Terra</span><ul class="acad-list"><li><a href="#planeta" data-route="planeta" data-anchor="aprender-sol-clima">O Sol e a temperatura da Terra</a></li><li><a href="#planeta" data-route="planeta" data-anchor="aprender-tempestades-geomagneticas">Vento solar e tempestades geomagnéticas</a></li><li><a href="#planeta" data-route="planeta" data-anchor="aprender-mares-lua">Sol, Lua e marés</a></li><li><a href="#planeta" data-route="planeta" data-anchor="aprender-satelites-meteo">Satélites meteorológicos</a></li><li><a href="#planeta" data-route="planeta" data-anchor="aprender-clima-espaco">O clima visto do espaço</a></li></ul></div><div class="hcard"><span class="when">Céu e observação</span><ul class="acad-list"><li><a href="#observar" data-route="observar">Onde observar em Portugal, escala de Bortle e guia do observador</a></li></ul></div><div class="hcard"><span class="when">Sistema Solar</span><ul class="acad-list"><li><a href="#sistema-solar" data-route="sistema-solar">Os oito planetas, a Lua e a imagem astronómica do dia</a></li></ul></div></div>
+      <p class="sky-note">18 temas disponíveis, cada um com fontes científicas.</p>
+      </div>
+      <div id="acadPath" hidden></div>
+    </div>
+  </section>
 </main>
 
-<footer>
-  COSMOS · ALMANAQUE CELESTE · CONSTRUÍDO NO DIA DO ECLIPSE · 12.08.2026 · <em>OLHA PARA CIMA</em>
+<footer class="site-footer">
+  <span class="sig">COSMOS · O conhecimento do Universo, ao alcance de todos</span>
+  <nav aria-label="Rodapé">
+    <a href="#fontes" data-route="fontes">Fontes e metodologia</a>
+    <a href="#arquivo" data-route="arquivo">Arquivo</a>
+    <a href="#comunidade" data-route="comunidade">Comunidade</a>
+    <a href="#controlo" data-route="controlo">Estado das fontes</a>
+  </nav>
+  <span>Nascido no dia do eclipse · 12.08.2026 · <em>Olha para cima</em></span>
 </footer>
 
 <script>
 // ============================================================
 // ROUTER — supports #calendario, #calendario/eclipses, #calendario/eclipses/2
 // ============================================================
-const routes = ['home', 'controlo', 'calendario', 'satelites', 'missoes', 'sistema-solar', 'observar', 'arquivo'];
+const routes = ['home', 'controlo', 'calendario', 'satelites', 'missoes', 'sistema-solar', 'observar', 'arquivo', 'comunidade', 'fontes', 'atmosfera', 'oceanos', 'planeta', 'academia'];
 let currentRoute = null;
 
 function parseHash() {
@@ -2139,14 +2298,20 @@ function navigate(hashLike) {
       const p = document.getElementById(`page-${r}`);
       if (p) p.hidden = (r !== route);
     });
-    document.querySelectorAll('[data-route]').forEach(el =>
-      el.classList.toggle('active', el.dataset.route === route)
-    );
+    document.querySelectorAll('#navLinks [data-route], nav > .brand').forEach(el => {
+      const on = el.dataset.route === route || (el.dataset.group || '').split(' ').includes(route);
+      el.classList.toggle('active', on);
+      if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+    });
     document.getElementById('navLinks').classList.remove('open');
+    document.getElementById('menuToggle').setAttribute('aria-expanded', 'false');
+    const h1 = document.querySelector(`#page-${route} h1`);
+    document.title = route === 'home' ? 'COSMOS · O conhecimento do Universo, ao alcance de todos' : `${h1 ? h1.textContent.trim() : ({ calendario: 'Calendário celeste' })[route] || 'COSMOS'} · COSMOS`;
     window.scrollTo({ top: 0, behavior: 'auto' });
     if (route === 'satelites') { startISSTracker(); }
     if (route === 'sistema-solar') { renderMoon(); loadAPOD(); }
     if (route === 'controlo' && typeof initControl === 'function') initControl();
+    window.dispatchEvent(new CustomEvent('cosmos:route', { detail: route }));
   }
 
   // Handle calendar sub-routes
@@ -2172,7 +2337,7 @@ document.addEventListener('click', (e) => {
 });
 window.addEventListener('hashchange', () => navigate());
 // navigate() inicial é chamado por js/cosmos-live.js depois de carregar os dados
-document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
+document.getElementById('menuToggle').addEventListener('click', (ev) => { const open = document.getElementById('navLinks').classList.toggle('open'); ev.currentTarget.setAttribute('aria-expanded', String(open)); });
 
 // Próximo evento, lista "próximos meses" e contagem: ver js/cosmos-live.js
 
@@ -2413,6 +2578,19 @@ function showCategoryDetail(catKey) {
 // ============================================================
 // EVENT DETAIL — third-level page
 // ============================================================
+// Referências e próximos eventos da mesma categoria, para cada ficha de evento.
+function relatedAndRefs(cat, idx) {
+  const ev = cat.events[idx];
+  const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const refs = (ev.references || (ev.sourceUrl ? [{ label: ev.source || 'Fonte', url: ev.sourceUrl }] : ev.link ? [{ label: 'Mais informação', url: ev.link }] : []));
+  const t = new Date(ev.date).getTime();
+  const rel = cat.events.map((x, i) => ({ x, i })).filter(o => o.i !== idx && new Date(o.x.date).getTime() > Math.max(t, Date.now())).slice(0, 3);
+  return `<div class="event-related">
+    ${refs.length ? `<h3>Referências</h3><ul>${refs.map(r => `<li><a href="${e(r.url)}" target="_blank" rel="noopener">${e(r.label)}</a></li>`).join('')}</ul>` : ''}
+    ${rel.length ? `<h3>Próximos ${e(cat.name.toLowerCase())}</h3><ul>${rel.map(o => `<li><a href="#calendario/${cat.key}/${o.i}">${e(o.x.title)}</a> · ${new Date(o.x.date).toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Lisbon' })}</li>`).join('')}</ul>` : ''}
+  </div>`;
+}
+
 function showEventDetail(catKey, idx) {
   const cat = CATEGORIES.find(c => c.key === catKey);
   if (!cat) return;
@@ -2429,9 +2607,9 @@ function showEventDetail(catKey, idx) {
   const timeStr = eventTimeLabel(ev);
 
   let html = `<div class="breadcrumb">
-    <a onclick="navigate('calendario')">Calendário</a>
+    <a href="#calendario" data-route="calendario">Calendário</a>
     <span class="breadcrumb-sep">/</span>
-    <a onclick="navigate('#calendario/${cat.key}')">${cat.name}</a>
+    <a href="#calendario/${cat.key}">${cat.name}</a>
     <span class="breadcrumb-sep">/</span>
     <span class="breadcrumb-current">${ev.title}</span>
   </div>`;
@@ -2455,9 +2633,11 @@ function showEventDetail(catKey, idx) {
         <div class="event-actions">
           <button class="event-btn event-btn-primary" onclick="downloadIcs('${cat.key}', ${idx})"><span class="event-btn-glyph">◐</span> Adicionar ao calendário</button>
           <button class="event-btn" onclick="shareEvent('${cat.key}', ${idx})"><span class="event-btn-glyph">↗</span> Partilhar</button>
+          ${ev.map_url ? `<a class="event-btn" href="${ev.map_url}" target="_blank" rel="noopener"><span class="event-btn-glyph">◎</span> Mapa da NASA</a>` : ''}
           ${ev.link ? `<a class="event-btn" href="${ev.link}" target="_blank" rel="noopener"><span class="event-btn-glyph">↗</span> Mais informação</a>` : ''}
         </div>
         ${eventExtras(ev)}
+        ${relatedAndRefs(cat, idx)}
       </div>
       <div>
         <div class="event-mega-cd">
@@ -2600,8 +2780,8 @@ async function shareEvent(catKey, idx) {
   } catch (err) {
     // User cancelled or clipboard failed
     if (err.name !== 'AbortError') {
-      // Fallback: prompt
-      window.prompt('Copia este link:', url);
+      // Sem partilha nem área de transferência (ex.: permissões do browser): mostrar o link para copiar.
+      showToast(`Copia este link: ${url}`);
     }
   }
 }
@@ -2867,5 +3047,7 @@ loadTests();
 <script src="vendor/astronomy-2.1.19.min.js" defer></script>
 <script src="vendor/satellite-5.0.0.min.js" defer></script>
 <script src="js/cosmos-live.js" defer></script>
+<script src="js/home.js" defer></script>
+<script src="js/terra.js" defer></script>
 </body>
 </html>

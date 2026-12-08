@@ -170,6 +170,12 @@ function eclipses() {
       viewing: lis ? (() => { const s = horizontal(A.Body.Sun, lis.t); return { direction: compass(s.az), altitude: `${Math.round(s.alt)}°`, constellation: constelacao(s.ra, s.dec), bestTime: `${hhmm(lis.begin)}–${hhmm(lis.end)}` }; })() : undefined,
       visibleFromPT: visivel,
       link: 'https://eclipse.gsfc.nasa.gov/solar.html',
+      // Mapa da NASA (Fred Espenak) para este eclipse: o parâmetro é a data do máximo (AAAAMMDD).
+      map_url: `https://eclipse.gsfc.nasa.gov/SEsearch/SEsearchmap.php?Ecl=${iso(g.peak).slice(0, 10).replace(/-/g, '')}`,
+      references: [
+        { label: 'NASA · Eclipse Predictions by Fred Espenak', url: `https://eclipse.gsfc.nasa.gov/SEsearch/SEsearchmap.php?Ecl=${iso(g.peak).slice(0, 10).replace(/-/g, '')}` },
+        { label: 'Cálculo COSMOS · Astronomy Engine', url: 'https://github.com/cosinekitty/astronomy' },
+      ],
     }));
   }
   return out;
@@ -328,7 +334,7 @@ function planetas() {
 
 // ================================================================ METEOROS
 // Parâmetros da IMO Meteor Shower Working List (longitude solar do pico em J2000,
-// radiante em graus, ZHR, velocidade, corpo progenitor). Fonte: https://www.imo.net/resources/calendar/
+// radiante em graus, ZHR, velocidade, corpo progenitor). Fonte: https://www.imo.net/
 const CHUVAS = [
   { nome: 'Quadrântidas', ls: 283.15, ra: 230, dec: 49, zhr: 80, v: 41, pai: 'asteroide 2003 EH1', nota: 'Pico muito curto (poucas horas).' },
   { nome: 'Líridas', ls: 32.32, ra: 271, dec: 34, zhr: 18, v: 49, pai: 'cometa C/1861 G1 (Thatcher)', nota: 'Uma das chuvas registadas há mais tempo.' },
@@ -376,7 +382,7 @@ function meteoros() {
         precision: 'horas',
         method: 'calculo',
         source: 'IMO (parâmetros) + Astronomy Engine (cálculo)',
-        sourceUrl: 'https://www.imo.net/resources/calendar/',
+        sourceUrl: 'https://www.imo.net/',
         viewing: best ? { direction: compass(best.az), altitude: `${Math.round(best.alt)}°`, constellation: constelacao(c.ra / 15, c.dec), bestTime: hhmm(best.t) } : undefined,
         moonIllumination: Math.round(lua * 100) / 100,
       }));

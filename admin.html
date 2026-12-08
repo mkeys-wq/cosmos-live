@@ -42,6 +42,9 @@ button:hover { border-color: var(--corona); color: var(--corona); }
 .testimonial-id { color: var(--corona); font-weight: 700; font-size: 1rem; }
 .testimonial-meta { color: var(--muted); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
 .testimonial-story { font-size: 0.9rem; line-height: 1.55; color: var(--text); }
+.rep-status { background: var(--bg); color: var(--text); border: 1px solid var(--hairline-bright); padding: 8px; font-family: inherit; font-size: .75rem; }
+.rep-status.st-novo { border-color: var(--corona); }
+.testimonial-story a { color: var(--corona); }
 .empty { padding: 60px 20px; text-align: center; color: var(--muted); border: 1px dashed var(--hairline); font-size: 0.85rem; }
 @media (max-width: 640px) { body { padding: 40px 16px; } .testimonial { grid-template-columns: 1fr; gap: 12px; } }
 </style>
@@ -49,8 +52,8 @@ button:hover { border-color: var(--corona); color: var(--corona); }
 <body>
 <div class="wrap">
   <span class="eyebrow">COSMOS · Painel restrito</span>
-  <h1>Gestão de <em>testemunhos</em></h1>
-  <p class="intro">Ferramenta para apagar testemunhos submetidos. O token de admin fica guardado localmente neste browser. <a href="/">← Voltar ao site</a></p>
+  <h1>Gestão de <em>testemunhos e erros</em></h1>
+  <p class="intro">Ferramenta para apagar testemunhos e rever os erros científicos comunicados pelos leitores. O token de admin fica guardado localmente neste browser. <a href="/">← Voltar ao site</a></p>
   <div class="auth">
     <label for="token">Token de admin</label>
     <input type="password" id="token" placeholder="Cola aqui o ADMIN_TOKEN definido no Render" autocomplete="off"/>
@@ -64,6 +67,13 @@ button:hover { border-color: var(--corona); color: var(--corona); }
       <span id="counter">—</span>
     </div>
     <div class="testimonials" id="list"></div>
+  </div>
+  <div id="reportsContainer" hidden style="margin-top:56px">
+    <div class="list-head">
+      <h2>Erros comunicados</h2>
+      <span id="repCounter">—</span>
+    </div>
+    <div class="testimonials" id="repList"></div>
   </div>
 </div>
 <script>
@@ -99,6 +109,7 @@ async function loadList() {
   localStorage.setItem(TOKEN_KEY, token);
   listContainer.hidden = false;
   listEl.innerHTML = '<div class="empty">A carregar…</div>';
+  loadReports();
   try {
     const res = await fetch(`${API_BASE}/api/testimonials`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -141,6 +152,48 @@ async function del(id) {
   } catch (err) {
     showMsg(`Erro a apagar: ${err.message}`, true);
   }
+}
+const repList = document.getElementById('repList');
+const REP_LABEL = { novo: 'Novo', em_revisao: 'Em revisão', corrigido: 'Corrigido', rejeitado: 'Rejeitado' };
+async function loadReports() {
+  const token = tokenInput.value.trim();
+  if (!token) return;
+  document.getElementById('reportsContainer').hidden = false;
+  repList.innerHTML = '<div class="empty">A carregar…</div>';
+  try {
+    const res = await fetch(`${API_BASE}/api/reports`, { headers: { 'X-Admin-Token': token } });
+    if (res.status === 401) throw new Error('Token inválido');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const items = data.reports || [];
+    const novos = items.filter(r => r.status === 'novo').length;
+    document.getElementById('repCounter').textContent = `${items.length} relatórios · ${novos} novos`;
+    if (!items.length) { repList.innerHTML = '<div class="empty">Sem relatórios.</div>'; return; }
+    repList.innerHTML = items.map(r => {
+      const date = new Date(r.created_at).toLocaleString('pt-PT', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const meta = [r.title || r.ref, r.page ? `#${r.page}` : '', date].filter(Boolean).join(' · ');
+      const src = r.source_url ? `<br>Fonte indicada: <a href="${escapeHtml(r.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.source_url)}</a>` : '';
+      const res = r.resolution ? `<br><em>Resolução: ${escapeHtml(r.resolution)}</em>` : '';
+      const opts = Object.entries(REP_LABEL).map(([k, v]) => `<option value="${k}"${k === r.status ? ' selected' : ''}>${v}</option>`).join('');
+      return `<div class="testimonial"><div class="testimonial-id">#${r.id}</div><div><div class="testimonial-meta">${escapeHtml(meta)}</div><div class="testimonial-story">${escapeHtml(r.message)}${src}${res}</div></div><select class="rep-status st-${escapeHtml(r.status)}" onchange="setReport(${r.id}, this.value)" aria-label="Estado do relatório #${r.id}">${opts}</select></div>`;
+    }).join('');
+  } catch (err) {
+    showMsg(`Erro a carregar relatórios: ${err.message}`, true);
+    repList.innerHTML = '';
+  }
+}
+async function setReport(id, status) {
+  const resolution = (status === 'corrigido' || status === 'rejeitado') ? (prompt('Nota de resolução (opcional): o que foi corrigido ou porque foi rejeitado') || '') : '';
+  try {
+    const res = await fetch(`${API_BASE}/api/reports/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', 'X-Admin-Token': tokenInput.value.trim() },
+      body: JSON.stringify({ status, resolution })
+    });
+    if (!res.ok) throw new Error(res.status === 401 ? 'Token inválido' : `HTTP ${res.status}`);
+    showMsg(`Relatório #${id}: ${REP_LABEL[status]}.`);
+    loadReports();
+  } catch (err) { showMsg(`Erro a atualizar: ${err.message}`, true); }
 }
 tokenInput.addEventListener('keydown', e => { if (e.key === 'Enter') loadList(); });
 </script>

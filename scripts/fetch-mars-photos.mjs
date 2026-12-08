@@ -26,7 +26,7 @@ async function perseverance() {
   return {
     image: pick.image_files.large || pick.image_files.medium, sol: pick.sol,
     taken_utc: pick.date_taken_utc || pick.date_received || null, camera: CAM_PT[inst] || inst,
-    page: pick.link || 'https://science.nasa.gov/mission/mars-2020-perseverance/raw-images/',
+    page: 'https://science.nasa.gov/mission/mars-2020-perseverance/raw-images/', // o 'link' antigo (mars.nasa.gov) dá 404
     credit: 'NASA/JPL-Caltech/ASU',
   };
 }
