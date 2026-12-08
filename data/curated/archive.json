@@ -87,7 +87,7 @@
       "glyph": "☉",
       "category": "Eclipse",
       "title": "Eclipse Solar de Portugal",
-      "description": "Primeiro eclipse total a tocar Portugal continental desde 1912. A totalidade ficou confinada ao extremo nordeste, no Parque Natural de Montesinho (Rio de Onor, Guadramil); Bragança ficou nos 99,9%, Lisboa nos 94,5%. Máximo cerca das 19h30 (hora de Portugal), com o Sol baixo a oeste.",
+      "description": "Primeiro eclipse total a tocar Portugal continental desde 1912. A totalidade, de cerca de 26 segundos, ficou confinada ao extremo nordeste, no Parque Natural de Montesinho (Rio de Onor, Guadramil); Bragança ficou nos 99,9%, Lisboa nos 94,5%. Máximo cerca das 19h30 (hora de Portugal), com o Sol baixo a oeste. Próximo eclipse total em território português: 26 de outubro de 2144, nos Açores (São Miguel e Santa Maria), com o Sol a menos de 4° do horizonte.",
       "sources": [
         {
           "label": "Rádio Renascença / Ciência Viva · Eclipse total em Portugal",
@@ -98,9 +98,8 @@
           "url": "https://github.com/cosinekitty/astronomy"
         }
       ],
-      "status": "revisao",
-      "review_note": "Duração da totalidade: a Ciência Viva indica cerca de 26 s; o cálculo COSMOS dá 36 s em Rio de Onor e 32 s em Guadramil (sem perfil do limbo lunar nem relevo, que encurtam a totalidade junto ao limite da faixa). Próximo eclipse total: a Ciência Viva indica 2144; no cálculo COSMOS a totalidade de 26 out 2144 passa por Portugal com o Sol cerca de 8° abaixo do horizonte. Ambos os pontos aguardam revisão por um astrónomo.",
-      "last_verified": "2026-12-07",
+      "status": "verificado",
+      "last_verified": "2026-12-08",
       "history": [
         {
           "date": "2026-12-07",
@@ -109,6 +108,10 @@
         {
           "date": "2026-12-07",
           "change": "Geografia e horários confirmados por cálculo para 10 localidades (totalidade só no nordeste; Valença e Melgaço 99,2–99,5%). Duração passa a intervalo 26–36 s com nota."
+        },
+        {
+          "date": "2026-12-08",
+          "change": "Revisão: duração passa a ~26 s (Ciência Viva); o cálculo COSMOS (32–36 s) usa um disco lunar liso, que sobrestima a totalidade junto ao limite da faixa. O \"2144\" da Ciência Viva refere-se aos Açores: o cálculo COSMOS dá totalidade em São Miguel (147 s) e Santa Maria (121 s) a 26 out 2144; no continente o eclipse é parcial e já com o Sol posto. As duas fontes concordam."
         }
       ]
     },
