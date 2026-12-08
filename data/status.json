@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "updated": "2026-12-08T16:57:44.680Z",
+    "updated": "2026-12-08T22:37:32.389Z",
     "note": "Estado de cada fonte de dados. \"last_success\" é a data do dado mostrado no site."
   },
   "feeds": {
@@ -10,9 +10,9 @@
       "source_url": "https://science.nasa.gov/apod/",
       "kind": "periodico",
       "file": "data/apod.json",
-      "last_attempt": "2026-12-08T16:57:11.790Z",
+      "last_attempt": "2026-12-08T22:37:07.484Z",
       "ok": true,
-      "last_success": "2026-12-08T16:57:11.790Z",
+      "last_success": "2026-12-08T22:37:07.484Z",
       "error": null
     },
     "launches": {
@@ -21,9 +21,9 @@
       "source_url": "https://thespacedevs.com/llapi",
       "kind": "previsao",
       "file": "data/launches.json",
-      "last_attempt": "2026-12-08T16:57:32.005Z",
+      "last_attempt": "2026-12-08T22:37:14.755Z",
       "ok": true,
-      "last_success": "2026-12-08T16:57:32.005Z",
+      "last_success": "2026-12-08T22:37:14.755Z",
       "error": null,
       "items": 20
     },
@@ -33,9 +33,9 @@
       "source_url": "https://spaceflightnewsapi.net/",
       "kind": "periodico",
       "file": "data/news.json",
-      "last_attempt": "2026-12-08T16:57:32.992Z",
+      "last_attempt": "2026-12-08T22:37:15.477Z",
       "ok": true,
-      "last_success": "2026-12-08T16:57:32.992Z",
+      "last_success": "2026-12-08T22:37:15.477Z",
       "error": null,
       "items": 18
     },
@@ -45,9 +45,9 @@
       "source_url": "https://www.swpc.noaa.gov/",
       "kind": "periodico",
       "file": "data/space-weather.json",
-      "last_attempt": "2026-12-08T16:57:34.556Z",
+      "last_attempt": "2026-12-08T22:37:16.459Z",
       "ok": true,
-      "last_success": "2026-12-08T16:57:34.556Z",
+      "last_success": "2026-12-08T22:37:16.459Z",
       "error": null
     },
     "tle": {
@@ -56,9 +56,9 @@
       "source_url": "https://celestrak.org/",
       "kind": "periodico",
       "file": "data/tle.json",
-      "last_attempt": "2026-12-08T16:57:35.450Z",
+      "last_attempt": "2026-12-08T22:37:17.212Z",
       "ok": true,
-      "last_success": "2026-12-08T16:57:35.450Z",
+      "last_success": "2026-12-08T22:37:17.212Z",
       "error": null,
       "items": 3
     },
@@ -68,9 +68,9 @@
       "source_url": "https://science.nasa.gov/mars/",
       "kind": "periodico",
       "file": "data/mars-photos.json",
-      "last_attempt": "2026-12-08T16:57:36.742Z",
+      "last_attempt": "2026-12-08T22:37:17.549Z",
       "ok": true,
-      "last_success": "2026-12-08T16:57:36.742Z",
+      "last_success": "2026-12-08T22:37:17.549Z",
       "error": null
     },
     "mission-images": {
@@ -79,9 +79,9 @@
       "source_url": "https://commons.wikimedia.org/",
       "kind": "periodico",
       "file": "data/mission-images.json",
-      "last_attempt": "2026-12-08T16:57:43.402Z",
+      "last_attempt": "2026-12-08T22:37:30.648Z",
       "ok": true,
-      "last_success": "2026-12-08T16:57:43.402Z",
+      "last_success": "2026-12-08T22:37:30.648Z",
       "error": null,
       "items": 12
     },
@@ -91,11 +91,11 @@
       "source_url": "https://celestrak.org/NORAD/elements/",
       "kind": "periodico",
       "file": "data/satellites.json",
-      "last_attempt": "2026-12-08T16:57:43.762Z",
+      "last_attempt": "2026-12-08T22:37:31.276Z",
       "ok": true,
-      "last_success": "2026-12-08T16:57:43.762Z",
+      "last_success": "2026-12-08T22:37:31.276Z",
       "error": null,
-      "items": 16923
+      "items": 16915
     },
     "close-approaches": {
       "label": "Asteroides próximos da Terra",
@@ -103,9 +103,9 @@
       "source_url": "https://cneos.jpl.nasa.gov/ca/",
       "kind": "previsao",
       "file": "data/close-approaches.json",
-      "last_attempt": "2026-12-08T16:57:34.902Z",
+      "last_attempt": "2026-12-08T22:37:16.771Z",
       "ok": true,
-      "last_success": "2026-12-08T16:57:34.902Z",
+      "last_success": "2026-12-08T22:37:16.771Z",
       "error": null,
       "items": 138
     },
@@ -115,9 +115,55 @@
       "source_url": "https://ssd.jpl.nasa.gov/horizons/",
       "kind": "periodico",
       "file": "data/probes.json",
-      "last_attempt": "2026-12-08T16:57:37.585Z",
+      "last_attempt": "2026-12-08T22:37:24.850Z",
       "ok": true,
-      "last_success": "2026-12-08T16:57:37.585Z",
+      "last_success": "2026-12-08T22:37:24.850Z",
+      "error": null,
+      "items": 11
+    },
+    "atmosfera": {
+      "label": "Tempo em Portugal",
+      "source": "IPMA · dados abertos",
+      "source_url": "https://api.ipma.pt/",
+      "kind": "periodico",
+      "file": "data/atmosfera.json",
+      "last_attempt": "2026-12-08T22:37:18.321Z",
+      "ok": true,
+      "last_success": "2026-12-08T22:37:18.321Z",
+      "error": null,
+      "items": 10
+    },
+    "oceanos": {
+      "label": "Estado do mar",
+      "source": "IPMA · previsão do estado do mar",
+      "source_url": "https://www.ipma.pt/pt/maritima/",
+      "kind": "previsao",
+      "file": "data/oceanos.json",
+      "last_attempt": "2026-12-08T22:37:21.571Z",
+      "ok": false,
+      "error": "lista de locais costeiros incompleta"
+    },
+    "openmeteo": {
+      "label": "Previsão horária e modelo oceânico",
+      "source": "Open-Meteo.com (CC BY 4.0)",
+      "source_url": "https://open-meteo.com/",
+      "kind": "previsao",
+      "file": "data/openmeteo.json",
+      "last_attempt": "2026-12-08T22:37:21.760Z",
+      "ok": true,
+      "last_success": "2026-12-08T22:37:21.760Z",
+      "error": null,
+      "items": 25
+    },
+    "gibs": {
+      "label": "Camadas do Planeta Agora",
+      "source": "NASA · Global Imagery Browse Services (GIBS)",
+      "source_url": "https://www.earthdata.nasa.gov/",
+      "kind": "periodico",
+      "file": "data/gibs.json",
+      "last_attempt": "2026-12-08T22:37:31.780Z",
+      "ok": true,
+      "last_success": "2026-12-08T22:37:31.780Z",
       "error": null,
       "items": 11
     }
