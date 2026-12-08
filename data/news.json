@@ -4,10 +4,28 @@
     "source": "Spaceflight News API · The Space Devs",
     "source_url": "https://spaceflightnewsapi.net/",
     "kind": "periodico",
-    "fetched_at": "2026-12-08T10:58:02.632Z"
+    "fetched_at": "2026-12-08T16:57:32.992Z"
   },
   "language": "en",
   "articles": [
+    {
+      "id": 41090,
+      "title": "Craft Prospect builds the foundations of Smart, Secure, Space",
+      "url": "https://spacenews.com/craft-prospect-builds-the-foundations-of-smart-secure-space/",
+      "image": "https://i0.wp.com/spacenews.com/wp-content/uploads/2026/12/White-CPL-Logo-2000-x-2000-px.png?fit=1024%2C1024&ssl=1",
+      "site": "SpaceNews",
+      "summary": "The future of space is intelligent, connected and secure As satellite networks become more capable and mission requirements become increasingly complex, operators need technologies that enable greater autonomy, higher performance […]\nThe post Craft Prospect builds the foundations of Smart, Secure, Space appeared first on SpaceNews.",
+      "published_at": "2026-12-08T16:09:19Z"
+    },
+    {
+      "id": 41088,
+      "title": "ArianeGroup Meets With French Lawmaker Pushing for Its Nationalisation",
+      "url": "https://europeanspaceflight.com/arianegroup-meets-with-french-lawmaker-pushing-for-its-nationalisation/",
+      "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/ArianeGroup-Meets-With-French-Lawmaker-Pushing-for-its-Nationalisation.webp",
+      "site": "European Spaceflight",
+      "summary": "ArianeGroup has confirmed that it requested a meeting with French lawmaker Arnaud Saint-Martin, whose political party, La France Insoumise (LFI), has proposed bringing the company under state control. French news outlet BFM Business first reported on the planned meeting on 1 December, noting that Saint-Martin, who oversees the development of LFI’s space policy, was due […]\nThe post ArianeGroup Mee",
+      "published_at": "2026-12-08T15:31:30Z"
+    },
     {
       "id": 41087,
       "title": "APOD: 2026 December 8 – Carina Nebula Complex from Roman Space Telescope",
@@ -16,6 +34,15 @@
       "site": "NASA",
       "summary": "APOD Science APOD APOD: 2026 December 8 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Carina Nebula Complex […]",
       "published_at": "2026-12-08T08:16:43Z"
+    },
+    {
+      "id": 41089,
+      "title": "Flooding Along the Saint Johns River",
+      "url": "https://science.nasa.gov/earth/earth-observatory/flooding-along-the-saint-johns-river/",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/flooding-along-the-saint-johns-river/floridaflood_vir_20251122.jpg",
+      "site": "NASA",
+      "summary": "Two rounds of extreme November rain pushed Florida’s slow-draining river to record heights.",
+      "published_at": "2026-12-08T05:00:00Z"
     },
     {
       "id": 41086,
@@ -142,33 +169,6 @@
       "site": "NASA",
       "summary": "Visualizations by: AJ Christensen Produced by: Lacey Young and Joy Ng Scientific consulting by: Slava Merkin, Wenbin Wang, Nikhil Rao, Michael Wiltberger, and Katherine Garcia-Sage From May 7-11, 2024, multiple strong solar flares and at least seven coronal mass ejections (CMEs) stormed toward Earth. Traveling at speeds up to 3 million mph, the CMEs bunched […]",
       "published_at": "2026-12-07T17:00:00Z"
-    },
-    {
-      "id": 41071,
-      "title": "NASA Heliophysics Prize",
-      "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-heliophysics-prize/",
-      "image": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001435/GSFC_20171208_Archive_e001435~large.jpg",
-      "site": "NASA",
-      "summary": "The NASA Heliophysics Prize will recognize recent research breakthroughs in heliophysics and accelerate their continued development. The inaugural prize invites researchers to demonstrate significant advances across three tracks. Award: $1.5 million in planned cash prizes Preregistration Open Date: December 7, 2026 Submission Open Date: January 19, 2027 Submission Deadline: March 5, 2027 For more ",
-      "published_at": "2026-12-07T15:19:57Z"
-    },
-    {
-      "id": 41070,
-      "title": "Live coverage: SpaceX Falcon 9 launch kicks off constellation renewal for satellite internet rival, Eutelsat",
-      "url": "https://spaceflightnow.com/2026/12/07/live-coverage-spacex-falcon-9-launch-kicks-off-constellation-renewal-for-satellite-internet-rival-eutelsat/",
-      "image": "https://spaceflightnow.com/wp-content/uploads/2026/12/20261207_OneWeb-21.jpeg",
-      "site": "Spaceflight Now",
-      "summary": "The OneWeb Launch 21 mission is the first in the company’s refresh of its low Earth orbit constellation. Liftoff from pad 4E at Vandenberg Space Force Base is scheduled for 7:50 a.m. PST (10:50 a.m. EST / 1550 UTC).",
-      "published_at": "2026-12-07T15:08:07Z"
-    },
-    {
-      "id": 41069,
-      "title": "ESA Astronaut Sophie Adenot Awarded French Gold Medal for National Defence",
-      "url": "https://europeanspaceflight.com/esa-astronaut-sophie-adenot-awarded-french-gold-medal-for-national-defence/",
-      "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/ESA-Astronaut-Sophie-Adenot-Awarded-French-Gold-Medal-for-National-Defence.webp",
-      "site": "European Spaceflight",
-      "summary": "French Minister of the Armed Forces Catherine Vautrin has awarded European Space Agency (ESA) astronaut Sophie Adenot the Gold Medal for National Defence in recognition of her record-breaking Epsilon mission aboard the International Space Station (ISS). In a 7 December social media post, Vautrin announced that she had presented Adenot with the decoration during a […]\nThe post ESA Astronaut Sophie ",
-      "published_at": "2026-12-07T14:52:28Z"
     }
   ]
 }

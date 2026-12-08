@@ -4,17 +4,17 @@
     "source": "CelesTrak · catálogo de satélites ativos",
     "source_url": "https://celestrak.org/NORAD/elements/",
     "kind": "periodico",
-    "fetched_at": "2026-12-07T17:21:31.606Z"
+    "fetched_at": "2026-12-08T16:57:43.762Z"
   },
   "totals": {
-    "active": 16930
+    "active": 16923
   },
   "constellations": [
     {
       "key": "starlink",
       "name": "Starlink",
       "operator": "SpaceX · EUA",
-      "count": 11176,
+      "count": 11171,
       "pct": 66
     },
     {
@@ -56,7 +56,7 @@
       "key": "outros",
       "name": "Outros satélites ativos",
       "operator": "vários",
-      "count": 4051,
+      "count": 4049,
       "pct": 23.9
     }
   ]
