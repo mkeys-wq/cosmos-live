@@ -4,10 +4,28 @@
     "source": "Spaceflight News API · The Space Devs",
     "source_url": "https://spaceflightnewsapi.net/",
     "kind": "periodico",
-    "fetched_at": "2026-12-08T22:37:15.477Z"
+    "fetched_at": "2026-12-08T23:35:37.204Z"
   },
   "language": "en",
   "articles": [
+    {
+      "id": 41108,
+      "title": "House Appropriators Introduce CR Through March 19, 2027",
+      "url": "https://spacepolicyonline.com/news/house-appropriators-introduce-cr-through-march-19-2027/",
+      "image": "https://spacepolicyonline.com/wp-content/uploads/2026/05/tom-cole-May-9-2026-237x300.jpg",
+      "site": "SpacePolicyOnline.com",
+      "summary": "The bipartisan leadership of the House Appropriations Committee introduced a Continuing Resolution today to keep the government funded through March 19, 2027. The existing CR expires on Friday at midnight. […]",
+      "published_at": "2026-12-08T23:12:05Z"
+    },
+    {
+      "id": 41107,
+      "title": "Aitech and APL join SR-1 Freedom ahead of NASA update",
+      "url": "https://www.nasaspaceflight.com/2026/12/aitech-apl-sr-1-freedom-nasa-update/",
+      "image": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/NSF-2026-12-08-22-10-20-908.jpg",
+      "site": "NASASpaceflight",
+      "summary": "NASA’s nuclear-powered SR-1 Freedom mission is moving into hardware, with Aitech set to build the…\nThe post Aitech and APL join SR-1 Freedom ahead of NASA update appeared first on NASASpaceFlight.com.",
+      "published_at": "2026-12-08T22:30:22Z"
+    },
     {
       "id": 41105,
       "title": "NASA, Italian Space Agency Partner to Build, Launch Moon Base Habitat",
@@ -16,6 +34,15 @@
       "site": "NASA",
       "summary": "Marking the first major partnership agreement since announcing the Moon Base earlier this year, NASA signed an agreement with the Italian Space Agency (ASI) on Tuesday for the design and development of a lunar habitation module. NASA Administrator Jared Isaacman and ASI Special Commissioner and Ambassador Mario Cospito signed the agreement during Italian Space Day […]",
       "published_at": "2026-12-08T22:09:10Z"
+    },
+    {
+      "id": 41106,
+      "title": "December 2026 Satellite Puzzler",
+      "url": "https://science.nasa.gov/earth/earth-observatory/december-2026-satellite-puzzler/",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/satellite-puzzler/2026_decemberpuzzler.jpg",
+      "site": "NASA",
+      "summary": "Your challenge is to tell us the location of the satellite image and why it is interesting.",
+      "published_at": "2026-12-08T22:08:54Z"
     },
     {
       "id": 41104,
@@ -142,33 +169,6 @@
       "site": "NASA",
       "summary": "NASA’s two Mars rovers are closing out a year of records and new science. Perseverance became the farthest-traveled vehicle on another world, while Curiosity surpassed a vertical kilometer in its ascent of Mount Sharp and is set to break a longevity record before the new year. Along the way, Curiosity’s team recently came across shiny […]",
       "published_at": "2026-12-08T16:58:13Z"
-    },
-    {
-      "id": 41090,
-      "title": "Craft Prospect builds the foundations of Smart, Secure, Space",
-      "url": "https://spacenews.com/craft-prospect-builds-the-foundations-of-smart-secure-space/",
-      "image": "https://i0.wp.com/spacenews.com/wp-content/uploads/2026/12/White-CPL-Logo-2000-x-2000-px.png?fit=1024%2C1024&ssl=1",
-      "site": "SpaceNews",
-      "summary": "The future of space is intelligent, connected and secure As satellite networks become more capable and mission requirements become increasingly complex, operators need technologies that enable greater autonomy, higher performance […]\nThe post Craft Prospect builds the foundations of Smart, Secure, Space appeared first on SpaceNews.",
-      "published_at": "2026-12-08T16:09:19Z"
-    },
-    {
-      "id": 41088,
-      "title": "ArianeGroup Meets With French Lawmaker Pushing for Its Nationalisation",
-      "url": "https://europeanspaceflight.com/arianegroup-meets-with-french-lawmaker-pushing-for-its-nationalisation/",
-      "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/ArianeGroup-Meets-With-French-Lawmaker-Pushing-for-its-Nationalisation.webp",
-      "site": "European Spaceflight",
-      "summary": "ArianeGroup has confirmed that it requested a meeting with French lawmaker Arnaud Saint-Martin, whose political party, La France Insoumise (LFI), has proposed bringing the company under state control. French news outlet BFM Business first reported on the planned meeting on 1 December, noting that Saint-Martin, who oversees the development of LFI’s space policy, was due […]\nThe post ArianeGroup Mee",
-      "published_at": "2026-12-08T15:31:30Z"
-    },
-    {
-      "id": 41087,
-      "title": "APOD: 2026 December 8 – Carina Nebula Complex from Roman Space Telescope",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-8-carina-nebula-complex-from-roman-space-telescope/",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Carina_Roman_2000.jpg",
-      "site": "NASA",
-      "summary": "APOD Science APOD APOD: 2026 December 8 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Carina Nebula Complex […]",
-      "published_at": "2026-12-08T08:16:43Z"
     }
   ]
 }
