@@ -272,9 +272,9 @@
     if (!three) { map?.invalidateSize(); return; }
     if (!globe) {
       try { globeMod = globeMod || await import('./globe.js'); }
-      catch { $('pnGlobe').innerHTML = '<div class="pn-msg">O globo 3D precisa de um browser com WebGL e módulos JavaScript.</div>'; return; }
+      catch { $('pnAnim').hidden = true; $('pnGlobe').innerHTML = '<div class="pn-msg">O globo 3D precisa de um browser com WebGL e módulos JavaScript.</div>'; return; }
       try { globe = globeMod.createGlobe($('pnGlobe'), { onError: () => {} }); }
-      catch { $('pnGlobe').innerHTML = '<div class="pn-msg">Este dispositivo não suporta WebGL. Usa a vista de mapa.</div>'; return; }
+      catch { $('pnAnim').hidden = true; $('pnGlobe').innerHTML = '<div class="pn-msg">Este dispositivo não suporta WebGL. Usa a vista de mapa.</div>'; return; }
     }
     showGlobe(state.date);
   }

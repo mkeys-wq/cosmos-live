@@ -1448,7 +1448,7 @@
       <!-- 5 · O CÉU ESTA NOITE -->
       <section class="home-sec" id="ceu-esta-noite" aria-labelledby="h-sky" tabindex="-1">
         <div class="home-sec-head"><div><span class="home-kicker">O céu esta noite</span><h2 id="h-sky">O que podes ver <em>daqui</em></h2></div>
-          <a class="home-link" href="#observar" data-route="observar">Céu e Observação →</a></div>
+          <a class="home-link" href="#observar" data-route="observar" data-anchor="planetas-mundo">Outro lugar do mundo →</a></div>
         <div class="sky-cities" id="skyCities" role="group" aria-label="Escolher local"></div>
         <div class="sky-grid" id="skyTonight"><div><p class="muted">A calcular…</p></div><div></div></div>
         <p class="home-src">Cálculo no teu browser com o <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>. Não inclui nebulosidade: confirma a previsão meteorológica antes de sair.</p>
@@ -1972,6 +1972,35 @@
         <p class="page-intro">Portugal tem uma vantagem invisível: <strong>algumas das mais escuras noites do sul da Europa</strong>. O Alqueva foi o primeiro Destino Turístico Starlight do mundo. Aqui estão os melhores sítios, uma explicação da escala de escuridão, e o guia prático do observador.</p>
       </div>
 
+      <section class="planner" id="planetas-mundo" aria-labelledby="h-plan" tabindex="-1">
+        <h2 class="sec-h2" id="h-plan" style="margin-top:0">Que planetas posso ver, <em>e onde?</em></h2>
+        <p class="page-intro" style="margin-bottom:20px">Escolhe um local em qualquer parte do mundo e uma data. Para cada planeta indicamos a que horas se vê, quando está mais alto e para que direção olhar, na hora local desse lugar.</p>
+        <div class="plan-controls">
+          <form id="planSearch" role="search" class="plan-search">
+            <label for="planQuery" class="pn-date">Procurar local</label>
+            <div class="plan-search-row"><input id="planQuery" type="search" placeholder="Ex.: Tóquio, Rio de Janeiro, Évora" autocomplete="off" minlength="2"><button type="submit" class="sky-city">Procurar</button></div>
+            <ul id="planResults" class="plan-results" hidden></ul>
+          </form>
+          <div class="plan-row">
+            <button type="button" class="sky-city" id="planGeo">Usar a minha localização</button>
+            <button type="button" class="sky-city" id="planMapBtn" aria-expanded="false" aria-controls="planMapBox">Escolher no mapa</button>
+            <label class="pn-date plan-date">Data <input type="date" id="planDate"></label>
+          </div>
+          <details class="plan-manual"><summary>Indicar coordenadas</summary>
+            <form id="planManual" class="plan-row">
+              <label class="pn-date">Latitude (°, sul negativo) <input id="planLat" inputmode="decimal" placeholder="38,72"></label>
+              <label class="pn-date">Longitude (°, oeste negativo) <input id="planLon" inputmode="decimal" placeholder="-9,14"></label>
+              <button type="submit" class="sky-city">Calcular</button>
+              <span id="planManualMsg" class="muted" role="status"></span>
+            </form>
+          </details>
+          <div id="planMapBox" hidden><div id="planMap" class="plan-map" role="region" aria-label="Mapa do mundo: clica para escolher o local"></div><p class="sky-note">Clica no mapa para escolher o local.</p></div>
+          <p class="sky-note">A localização fica neste browser. Para obter o fuso horário e as nuvens previstas, as coordenadas são enviadas ao Open-Meteo arredondadas a cerca de 1 km.</p>
+        </div>
+        <div id="planOut" aria-live="polite"><div class="home-empty">A preparar…</div></div>
+      </section>
+
+      <h2 class="sec-h2">Onde observar em Portugal</h2>
       <div class="darksky-grid">
         <div class="spot"><div class="spot-badge">★★★★★ · Bortle 2</div><h3>Alqueva</h3><p class="spot-desc">Primeiro Destino Turístico Starlight do mundo, certificado em 2011 pela <a href="https://fundacionstarlight.org/docs/files/255_255-1-listado-certificaciones-dtrs-actualizado.pdf" target="_blank" rel="noopener" style="color:var(--corona)">Fundação Starlight</a>. Cerca de 10 000 km² à volta do lago Alqueva, dos dois lados da fronteira. Alojamentos com telescópios, observatório dedicado, experiências guiadas.</p><div class="spot-meta"><span>Alentejo</span><span>Cert. <strong>Starlight</strong></span></div></div>
         <div class="spot"><div class="spot-badge">★★★★★ · Bortle 2</div><h3>Vale do Tua</h3><p class="spot-desc">Destino Turístico Starlight desde 2020, a primeira área protegida portuguesa com esta certificação. Vales profundos que bloqueiam a luz das cidades vizinhas. Astroturismo em crescimento em Alijó e Murça.</p><div class="spot-meta"><span>Trás-os-Montes</span><span>Perto de <strong>Bragança</strong></span></div></div>
@@ -3049,5 +3078,6 @@ loadTests();
 <script src="js/cosmos-live.js" defer></script>
 <script src="js/home.js" defer></script>
 <script src="js/terra.js" defer></script>
+<script src="js/planetas.js" defer></script>
 </body>
 </html>
