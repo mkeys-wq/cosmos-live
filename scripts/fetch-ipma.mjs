@@ -121,11 +121,25 @@ await runFeed({
   source: 'IPMA · previsão do estado do mar', sourceUrl: 'https://www.ipma.pt/pt/maritima/', kind: 'previsao',
   count: p => p.locations.length,
   run: async () => {
-    const lista = await http(`${API}/sea-locations.json`);
-    const sel = locais(Array.isArray(lista) ? lista : lista?.data || [], MAR);
-    if (sel.length < 5) throw new Error('lista de locais costeiros incompleta');
+    const [lista, dist] = await Promise.all([opt(`${API}/sea-locations.json`), opt(`${API}/distrits-islands.json`)]);
     const dias = await Promise.all([0, 1, 2].map(d => opt(`${API}/forecast/oceanography/daily/hp-daily-sea-forecast-day${d}.json`)));
     if (!dias[0]?.data?.length) throw new Error('sem previsão do mar para hoje');
+    // O formato da lista de locais costeiros não está documentado: aceitar vários nomes de campo
+    // e, se faltar o nome, usar a cidade mais próxima (até 40 km) da lista de distritos e ilhas.
+    const arr = Array.isArray(lista) ? lista : lista?.data || [];
+    if (arr[0]) console.log('  · sea-locations: campos', Object.keys(arr[0]).join(', '));
+    const nomeDe = x => x?.local ?? x?.name ?? x?.nome ?? x?.locale ?? x?.localidade ?? null;
+    const porId = Object.fromEntries(arr.map(x => [String(x.globalIdLocal ?? x.id), x]));
+    const cidades = (dist?.data || []).map(c => ({ n: c.local, lat: +c.latitude, lon: +c.longitude }));
+    const perto = (lat, lon) => { const c = cidades.map(x => ({ ...x, d: km(lat, lon, x.lat, x.lon) })).sort((a, b) => a.d - b.d)[0]; return c && c.d < 40 ? c.n : null; };
+    const todos = dias[0].data.map(r => {
+      const ref = porId[String(r.globalIdLocal)] || {};
+      const lat = +(r.latitude ?? ref.latitude), lon = +(r.longitude ?? ref.longitude);
+      return { local: nomeDe(ref) || perto(lat, lon) || `${lat.toFixed(2)}, ${lon.toFixed(2)}`, globalIdLocal: r.globalIdLocal, latitude: lat, longitude: lon };
+    });
+    let sel = locais(todos, MAR);
+    if (sel.length < 5) { console.warn(`  · só ${sel.length} locais com nome conhecido; a usar todos os ${todos.length} pontos`); sel = todos; }
+    if (sel.length < 5) throw new Error('lista de locais costeiros incompleta');
     const locations = sel.map(l => ({
       name: l.local, id: l.globalIdLocal, lat: Number(l.latitude), lon: Number(l.longitude),
       days: dias.map(d => {
@@ -139,7 +153,7 @@ await runFeed({
           total_sea_min_m: val(x.totalSeaMin), total_sea_max_m: val(x.totalSeaMax),
         } : null;
       }).filter(Boolean),
-    })).filter(l => l.days.length);
+    })).filter(l => l.days.length).filter((l, i, a) => a.findIndex(x => x.name === l.name) === i);
     if (locations.length < 5) throw new Error('previsão do mar incompleta');
     return { model_note: 'Previsão numérica do IPMA (ondulação e temperatura da água à superfície).', updated: dias[0].dataUpdate || null, locations };
   },
