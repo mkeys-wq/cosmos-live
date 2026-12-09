@@ -4,16 +4,16 @@
     "source": "NASA/JPL · imagens em bruto dos rovers",
     "source_url": "https://science.nasa.gov/mars/",
     "kind": "periodico",
-    "fetched_at": "2026-12-09T11:26:36.585Z"
+    "fetched_at": "2026-12-09T19:11:00.768Z"
   },
   "perseverance": {
-    "image": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02060/ids/edr/browse/ncam/NRF_2060_0849823498_930ECM_N0930226NCAM13060_04_195J01_1200.jpg",
-    "sol": 2060,
-    "taken_utc": "2026-12-06T10:30:41.451",
-    "camera": "Câmara de navegação (direita)",
+    "image": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02063/ids/edr/browse/fcam/FLF_2063_0850083418_692ECM_N0930254FHAZ02008_05_090J01_1200.jpg",
+    "sol": 2063,
+    "taken_utc": "2026-12-09T10:42:43.234",
+    "camera": "Câmara de perigo frontal",
     "page": "https://science.nasa.gov/mission/mars-2020-perseverance/raw-images/",
     "credit": "NASA/JPL-Caltech/ASU",
-    "fetched_at": "2026-12-09T11:26:36.923Z"
+    "fetched_at": "2026-12-09T19:11:05.742Z"
   },
   "curiosity": {
     "image": "https://mars.nasa.gov/msl-raw-images/proj/msl/redops/ods/surface/sol/05097/opgs/edr/ncam/NRB_849973580EDR_F1270726CCAM01097M_.JPG",
@@ -22,6 +22,6 @@
     "camera": "Câmara de navegação (direita)",
     "page": "https://science.nasa.gov/mission/msl-curiosity/raw-images/",
     "credit": "NASA/JPL-Caltech/MSSS",
-    "fetched_at": "2026-12-09T11:26:37.250Z"
+    "fetched_at": "2026-12-09T19:11:06.116Z"
   }
 }
