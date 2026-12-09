@@ -4,32 +4,10 @@
     "source": "NASA/JPL · Small-Body Database",
     "source_url": "https://cneos.jpl.nasa.gov/ca/",
     "kind": "previsao",
-    "fetched_at": "2026-12-08T23:35:40.210Z"
+    "fetched_at": "2026-12-09T10:05:06.943Z"
   },
   "criteria": "distância < 0,05 UA, H ≤ 24, próximos ~1200 dias",
   "approaches": [
-    {
-      "designation": "2020 XC3",
-      "date": "2026-12-08T00:44:00.000Z",
-      "dist_km": 5557217,
-      "dist_ld": 14.46,
-      "v_rel_kms": 14.2984401449251,
-      "h": 22.55,
-      "diameter_min_m": 82,
-      "diameter_max_m": 184,
-      "diameter_label": "80 m–180 m"
-    },
-    {
-      "designation": "2016 NV",
-      "date": "2026-12-08T18:43:00.000Z",
-      "dist_km": 5478016,
-      "dist_ld": 14.25,
-      "v_rel_kms": 10.416022112619,
-      "h": 19.86,
-      "diameter_min_m": 284,
-      "diameter_max_m": 634,
-      "diameter_label": "280 m–630 m"
-    },
     {
       "designation": "2024 XH2",
       "date": "2026-12-28T06:47:00.000Z",

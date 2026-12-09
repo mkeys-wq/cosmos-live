@@ -4,7 +4,7 @@
     "source": "Launch Library 2 · The Space Devs",
     "source_url": "https://thespacedevs.com/llapi",
     "kind": "previsao",
-    "fetched_at": "2026-12-08T23:35:36.945Z"
+    "fetched_at": "2026-12-09T10:05:05.557Z"
   },
   "launches": [
     {
@@ -35,9 +35,9 @@
     {
       "id": "8fca9e92-5fe8-405e-8713-a4c9ccff9c95",
       "name": "Falcon 9 Block 5 | NROL-53",
-      "net": "2026-12-10T14:01:00Z",
-      "window_start": "2026-12-10T14:01:00Z",
-      "window_end": "2026-12-10T15:21:00Z",
+      "net": "2026-12-10T14:00:00Z",
+      "window_start": "2026-12-10T14:00:00Z",
+      "window_end": "2026-12-10T15:20:00Z",
       "net_precision": "minuto",
       "status": "Go",
       "status_label": "Confirmado",

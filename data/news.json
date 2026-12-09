@@ -4,10 +4,64 @@
     "source": "Spaceflight News API · The Space Devs",
     "source_url": "https://spaceflightnewsapi.net/",
     "kind": "periodico",
-    "fetched_at": "2026-12-08T23:35:37.204Z"
+    "fetched_at": "2026-12-09T10:05:05.970Z"
   },
   "language": "en",
   "articles": [
+    {
+      "id": 41114,
+      "title": "ICEYE Moves Forward with Avio Takeover Bid, Submitting Key Regulatory Filing",
+      "url": "https://europeanspaceflight.com/iceye-moves-forward-with-avio-takeover-bid-submitting-key-regulatory-filing/",
+      "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/ICEYE-Moves-Forward-with-Avio-Takeover-Bid-Submitting-Key-Regulatory-Filing.webp",
+      "site": "European Spaceflight",
+      "summary": "Finnish satellite builder and operator ICEYE has officially submitted its €2.05 billion takeover offer for Italian rocket builder Avio to the country’s financial markets regulator. In a 7 December announcement, ICEYE confirmed that its Italian subsidiary, Iris 2, had submitted its offer document to the Italian Companies and Exchange Commission (CONSOB). The submission came on […]\nThe post ICEYE Mo",
+      "published_at": "2026-12-09T07:16:54Z"
+    },
+    {
+      "id": 41113,
+      "title": "APOD: 2026 December 9 – Gaia Discovers Thousands of Potential Exoplanets",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-9-gaia-discovers-thousands-of-potential-exoplanets/",
+      "image": "https://blogs.nasa.gov/spacestation/wp-content/uploads/sites/240/2023/01/nasa-logo-web-rgb.png",
+      "site": "NASA",
+      "summary": "APOD Science APOD APOD: 2026 December 9 – Gaia… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. To view […]",
+      "published_at": "2026-12-09T05:05:00Z"
+    },
+    {
+      "id": 41112,
+      "title": "Hunting for Hidden Fires in the Amazon",
+      "url": "https://science.nasa.gov/earth/earth-observatory/hunting-for-hidden-fires-in-the-amazon/",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/hunting-for-hidden-fires-in-the-amazon-/amazoncandfires_oli2_20261007.jpg",
+      "site": "NASA",
+      "summary": "NASA scientists are supplementing key fire-monitoring systems by digging deep into satellite data and finding fires that are smaller, cooler, and harder-to-spot.",
+      "published_at": "2026-12-09T05:01:00Z"
+    },
+    {
+      "id": 41111,
+      "title": "House and Senate Committees Release New NASA Authorization Bill",
+      "url": "https://spacepolicyonline.com/news/house-and-senate-committees-release-new-nasa-authorization-bill/",
+      "image": "https://spacepolicyonline.com/wp-content/uploads/2025/03/Ted-Cruz-March-2025-252x300.png",
+      "site": "SpacePolicyOnline.com",
+      "summary": "The House and Senate committees that oversee NASA released the final text of a new 2026 NASA authorization bill today. The bipartisan bill reaffirms support for the Artemis program to […]",
+      "published_at": "2026-12-09T04:31:48Z"
+    },
+    {
+      "id": 41110,
+      "title": "HASC Releases Final FY2027 NDAA",
+      "url": "https://spacepolicyonline.com/news/hasc-releases-final-fy2027-ndaa/",
+      "image": "https://pbs.twimg.com/profile_images/548027983/Website_logo_400x400.jpg",
+      "site": "SpacePolicyOnline.com",
+      "summary": "The House Armed Services Committee released the final version of the FY2027 National Defense Authorization Act (NDAA) today. The 4,110 page bill includes other legislation, but in terms of funding […]",
+      "published_at": "2026-12-09T02:42:43Z"
+    },
+    {
+      "id": 41109,
+      "title": "Perseverance Update: When Hearing Hoofbeats, Think… Zebras",
+      "url": "https://science.nasa.gov/blog/perseverance-update-when-hearing-hoofbeats-think-zebras/",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/mars2020/2026/perseverance-rover-updates/Perseverance_sample_Montrose-Pass_Sol-1804_natural-colors.jpg",
+      "site": "NASA",
+      "summary": "Written by Hayley O’Vell, Ph.D. student at Purdue University Date: Dec. 7, 2026 In March of this year, Perseverance discovered stripes on several tiny grains exposed on the “Arathusa” outcrop. At the time, the rover was investigating Arathusa as a part of its exploration of the wider “Lac de Charmes” region. Using its Remote Micro-Imager, […]",
+      "published_at": "2026-12-09T02:03:37Z"
+    },
     {
       "id": 41108,
       "title": "House Appropriators Introduce CR Through March 19, 2027",
@@ -115,60 +169,6 @@
       "site": "NASA",
       "summary": "Description Clean room technicians clean and inspect an Electra-Lite UHF radio transceiver on Dec. 6, 2018, during pre-launch preparations for NASA’s Perseverance Mars rover. Measuring about 8 by 5.2 by 4.3 inches (20.3 by 13.1 by 10.8 centimeters) and weighing about 6.6 pounds (3 kilograms), the compact gold-colored unit is one of two Electra-Lite radios […]",
       "published_at": "2026-12-08T17:48:26Z"
-    },
-    {
-      "id": 41099,
-      "title": "Perseverance Captures a Record-Breaking Drive",
-      "url": "https://science.nasa.gov/photojournal/perseverance-captures-a-record-breaking-drive/",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia26/pia26810/PIA26810.png",
-      "site": "NASA",
-      "summary": "Description NASA’s Perseverance Mars rover captured this movie showing the landscape where it set the record for greatest distance ever driven on another world. The rover reached a distance of 28.10 miles (45.22 kilometers) on Oct. 11, 2026, eclipsing the record of 28.06 miles (45.16 kilometers) set by NASA’s Opportunity rover, which explored Mars from […]",
-      "published_at": "2026-12-08T17:47:41Z"
-    },
-    {
-      "id": 41100,
-      "title": "Curiosity’s Close-Up of the ‘Nazca’ Drill Hole",
-      "url": "https://science.nasa.gov/photojournal/curiositys-close-up-of-the-nazca-drill-hole/",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia26/pia26809/PIA26809.jpg",
-      "site": "NASA",
-      "summary": "Description NASA’s Curiosity Mars rover captured this close-up of the 49th successful hole it drilled on the Red Planet. The image of the hole and rock target, nicknamed “Nazca,” was captured Nov. 7, 2026, the 5,065th Martian day, or sol, of the mission. The rock surface includes crystal forms about the size of rolled oats […]",
-      "published_at": "2026-12-08T17:46:49Z"
-    },
-    {
-      "id": 41101,
-      "title": "Curiosity’s Close-up of Crystal Forms on ‘Nazca’",
-      "url": "https://science.nasa.gov/photojournal/curiositys-close-up-of-crystal-forms-on-nazca/",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia26/pia26808/PIA26808.jpg",
-      "site": "NASA",
-      "summary": "Description NASA’s Curiosity Mars rover captured this close-up look at bumpy crystal forms on a rock target nicknamed “Nazca” on Nov. 7, 2026, the 5,067th Martian day, or sol, of the mission. These crystal forms are not like the sparkling gemstones one sees in a cave on Earth. About the size of rolled oats or […]",
-      "published_at": "2026-12-08T17:46:07Z"
-    },
-    {
-      "id": 41102,
-      "title": "Curiosity’s Panorama of ‘Mishe Mokwa’ Butte",
-      "url": "https://science.nasa.gov/photojournal/curiositys-panorama-of-mishe-mokwa-butte/",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia26/pia26807/PIA26807.png",
-      "site": "NASA",
-      "summary": "Description NASA’s Curiosity Mars rover captured this view of a butte nicknamed “Mishe Mokwa” on May 29, 2025, the 4,554th Martian day, or sol, of the mission. The butte is estimated to be 650 feet (200 meters) tall. On the far right-hand side of the panorama is a separate butte nicknamed “Cordillera” separated by the […]",
-      "published_at": "2026-12-08T17:45:19Z"
-    },
-    {
-      "id": 41092,
-      "title": "Webb’s Near-infrared View Highlights Heavyweight Stars",
-      "url": "https://www.nasa.gov/image-article/webbs-near-infrared-view-highlights-heavyweight-stars/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/55689088597-268d47a2b4-o.jpg",
-      "site": "NASA",
-      "summary": "Webb’s near-infrared panorama, released on Dec. 3, 2026, is of a region of the Carina Nebula that spans more than 40 light-years. Within, a huge column of thick gas and dust (shown in orange at far right) is being dissipated by the combined force of the ultraviolet radiation and fierce stellar winds from the large […]",
-      "published_at": "2026-12-08T17:39:48Z"
-    },
-    {
-      "id": 41091,
-      "title": "NASA’s Mars Rovers Close Out Year of Records, New Science",
-      "url": "https://www.nasa.gov/solar-system/planets/mars/nasas-mars-rovers-close-out-year-of-records-new-science/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/1-pia26807-curiositys-panorama-of-mishe-mokwa-butte.jpg",
-      "site": "NASA",
-      "summary": "NASA’s two Mars rovers are closing out a year of records and new science. Perseverance became the farthest-traveled vehicle on another world, while Curiosity surpassed a vertical kilometer in its ascent of Mount Sharp and is set to break a longevity record before the new year. Along the way, Curiosity’s team recently came across shiny […]",
-      "published_at": "2026-12-08T16:58:13Z"
     }
   ]
 }

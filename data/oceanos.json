@@ -1,0 +1,541 @@
+{
+  "_meta": {
+    "feed": "oceanos",
+    "source": "IPMA · previsão do estado do mar",
+    "source_url": "https://www.ipma.pt/pt/maritima/",
+    "kind": "previsao",
+    "fetched_at": "2026-12-09T10:05:11.775Z"
+  },
+  "model_note": "Previsão numérica do IPMA (ondulação e temperatura da água à superfície).",
+  "updated": "2026-12-09T09:31:02",
+  "locations": [
+    {
+      "name": "Porto Santo, costa",
+      "id": 2320126,
+      "lat": 33.25,
+      "lon": -16.34,
+      "days": [
+        {
+          "date": "2026-12-09",
+          "wave_min_m": 0.9,
+          "wave_max_m": 1.5,
+          "period_min_s": 5.5,
+          "period_max_s": 5.9,
+          "wave_dir": "E",
+          "sst_min_c": 20.9,
+          "sst_max_c": 21,
+          "total_sea_min_m": 1.5,
+          "total_sea_max_m": 2
+        },
+        {
+          "date": "2026-12-10",
+          "wave_min_m": 1,
+          "wave_max_m": 1.3,
+          "period_min_s": 5.3,
+          "period_max_s": 5.7,
+          "wave_dir": "E",
+          "sst_min_c": 20.9,
+          "sst_max_c": 20.9,
+          "total_sea_min_m": 1.5,
+          "total_sea_max_m": 1.5
+        },
+        {
+          "date": "2026-12-11",
+          "wave_min_m": 0.7,
+          "wave_max_m": 1.1,
+          "period_min_s": 4.4,
+          "period_max_s": 5.2,
+          "wave_dir": "E",
+          "sst_min_c": 20.8,
+          "sst_max_c": 20.8,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        }
+      ]
+    },
+    {
+      "name": "Ponta Delgada, costa",
+      "id": 3420226,
+      "lat": 37.95,
+      "lon": -25.67,
+      "days": [
+        {
+          "date": "2026-12-09",
+          "wave_min_m": 1.4,
+          "wave_max_m": 1.8,
+          "period_min_s": 6.4,
+          "period_max_s": 7.6,
+          "wave_dir": "O",
+          "sst_min_c": 19.3,
+          "sst_max_c": 19.3,
+          "total_sea_min_m": 1.5,
+          "total_sea_max_m": 2
+        },
+        {
+          "date": "2026-12-10",
+          "wave_min_m": 1.1,
+          "wave_max_m": 1.5,
+          "period_min_s": 5.6,
+          "period_max_s": 7,
+          "wave_dir": "SO",
+          "sst_min_c": 19.2,
+          "sst_max_c": 19.3,
+          "total_sea_min_m": 1.5,
+          "total_sea_max_m": 1.5
+        },
+        {
+          "date": "2026-12-11",
+          "wave_min_m": 1,
+          "wave_max_m": 1.1,
+          "period_min_s": 5.3,
+          "period_max_s": 5.9,
+          "wave_dir": "S",
+          "sst_min_c": 19.2,
+          "sst_max_c": 19.2,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        }
+      ]
+    },
+    {
+      "name": "Horta, costa",
+      "id": 3470126,
+      "lat": 38.57,
+      "lon": -28.47,
+      "days": [
+        {
+          "date": "2026-12-09",
+          "wave_min_m": 1.4,
+          "wave_max_m": 1.7,
+          "period_min_s": 10,
+          "period_max_s": 9.9,
+          "wave_dir": "NO",
+          "sst_min_c": 17.7,
+          "sst_max_c": 17.8,
+          "total_sea_min_m": 1.5,
+          "total_sea_max_m": 1.5
+        },
+        {
+          "date": "2026-12-10",
+          "wave_min_m": 0.8,
+          "wave_max_m": 1.4,
+          "period_min_s": 5.7,
+          "period_max_s": 8.9,
+          "wave_dir": "NO",
+          "sst_min_c": 17.7,
+          "sst_max_c": 17.8,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        },
+        {
+          "date": "2026-12-11",
+          "wave_min_m": 0.7,
+          "wave_max_m": 0.8,
+          "period_min_s": 5.2,
+          "period_max_s": 7,
+          "wave_dir": "O",
+          "sst_min_c": 17.6,
+          "sst_max_c": 17.7,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1
+        }
+      ]
+    },
+    {
+      "name": "Funchal, costa",
+      "id": 2310326,
+      "lat": 32.75,
+      "lon": -16.91,
+      "days": [
+        {
+          "date": "2026-12-09",
+          "wave_min_m": 0.9,
+          "wave_max_m": 1.2,
+          "period_min_s": 5.6,
+          "period_max_s": 5.9,
+          "wave_dir": "E",
+          "sst_min_c": 21.1,
+          "sst_max_c": 21.1,
+          "total_sea_min_m": 1.5,
+          "total_sea_max_m": 1.5
+        },
+        {
+          "date": "2026-12-10",
+          "wave_min_m": 1,
+          "wave_max_m": 1.4,
+          "period_min_s": 5.6,
+          "period_max_s": 6.3,
+          "wave_dir": "E",
+          "sst_min_c": 21,
+          "sst_max_c": 21,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        },
+        {
+          "date": "2026-12-11",
+          "wave_min_m": 0.7,
+          "wave_max_m": 1.1,
+          "period_min_s": 4.8,
+          "period_max_s": 5.8,
+          "wave_dir": "E",
+          "sst_min_c": 21,
+          "sst_max_c": 21,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1
+        }
+      ]
+    },
+    {
+      "name": "Porto, costa",
+      "id": 1130826,
+      "lat": 41.175,
+      "lon": -8.76,
+      "days": [
+        {
+          "date": "2026-12-09",
+          "wave_min_m": 1,
+          "wave_max_m": 1.3,
+          "period_min_s": 7.3,
+          "period_max_s": 9.3,
+          "wave_dir": "NO",
+          "sst_min_c": 15.5,
+          "sst_max_c": 15.6,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        },
+        {
+          "date": "2026-12-10",
+          "wave_min_m": 1,
+          "wave_max_m": 1.5,
+          "period_min_s": 10.1,
+          "period_max_s": 9.8,
+          "wave_dir": "NO",
+          "sst_min_c": 15.5,
+          "sst_max_c": 15.5,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        },
+        {
+          "date": "2026-12-11",
+          "wave_min_m": 1.1,
+          "wave_max_m": 1.5,
+          "period_min_s": 6.4,
+          "period_max_s": 8.2,
+          "wave_dir": "NO",
+          "sst_min_c": 15.4,
+          "sst_max_c": 15.5,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        }
+      ]
+    },
+    {
+      "name": "Santa Cruz das Flores, costa",
+      "id": 3480226,
+      "lat": 39.46,
+      "lon": -31.12,
+      "days": [
+        {
+          "date": "2026-12-09",
+          "wave_min_m": 1.7,
+          "wave_max_m": 2.5,
+          "period_min_s": 7.2,
+          "period_max_s": 8.9,
+          "wave_dir": "NO",
+          "sst_min_c": 18.1,
+          "sst_max_c": 18.2,
+          "total_sea_min_m": 1.5,
+          "total_sea_max_m": 2.5
+        },
+        {
+          "date": "2026-12-10",
+          "wave_min_m": 1.1,
+          "wave_max_m": 1.6,
+          "period_min_s": 5.4,
+          "period_max_s": 7,
+          "wave_dir": "SO",
+          "sst_min_c": 18.1,
+          "sst_max_c": 18.1,
+          "total_sea_min_m": 1.5,
+          "total_sea_max_m": 1.5
+        },
+        {
+          "date": "2026-12-11",
+          "wave_min_m": 1.1,
+          "wave_max_m": 1.4,
+          "period_min_s": 5.4,
+          "period_max_s": 6.9,
+          "wave_dir": "SO",
+          "sst_min_c": 18.1,
+          "sst_max_c": 18.2,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        }
+      ]
+    },
+    {
+      "name": "Figueira da Foz, Costa",
+      "id": 1060526,
+      "lat": 40.1417,
+      "lon": -8.8783,
+      "days": [
+        {
+          "date": "2026-12-09",
+          "wave_min_m": 0.9,
+          "wave_max_m": 1.3,
+          "period_min_s": 5.5,
+          "period_max_s": 8,
+          "wave_dir": "NO",
+          "sst_min_c": 16.1,
+          "sst_max_c": 16.3,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        },
+        {
+          "date": "2026-12-10",
+          "wave_min_m": 1.1,
+          "wave_max_m": 1.5,
+          "period_min_s": 6,
+          "period_max_s": 9,
+          "wave_dir": "NO",
+          "sst_min_c": 16.1,
+          "sst_max_c": 16.2,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        },
+        {
+          "date": "2026-12-11",
+          "wave_min_m": 1.2,
+          "wave_max_m": 1.5,
+          "period_min_s": 6.6,
+          "period_max_s": 8.2,
+          "wave_dir": "NO",
+          "sst_min_c": 15.9,
+          "sst_max_c": 16.1,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        }
+      ]
+    },
+    {
+      "name": "Faro, costa",
+      "id": 1080526,
+      "lat": 37.1933,
+      "lon": -8,
+      "days": [
+        {
+          "date": "2026-12-09",
+          "wave_min_m": 0.5,
+          "wave_max_m": 0.7,
+          "period_min_s": 3.5,
+          "period_max_s": 4.7,
+          "wave_dir": "SE",
+          "sst_min_c": 18.6,
+          "sst_max_c": 18.8,
+          "total_sea_min_m": 0.5,
+          "total_sea_max_m": 0.5
+        },
+        {
+          "date": "2026-12-10",
+          "wave_min_m": 0.4,
+          "wave_max_m": 0.5,
+          "period_min_s": 3.2,
+          "period_max_s": 5.8,
+          "wave_dir": "O",
+          "sst_min_c": 18.4,
+          "sst_max_c": 18.6,
+          "total_sea_min_m": 0.5,
+          "total_sea_max_m": 0.5
+        },
+        {
+          "date": "2026-12-11",
+          "wave_min_m": 0.4,
+          "wave_max_m": 0.5,
+          "period_min_s": 4.3,
+          "period_max_s": 8.3,
+          "wave_dir": "O",
+          "sst_min_c": 18.1,
+          "sst_max_c": 18.3,
+          "total_sea_min_m": 0.5,
+          "total_sea_max_m": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Lisboa, costa",
+      "id": 1111026,
+      "lat": 38.65,
+      "lon": -9.31,
+      "days": [
+        {
+          "date": "2026-12-09",
+          "wave_min_m": 0.8,
+          "wave_max_m": 1.1,
+          "period_min_s": 5.3,
+          "period_max_s": 8.7,
+          "wave_dir": "NO",
+          "sst_min_c": 17.1,
+          "sst_max_c": 17.1,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1
+        },
+        {
+          "date": "2026-12-10",
+          "wave_min_m": 1,
+          "wave_max_m": 1.3,
+          "period_min_s": 5.2,
+          "period_max_s": 8.8,
+          "wave_dir": "NO",
+          "sst_min_c": 16.9,
+          "sst_max_c": 17,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        },
+        {
+          "date": "2026-12-11",
+          "wave_min_m": 1,
+          "wave_max_m": 1.3,
+          "period_min_s": 6.8,
+          "period_max_s": 8.9,
+          "wave_dir": "NO",
+          "sst_min_c": 16.8,
+          "sst_max_c": 16.9,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        }
+      ]
+    },
+    {
+      "name": "Viana do Castelo, costa",
+      "id": 1160926,
+      "lat": 41.75,
+      "lon": -8.8333,
+      "days": [
+        {
+          "date": "2026-12-09",
+          "wave_min_m": 1,
+          "wave_max_m": 1.3,
+          "period_min_s": 6.7,
+          "period_max_s": 8.8,
+          "wave_dir": "NO",
+          "sst_min_c": 15.5,
+          "sst_max_c": 15.6,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        },
+        {
+          "date": "2026-12-10",
+          "wave_min_m": 1,
+          "wave_max_m": 1.5,
+          "period_min_s": 10.2,
+          "period_max_s": 9.9,
+          "wave_dir": "NO",
+          "sst_min_c": 15.4,
+          "sst_max_c": 15.5,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        },
+        {
+          "date": "2026-12-11",
+          "wave_min_m": 1.1,
+          "wave_max_m": 1.5,
+          "period_min_s": 6.1,
+          "period_max_s": 8.1,
+          "wave_dir": "NO",
+          "sst_min_c": 15.3,
+          "sst_max_c": 15.4,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        }
+      ]
+    },
+    {
+      "name": "Sagres, costa",
+      "id": 1081526,
+      "lat": 37.07,
+      "lon": -8.9383,
+      "days": [
+        {
+          "date": "2026-12-09",
+          "wave_min_m": 0.8,
+          "wave_max_m": 1.2,
+          "period_min_s": 4.7,
+          "period_max_s": 7.4,
+          "wave_dir": "NO",
+          "sst_min_c": 17.9,
+          "sst_max_c": 18.2,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1
+        },
+        {
+          "date": "2026-12-10",
+          "wave_min_m": 1,
+          "wave_max_m": 1.3,
+          "period_min_s": 4.8,
+          "period_max_s": 6.3,
+          "wave_dir": "NO",
+          "sst_min_c": 17.6,
+          "sst_max_c": 17.9,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        },
+        {
+          "date": "2026-12-11",
+          "wave_min_m": 1,
+          "wave_max_m": 1.3,
+          "period_min_s": 5.4,
+          "period_max_s": 7.2,
+          "wave_dir": "NO",
+          "sst_min_c": 17.3,
+          "sst_max_c": 17.6,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        }
+      ]
+    },
+    {
+      "name": "Sines, costa",
+      "id": 1151326,
+      "lat": 37.95,
+      "lon": -8.8833,
+      "days": [
+        {
+          "date": "2026-12-09",
+          "wave_min_m": 0.7,
+          "wave_max_m": 1.2,
+          "period_min_s": 5.2,
+          "period_max_s": 9.6,
+          "wave_dir": "NO",
+          "sst_min_c": 16.8,
+          "sst_max_c": 16.9,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1
+        },
+        {
+          "date": "2026-12-10",
+          "wave_min_m": 1.1,
+          "wave_max_m": 1.5,
+          "period_min_s": 5.8,
+          "period_max_s": 8.4,
+          "wave_dir": "NO",
+          "sst_min_c": 16.7,
+          "sst_max_c": 16.8,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        },
+        {
+          "date": "2026-12-11",
+          "wave_min_m": 1.1,
+          "wave_max_m": 1.5,
+          "period_min_s": 8.1,
+          "period_max_s": 9.8,
+          "wave_dir": "NO",
+          "sst_min_c": 16.7,
+          "sst_max_c": 16.8,
+          "total_sea_min_m": 1,
+          "total_sea_max_m": 1.5
+        }
+      ]
+    }
+  ]
+}
