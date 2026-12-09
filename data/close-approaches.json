@@ -4,7 +4,7 @@
     "source": "NASA/JPL · Small-Body Database",
     "source_url": "https://cneos.jpl.nasa.gov/ca/",
     "kind": "previsao",
-    "fetched_at": "2026-12-09T10:05:06.943Z"
+    "fetched_at": "2026-12-09T11:26:35.038Z"
   },
   "criteria": "distância < 0,05 UA, H ≤ 24, próximos ~1200 dias",
   "approaches": [
