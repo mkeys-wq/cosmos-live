@@ -25,6 +25,7 @@
     if (meta) meta.content = mode === 'claro' ? '#F6F3EC' : mode === 'noite' ? '#000000' : '#0B0D14';
   }
   function setPref(k, v) { const p = store.get('prefs', {}); p[k] = v; store.set('prefs', p); applyPrefs(); }
+  window.__COSMOS_PREFS = { set: setPref, get: () => store.get('prefs', {}) };
   applyPrefs(); // antes do resto, para não piscar
 
   // ---------- índice ----------

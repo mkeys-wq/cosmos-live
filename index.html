@@ -1670,6 +1670,18 @@
         <div class="simulation-notice" id="simNotice" style="display:none"><strong>Modo simulação:</strong> A API externa está bloqueada pelo sandbox do artifact. A posição mostrada é calculada a partir dos elementos orbitais reais da ISS (período 92.68 min, inclinação 51.6°) — é uma aproximação, não a posição exata em tempo real. Se abrires este ficheiro diretamente no browser, os dados passam a ser reais.</div>
       </div>
 
+      <section class="pass-box" id="passagens" aria-labelledby="h-pass">
+        <h2 class="sec-h2" id="h-pass">Quando posso ver <em>passar?</em></h2>
+        <p class="page-intro" style="margin-bottom:16px">Passagens visíveis a olho nu da ISS, da estação chinesa Tiangong e do Hubble, para o local escolhido: <strong id="passLoc">Lisboa</strong>.</p>
+        <div class="plan-row">
+          <label class="pn-date">Satélite <select id="passObj"></select></label>
+          <label class="pn-date">Período <select id="passDays"><option value="3">3 dias</option><option value="7" selected>7 dias</option><option value="10">10 dias</option></select></label>
+          <button type="button" class="sky-city" id="passGeo">Usar a minha localização</button>
+          <a class="sky-city" href="#observar">Escolher outro local</a>
+        </div>
+        <p class="muted" id="passMsg" role="status"></p>
+        <div id="passOut" aria-live="polite"><div class="panel-empty">A preparar…</div></div>
+      </section>
       <div id="satLive"><div class="panel-empty">A carregar o catálogo de satélites…</div></div>
 
       <div class="orbit-types">
@@ -2002,6 +2014,43 @@
           <p class="sky-note">A localização fica neste browser. Para obter o fuso horário e as nuvens previstas, as coordenadas são enviadas ao Open-Meteo arredondadas a cerca de 1 km.</p>
         </div>
         <div id="planOut" aria-live="polite"><div class="home-empty">A preparar…</div></div>
+      </section>
+
+      <section class="sky-map" id="mapa-ceu" aria-labelledby="h-sky" tabindex="-1">
+        <h2 class="sec-h2" id="h-sky">Mapa do <em>céu</em></h2>
+        <p class="page-intro" style="margin-bottom:18px">O céu tal como se vê no local escolhido acima (<strong id="skyLoc">Lisboa</strong>), à hora que quiseres. O centro do círculo é o ponto por cima da tua cabeça e a borda é o horizonte. Segura o mapa por cima da cabeça, virado para a direção indicada em baixo. Toca num astro para ver a posição, a magnitude e quando nasce e se põe.</p>
+        <div class="sky-layout">
+          <div class="sky-canvas-wrap"><canvas id="skyCanvas" role="img" aria-label="Mapa do céu"></canvas></div>
+          <div class="sky-side">
+            <form id="skyFind" class="plan-search" role="search">
+              <label for="skyQ" class="pn-date">Encontrar no céu</label>
+              <div class="plan-search-row"><input id="skyQ" list="skyList" type="search" placeholder="Júpiter, Vega, Orion, M31…" autocomplete="off"><button type="submit" class="sky-city">Mostrar</button></div>
+              <datalist id="skyList"></datalist><p id="skyFindMsg" class="muted" role="status"></p>
+            </form>
+            <div class="sky-ctrl">
+              <label class="pn-date">Data e hora <input type="datetime-local" id="skyTime"></label>
+              <span class="muted" id="skyTz"></span>
+              <div class="plan-row">
+                <button type="button" class="sky-city" id="skyNowBtn">Agora</button>
+                <button type="button" class="sky-city" data-sky-step="-60" aria-label="Recuar 1 hora">−1 h</button>
+                <button type="button" class="sky-city" data-sky-step="60" aria-label="Avançar 1 hora">+1 h</button>
+                <button type="button" class="sky-city" id="skyPlay" aria-pressed="false">▶ Animar o céu</button>
+              </div>
+              <label class="pn-date">Virado para <select id="skyFacing"><option value="180" selected>Sul</option><option value="0">Norte</option><option value="90">Este</option><option value="270">Oeste</option></select></label>
+              <label class="pn-date">Estrelas até à magnitude <strong id="skyMagV">5,0</strong> <input type="range" id="skyMag" min="2" max="5.5" step="0.5" value="5"></label>
+              <fieldset class="sky-toggles"><legend class="sr-only">Camadas</legend>
+                <label><input type="checkbox" id="skyLines" checked> Linhas das constelações</label>
+                <label><input type="checkbox" id="skyCons" checked> Nomes das constelações</label>
+                <label><input type="checkbox" id="skyMessier" checked> Objetos Messier</label>
+                <label><input type="checkbox" id="skyGrid" checked> Grelha (30° e 60°)</label>
+              </fieldset>
+              <button type="button" class="sky-city" id="skyRed" aria-pressed="false">Modo noturno vermelho</button>
+            </div>
+            <div id="skyInfo" class="sky-info" aria-live="polite"></div>
+          </div>
+        </div>
+        <div id="skyNow" class="sky-now" aria-live="polite"><div class="home-empty">A preparar o mapa…</div></div>
+        <p class="sky-note">Posições calculadas no teu browser com o <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a> (precisão de cerca de 1 minuto de arco), com refração atmosférica. Estrelas até à magnitude 5,5, linhas das constelações e catálogo Messier do projeto <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a> (Olaf Frohn, licença BSD). Tamanhos dos astros ilustrativos.</p>
       </section>
 
       <h2 class="sec-h2">Onde observar em Portugal</h2>
@@ -2775,7 +2824,7 @@ function downloadIcs(catKey, idx) {
   const uid = `${catKey}-${idx}-${d.getTime()}@cosmos.pt`;
   const now = fmt(new Date());
   const desc = (ev.description || ev.short).replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
-  const ics = `BEGIN:VCALENDAR
+  const ics = (`BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//COSMOS//Almanaque Celeste//PT
 CALSCALE:GREGORIAN
@@ -2787,8 +2836,13 @@ DTEND:${end}
 SUMMARY:${ev.title.replace(/,/g, '\\,')}
 DESCRIPTION:${desc}
 CATEGORIES:${cat.name}
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lembrete COSMOS
+END:VALARM
 END:VEVENT
-END:VCALENDAR`;
+END:VCALENDAR`).replace(/\n/g, '\r\n');
   const blob = new Blob([ics], { type: 'text/calendar' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -2796,7 +2850,7 @@ END:VCALENDAR`;
   a.download = `cosmos-${catKey}-${idx}.ics`;
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showToast('Ficheiro descarregado — abre para adicionar ao calendário');
+  showToast('Ficheiro descarregado, com lembrete 1 hora antes. Abre-o para adicionar ao calendário.');
 }
 
 // Share event URL (copy to clipboard)
@@ -3090,5 +3144,7 @@ loadTests();
 <script src="js/terra.js" defer></script>
 <script src="js/planetas.js" defer></script>
 <script src="js/pesquisa.js" defer></script>
+<script src="js/ceu.js" defer></script>
+<script src="js/calendario.js" defer></script>
 </body>
 </html>

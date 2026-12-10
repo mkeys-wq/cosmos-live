@@ -43,6 +43,8 @@ jobs:
           python3 tests/e2e/auditoria_navegacao.py http://localhost:8765/ --externos
       - name: Pesquisa, favoritos, modos e calendário
         run: python3 tests/e2e/pesquisa_modos.py http://localhost:8765/
+      - name: Mapa do céu, calendário, passagens e páginas próprias
+        run: python3 tests/e2e/funcionalidades.py http://localhost:8765/
       - name: Guardar relatório
         if: always()
         uses: actions/upload-artifact@v4

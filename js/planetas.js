@@ -195,6 +195,7 @@
     }
     if (!loc.date) { loc.date = todayIn(loc.tz); $('planDate').value = loc.date; }
     try { localStorage.setItem(KEY, JSON.stringify({ name: loc.name, lat: loc.lat, lon: loc.lon, tz: loc.tz, tzKnown: !loc.tzApprox })); } catch { /* ignora */ }
+    window.dispatchEvent(new CustomEvent('cosmos:local', { detail: { name: loc.name, lat: loc.lat, lon: loc.lon, tz: loc.tz } }));
     try { render(compute(loc.lat, loc.lon, loc.date, loc.tz)); }
     catch (e) { console.error('[COSMOS planetas]', e); $('planOut').innerHTML = '<div class="home-empty">Não foi possível calcular para este local e data.</div>'; }
   }

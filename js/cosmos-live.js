@@ -210,6 +210,11 @@
     }
     return passes;
   }
+  // Local preferido (o mesmo do planeador de observação e do mapa do céu).
+  function prefLoc() {
+    let l = null; try { l = JSON.parse(localStorage.getItem('cosmos-planetas-local') || 'null'); } catch { /* ignora */ }
+    return l && Number.isFinite(l.lat) ? { lat: l.lat, lon: l.lon, h: 0.05, name: l.name || 'Local escolhido', tz: l.tz || TZ } : { ...LISBOA, name: 'Lisboa', tz: TZ };
+  }
   const PONTOS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'];
   const compass = az => PONTOS[Math.round(((az % 360) + 360) % 360 / 22.5) % 16];
 
@@ -397,6 +402,49 @@
       </div>`;
   };
 
+  // ================================================================ SATÉLITES · passagens visíveis
+  function renderPasses() {
+    const box = document.getElementById('passOut'); if (!box) return;
+    const objs = DATA.tle?.objects || [];
+    if (!objs.length || !SAT) { box.innerHTML = '<div class="panel-empty">Elementos orbitais indisponíveis de momento.</div>'; return; }
+    const here = prefLoc();
+    document.getElementById('passLoc').textContent = `${here.name} (${nf(Math.abs(here.lat), 2)}° ${here.lat >= 0 ? 'N' : 'S'}, ${nf(Math.abs(here.lon), 2)}° ${here.lon >= 0 ? 'E' : 'O'})`;
+    const key = document.getElementById('passObj').value, days = +document.getElementById('passDays').value;
+    const o = objs.find(x => x.key === key) || objs[0];
+    box.innerHTML = '<div class="panel-empty">A calcular…</div>';
+    setTimeout(() => {
+      const list = visiblePasses(o, here, days);
+      const t = d => d.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit', timeZone: here.tz });
+      const age = (Date.now() - new Date(o.epoch).getTime()) / 864e5;
+      box.innerHTML = list.length ? `<div class="tbl-scroll" tabindex="0" role="region" aria-label="Passagens visíveis"><table class="pass-tbl"><caption class="sr-only">Passagens visíveis de ${esc(o.short || o.name)}, local: ${esc(here.name)}</caption>
+        <thead><tr><th scope="col">Dia</th><th scope="col">Aparece</th><th scope="col">Altura máxima</th><th scope="col">Desaparece</th><th scope="col">Duração</th></tr></thead><tbody>
+        ${list.map(p => `<tr><th scope="row">${p.start.toLocaleDateString('pt-PT', { weekday: 'short', day: 'numeric', month: 'short', timeZone: here.tz })}</th><td>${t(p.start)} · ${compass(p.azStart)}</td><td>${Math.round(p.max)}° às ${t(p.maxAt)}</td><td>${t(p.end)} · ${compass(p.azEnd)}</td><td>${Math.max(1, Math.round((p.end - p.start) / 60e3))} min</td></tr>`).join('')}
+        </tbody></table></div>
+        <p class="src-line">Horas locais (${esc(here.tz)}). Só passagens com o céu escuro (Sol abaixo de −6°), o satélite iluminado pelo Sol e acima de 10°. Elementos orbitais com ${nf(age, 1)} dia${age >= 2 ? 's' : ''}: ${age > 3 ? 'a previsão pode desviar-se alguns minutos, confirma no próprio dia.' : 'previsão fiável para os próximos dias.'}</p>`
+        : `<div class="panel-empty">Nenhuma passagem visível de ${esc(o.short || o.name)} nos próximos ${days} dias (local: ${esc(here.name)}).${o.key === 'hst' && Math.abs(here.lat) > 33 ? ' O Hubble orbita com uma inclinação de 28,5° e quase nunca se vê acima de 10° a latitudes superiores a cerca de 33°.' : ' Acontece quando o satélite só passa de dia ou na sombra da Terra.'}</div>`;
+    }, 30);
+  }
+  function initPasses() {
+    if (initPasses.done || !document.getElementById('passOut')) return; initPasses.done = true;
+    const sel = document.getElementById('passObj');
+    sel.innerHTML = (DATA.tle?.objects || []).map(o => `<option value="${esc(o.key)}">${esc(o.name)}${o.short ? ' (' + esc(o.short) + ')' : ''}</option>`).join('');
+    sel.addEventListener('change', renderPasses);
+    document.getElementById('passDays').addEventListener('change', renderPasses);
+    document.getElementById('passGeo').addEventListener('click', () => {
+      const msg = document.getElementById('passMsg');
+      if (!navigator.geolocation) { msg.textContent = 'Este browser não permite obter a localização.'; return; }
+      msg.textContent = 'A obter a localização…';
+      navigator.geolocation.getCurrentPosition(p => {
+        const l = { name: 'A minha localização', lat: +p.coords.latitude.toFixed(3), lon: +p.coords.longitude.toFixed(3), tz: Intl.DateTimeFormat().resolvedOptions().timeZone, tzKnown: true };
+        try { localStorage.setItem('cosmos-planetas-local', JSON.stringify(l)); } catch { /* ignora */ }
+        msg.textContent = ''; window.dispatchEvent(new CustomEvent('cosmos:local', { detail: l }));
+      }, () => { msg.textContent = 'Localização recusada ou indisponível. Escolhe o local no planeador de observação.'; }, { timeout: 15000, maximumAge: 600000 });
+    });
+    renderPasses();
+  }
+  window.addEventListener('cosmos:local', () => { renderPasses(); if (!document.getElementById('page-controlo')?.hidden) renderControl(); });
+  window.addEventListener('cosmos:route', e => { if (e.detail === 'satelites') initPasses(); });
+
   // ================================================================ MISSÕES (página)
   function updateMissions() {
     const imgs = DATA.missionImages?.images || {};
@@ -462,15 +510,17 @@
       ${srcLine(D.tle?._meta, { staleHours: 30, extra: ` · modelo SGP4 (satellite.js) · elementos da ISS de ${D.tle?.objects?.[0] ? fmtShort(D.tle.objects[0].epoch) : '—'}` })}`
       : '<div class="panel-empty">Elementos orbitais indisponíveis.</div>', 'panel-wide'));
 
-    // --- Passagens visíveis da ISS em Lisboa
+    // --- Passagens visíveis da ISS no local preferido
     const iss = objs.find(o => o.key === 'iss');
-    const passes = iss ? visiblePasses(iss) : [];
-    parts.push(panel('p-passes', 'Ver a ISS a olho nu', 'Passagens visíveis de Lisboa nos próximos 4 dias (céu escuro, ISS iluminada pelo Sol, acima de 10°).', 'previsao',
-      passes.length ? `<ul class="rowlist">${passes.slice(0, 6).map(p => `<li><div><div class="r-title">${p.start.toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'short', timeZone: TZ })}</div>
-        <div class="r-sub">Aparece a ${compass(p.azStart)} às ${fmtTime(p.start.toISOString())} · altura máxima ${Math.round(p.max)}° às ${fmtTime(p.maxAt.toISOString())} · desaparece a ${compass(p.azEnd)}</div></div>
-        <div class="r-right">${fmtTime(p.start.toISOString())}<small>${Math.round((p.end - p.start) / 60e3)} min</small></div></li>`).join('')}</ul>
-        <div class="src-line">Calculado no teu browser. A precisão degrada-se com a idade dos elementos orbitais; confirma no próprio dia.</div>`
-        : `<div class="panel-empty">${iss ? 'Sem passagens visíveis de Lisboa nos próximos 4 dias (acontece quando a ISS só passa de dia ou na sombra da Terra).' : 'Elementos orbitais indisponíveis.'}</div>`, 'panel-third'));
+    const here = prefLoc();
+    const passes = iss ? visiblePasses(iss, here) : [];
+    const tHere = d => d.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit', timeZone: here.tz });
+    parts.push(panel('p-passes', 'Ver a ISS a olho nu', `Próximos 4 dias, céu escuro, ISS iluminada pelo Sol e acima de 10°. Local: <strong>${esc(here.name)}</strong>. <a href="#satelites">Outro local ou satélite →</a>`, 'previsao',
+      passes.length ? `<ul class="rowlist">${passes.slice(0, 6).map(p => `<li><div><div class="r-title">${p.start.toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'short', timeZone: here.tz })}</div>
+        <div class="r-sub">Aparece a ${compass(p.azStart)} às ${tHere(p.start)} · altura máxima ${Math.round(p.max)}° às ${tHere(p.maxAt)} · desaparece a ${compass(p.azEnd)}</div></div>
+        <div class="r-right">${tHere(p.start)}<small>${Math.round((p.end - p.start) / 60e3)} min</small></div></li>`).join('')}</ul>
+        <div class="src-line">Calculado no teu browser, em hora local (${esc(here.tz)}). A precisão degrada-se com a idade dos elementos orbitais; confirma no próprio dia.</div>`
+        : `<div class="panel-empty">${iss ? `Sem passagens visíveis no local escolhido (${esc(here.name)}) nos próximos 4 dias (acontece quando a ISS só passa de dia ou na sombra da Terra).` : 'Elementos orbitais indisponíveis.'}</div>`, 'panel-third'));
 
     // --- Próximos lançamentos
     const L = (D.launches?.launches || []).filter(l => new Date(l.net).getTime() > Date.now() - 3 * 3600e3);
@@ -706,7 +756,7 @@
     }
     if (typeof window.renderCategoryGrid === 'function') window.renderCategoryGrid();
     renderNextEvent(); renderUpcoming(); updateCountdown();
-    updateSatelliteUI(sat); updateMissions(); renderNowStrip(); renderArchive(archive); setupReports();
+    updateSatelliteUI(sat); updateMissions(); if ((location.hash.slice(1).split('/')[0]) === 'satelites') initPasses(); renderNowStrip(); renderArchive(archive); setupReports();
     const calSrc = document.getElementById('calSource');
     if (calSrc && events?._meta) calSrc.innerHTML = `${badge('calculo')} Gerado ${ago(events._meta.generated_at)} com ${esc(events._meta.engine)} para ${esc(events._meta.reference_observer)}. Lançamentos e asteroides vêm de fontes oficiais, indicadas em cada evento.`;
     enhanceClickables();
