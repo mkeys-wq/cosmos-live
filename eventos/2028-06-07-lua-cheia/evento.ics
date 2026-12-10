@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2028-06-07-lua-cheia@cosmos
+DTSTAMP:20280607T060921Z
+DTSTART:20280607T060921Z
+DTEND:20280607T070921Z
+SUMMARY:Lua cheia
+DESCRIPTION:Lua cheia a 383 565 km https://cosmos-mzht.onrender.com/eventos/2028-06-07-lua-cheia/
+URL:https://cosmos-mzht.onrender.com/eventos/2028-06-07-lua-cheia/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lua cheia daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

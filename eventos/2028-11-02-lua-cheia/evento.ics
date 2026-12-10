@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2028-11-02-lua-cheia@cosmos
+DTSTAMP:20281102T091757Z
+DTSTART:20281102T091757Z
+DTEND:20281102T101757Z
+SUMMARY:Lua cheia
+DESCRIPTION:Lua cheia a 399 065 km https://cosmos-mzht.onrender.com/eventos/2028-11-02-lua-cheia/
+URL:https://cosmos-mzht.onrender.com/eventos/2028-11-02-lua-cheia/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lua cheia daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

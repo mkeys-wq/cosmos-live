@@ -29,8 +29,9 @@
 
   // ---------- índice ----------
   const TYPE = {
-    pagina: 'Página', seccao: 'Secção', planeta: 'Planeta', missao: 'Missão', evento: 'Evento',
-    satelite: 'Satélite', asteroide: 'Asteroide', arquivo: 'Arquivo', academia: 'Academia', constelacao: 'Satélites'
+    pagina: 'Página', seccao: 'Secção', planeta: 'Planeta', anao: 'Planeta anão', lua: 'Lua', estrela: 'Estrela', regiao: 'Região',
+    missao: 'Missão', evento: 'Evento', satelite: 'Satélite', asteroide: 'Asteroide', arquivo: 'Arquivo', academia: 'Academia',
+    constelacao: 'Satélites', exoplaneta: 'Exoplaneta', conceito: 'Glossário'
   };
   const PAGE_NAMES = {
     home: 'Início', 'sistema-solar': 'Universo · Sistema Solar', missoes: 'Missões', controlo: 'Centro de Controlo',
@@ -47,6 +48,8 @@
     comunidade: 'testemunhos fotografias observações', fontes: 'metodologia fontes licenças dados'
   };
   let INDEX = [];
+  let CURATED = null; // índice gerado (páginas próprias, glossário, arquivo, Academia)
+  const onRoot = () => location.pathname === '/' || location.pathname.endsWith('/index.html');
 
   function headingTarget(h, page) {
     const holder = h.closest('[id]:not(.page)') || h;
@@ -64,18 +67,15 @@
     document.querySelectorAll('main > section.page[id^="page-"]').forEach((sec) => {
       const page = sec.id.slice(5);
       sec.querySelectorAll('h2, h3').forEach((h) => {
-        if (h.closest('#detailView, #categoryView, dialog, [hidden]:not(.page)')) return;
+        if (h.closest('#detailView, #categoryView, dialog, .mission, [hidden]:not(.page)')) return;
         const title = h.textContent.replace(/\s+/g, ' ').trim();
         if (!title || title.length > 90) return;
-        const isMission = !!h.closest('.mission');
-        const desc = h.closest('.mission')?.querySelector('.mission-agency')?.textContent || PAGE_NAMES[page] || '';
-        const m = h.closest('.mission');
-        add({ type: isMission ? 'missao' : 'seccao', title, sub: desc, href: '#' + page, target: headingTarget(h, page), keys: m ? [m.querySelector('.mission-status')?.textContent, m.querySelector('.mission-fallback-text')?.textContent].join(' ') : '' });
+        add({ type: 'seccao', title, sub: PAGE_NAMES[page] || '', href: '#' + page, target: headingTarget(h, page) });
       });
-      sec.querySelectorAll('.planet-name').forEach((p) => add({ type: 'planeta', title: p.textContent.trim(), sub: 'Sistema Solar', href: '#' + page, target: headingTarget(p, page) }));
     });
 
-    (typeof CATEGORIES !== 'undefined' ? CATEGORIES : []).forEach((cat) => (cat.events || []).forEach((ev, i) => {
+    if (CURATED) CURATED.forEach((o) => add(o));
+    else (typeof CATEGORIES !== 'undefined' ? CATEGORIES : []).forEach((cat) => (cat.events || []).forEach((ev, i) => {
       add({ type: 'evento', title: ev.title, keys: (ev.tags || []).join(' ') + ' ' + (ev.short || ''), sub: [cat.name, ev.date ? new Date(ev.date).toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Lisbon' }) : ''].filter(Boolean).join(' · '), href: `#calendario/${cat.key}/${i}`, when: ev.date });
     }));
 
@@ -84,19 +84,21 @@
     (D.closeApproaches?.approaches || []).forEach((a) => add({ type: 'asteroide', title: a.designation, sub: ['Passa a ' + (a.dist_ld != null ? a.dist_ld.toLocaleString('pt-PT') + ' distâncias lunares' : 'distância segura'), a.date ? new Date(a.date).toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Lisbon' }) : '', a.diameter_label].filter(Boolean).join(' · '), href: '#controlo', keys: 'asteroide aproximação neo' }));
 
     const seen = new Set();
-    INDEX = out.filter((o) => { const key = o.type + '|' + o.n + '|' + o.href; if (seen.has(key)) return false; seen.add(key); return true; });
+    INDEX = out.filter((o) => { const key = o.type + '|' + o.n + '|' + (o.url || o.href); if (seen.has(key)) return false; seen.add(key); return true; });
     loadCurated();
   }
 
-  let curatedLoaded = false;
+  let curatedLoading = false;
   async function loadCurated() {
-    if (curatedLoaded) return; curatedLoaded = true;
+    if (CURATED || curatedLoading) return; curatedLoading = true;
     const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    const [arc, aca] = await Promise.all([get('data/curated/archive.json'), get('data/curated/academia.json')]);
-    const extra = [];
+    const [idx, arc, aca] = await Promise.all([get('/data/search-index.json'), get('/data/curated/archive.json'), get('/data/curated/academia.json')]);
+    const extra = [...(idx?.items || [])];
     (arc?.entries || []).forEach((e) => extra.push({ type: 'arquivo', title: e.title || e.name, sub: [e.date_label || e.date, e.category].filter(Boolean).join(' · '), href: '#arquivo' }));
     (aca?.paths || []).forEach((p) => extra.push({ type: 'academia', title: p.title, sub: ['Percurso', p.level, p.duration_min ? p.duration_min + ' min' : ''].filter(Boolean).join(' · '), href: '#academia', keys: p.summary || '' }));
-    extra.forEach((o) => { if (o.title) INDEX.push({ ...o, n: norm(o.title), k: norm(o.keys || '') }); });
+    if (!idx) { curatedLoading = false; if (!extra.length) return; }
+    CURATED = extra.filter((o) => o.title);
+    buildIndex();
     if (dlg?.open) render();
   }
 
@@ -106,11 +108,12 @@
       if (item.n.startsWith(w)) s += 6;
       else if (item.n.includes(' ' + w) || item.n.includes('-' + w)) s += 4;
       else if (item.n.includes(w)) s += 2;
-      else if (item.k.includes(w)) s += 1;
+      else if (item.k.startsWith(w) || item.k.includes(' ' + w)) s += 1;
       else return 0;
     }
     if (item.n === q) s += 10;
     if (item.type === 'pagina') s += 1.5;
+    if (item.url && item.type !== 'conceito') s += 1; // páginas próprias primeiro
     if (item.type === 'evento' && item.when && new Date(item.when) < Date.now()) s -= 1;
     return s;
   }
@@ -122,8 +125,8 @@
   }
 
   // ---------- favoritos e histórico ----------
-  const idOf = (it) => it.href + (it.target ? '|' + it.target : '') + '|' + it.title;
-  const slim = (it) => ({ type: it.type, title: it.title, sub: it.sub || '', href: it.href, target: it.target || null });
+  const idOf = (it) => (it.url || it.href) + (it.target ? '|' + it.target : '') + '|' + it.title;
+  const slim = (it) => ({ type: it.type, title: it.title, sub: it.sub || '', href: it.href || null, url: it.url || null, target: it.target || null });
   const favs = () => store.get('favoritos', []);
   const isFav = (it) => favs().some((f) => idOf(f) === idOf(it));
   function toggleFav(it) {
@@ -218,7 +221,7 @@
   function row(it, i) {
     const fav = isFav(it);
     return `<li id="sr-${i}" class="search-item${i === active ? ' active' : ''}">
-      <a class="search-go" href="${esc(it.href)}" data-i="${i}">
+      <a class="search-go" href="${esc(it.url || (onRoot() ? it.href : '/' + it.href))}" data-i="${i}">
         <span class="search-type t-${it.type}">${TYPE[it.type] || ''}</span>
         <span class="search-txt"><span class="search-title">${esc(it.title)}</span>${it.sub ? `<span class="search-sub">${esc(it.sub)}</span>` : ''}</span>
       </a>
@@ -267,6 +270,12 @@
 
   function go(it) {
     pushHistory(it); dlg.close();
+    if (it.url) {
+      const u = new URL(it.url, location.origin);
+      if (u.pathname === location.pathname && u.hash) { location.hash = u.hash; return; }
+      location.href = it.url; return;
+    }
+    if (!onRoot()) { location.href = '/' + it.href + (it.target ? '' : ''); return; }
     const finish = () => {
       if (!it.target) return;
       const el = document.getElementById(it.target); if (!el) return;
@@ -283,5 +292,53 @@
   function init() { injectUI(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.addEventListener('cosmos:data', () => { INDEX = []; if (dlg?.open) { buildIndex(); render(); } });
-  window.__COSMOS_SEARCH = { search: (q) => { if (!INDEX.length) buildIndex(); return search(q); }, buildIndex };
+  let readyP = null;
+  window.__COSMOS_SEARCH = {
+    search: (q) => { if (!INDEX.length) buildIndex(); return search(q); }, buildIndex,
+    ready: () => readyP || (readyP = (async () => { if (!INDEX.length) buildIndex(); for (let i = 0; i < 100 && !CURATED; i++) await new Promise((r) => setTimeout(r, 100)); return !!CURATED; })()),
+  };
+})();
+
+/* Ligações do site interativo para as páginas próprias geradas (/missoes/, /eventos/). */
+(function () {
+  'use strict';
+  const slugify = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
+  const MIS = { bepicolombo: 'bepicolombo', 'europa-clipper': 'europa-clipper', roman: 'roman', perseverance: 'perseverance', curiosity: 'curiosity', jwst: 'jwst', voyager: 'voyager-1', 'artemis-2': 'artemis-2', hubble: 'hubble', parker: 'parker', 'osiris-apex': 'osiris-apex' };
+  function missionLinks() {
+    document.querySelectorAll('.mission[data-mission]').forEach((m) => {
+      const slug = MIS[m.dataset.mission];
+      if (!slug || m.querySelector('.mission-page')) return;
+      const a = document.createElement('a');
+      a.className = 'mission-page'; a.href = `/missoes/${slug}/`;
+      a.textContent = 'Ficha completa da missão →';
+      (m.querySelector('.mission-body') || m).appendChild(a);
+    });
+  }
+  let evMap = null;
+  function eventSlugs() {
+    if (evMap || typeof CATEGORIES === 'undefined' || !CATEGORIES.length) return evMap;
+    evMap = {}; const used = new Set();
+    CATEGORIES.forEach((cat) => cat.events.forEach((ev, i) => {
+      let slug = `${String(ev.date).slice(0, 10)}-${slugify(ev.title)}`;
+      if (used.has(slug)) slug += '-' + cat.key;
+      used.add(slug); evMap[cat.key + '/' + i] = slug;
+    }));
+    return evMap;
+  }
+  function eventLink() {
+    const m = location.hash.match(/^#calendario\/([^/]+)\/(\d+)$/);
+    const det = document.getElementById('detailView');
+    if (!m || !det || det.hidden) return;
+    const map = eventSlugs(); const slug = map && map[m[1] + '/' + m[2]];
+    if (!slug || det.querySelector('.event-page-link')) return;
+    const p = document.createElement('p');
+    p.className = 'event-page-link';
+    p.innerHTML = `<a href="/eventos/${slug}/">Página própria deste acontecimento, para partilhar ou guardar →</a>`;
+    const back = det.querySelector('.detail-back');
+    (back ? back.parentNode : det).insertBefore(p, back ? back.nextSibling : det.firstChild);
+  }
+  const later = (f) => setTimeout(f, 60);
+  window.addEventListener('hashchange', () => later(eventLink));
+  window.addEventListener('cosmos:data', () => { evMap = null; later(eventLink); later(missionLinks); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => later(missionLinks)); else later(missionLinks);
 })();

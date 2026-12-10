@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2029-07-25-lua-cheia@cosmos
+DTSTAMP:20290725T133620Z
+DTSTART:20290725T133620Z
+DTEND:20290725T143620Z
+SUMMARY:Lua cheia
+DESCRIPTION:Lua cheia a 383 889 km https://cosmos-mzht.onrender.com/eventos/2029-07-25-lua-cheia/
+URL:https://cosmos-mzht.onrender.com/eventos/2029-07-25-lua-cheia/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lua cheia daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

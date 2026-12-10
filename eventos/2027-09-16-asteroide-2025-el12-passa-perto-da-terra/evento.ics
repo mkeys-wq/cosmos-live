@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-09-16-asteroide-2025-el12-passa-perto-da-terra@cosmos
+DTSTAMP:20270916T030900Z
+DTSTART:20270916T030900Z
+DTEND:20270916T040900Z
+SUMMARY:Asteroide 2025 EL12 passa perto da Terra
+DESCRIPTION:1\,3 distâncias lunares · ~70 m–160 m https://cosmos-mzht.onrender.com/eventos/2027-09-16-asteroide-2025-el12-passa-perto-da-terra/
+URL:https://cosmos-mzht.onrender.com/eventos/2027-09-16-asteroide-2025-el12-passa-perto-da-terra/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Asteroide 2025 EL12 passa perto da Terra daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

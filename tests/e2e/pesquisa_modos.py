@@ -23,10 +23,11 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: erros.append(str(e)))
     pg.goto(BASE + '#home')
     pg.wait_for_function('window.__COSMOS && window.__COSMOS.events', timeout=15000)
+    verifica(pg.evaluate('__COSMOS_SEARCH.ready()'), 'índice de pesquisa gerado carregado')
 
     # Pesquisa encontra cada tipo de conteúdo
     casos = {'jupiter': 'planeta', 'eclipse': 'evento', 'perseverance': 'missao', 'iss': None,
-             'starlink': 'constelacao', 'mares': None, 'apollo': 'arquivo'}
+             'starlink': 'constelacao', 'mares': None, 'apollo': 'missao', 'europa': 'lua', 'magnitude': 'conceito'}
     for q, tipo in casos.items():
         r = pg.evaluate(f"__COSMOS_SEARCH.search('{q}').map(x => x.type)")
         verifica(len(r) > 0 and (tipo is None or tipo in r[:5]), f'pesquisa "{q}" devolve resultados' + (f' do tipo {tipo}' if tipo else ''))
@@ -40,8 +41,10 @@ with sync_playwright() as p:
     pg.keyboard.press('ArrowDown')
     pg.keyboard.press('Enter')
     pg.wait_for_timeout(600)
-    verifica(pg.evaluate("/^#calendario\\/eclipses\\/\\d+$/.test(location.hash)"), 'Enter abre a ficha do evento')
-    verifica(pg.evaluate("!document.getElementById('detailView').hidden"), 'a ficha do evento fica visível')
+    pg.wait_for_load_state()
+    verifica('/eventos/' in pg.url and pg.locator('h1').count() == 1, 'Enter abre a página própria do evento')
+    pg.go_back()
+    pg.wait_for_function('window.__COSMOS && window.__COSMOS.events', timeout=15000)
 
     # Favoritos e histórico persistem
     pg.keyboard.press('/')

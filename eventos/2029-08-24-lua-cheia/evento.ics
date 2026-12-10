@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2029-08-24-lua-cheia@cosmos
+DTSTAMP:20290824T015152Z
+DTSTART:20290824T015152Z
+DTEND:20290824T025152Z
+SUMMARY:Lua cheia
+DESCRIPTION:Lua cheia a 394 267 km https://cosmos-mzht.onrender.com/eventos/2029-08-24-lua-cheia/
+URL:https://cosmos-mzht.onrender.com/eventos/2029-08-24-lua-cheia/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lua cheia daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

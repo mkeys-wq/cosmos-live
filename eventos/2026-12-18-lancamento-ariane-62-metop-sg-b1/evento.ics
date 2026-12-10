@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-18-lancamento-ariane-62-metop-sg-b1@cosmos
+DTSTAMP:20261218T003600Z
+DTSTART:20261218T003600Z
+DTEND:20261218T013600Z
+SUMMARY:Lançamento · Ariane 62 | Metop-SG B1
+DESCRIPTION:Arianespace · Confirmado https://cosmos-mzht.onrender.com/eventos/2026-12-18-lancamento-ariane-62-metop-sg-b1/
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-18-lancamento-ariane-62-metop-sg-b1/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Ariane 62 | Metop-SG B1 daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

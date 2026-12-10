@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-10-22-orionidas-pico@cosmos
+DTSTAMP:20271022T002415Z
+DTSTART:20271022T002415Z
+DTEND:20271022T012415Z
+SUMMARY:Oriónidas · pico
+DESCRIPTION:Até ~20/h em céu perfeito · Lua 56% https://cosmos-mzht.onrender.com/eventos/2027-10-22-orionidas-pico/
+URL:https://cosmos-mzht.onrender.com/eventos/2027-10-22-orionidas-pico/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Oriónidas · pico daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

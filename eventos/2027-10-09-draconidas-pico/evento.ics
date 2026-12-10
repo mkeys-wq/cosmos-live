@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-10-09-draconidas-pico@cosmos
+DTSTAMP:20271009T071032Z
+DTSTART:20271009T071032Z
+DTEND:20271009T081032Z
+SUMMARY:Dracónidas · pico
+DESCRIPTION:Até ~10/h em céu perfeito · Lua 62% https://cosmos-mzht.onrender.com/eventos/2027-10-09-draconidas-pico/
+URL:https://cosmos-mzht.onrender.com/eventos/2027-10-09-draconidas-pico/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Dracónidas · pico daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

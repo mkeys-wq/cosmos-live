@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2028-10-15-asteroide-2024-qp2-passa-perto-da-terra@cosmos
+DTSTAMP:20281015T173200Z
+DTSTART:20281015T173200Z
+DTEND:20281015T183200Z
+SUMMARY:Asteroide 2024 QP2 passa perto da Terra
+DESCRIPTION:0\,6 distâncias lunares · ~130 m–300 m https://cosmos-mzht.onrender.com/eventos/2028-10-15-asteroide-2024-qp2-passa-perto-da-terra/
+URL:https://cosmos-mzht.onrender.com/eventos/2028-10-15-asteroide-2024-qp2-passa-perto-da-terra/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Asteroide 2024 QP2 passa perto da Terra daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

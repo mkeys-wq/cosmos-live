@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-10-21-orionidas-pico@cosmos
+DTSTAMP:20261021T180850Z
+DTSTART:20261021T180850Z
+DTEND:20261021T190850Z
+SUMMARY:Oriónidas · pico
+DESCRIPTION:Até ~20/h em céu perfeito · Lua 82% https://cosmos-mzht.onrender.com/eventos/2026-10-21-orionidas-pico/
+URL:https://cosmos-mzht.onrender.com/eventos/2026-10-21-orionidas-pico/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Oriónidas · pico daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

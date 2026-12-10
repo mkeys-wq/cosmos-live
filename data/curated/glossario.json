@@ -1,0 +1,273 @@
+{
+ "_meta": {
+  "note": "Glossário editorial COSMOS, revisto manualmente.",
+  "last_review": "2026-12-10"
+ },
+ "termos": [
+  {
+   "slug": "afelio",
+   "term": "Afélio",
+   "def": "O ponto da órbita de um corpo em que ele está mais longe do Sol. A Terra passa no afélio no início de julho, a cerca de 152 milhões de km."
+  },
+  {
+   "slug": "perielio",
+   "term": "Periélio",
+   "def": "O ponto da órbita mais próximo do Sol. A Terra passa no periélio no início de janeiro, a cerca de 147 milhões de km: as estações não se devem à distância, mas à inclinação do eixo."
+  },
+  {
+   "slug": "ano-luz",
+   "term": "Ano-luz",
+   "def": "A distância que a luz percorre num ano: cerca de 9,46 biliões de km. É uma unidade de distância, não de tempo."
+  },
+  {
+   "slug": "unidade-astronomica",
+   "term": "Unidade astronómica (UA)",
+   "def": "A distância média entre a Terra e o Sol, fixada em 149 597 870,7 km. Usa-se para medir distâncias dentro do Sistema Solar."
+  },
+  {
+   "slug": "parsec",
+   "term": "Parsec",
+   "def": "Cerca de 3,26 anos-luz. É a distância a que uma estrela teria uma paralaxe de um segundo de arco, e é a unidade preferida pelos astrónomos profissionais."
+  },
+  {
+   "slug": "magnitude",
+   "term": "Magnitude aparente",
+   "def": "O brilho de um astro visto da Terra. Quanto menor o número, mais brilhante: Vénus chega a −4,6 e as estrelas mais fracas visíveis a olho nu, num céu escuro, rondam +6."
+  },
+  {
+   "slug": "azimute",
+   "term": "Azimute",
+   "def": "A direção horizontal de um astro, medida em graus a partir do norte, no sentido dos ponteiros do relógio: 90° é este, 180° sul e 270° oeste."
+  },
+  {
+   "slug": "altitude",
+   "term": "Altura (altitude)",
+   "def": "O ângulo de um astro acima do horizonte: 0° no horizonte e 90° no zénite, diretamente por cima de nós."
+  },
+  {
+   "slug": "zenite",
+   "term": "Zénite",
+   "def": "O ponto do céu diretamente por cima do observador."
+  },
+  {
+   "slug": "ecliptica",
+   "term": "Eclíptica",
+   "def": "O caminho aparente do Sol no céu ao longo do ano. Os planetas e a Lua andam sempre perto dela, porque as órbitas estão quase no mesmo plano."
+  },
+  {
+   "slug": "equinocio",
+   "term": "Equinócio",
+   "def": "O momento em que o Sol cruza o equador celeste e o dia e a noite têm quase a mesma duração em todo o planeta. Acontece por volta de 20 de março e 22 de setembro."
+  },
+  {
+   "slug": "solsticio",
+   "term": "Solstício",
+   "def": "O momento em que o Sol atinge a maior distância ao equador celeste: o dia mais longo (junho) ou mais curto (dezembro) do ano no hemisfério norte."
+  },
+  {
+   "slug": "oposicao",
+   "term": "Oposição",
+   "def": "Quando um planeta exterior fica do lado oposto ao Sol, visto da Terra. Está visível toda a noite e próximo do brilho máximo."
+  },
+  {
+   "slug": "conjuncao",
+   "term": "Conjunção",
+   "def": "Quando dois astros parecem próximos no céu, vistos da Terra. É um efeito de perspetiva: na realidade podem estar a centenas de milhões de km um do outro."
+  },
+  {
+   "slug": "elongacao",
+   "term": "Elongação máxima",
+   "def": "A maior separação angular entre Mercúrio ou Vénus e o Sol. É a melhor altura para os ver, ao anoitecer ou ao amanhecer."
+  },
+  {
+   "slug": "ocultacao",
+   "term": "Ocultação",
+   "def": "Quando um astro passa à frente de outro e o esconde, como a Lua a tapar uma estrela ou um planeta."
+  },
+  {
+   "slug": "eclipse-solar",
+   "term": "Eclipse solar",
+   "def": "A Lua passa entre a Terra e o Sol e tapa-o, total ou parcialmente. Só pode acontecer na Lua nova. Nunca se olha para o Sol sem filtro certificado ISO 12312-2."
+  },
+  {
+   "slug": "eclipse-lunar",
+   "term": "Eclipse lunar",
+   "def": "A Terra fica entre o Sol e a Lua, e a sombra da Terra cobre a Lua cheia. Num eclipse total, a Lua fica avermelhada pela luz filtrada pela atmosfera terrestre."
+  },
+  {
+   "slug": "superlua",
+   "term": "Superlua",
+   "def": "Uma Lua cheia que coincide com o perigeu da órbita lunar. Parece até cerca de 14 % maior e 30 % mais brilhante do que uma Lua cheia no apogeu."
+  },
+  {
+   "slug": "perigeu",
+   "term": "Perigeu e apogeu",
+   "def": "O ponto da órbita da Lua (ou de um satélite) mais próximo (perigeu) e mais afastado (apogeu) da Terra."
+  },
+  {
+   "slug": "chuva-de-meteoros",
+   "term": "Chuva de meteoros",
+   "def": "Quando a Terra atravessa os detritos deixados por um cometa ou asteroide, os grãos ardem na atmosfera e vemos muitas \"estrelas cadentes\" que parecem vir do mesmo ponto, o radiante."
+  },
+  {
+   "slug": "taxa-horaria-zenital",
+   "term": "Taxa horária zenital (THZ)",
+   "def": "O número de meteoros que um observador veria por hora num céu perfeitamente escuro e com o radiante no zénite. O número real visto é quase sempre menor."
+  },
+  {
+   "slug": "meteorito",
+   "term": "Meteoro, meteoroide e meteorito",
+   "def": "O meteoroide é o fragmento no espaço; o meteoro é o risco de luz que faz ao arder na atmosfera; o meteorito é o que chega ao chão."
+  },
+  {
+   "slug": "cometa",
+   "term": "Cometa",
+   "def": "Um corpo de gelo e poeira que, ao aproximar-se do Sol, liberta gás e poeira e forma uma cabeleira e caudas que podem ter milhões de km."
+  },
+  {
+   "slug": "asteroide",
+   "term": "Asteroide",
+   "def": "Um pequeno corpo rochoso ou metálico em órbita do Sol, sem a atividade de um cometa. A maioria está na cintura de asteroides."
+  },
+  {
+   "slug": "neo",
+   "term": "Objeto próximo da Terra (NEO)",
+   "def": "Um asteroide ou cometa cuja órbita o aproxima a menos de 1,3 UA do Sol. \"Próximo\" não significa perigoso: o risco é calculado à parte, pela escala de Torino."
+  },
+  {
+   "slug": "escala-de-torino",
+   "term": "Escala de Torino",
+   "def": "Classifica o risco de impacto de um asteroide de 0 (sem perigo) a 10 (colisão certa com efeitos globais). Quase todos os objetos conhecidos estão no nível 0."
+  },
+  {
+   "slug": "planeta-anao",
+   "term": "Planeta anão",
+   "def": "Um corpo que orbita o Sol e é redondo pela própria gravidade, mas não \"limpou\" a vizinhança da órbita. Plutão, Ceres, Éris, Haumea e Makemake são os cinco reconhecidos pela UAI."
+  },
+  {
+   "slug": "exoplaneta",
+   "term": "Exoplaneta",
+   "def": "Um planeta que orbita outra estrela. Desde 1995 já se confirmaram mais de 6000."
+  },
+  {
+   "slug": "metodo-de-transito",
+   "term": "Método de trânsito",
+   "def": "Deteta exoplanetas pela pequena descida de brilho da estrela quando o planeta passa à frente dela. É o método que encontrou mais planetas."
+  },
+  {
+   "slug": "velocidade-radial",
+   "term": "Velocidade radial",
+   "def": "Deteta exoplanetas pelo pequeno vaivém da estrela causado pela gravidade do planeta, medido no desvio das riscas do espectro."
+  },
+  {
+   "slug": "zona-habitavel",
+   "term": "Zona habitável",
+   "def": "A faixa de distâncias a uma estrela onde um planeta rochoso poderia ter água líquida à superfície. Estar nela não garante que o planeta seja habitável."
+  },
+  {
+   "slug": "ano-sideral",
+   "term": "Período sideral e sinódico",
+   "def": "O período sideral é o tempo de uma volta completa medida em relação às estrelas; o sinódico é o tempo até o astro voltar à mesma posição em relação ao Sol, visto da Terra (por exemplo, de Lua cheia a Lua cheia: 29,5 dias)."
+  },
+  {
+   "slug": "tle",
+   "term": "Elementos orbitais (TLE)",
+   "def": "Duas linhas de números que descrevem a órbita de um satélite num dado momento. Permitem calcular a posição, mas perdem precisão ao fim de alguns dias."
+  },
+  {
+   "slug": "orbita-baixa",
+   "term": "Órbita baixa (LEO)",
+   "def": "Órbitas até cerca de 2000 km de altitude, onde estão a ISS e a maioria dos satélites. Uma volta à Terra demora cerca de 90 minutos."
+  },
+  {
+   "slug": "geoestacionaria",
+   "term": "Órbita geoestacionária",
+   "def": "A cerca de 35 786 km sobre o equador, um satélite dá uma volta por dia e parece fixo no céu. Usada em telecomunicações e meteorologia."
+  },
+  {
+   "slug": "pontos-de-lagrange",
+   "term": "Pontos de Lagrange",
+   "def": "Cinco pontos onde as gravidades do Sol e da Terra se equilibram. O L2, a 1,5 milhões de km da Terra, acolhe telescópios como o James Webb."
+  },
+  {
+   "slug": "indice-kp",
+   "term": "Índice Kp",
+   "def": "Mede a perturbação do campo magnético terrestre de 0 a 9. A partir de Kp 5 há tempestade geomagnética; acima de 7 podem ver-se auroras em latitudes como a de Portugal, embora seja raro."
+  },
+  {
+   "slug": "vento-solar",
+   "term": "Vento solar",
+   "def": "O fluxo contínuo de partículas carregadas que sai da coroa solar a 300–800 km/s e enche o Sistema Solar."
+  },
+  {
+   "slug": "ejecao-de-massa-coronal",
+   "term": "Ejeção de massa coronal",
+   "def": "Uma nuvem de plasma lançada pelo Sol. Se atingir a Terra, um a três dias depois, pode causar tempestades geomagnéticas e auroras."
+  },
+  {
+   "slug": "heliosfera",
+   "term": "Heliosfera",
+   "def": "A bolha criada pelo vento solar à volta do Sistema Solar. As sondas Voyager atravessaram a fronteira, a heliopausa, em 2012 e 2018."
+  },
+  {
+   "slug": "escala-de-bortle",
+   "term": "Escala de Bortle",
+   "def": "Classifica a escuridão do céu de 1 (céu excelente, com a Via Láctea a projetar sombras) a 9 (centro de cidade, só se veem as estrelas mais brilhantes)."
+  },
+  {
+   "slug": "seeing",
+   "term": "Seeing e transparência",
+   "def": "O seeing mede a turbulência do ar, que faz as estrelas cintilar e desfoca os planetas no telescópio; a transparência mede a limpeza do ar (humidade, poeira, fumo)."
+  },
+  {
+   "slug": "adaptacao-ao-escuro",
+   "term": "Adaptação ao escuro",
+   "def": "Os olhos demoram 20 a 30 minutos a adaptar-se à escuridão. A luz vermelha fraca perturba menos essa adaptação, por isso se usa em observação."
+  },
+  {
+   "slug": "constelacao",
+   "term": "Constelação",
+   "def": "Uma das 88 regiões em que a União Astronómica Internacional divide o céu. As estrelas de uma constelação estão, em geral, a distâncias muito diferentes da Terra."
+  },
+  {
+   "slug": "asterismo",
+   "term": "Asterismo",
+   "def": "Um padrão de estrelas fácil de reconhecer que não é uma constelação oficial, como a Ursa Maior \"caçarola\" ou o Triângulo de verão."
+  },
+  {
+   "slug": "via-lactea",
+   "term": "Via Láctea",
+   "def": "A nossa galáxia, um disco espiral com 100 a 400 mil milhões de estrelas. Vista de dentro, num céu escuro, parece uma faixa leitosa que atravessa o céu."
+  },
+  {
+   "slug": "nebulosa",
+   "term": "Nebulosa",
+   "def": "Uma nuvem de gás e poeira no espaço. Pode ser um berçário de estrelas, como a Nebulosa de Orion, ou os restos de uma estrela que morreu."
+  },
+  {
+   "slug": "buraco-negro",
+   "term": "Buraco negro",
+   "def": "Uma região onde a gravidade é tão intensa que nem a luz escapa. Formam-se no colapso de estrelas muito massivas; os supermassivos ficam no centro das galáxias."
+  },
+  {
+   "slug": "supernova",
+   "term": "Supernova",
+   "def": "A explosão de uma estrela, que pode brilhar tanto como uma galáxia inteira durante semanas e espalha elementos pesados pelo espaço."
+  },
+  {
+   "slug": "materia-escura",
+   "term": "Matéria escura",
+   "def": "Matéria que não emite luz e só se deteta pela gravidade. Representa cerca de 85 % da matéria do Universo e a sua natureza continua desconhecida."
+  },
+  {
+   "slug": "energia-escura",
+   "term": "Energia escura",
+   "def": "O nome dado à causa desconhecida da expansão acelerada do Universo, descoberta em 1998."
+  },
+  {
+   "slug": "big-bang",
+   "term": "Big Bang",
+   "def": "O modelo segundo o qual o Universo começou num estado muito quente e denso há cerca de 13,8 mil milhões de anos e se expande desde então."
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-02-06-eclipse-solar-anular@cosmos
+DTSTAMP:20270206T155932Z
+DTSTART:20270206T155932Z
+DTEND:20270206T165932Z
+SUMMARY:Eclipse solar anular
+DESCRIPTION:Parcial em Portugal · até 2% do Sol coberto (Funchal) https://cosmos-mzht.onrender.com/eventos/2027-02-06-eclipse-solar-anular/
+URL:https://cosmos-mzht.onrender.com/eventos/2027-02-06-eclipse-solar-anular/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Eclipse solar anular daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

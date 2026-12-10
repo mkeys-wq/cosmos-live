@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-21-solsticio-de-dezembro@cosmos
+DTSTAMP:20261221T205022Z
+DTSTART:20261221T205022Z
+DTEND:20261221T215022Z
+SUMMARY:Solstício de dezembro
+DESCRIPTION:Noite mais longa no norte https://cosmos-mzht.onrender.com/eventos/2026-12-21-solsticio-de-dezembro/
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-21-solsticio-de-dezembro/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Solstício de dezembro daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

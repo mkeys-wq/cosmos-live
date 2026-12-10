@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-11-25-conjuncao-de-venus-e-marte@cosmos
+DTSTAMP:20271125T010653Z
+DTSTART:20271125T010653Z
+DTEND:20271125T020653Z
+SUMMARY:Conjunção de Vénus e Marte
+DESCRIPTION:0.3° de separação · anoitecer https://cosmos-mzht.onrender.com/eventos/2027-11-25-conjuncao-de-venus-e-marte/
+URL:https://cosmos-mzht.onrender.com/eventos/2027-11-25-conjuncao-de-venus-e-marte/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Conjunção de Vénus e Marte daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

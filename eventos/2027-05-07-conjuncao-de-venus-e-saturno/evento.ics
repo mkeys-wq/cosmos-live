@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-05-07-conjuncao-de-venus-e-saturno@cosmos
+DTSTAMP:20270507T190653Z
+DTSTART:20270507T190653Z
+DTEND:20270507T200653Z
+SUMMARY:Conjunção de Vénus e Saturno
+DESCRIPTION:0.6° de separação · madrugada https://cosmos-mzht.onrender.com/eventos/2027-05-07-conjuncao-de-venus-e-saturno/
+URL:https://cosmos-mzht.onrender.com/eventos/2027-05-07-conjuncao-de-venus-e-saturno/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Conjunção de Vénus e Saturno daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2028-09-22-equinocio-de-setembro@cosmos
+DTSTAMP:20280922T114524Z
+DTSTART:20280922T114524Z
+DTEND:20280922T124524Z
+SUMMARY:Equinócio de setembro
+DESCRIPTION:Dia e noite quase iguais https://cosmos-mzht.onrender.com/eventos/2028-09-22-equinocio-de-setembro/
+URL:https://cosmos-mzht.onrender.com/eventos/2028-09-22-equinocio-de-setembro/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Equinócio de setembro daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-11-21-bepicolombo-entra-em-orbita-de-mercurio@cosmos
+DTSTAMP:20261121T182400Z
+DTSTART:20261121T182400Z
+DTEND:20261121T192400Z
+SUMMARY:BepiColombo entra em órbita de Mercúrio
+DESCRIPTION:Fim de uma viagem de oito anos https://cosmos-mzht.onrender.com/eventos/2026-11-21-bepicolombo-entra-em-orbita-de-mercurio/
+URL:https://cosmos-mzht.onrender.com/eventos/2026-11-21-bepicolombo-entra-em-orbita-de-mercurio/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:BepiColombo entra em órbita de Mercúrio daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

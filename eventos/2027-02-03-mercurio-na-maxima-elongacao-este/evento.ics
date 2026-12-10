@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-02-03-mercurio-na-maxima-elongacao-este@cosmos
+DTSTAMP:20270203T062008Z
+DTSTART:20270203T062008Z
+DTEND:20270203T072008Z
+SUMMARY:Mercúrio na máxima elongação este
+DESCRIPTION:Depois do pôr do Sol · 18° do Sol https://cosmos-mzht.onrender.com/eventos/2027-02-03-mercurio-na-maxima-elongacao-este/
+URL:https://cosmos-mzht.onrender.com/eventos/2027-02-03-mercurio-na-maxima-elongacao-este/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Mercúrio na máxima elongação este daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

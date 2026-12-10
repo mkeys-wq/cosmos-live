@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-07-18-eclipse-lunar-penumbral@cosmos
+DTSTAMP:20270718T160254Z
+DTSTART:20270718T160254Z
+DTEND:20270718T170254Z
+SUMMARY:Eclipse lunar penumbral
+DESCRIPTION:Não visível de Portugal (Lua abaixo do horizonte) https://cosmos-mzht.onrender.com/eventos/2027-07-18-eclipse-lunar-penumbral/
+URL:https://cosmos-mzht.onrender.com/eventos/2027-07-18-eclipse-lunar-penumbral/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Eclipse lunar penumbral daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

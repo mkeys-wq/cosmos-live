@@ -25,7 +25,7 @@
 .search-item:hover, .search-item.active { background: var(--bg-elev-2); box-shadow: inset 2px 0 0 var(--corona); }
 .search-type { flex: 0 0 82px; font: 500 .68rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
 .search-type.t-evento { color: var(--corona-bright); } .search-type.t-missao { color: var(--tech-blue); } .search-type.t-planeta { color: var(--status-amber); }
-.search-type.t-satelite, .search-type.t-constelacao { color: var(--star); } .search-type.t-asteroide { color: var(--status-green); }
+.search-type.t-satelite, .search-type.t-constelacao, .search-type.t-lua, .search-type.t-anao, .search-type.t-exoplaneta { color: var(--star); } .search-type.t-conceito { color: var(--text-muted); } .search-type.t-asteroide { color: var(--status-green); }
 .search-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .search-title { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .search-sub { color: var(--text-muted); font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -83,3 +83,6 @@ html[data-theme="claro"] .nav-links a.active, html[data-theme="claro"] .nav-link
 @media (max-width: 1440px) { .nav-tool span, .nav-tool kbd { display: none; } }
 html[data-theme="claro"] .mission-image-wrap { background: linear-gradient(135deg, #2a3042 0%, #161a24 100%); }
 html[data-theme="claro"] .cat-tile-art { opacity: .35; }
+.mission-page { display: inline-flex; align-items: center; min-height: 36px; margin-top: 12px; color: var(--corona-bright); font-size: .9rem; }
+.event-page-link { margin: 10px 0 18px; }
+.event-page-link a, .inline-cta { color: var(--corona-bright); }

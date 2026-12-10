@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2029-06-21-solsticio-de-junho@cosmos
+DTSTAMP:20290621T014817Z
+DTSTART:20290621T014817Z
+DTEND:20290621T024817Z
+SUMMARY:Solstício de junho
+DESCRIPTION:Dia mais longo no norte https://cosmos-mzht.onrender.com/eventos/2029-06-21-solsticio-de-junho/
+URL:https://cosmos-mzht.onrender.com/eventos/2029-06-21-solsticio-de-junho/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Solstício de junho daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR
