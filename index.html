@@ -1503,6 +1503,23 @@
         <span class="legend-item"><span class="kbadge kbadge-sim">Simulação</span> modelo ilustrativo</span>
       </div>
       <div class="ctrl-grid" id="ctrlGrid"><div class="panel panel-wide"><div class="panel-empty">A carregar dados…</div></div></div>
+      <section class="panel alert-box" id="alertas" aria-labelledby="h-alertas">
+        <div class="panel-head"><div><h2 id="h-alertas">Alertas no browser</h2><p>Opcionais. Funcionam enquanto o COSMOS estiver aberto num separador; nada é enviado para servidores. Para lembretes com o site fechado, exporta os acontecimentos do <a href="#calendario">calendário</a> para o teu calendário.</p></div></div>
+        <div class="panel-body alert-body">
+          <div class="alert-grid">
+            <label><input type="checkbox" data-a="iss"> Passagens da ISS no meu local, <select data-a="issMin" aria-label="Antecedência para a ISS"><option value="5">5</option><option value="10">10</option><option value="15">15</option></select> min antes</label>
+            <label><input type="checkbox" data-a="launches"> Lançamentos confirmados, <select data-a="launchMin" aria-label="Antecedência para lançamentos"><option value="15">15</option><option value="30">30</option><option value="60">60</option></select> min antes</label>
+            <label><input type="checkbox" data-a="kp"> Tempestade geomagnética a partir de Kp <select data-a="kpMin" aria-label="Limiar do índice Kp"><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
+            <label><input type="checkbox" data-a="events"> Acontecimentos do calendário, <select data-a="eventMin" aria-label="Antecedência para acontecimentos"><option value="30">30 min</option><option value="60">1 h</option><option value="1440">1 dia</option></select> antes</label>
+          </div>
+          <fieldset class="alert-cats"><legend>Categorias do calendário</legend>
+            <label><input type="checkbox" data-acat value="eclipses"> Eclipses</label><label><input type="checkbox" data-acat value="meteoros"> Chuvas de meteoros</label><label><input type="checkbox" data-acat value="luas"> Luas</label><label><input type="checkbox" data-acat value="planetas"> Planetas</label><label><input type="checkbox" data-acat value="missoes"> Missões</label><label><input type="checkbox" data-acat value="estacoes"> Estações</label><label><input type="checkbox" data-acat value="cometas"> Asteroides e cometas</label>
+          </fieldset>
+          <div class="plan-row"><button type="button" class="sky-city" id="alertToggle" aria-pressed="false">Ativar alertas</button><span class="muted" id="alertState" role="status"></span></div>
+          <p class="muted" id="alertNext"></p>
+          <ul class="alert-log" id="alertLog" aria-label="Alertas recebidos"></ul>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -1973,6 +1990,7 @@
           <div class="apod-title" id="apodTitle">—</div>
           <div class="apod-date" id="apodDate">—</div>
           <a class="apod-link" id="apodLink" href="https://apod.nasa.gov/" target="_blank" rel="noopener">Ver na NASA →</a>
+          <a class="apod-link" href="/imagem-do-dia/">Arquivo das imagens do dia →</a>
         </div>
       </div>
     </div>
@@ -1987,6 +2005,27 @@
         <h1 class="page-h1">Onde <em>Observar</em></h1>
         <p class="page-intro">Portugal tem uma vantagem invisível: <strong>algumas das mais escuras noites do sul da Europa</strong>. O Alqueva foi o primeiro Destino Turístico Starlight do mundo. Aqui estão os melhores sítios, uma explicação da escala de escuridão, e o guia prático do observador.</p>
       </div>
+
+      <section class="tonight" id="esta-noite" aria-labelledby="h-tonight">
+        <h2 class="sec-h2" id="h-tonight" style="margin-top:0">O que posso observar <em>esta noite?</em></h2>
+        <p class="page-intro" style="margin-bottom:16px">Recomendações para <strong id="tonightLoc">Lisboa</strong>, ordenadas pelo que vale mais a pena, de acordo com o equipamento e os interesses que escolheres. Muda o local no planeador abaixo.</p>
+        <div class="tn-prefs">
+          <fieldset id="tonightEquip"><legend>Equipamento</legend>
+            <label><input type="radio" name="tnEquip" value="olho"> Olho nu</label>
+            <label><input type="radio" name="tnEquip" value="binoculos"> Binóculos</label>
+            <label><input type="radio" name="tnEquip" value="telescopio"> Telescópio</label>
+          </fieldset>
+          <fieldset id="tonightInt"><legend>Interesses</legend>
+            <label><input type="checkbox" value="planetas"> Planetas</label>
+            <label><input type="checkbox" value="lua"> Lua</label>
+            <label><input type="checkbox" value="estrelas"> Estrelas e constelações</label>
+            <label><input type="checkbox" value="ceu-profundo"> Céu profundo</label>
+            <label><input type="checkbox" value="satelites"> Satélites</label>
+            <label><input type="checkbox" value="meteoros"> Chuvas de meteoros</label>
+          </fieldset>
+        </div>
+        <div id="tonightOut" aria-live="polite"><div class="home-empty">A preparar…</div></div>
+      </section>
 
       <section class="planner" id="planetas-mundo" aria-labelledby="h-plan" tabindex="-1">
         <h2 class="sec-h2" id="h-plan" style="margin-top:0">Que planetas posso ver, <em>e onde?</em></h2>
@@ -3146,5 +3185,7 @@ loadTests();
 <script src="js/pesquisa.js" defer></script>
 <script src="js/ceu.js" defer></script>
 <script src="js/calendario.js" defer></script>
+<script src="js/estanoite.js" defer></script>
+<script src="js/alertas.js" defer></script>
 </body>
 </html>

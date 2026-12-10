@@ -99,3 +99,11 @@ Ao corrigir uma entrada: atualizar o texto, mudar `status` para `corrigido`, acr
 ## Acrescentar um marco de missão
 
 Editar `data/curated/milestones.json`. Cada entrada precisa de `date`, `precision` (minuto, dia ou mês), `title`, `description`, `source` e `sourceUrl`. Não entram eventos sem fonte.
+
+
+## Páginas próprias (geradas)
+
+`node scripts/build-pages.mjs` gera páginas estáticas com endereço próprio, o índice de pesquisa (`data/search-index.json`) e o `sitemap.xml`:
+`/universo/<corpo>/`, `/missoes/<missão>/`, `/eventos/<evento>/` (com `.ics`), `/exoplanetas/`, `/asteroides/`, `/glossario/` e `/imagem-do-dia/`.
+A GitHub Action corre-o depois de cada recolha de dados. Dados curados: `data/curated/corpos.json`, `missoes.json`, `glossario.json` e `ceu.json` (estrelas e constelações, do d3-celestial, licença BSD em `vendor/d3-celestial-data/`).
+Recolhas diárias novas: `fetch-exoplanets.mjs` (NASA Exoplanet Archive), `fetch-small-bodies.mjs` (JPL Sentry e SBDB) e `apod-archive.mjs`.

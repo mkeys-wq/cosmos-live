@@ -5,7 +5,7 @@ Percorre todas as rotas, inventaria cada elemento interativo e testa-o:
 - ligações internas (#rota[/sub/idx]): a rota existe e abre a página certa;
 - ligações externas: têm URL absoluta https, abrem em nova janela com rel=noopener
   (a disponibilidade só é verificada com --externos, porque precisa de rede);
-- botões e cartões: clicar produz uma mudança visível (rota, diálogo, aria-pressed, DOM);
+- botões e cartões: clicar produz uma mudança visível (rota, diálogo, aria-pressed, DOM); separadores já selecionados contam como opção escolhida;
 - elementos com aspeto clicável (cursor:pointer) sem ação definida;
 - acessibilidade por teclado (focável) e erros de JavaScript.
 
@@ -26,6 +26,7 @@ COLLECT = r"""
   const roots = route === '__nav__' ? [...document.querySelectorAll('body > nav, body > footer')] : [document.getElementById('page-' + pid)];
   const out = [];
   const seen = new Set();
+  const counts = {};
   const visible = el => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
   const path = el => { const p = []; for (let e = el; e && e !== document.body && p.length < 5; e = e.parentElement) { let s = e.tagName.toLowerCase(); if (e.id) { s += '#' + e.id; p.unshift(s); break; } const c = [...(e.classList || [])].slice(0, 2).join('.'); if (c) s += '.' + c; p.unshift(s); } return p.join(' > '); };
   for (const root of roots) {
@@ -41,15 +42,21 @@ COLLECT = r"""
       if (!interactive && el.parentElement && el.parentElement.closest('a, button, [onclick], [data-route], [role=button], label, [data-report]')) continue;
       if (!interactive && tag === 'label') continue;
       seen.add(el);
-      const i = out.length;
-      el.setAttribute('data-audit-id', route + ':' + i);
+      // identificador estável (caminho + texto), para não trocar de elemento quando a vista é redesenhada
+      const txt = (el.getAttribute('aria-label') || el.innerText || el.value || '').trim().slice(0, 60);
+      let hsh = 5381; for (const ch of path(el) + '|' + tag + '|' + txt) hsh = ((hsh * 33) ^ ch.charCodeAt(0)) >>> 0;
+      const base = route + ':' + hsh.toString(36); counts[base] = (counts[base] || 0) + 1;
+      const i = base + ':' + counts[base];
+      el.setAttribute('data-audit-id', i);
       out.push({
-        id: route + ':' + i, route, tag, path: path(el),
+        id: i, route, tag, path: path(el),
         text: (el.getAttribute('aria-label') || el.innerText || el.value || el.getAttribute('placeholder') || el.getAttribute('title') || '').trim().replace(/\s+/g, ' ').slice(0, 70),
         href: el.getAttribute('href'), target: el.getAttribute('target'), rel: el.getAttribute('rel'),
         dataRoute: el.getAttribute('data-route'), onclick: el.getAttribute('onclick'), type: el.getAttribute('type'),
         role: el.getAttribute('role'), pressed: el.getAttribute('aria-pressed'), interactive, pointer, visible: visible(el),
-        focusable: el.tabIndex >= 0 && !el.disabled,
+        // separadores com "roving tabindex": basta um separador do grupo estar no foco sequencial (setas mudam entre eles)
+        focusable: (el.tabIndex >= 0 || (el.getAttribute('role') === 'tab' && !!el.closest('[role=tablist]')?.querySelector('[role=tab][tabindex="0"]'))) && !el.disabled,
+        selected: el.getAttribute('aria-selected'),
       });
     }
   }
@@ -125,7 +132,7 @@ def main():
                     elif h:
                         res['destino'] = h  # ficheiro relativo (admin.html, etc.)
                 if it['tag'] in ('button',) or it['role'] == 'button' or (not it['interactive'] and it['pointer']) or (it['tag'] == 'a' and not h and it['dataRoute']):
-                    if it['visible'] and it.get('pressed') == 'true':
+                    if it['visible'] and (it.get('pressed') == 'true' or it.get('selected') == 'true'):
                         res['destino'] = 'opção já selecionada'
                     elif it['visible'] and it['type'] != 'submit' and res['estado'] == 'ok':
                         before = snapshot(pg); n_dl = len(downloads)

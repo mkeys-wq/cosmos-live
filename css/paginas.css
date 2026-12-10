@@ -124,3 +124,14 @@ main.wrap { padding-top: 22px; padding-bottom: 60px; }
 html[data-theme="claro"] body > nav { background: rgba(246, 243, 236, .94); }
 html[data-theme="claro"] .btn { color: #fff; }
 @media print { body > nav, .foot, .nav-tools { display: none; } .block { border: 1px solid #999; } }
+.orbit { width: 100%; max-width: 320px; display: block; margin: 0 auto 14px; border: 1px solid var(--hairline); }
+
+.apod-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 12px; }
+.apod-card { background: var(--bg); border: 1px solid var(--hairline-bright); display: flex; flex-direction: column; }
+.apod-card > div { padding: 12px; display: grid; gap: 4px; }
+.apod-card h3 { font-size: 1rem; }
+.apod-card h3 a { color: var(--text); }
+.apod-card time { font: .75rem 'Space Mono', monospace; color: var(--text-muted); }
+.apod-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #05070d; }
+.apod-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.apod-noimg { display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; color: var(--text-muted); font-size: .88rem; }

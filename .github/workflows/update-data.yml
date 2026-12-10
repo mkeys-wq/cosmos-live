@@ -44,6 +44,11 @@ jobs:
         if: github.event.schedule == '23 5 * * *' || (github.event_name == 'workflow_dispatch' && inputs.completo)
         run: node scripts/update-all.mjs probes mission-images satellites gibs exoplanets small-bodies
 
+      - name: Arquivo da imagem do dia
+        env:
+          NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
+        run: node scripts/apod-archive.mjs
+
       - name: Calcular o calendário
         run: node scripts/compute-sky.mjs
 
@@ -57,7 +62,7 @@ jobs:
         run: |
           git config user.name "cosmos-bot"
           git config user.email "cosmos-bot@users.noreply.github.com"
-          git add -A data/ universo/ missoes/ eventos/ exoplanetas/ glossario/ sitemap.xml
+          git add -A data/ universo/ missoes/ eventos/ exoplanetas/ glossario/ asteroides/ imagem-do-dia/ sitemap.xml
           if git diff --staged --quiet; then
             echo "Sem alterações."
             exit 0

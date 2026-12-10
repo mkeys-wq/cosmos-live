@@ -224,3 +224,30 @@
 .pass-tbl thead th { color: var(--text-muted); font-weight: 500; font-size: .8rem; }
 .pass-tbl tbody th { font-weight: 500; }
 #catBento[hidden], .cal-tools[hidden] { display: none !important; }
+
+/* ---------- O que ver esta noite ---------- */
+.tonight { margin-bottom: 48px; scroll-margin-top: 90px; }
+.tn-prefs { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-bottom: 16px; }
+.tn-prefs fieldset { border: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
+.tn-prefs legend { color: var(--text-muted); font: .72rem 'Space Mono', monospace; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; width: 100%; }
+.tn-prefs label { display: inline-flex; gap: 8px; align-items: center; min-height: 36px; }
+.tn-prefs input { width: 18px; height: 18px; accent-color: var(--corona); }
+.tn-head { margin-bottom: 14px; }
+.tn-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; counter-reset: tn; }
+.tn-card { background: var(--bg-elev); border: 1px solid var(--hairline); padding: 16px; display: flex; flex-direction: column; gap: 6px; counter-increment: tn; position: relative; }
+.tn-card::before { content: counter(tn); position: absolute; top: 12px; right: 14px; font: 600 .9rem 'Space Mono', monospace; color: var(--text-faint); }
+.tn-kind { font: .68rem 'Space Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--corona); }
+.tn-card h3 { font-size: 1.1rem; }
+.tn-more { margin-top: auto; padding-top: 6px; color: var(--corona-bright); min-height: 28px; display: inline-flex; align-items: center; }
+
+/* ---------- Alertas ---------- */
+.alert-box { margin-top: 24px; }
+.alert-grid { display: grid; gap: 8px; margin-bottom: 12px; }
+.alert-grid label, .alert-cats label { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; flex-wrap: wrap; }
+.alert-grid input, .alert-cats input { width: 18px; height: 18px; accent-color: var(--corona); }
+.alert-grid select { background: var(--bg); color: var(--text); border: 1px solid var(--hairline-bright); padding: 4px 6px; font: inherit; min-height: 32px; }
+.alert-cats { border: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 12px; }
+.alert-cats legend { color: var(--text-muted); font-size: .85rem; margin-bottom: 4px; width: 100%; }
+#alertToggle[aria-pressed="true"] { border-color: var(--corona); color: var(--corona-bright); }
+.alert-log { list-style: none; display: grid; gap: 4px; font-size: .88rem; margin-top: 8px; }
+.panel-head p a { color: var(--corona-bright); text-decoration: underline; }

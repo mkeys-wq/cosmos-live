@@ -104,7 +104,7 @@ const TYPE_LABEL = { estrela: 'Estrela', planeta: 'Planeta', 'planeta-anao': 'Pl
 const STATUS = { ativa: ['Ativa', 'ok'], 'a-caminho': ['A caminho', 'info'], concluida: ['Concluída', 'muted'], futura: ['Futura', 'info'], incerta: ['Estado por confirmar', 'warn'] };
 
 // limpar páginas geradas antes (para não deixar eventos antigos órfãos)
-for (const dir of ['universo', 'missoes', 'eventos', 'exoplanetas', 'glossario']) if (existsSync(join(ROOT, dir))) rmSync(join(ROOT, dir), { recursive: true, force: true });
+for (const dir of ['universo', 'missoes', 'eventos', 'exoplanetas', 'glossario', 'asteroides', 'imagem-do-dia']) if (existsSync(join(ROOT, dir))) rmSync(join(ROOT, dir), { recursive: true, force: true });
 
 // ---------------------------------------------------------------- corpos
 const REVIEW = (d) => `<p class="muted">Dados revistos a ${fmtLooseDate(d)}.</p>`;
@@ -313,6 +313,80 @@ if (exo?.planets?.length) {
   </script>`;
   write('exoplanetas/index.html', page({ path: '/exoplanetas/', title: 'Catálogo de exoplanetas', description: `${nf(exo.total)} exoplanetas confirmados, com estrela, distância, raio, massa, período e método de deteção, a partir do NASA Exoplanet Archive.`, crumbs: [['Início', '/'], ['Universo', '/universo/'], ['Exoplanetas', '/exoplanetas/']], body, active: 'Universo', ogType: 'website' }));
   addIdx({ type: 'pagina', title: 'Catálogo de exoplanetas', sub: `${nf(exo.total)} planetas confirmados`, url: '/exoplanetas/', keys: 'exoplanetas planetas extrassolares kepler tess' });
+}
+
+// ---------------------------------------------------------------- asteroides
+const ca = read('data/close-approaches.json');
+const sb = read('data/small-bodies.json');
+if (ca?.approaches?.length) {
+  const orbits = sb?.orbits || {};
+  const sentry = sb?.sentry || [];
+  const sentrySet = new Set(sentry.map((x) => x.des));
+  const KIND = { APO: 'Apolo (cruza a órbita da Terra, por fora)', ATE: 'Aten (cruza a órbita da Terra, por dentro)', AMO: 'Amor (aproxima-se sem cruzar)', IEO: 'Atira (sempre dentro da órbita da Terra)' };
+  const torino = (t) => t == null ? '—' : t === 0 ? '0 · sem perigo' : t === 1 ? '1 · normal (risco muito improvável)' : `${t} · merece atenção dos astrónomos`;
+  const orbitSvg = (o, label) => {
+    // Vista de cima do plano da eclíptica (a inclinação é ignorada: é uma simplificação).
+    const S = 150, maxR = Math.max(1.6, Math.min(o.ad || 3, 4.5)), k = (S - 12) / maxR;
+    const varpi = ((o.om || 0) + (o.w || 0)) * Math.PI / 180;
+    const pts = [];
+    for (let i = 0; i <= 180; i++) { const nu = i / 180 * 2 * Math.PI; const r = o.a * (1 - o.e * o.e) / (1 + o.e * Math.cos(nu)); if (r > maxR * 1.6) continue; pts.push([S + k * r * Math.cos(nu + varpi), S - k * r * Math.sin(nu + varpi)]); }
+    const ring = (r, c, d) => `<circle cx="${S}" cy="${S}" r="${(k * r).toFixed(1)}" fill="none" stroke="${c}" stroke-width="1" ${d ? 'stroke-dasharray="3 4"' : ''}/>`;
+    return `<svg viewBox="0 0 ${2 * S} ${2 * S}" class="orbit" role="img" aria-label="Órbita de ${esc(label)} vista de cima, comparada com as órbitas de Vénus, Terra e Marte">
+      <rect width="100%" height="100%" fill="#05070d"/>${ring(0.723, '#e2c38f55', true)}${ring(1, '#7BB4E3', false)}${ring(1.524, '#C1440E88', true)}
+      <circle cx="${S}" cy="${S}" r="5" fill="#FFD27A"/><polyline points="${pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#E8975E" stroke-width="1.8"/>
+      <text x="${S + k + 4}" y="${S - 4}" fill="#7BB4E3" font-size="10">Terra</text><text x="${S + k * 1.524 + 4}" y="${S + 12}" fill="#C1440E" font-size="10">Marte</text></svg>`;
+  };
+  const rows = ca.approaches.filter((a) => new Date(a.date) > Date.now() - 864e5);
+  for (const a of rows) {
+    const o = orbits[a.designation]; if (!o) continue;
+    const slug = slugify(a.designation), path = `/asteroides/${slug}/`;
+    const desc = `${a.designation}: asteroide que passa a ${nf(a.dist_ld, 2)} distâncias lunares da Terra a ${new Date(a.date).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ })}, sem risco de colisão.`;
+    const inSentry = sentrySet.has(a.designation.replace(/^\(|\)$/g, ''));
+    const body = `<article class="entity"><header class="ent-head"><span class="kicker">Asteroide próximo da Terra${o.pha ? ' · potencialmente perigoso' : ''}</span><h1>${esc(a.designation)}</h1>
+      <p class="lede">Passa a ${nf(a.dist_km)} km da Terra (${nf(a.dist_ld, 2)} vezes a distância da Lua) a ${fmtDate(a.date, 'minuto')}. ${inSentry ? 'Está na lista de vigilância Sentry da NASA; vê a classificação de risco abaixo.' : 'Não há qualquer risco de colisão nesta passagem.'}</p></header>
+    <div class="grid2"><section class="block"><h2>Aproximação ${badge('prev', 'previsão')}</h2>${dl([['Data', fmtDate(a.date, 'minuto')], ['Distância', `${nf(a.dist_km)} km · ${nf(a.dist_ld, 2)} distâncias lunares`], ['Velocidade relativa', `${nf(a.v_rel_kms, 1)} km/s (${nf(a.v_rel_kms * 3600)} km/h)`], ['Diâmetro estimado', `${esc(a.diameter_label)} (a partir do brilho; o tamanho real depende da refletividade)`], ['Magnitude absoluta (H)', nf(a.h, 1)]])}</section>
+    <section class="block"><h2>Órbita ${badge('ref', 'NASA/JPL SBDB')}</h2>${orbitSvg(o, a.designation)}${dl([['Classe', esc(KIND[o.class_code] || o.kind || '—')], ['Semieixo maior', `${nf(o.a, 3)} UA`], ['Excentricidade', nf(o.e, 3)], ['Inclinação', `${nf(o.i, 2)}°`], ['Periélio / afélio', `${nf(o.q, 3)} / ${nf(o.ad, 3)} UA`], ['Período orbital', o.per_d ? `${nf(o.per_d, 0)} dias (${nf(o.per_d / 365.25, 2)} anos)` : null], ['Distância mínima entre órbitas (MOID)', o.moid_au != null ? `${nf(o.moid_au, 4)} UA (${nf(o.moid_au * 149597870.7)} km)` : null], ['Potencialmente perigoso (PHA)', o.pha ? 'Sim: maior que ~140 m e órbita a menos de 0,05 UA da terrestre. É uma categoria de vigilância, não uma previsão de impacto.' : 'Não']])}<p class="muted">Vista de cima do plano da órbita da Terra; a inclinação não está representada.</p></section></div>
+    ${sourcesBlock([{ name: `NASA/JPL Small-Body Database · ${a.designation}`, url: `https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=${encodeURIComponent(a.designation)}` }, { name: 'NASA/JPL CNEOS · aproximações à Terra', url: 'https://cneos.jpl.nasa.gov/ca/' }], 'Dados atualizados diariamente pelo COSMOS.')}</article>`;
+    write(path.slice(1) + 'index.html', page({ path, title: `Asteroide ${a.designation}`, description: desc, crumbs: [['Início', '/'], ['Asteroides', '/asteroides/'], [a.designation, path]], body, active: 'Universo' }));
+    addIdx({ type: 'asteroide', title: a.designation, sub: `Passa a ${nf(a.dist_ld, 1)} distâncias lunares · ${new Date(a.date).toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: 'numeric', timeZone: TZ })}`, url: path, keys: 'asteroide aproximação neo' });
+  }
+  const body = `<header class="ent-head"><span class="kicker">Pequenos corpos</span><h1>Asteroides e cometas próximos da Terra</h1>
+    <p class="lede">Os objetos que vão passar perto da Terra nos próximos anos e os que a NASA vigia por terem uma probabilidade, quase sempre minúscula, de impacto num futuro distante.</p></header>
+  <section class="block callout"><h2>Aproximação não é colisão</h2><p>Uma "aproximação" é uma passagem a menos de 0,05 UA (cerca de 19 vezes a distância da Lua). Nenhum dos objetos listados vai colidir com a Terra nestas passagens. O risco de impacto é avaliado à parte pelo sistema Sentry da NASA, com a <a href="/glossario/#escala-de-torino">escala de Torino</a> (0 a 10) e a escala de Palermo (abaixo de −2 significa risco desprezável face ao risco de fundo).</p></section>
+  <section class="block"><h2>Próximas aproximações ${badge('prev', 'previsão')}</h2><div class="tbl-wrap" tabindex="0" role="region" aria-label="Próximas aproximações"><table class="tbl"><thead><tr><th scope="col">Objeto</th><th scope="col">Data</th><th scope="col">Distância (lunar)</th><th scope="col">Diâmetro estimado</th><th scope="col">Velocidade</th><th scope="col">Classe</th></tr></thead><tbody>
+  ${rows.map((a) => { const o = orbits[a.designation]; return `<tr><th scope="row">${o ? `<a href="/asteroides/${slugify(a.designation)}/">${esc(a.designation)}</a>` : esc(a.designation)}${o?.pha ? ' <span class="badge badge-prev">PHA</span>' : ''}</th><td>${new Date(a.date).toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: 'numeric', timeZone: TZ })}</td><td>${nf(a.dist_ld, 2)}</td><td>${esc(a.diameter_label)}</td><td>${nf(a.v_rel_kms, 1)} km/s</td><td>${o ? esc((KIND[o.class_code] || o.kind || '').split(' (')[0]) : '—'}</td></tr>`; }).join('')}
+  </tbody></table></div><p class="muted">Critério: passagens a menos de 0,05 UA de objetos com magnitude absoluta H ≤ 24 (maiores que cerca de 30 a 70 m), segundo a NASA/JPL.</p></section>
+  ${sentry.length ? `<section class="block"><h2>Lista de vigilância de impacto (Sentry) ${badge('prev', 'previsão')}</h2><p>${nf(sb.sentry_count)} objetos têm alguma solução orbital compatível com um impacto nos próximos 100 anos. Para quase todos, novas observações acabam por excluir o impacto. Os 15 com maior risco cumulativo:</p>
+  <div class="tbl-wrap" tabindex="0" role="region" aria-label="Objetos com maior risco"><table class="tbl"><thead><tr><th scope="col">Objeto</th><th scope="col">Anos possíveis</th><th scope="col">Probabilidade cumulativa</th><th scope="col">Torino (máx.)</th><th scope="col">Palermo (cum.)</th><th scope="col">Diâmetro</th></tr></thead><tbody>
+  ${sentry.slice(0, 15).map((x) => `<tr><th scope="row"><a href="https://cneos.jpl.nasa.gov/sentry/details.html#?des=${encodeURIComponent(x.des)}" target="_blank" rel="noopener">${esc(x.name)}</a></th><td>${esc(x.range)}</td><td>${x.ip != null ? (x.ip >= 1e-4 ? nf(x.ip * 100, 3) + ' %' : '1 em ' + nf(Math.round(1 / x.ip))) : '—'}</td><td>${esc(torino(x.ts_max))}</td><td>${x.ps_cum != null ? nf(x.ps_cum, 2) : '—'}</td><td>${x.diameter_km != null ? (x.diameter_km >= 1 ? nf(x.diameter_km, 2) + ' km' : nf(x.diameter_km * 1000) + ' m') : '—'}</td></tr>`).join('')}
+  </tbody></table></div></section>` : ''}
+  ${sourcesBlock([{ name: 'NASA/JPL CNEOS · Sentry', url: 'https://cneos.jpl.nasa.gov/sentry/' }, { name: 'NASA/JPL CNEOS · Close Approaches', url: 'https://cneos.jpl.nasa.gov/ca/' }, { name: 'NASA/JPL Small-Body Database', url: 'https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html' }], `Aproximações atualizadas ${ca._meta?.fetched_at ? new Date(ca._meta.fetched_at).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}${sb?._meta?.fetched_at ? '; risco e órbitas ' + new Date(sb._meta.fetched_at).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}.`)}`;
+  write('asteroides/index.html', page({ path: '/asteroides/', title: 'Asteroides próximos da Terra e risco de impacto', description: 'Próximas aproximações de asteroides à Terra, órbitas e lista de vigilância de impacto Sentry da NASA, explicadas em português.', crumbs: [['Início', '/'], ['Asteroides', '/asteroides/']], body, active: 'Universo', ogType: 'website' }));
+  addIdx({ type: 'pagina', title: 'Asteroides próximos da Terra', sub: 'Aproximações, órbitas e risco de impacto', url: '/asteroides/', keys: 'asteroides cometas neo sentry torino impacto' });
+}
+
+if (!exo?.planets?.length) {
+  // Ainda sem dados (a recolha é diária): página honesta em vez de uma ligação partida.
+  const body = `<header class="ent-head"><span class="kicker">Universo profundo</span><h1>Catálogo de exoplanetas</h1><p class="lede">O catálogo vem do NASA Exoplanet Archive e é atualizado uma vez por dia. Ainda não foi feita a primeira recolha: volta a esta página depois da próxima atualização.</p></header>
+  ${sourcesBlock([{ name: 'NASA Exoplanet Archive', url: 'https://exoplanetarchive.ipac.caltech.edu/' }])}`;
+  write('exoplanetas/index.html', page({ path: '/exoplanetas/', title: 'Catálogo de exoplanetas', description: 'Catálogo de exoplanetas confirmados a partir do NASA Exoplanet Archive.', crumbs: [['Início', '/'], ['Universo', '/universo/'], ['Exoplanetas', '/exoplanetas/']], body, active: 'Universo', ogType: 'website' }));
+}
+
+// ---------------------------------------------------------------- imagem do dia (arquivo)
+const apodArc = read('data/apod-archive.json');
+if (apodArc?.entries?.length) {
+  const E = apodArc.entries;
+  const card = (e) => `<li class="apod-card" data-q="${esc((e.title + ' ' + (e.explanation || '') + ' ' + (e.copyright || '')).toLowerCase())}">
+    ${!e.copyright && e.url && e.media_type !== 'video' ? `<a href="${esc(e.page_url)}" target="_blank" rel="noopener" class="apod-img"><img src="${esc(e.url)}" alt="${esc(e.title)}" loading="lazy" decoding="async"></a>` : `<a href="${esc(e.page_url)}" target="_blank" rel="noopener" class="apod-img apod-noimg"><span>${e.media_type === 'video' ? 'Vídeo' : 'Imagem com direitos de autor'}: ver na NASA</span></a>`}
+    <div><time datetime="${esc(e.date)}">${fmtLooseDate(e.date)}</time><h3><a href="${esc(e.page_url)}" target="_blank" rel="noopener">${esc(e.title)}</a></h3><p class="muted">${e.copyright ? 'Crédito e direitos: ' + esc(e.copyright) : 'Domínio público (NASA)'}</p></div></li>`;
+  const body = `<header class="ent-head"><span class="kicker">Universo</span><h1>Arquivo da Imagem Astronómica do Dia</h1><p class="lede">As imagens escolhidas pela NASA para a APOD desde que o COSMOS as recolhe, com pesquisa. Cada uma liga à página original, com a explicação completa (em inglês) dos astrónomos que a selecionaram.</p></header>
+  <section class="block"><div class="exo-tools"><label>Pesquisar <input type="search" id="apodQ" placeholder="Ex.: nebulosa, Marte, eclipse, Webb"></label></div><p class="muted" id="apodN" role="status">${E.length} imagens</p>
+  <ul class="apod-grid" id="apodGrid">${E.map(card).join('')}</ul>
+  <p class="muted">Só mostramos aqui a imagem quando é de domínio público. As restantes pertencem aos autores indicados e abrem na página da NASA.</p></section>
+  ${sourcesBlock([{ name: 'NASA · Astronomy Picture of the Day (arquivo)', url: 'https://apod.nasa.gov/apod/archivepix.html' }])}
+  <script>(function(){var q=document.getElementById('apodQ'),items=[].slice.call(document.querySelectorAll('.apod-card')),n=document.getElementById('apodN');q.addEventListener('input',function(){var v=q.value.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim(),c=0;items.forEach(function(li){var h=!v||li.dataset.q.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').indexOf(v)>=0;li.hidden=!h;if(h)c++});n.textContent=c+' imagens'})})();</script>`;
+  write('imagem-do-dia/index.html', page({ path: '/imagem-do-dia/', title: 'Arquivo da Imagem Astronómica do Dia', description: 'Arquivo pesquisável das imagens astronómicas do dia da NASA (APOD), com créditos e ligação às páginas originais.', crumbs: [['Início', '/'], ['Universo', '/universo/'], ['Imagem do dia', '/imagem-do-dia/']], body, active: 'Universo', ogType: 'website' }));
+  addIdx({ type: 'pagina', title: 'Arquivo da Imagem Astronómica do Dia', sub: `${E.length} imagens da NASA`, url: '/imagem-do-dia/', keys: 'apod imagem do dia fotografias arquivo nasa' });
 }
 
 // páginas-índice na pesquisa
