@@ -2308,11 +2308,12 @@ function parseHash() {
 }
 
 function navigate(hashLike) {
-  if (typeof hashLike === 'string' && !hashLike.includes('/')) {
-    // Simple page nav
-    if (!routes.includes(hashLike)) hashLike = 'home';
-    if (window.location.hash.slice(1) !== hashLike) {
-      window.location.hash = hashLike;
+  if (typeof hashLike === 'string') {
+    // Aceita 'calendario', '#calendario' e sub-rotas '#calendario/eclipses/2'
+    let target = hashLike.replace(/^#/, '');
+    if (!routes.includes(target.split('/')[0])) target = 'home';
+    if (window.location.hash.slice(1) !== target) {
+      window.location.hash = target;
       return; // hashchange will re-trigger
     }
   }
