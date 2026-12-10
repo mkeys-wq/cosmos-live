@@ -1,0 +1,85 @@
+/* COSMOS · pesquisa global e modos de visualização */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.nav-tools { display: flex; align-items: center; gap: 6px; margin-left: 12px; }
+.nav-tool { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; min-width: 36px; justify-content: center; padding: 6px 10px; border-radius: 8px;
+  background: var(--bg-elev); color: var(--text-muted); border: 1px solid var(--hairline-bright); font: inherit; font-size: .85rem; cursor: pointer; }
+.nav-tool:hover, .nav-tool:focus-visible { color: var(--text); border-color: var(--corona); }
+.nav-tool kbd { font: 500 .7rem 'JetBrains Mono', monospace; padding: 1px 5px; border: 1px solid var(--hairline-bright); border-radius: 4px; color: var(--text-faint); }
+@media (max-width: 1100px) { .nav-tool span, .nav-tool kbd { display: none; } }
+@media (max-width: 900px) { .nav-tools { margin-left: auto; margin-right: 8px; } }
+
+.search-dialog, .prefs-dialog { border: 1px solid var(--hairline-bright); border-radius: 14px; background: var(--bg-elev); color: var(--text); padding: 0;
+  width: min(680px, calc(100vw - 24px)); max-height: min(74vh, 640px); margin: 9vh auto auto; box-shadow: 0 24px 80px rgba(0,0,0,.55); }
+.search-dialog[open] { display: flex; flex-direction: column; }
+.search-dialog::backdrop, .prefs-dialog::backdrop { background: rgba(4, 5, 9, .7); backdrop-filter: blur(3px); }
+.search-box { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--hairline); color: var(--text-muted); }
+.search-box input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--text); font: inherit; font-size: 1.1rem; padding: 6px 2px; }
+.search-box input:focus { outline: none; }
+.search-box:focus-within { box-shadow: inset 0 -2px 0 var(--corona); }
+.search-close { font: 500 .75rem 'JetBrains Mono', monospace; background: transparent; color: var(--text-muted); border: 1px solid var(--hairline-bright); border-radius: 6px; padding: 5px 8px; min-height: 28px; cursor: pointer; }
+.search-list { list-style: none; margin: 0; padding: 6px; overflow-y: auto; flex: 1; }
+.search-group { font: 500 .7rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--text-faint); padding: 10px 10px 4px; }
+.search-item { display: flex; align-items: center; gap: 4px; border-radius: 8px; }
+.search-go { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 9px 10px; color: inherit; text-decoration: none; border-radius: 8px; }
+.search-go:focus-visible { outline: 2px solid var(--corona); outline-offset: -2px; }
+.search-item:hover, .search-item.active { background: var(--bg-elev-2); box-shadow: inset 2px 0 0 var(--corona); }
+.search-type { flex: 0 0 82px; font: 500 .68rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
+.search-type.t-evento { color: var(--corona-bright); } .search-type.t-missao { color: var(--tech-blue); } .search-type.t-planeta { color: var(--status-amber); }
+.search-type.t-satelite, .search-type.t-constelacao { color: var(--star); } .search-type.t-asteroide { color: var(--status-green); }
+.search-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.search-title { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.search-sub { color: var(--text-muted); font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.search-fav { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 6px; border: 0; background: transparent; color: var(--text-faint); font-size: 1.1rem; cursor: pointer; }
+.search-fav[aria-pressed="true"] { color: var(--corona-bright); }
+.search-fav:hover { background: var(--bg); color: var(--corona-bright); }
+.search-empty { color: var(--text-muted); padding: 18px 12px; line-height: 1.6; }
+.search-empty a { color: var(--corona-bright); }
+.search-foot { margin: 0; padding: 9px 14px; border-top: 1px solid var(--hairline); color: var(--text-faint); font-size: .78rem; }
+@media (max-width: 600px) { .search-type { display: none; } .search-dialog { margin-top: 12px; max-height: 86vh; } }
+.search-hit { outline: 2px solid var(--corona); outline-offset: 6px; border-radius: 4px; transition: outline-color 2s; }
+
+.prefs-dialog { padding: 22px; width: min(440px, calc(100vw - 24px)); }
+.prefs-dialog h2 { font-size: 1.2rem; margin-bottom: 14px; }
+.prefs-modes { display: grid; gap: 8px; }
+.prefs-modes button, .prefs-actions button { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 8px 12px; border-radius: 8px; font: inherit; cursor: pointer;
+  background: var(--bg); color: var(--text); border: 1px solid var(--hairline-bright); text-align: left; }
+.prefs-modes button[aria-pressed="true"] { border-color: var(--corona); box-shadow: inset 0 0 0 1px var(--corona); }
+.prefs-modes button[aria-pressed="true"]::after { content: '✓'; margin-left: auto; color: var(--corona-bright); }
+.mode-sw { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--hairline-bright); }
+.mode-sw-escuro { background: #0B0D14; } .mode-sw-claro { background: #F6F3EC; } .mode-sw-noite { background: #6b0000; }
+.prefs-note { color: var(--text-muted); font-size: .85rem; margin: 12px 0; line-height: 1.5; }
+.prefs-check { display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; }
+.prefs-check input { width: 18px; height: 18px; accent-color: var(--corona); }
+.prefs-actions { display: flex; gap: 8px; justify-content: space-between; margin-top: 16px; flex-wrap: wrap; }
+.prefs-actions .primary { background: var(--corona); color: #1a0f05; border-color: var(--corona); }
+
+/* --- Modo noturno astronómico: tudo vermelho, incluindo imagens, mapas e 3D --- */
+html[data-theme="noite"] body { filter: brightness(.72); }
+html[data-theme="noite"]::after { content: ''; position: fixed; inset: 0; background: #ff0000; mix-blend-mode: multiply; pointer-events: none; z-index: 2147483647; }
+
+/* --- Reduzir animações --- */
+html.reduce-motion { scroll-behavior: auto; }
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+
+/* --- Modo claro --- */
+html[data-theme="claro"] {
+  --bg: #F6F3EC; --bg-elev: #FFFFFF; --bg-elev-2: #EFEBE2; --hairline: #DDD7CB; --hairline-bright: #C9C2B4;
+  --text: #1A1C24; --text-muted: #4F4B43; --text-faint: #5F5A50;
+  --corona: #7E3A0C; --corona-dim: #6E320A; --corona-bright: #763609; --tech-blue: #1B4C7A; --tech-blue-dim: #1E4F7A;
+  --status-green: #17704A; --status-red: #A82E2E; --status-amber: #5C4300; --star: #3A4B66;
+  color-scheme: light;
+}
+html[data-theme="claro"] .search-dialog::backdrop, html[data-theme="claro"] .prefs-dialog::backdrop { background: rgba(30, 28, 24, .35); }
+html[data-theme="claro"] .prefs-actions .primary { color: #fff; }
+/* Ilhas que ficam sempre escuras no modo claro: imagens do espaço, mapas e ilustrações do céu */
+html[data-theme="claro"] :is(.hero-cosmos, .mission-image-wrap, .ctrl-map-wrap, .pn-map-wrap, .globe-wrap, .planner-chart, .sky-chart) {
+  --bg: #0B0D14; --bg-elev: #12151E; --bg-elev-2: #171B26; --hairline: #23262F; --hairline-bright: #33374A;
+  --text: #F2ECE0; --text-muted: #C9C2B4; --text-faint: #A39D90; --corona: #E8975E; --corona-bright: #FFB577; --tech-blue: #7BB4E3;
+  --status-green: #7DE8B4; --status-red: #E87D7D; --status-amber: #E8C87D; --star: #C9D6E8; color: var(--text);
+}
+html[data-theme="claro"] .hero-cosmos { background-color: #0B0D14; }
+html[data-theme="claro"] nav { background: rgba(246, 243, 236, .94); border-bottom-color: var(--hairline); }
+html[data-theme="claro"] .nav-links a.active, html[data-theme="claro"] .nav-links a[aria-current="page"] { background: var(--bg-elev-2); }
+@media (max-width: 1440px) { .nav-tool span, .nav-tool kbd { display: none; } }
+html[data-theme="claro"] .mission-image-wrap { background: linear-gradient(135deg, #2a3042 0%, #161a24 100%); }
+html[data-theme="claro"] .cat-tile-art { opacity: .35; }

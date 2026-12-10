@@ -34,6 +34,8 @@ jobs:
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 2
           python3 tests/e2e/auditoria_navegacao.py http://localhost:8765/ --externos
+      - name: Pesquisa, favoritos, modos e calendário
+        run: python3 tests/e2e/pesquisa_modos.py http://localhost:8765/
       - name: Guardar relatório
         if: always()
         uses: actions/upload-artifact@v4
