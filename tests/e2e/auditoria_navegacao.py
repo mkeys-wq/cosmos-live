@@ -61,7 +61,7 @@ def snapshot(pg):
     return pg.evaluate("""() => ({ hash: location.hash, dlg: [...document.querySelectorAll('dialog')].some(d => d.open),
       pressed: [...document.querySelectorAll('[aria-pressed]')].map(e => e.getAttribute('aria-pressed')).join(''),
       expanded: [...document.querySelectorAll('[aria-expanded]')].map(e => e.getAttribute('aria-expanded')).join(''),
-      html: document.querySelector('main').innerHTML.length, scroll: Math.round(scrollY), toast: document.getElementById('shareToast')?.textContent + '|' + document.getElementById('shareToast')?.className })""")
+      live: [...document.querySelectorAll('[aria-live]')].map(e => e.textContent).join('|'), html: document.querySelector('main').innerHTML.length, scroll: Math.round(scrollY), toast: document.getElementById('shareToast')?.textContent + '|' + document.getElementById('shareToast')?.className })""")
 
 def main():
     routes_js = None
