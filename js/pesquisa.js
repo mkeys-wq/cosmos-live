@@ -32,7 +32,7 @@
   const TYPE = {
     pagina: 'Página', seccao: 'Secção', planeta: 'Planeta', anao: 'Planeta anão', lua: 'Lua', estrela: 'Estrela', regiao: 'Região',
     missao: 'Missão', evento: 'Evento', satelite: 'Satélite', asteroide: 'Asteroide', arquivo: 'Arquivo', academia: 'Academia',
-    constelacao: 'Satélites', exoplaneta: 'Exoplaneta', conceito: 'Glossário'
+    constelacao: 'Satélites', exoplaneta: 'Exoplaneta', conceito: 'Glossário', profundo: 'Universo profundo'
   };
   const PAGE_NAMES = {
     home: 'Início', 'sistema-solar': 'Universo · Sistema Solar', missoes: 'Missões', controlo: 'Centro de Controlo',

@@ -26,6 +26,7 @@
   <button class="mobile-menu-toggle" id="menuToggle" aria-controls="navLinks" aria-expanded="false">Menu</button>
 </nav>
 <main id="conteudo" class="wrap">
+  <div class="page-actions"><button type="button" class="pa-btn" id="paShare">Partilhar</button><button type="button" class="pa-btn" id="paFav" aria-pressed="false">☆ Guardar nos favoritos</button><span class="muted" id="paMsg" role="status"></span></div>
   <nav class="crumbs" aria-label="Caminho"><ol><li><a href="/">Início</a></li><li><a href="/asteroides/index.html">Asteroides</a></li><li aria-current="page">678964</li></ol></nav>
 <article class="entity"><header class="ent-head"><span class="kicker">Asteroide próximo da Terra</span><h1>678964</h1>
       <p class="lede">Passa a 7 375 595 km da Terra (19,19 vezes a distância da Lua) a terça-feira, 6 de abril de 2027 às 07:43 (hora de Portugal continental). Não há qualquer risco de colisão nesta passagem.</p></header>
@@ -41,6 +42,12 @@
   <p>Página gerada automaticamente a partir dos dados indicados em cada secção.</p>
 </div></footer>
 <script>document.getElementById('menuToggle').addEventListener('click',function(e){var o=document.getElementById('navLinks').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(o))});</script>
+<script>(function(){var t=document.title.replace(/ · COSMOS$/,''),u=location.pathname,m=document.getElementById('paMsg'),f=document.getElementById('paFav');
+function L(){try{return JSON.parse(localStorage.getItem('cosmos.favoritos')||'[]')}catch(e){return[]}}function S(v){try{localStorage.setItem('cosmos.favoritos',JSON.stringify(v))}catch(e){}}
+function st(){var on=L().some(function(x){return x.url===u});f.setAttribute('aria-pressed',String(on));f.textContent=on?'★ Nos favoritos':'☆ Guardar nos favoritos'}
+f.addEventListener('click',function(){var l=L(),i=l.findIndex(function(x){return x.url===u});if(i>=0)l.splice(i,1);else l.unshift({type:'pagina',title:t,sub:(document.querySelector('.kicker')||{}).textContent||'',url:u,href:null,target:null});S(l.slice(0,40));st();m.textContent=i>=0?'Removido dos favoritos.':'Guardado. Vês os favoritos na pesquisa (Ctrl+K).'});
+document.getElementById('paShare').addEventListener('click',function(){var d={title:t,url:location.href};if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){m.textContent='Ligação copiada.'},function(){m.textContent=location.href})}else{m.textContent=location.href}});st()})();</script>
 <script src="/js/pesquisa.js" defer></script>
+
 </body>
 </html>

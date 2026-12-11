@@ -375,6 +375,11 @@
     set('apodTitle', a.title);
     set('apodDate', fmtDate(a.date + 'T12:00:00Z').toUpperCase());
     const link = document.getElementById('apodLink'); if (link) link.href = a.page_url || 'https://science.nasa.gov/apod/';
+    // descrição e crédito (a explicação original da NASA está em inglês; não publicamos tradução automática)
+    let ex = document.getElementById('apodExplain');
+    if (!ex && document.getElementById('apodDate')) { ex = document.createElement('div'); ex.id = 'apodExplain'; ex.className = 'apod-explain'; document.getElementById('apodDate').after(ex); }
+    if (ex) ex.innerHTML = `${a.copyright ? `<p class="apod-credit">Crédito e direitos: ${esc(String(a.copyright).replace(/\s+/g, ' ').trim())}</p>` : a.tier === 'api.nasa.gov' ? '<p class="apod-credit">Imagem de domínio público (NASA)</p>' : '<p class="apod-credit">Crédito e direitos indicados na página da NASA.</p>'}
+      ${a.explanation ? `<details><summary>Explicação original da NASA (em inglês)</summary><p lang="en">${esc(a.explanation)}</p></details>` : ''}`;
     const sub = document.querySelector('.apod-widget-sub');
     if (sub) sub.innerHTML = `${badge('periodico')} Astronomy Picture of the Day · atualizado ${ago(a._meta?.fetched_at)}`;
   };
@@ -527,7 +532,7 @@
     const L = (D.launches?.launches || []).filter(l => new Date(l.net).getTime() > Date.now() - 3 * 3600e3);
     const n0 = L[0];
     const pillCls = s => s === 'Go' ? 'pill-go' : 'pill-tbc';
-    parts.push(panel('p-launch', 'Próximos lançamentos', 'Todos os lançamentos orbitais previstos no mundo.', 'previsao', n0 ? `
+    parts.push(panel('p-launch', 'Próximos lançamentos', 'Todos os lançamentos orbitais previstos no mundo. <a href="/lancamentos/index.html">Calendário completo →</a>', 'previsao', n0 ? `
       <div class="launch-next">${n0.image ? `<img src="${esc(n0.image)}" alt="" loading="lazy">` : '<div></div>'}
         <div><span class="pill ${pillCls(n0.status)}">${esc(n0.status_label || '—')}</span><h3>${esc(n0.mission || n0.name)}</h3>
           <div class="r-sub">${esc(n0.rocket || '')} · ${esc(n0.provider || '')}<br>${esc(n0.pad_location || '')}</div>
@@ -542,7 +547,7 @@
     const kpNow = sw?.kp?.[sw.kp.length - 1];
     const kpTxt = k => k >= 7 ? 'tempestade forte' : k >= 5 ? 'tempestade geomagnética' : k >= 4 ? 'agitado' : 'calmo';
     const bars = sw ? [...sw.kp.slice(-16).map(k => ({ ...k, f: false })), ...(sw.forecast || []).slice(0, 8).map(k => ({ ...k, f: true }))] : [];
-    parts.push(panel('p-sw', 'Clima espacial', 'Atividade geomagnética da Terra (índice Kp, 0–9). Kp ≥ 5 é tempestade; em Portugal, auroras só com Kp ≥ 8 e raramente.', 'periodico', sw && kpNow ? `
+    parts.push(panel('p-sw', 'Clima espacial', 'Atividade geomagnética da Terra (índice Kp, 0–9). Kp ≥ 5 é tempestade; em Portugal, auroras só com Kp ≥ 8 e raramente. <a href="/sol/index.html">Monitor solar e auroras →</a>', 'periodico', sw && kpNow ? `
       <div class="stat-row"><div class="stat"><span class="stat-label">Kp agora</span><span class="stat-value">${nf(kpNow.kp, 1)}</span><span class="stat-unit">${kpTxt(kpNow.kp)}</span></div>
         <div class="stat"><span class="stat-label">Medição</span><span class="stat-value" style="font-size:1rem">${fmtShort(kpNow.time)} ${fmtTime(kpNow.time)}</span></div></div>
       <div class="kp-bars" role="img" aria-label="Índice Kp das últimas 48 horas e previsão">${bars.map(b => `<div class="kp-bar ${b.kp >= 7 ? 'kp-7' : b.kp >= 5 ? 'kp-5' : ''} ${b.f ? 'forecast' : ''}" style="height:${Math.max(4, b.kp / 9 * 100)}%" title="${fmtShort(b.time)} ${fmtTime(b.time)} · Kp ${b.kp}${b.f ? ' (previsão)' : ''}"></div>`).join('')}</div>
@@ -677,7 +682,31 @@
     const el = document.getElementById('archiveList');
     if (!el) return;
     if (!arc?.entries?.length) { el.innerHTML = '<li class="historic-entry"><div class="historic-content"><p>Não foi possível carregar o arquivo. Recarrega a página.</p></div></li>'; return; }
-    const list = [...arc.entries].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const all = [...arc.entries].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    // filtros da cronologia: categoria, época e pesquisa
+    let tools = document.getElementById('archiveTools');
+    if (!tools) {
+      tools = document.createElement('div'); tools.id = 'archiveTools'; tools.className = 'archive-tools';
+      const cats = [...new Set(all.map(e => e.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt'));
+      tools.innerHTML = `<div class="filters" role="group" aria-label="Filtrar por categoria"><button type="button" aria-pressed="true" data-arcat="">Todas</button>${cats.map(c => `<button type="button" aria-pressed="false" data-arcat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+        <div class="archive-row"><label class="pn-date">Época <select id="archiveEra"><option value="">Todas</option><option value="0-1956">Antes da era espacial (até 1956)</option><option value="1957-1999">Era espacial (1957–1999)</option><option value="2000-2019">2000–2019</option><option value="2020-9999">Desde 2020</option></select></label>
+        <label class="pn-date">Pesquisar <input type="search" id="archiveQ" placeholder="Ex.: Lua, Hubble, eclipse"></label><span class="muted" id="archiveN" role="status"></span></div>`;
+      el.parentNode.insertBefore(tools, el);
+      tools.addEventListener('click', ev => { const b = ev.target.closest('[data-arcat]'); if (!b) return; tools.querySelectorAll('[data-arcat]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderArchive(arc); });
+      tools.querySelector('#archiveEra').addEventListener('change', () => renderArchive(arc));
+      tools.querySelector('#archiveQ').addEventListener('input', () => renderArchive(arc));
+    }
+    const cat = tools.querySelector('[data-arcat][aria-pressed="true"]')?.dataset.arcat || '';
+    const era = tools.querySelector('#archiveEra').value, q = tools.querySelector('#archiveQ').value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const list = all.filter(e => {
+      const y = +String(e.date).slice(0, 4);
+      if (cat && e.category !== cat) return false;
+      if (era) { const [a, b] = era.split('-').map(Number); if (y < a || y > b) return false; }
+      if (q && !(e.title + ' ' + e.description + ' ' + (e.category || '')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes(q)) return false;
+      return true;
+    });
+    tools.querySelector('#archiveN').textContent = `${list.length} de ${all.length} entradas`;
+    if (!list.length) { el.innerHTML = '<li class="historic-entry"><div class="historic-content"><p>Nenhuma entrada com estes filtros.</p></div></li>'; return; }
     el.innerHTML = list.map(e => {
       const st = ST_LABEL[e.status] ? `<span class="archive-status st-${esc(e.status)}" title="${esc(e.review_note || '')}">${esc(ST_LABEL[e.status])}</span>` : '';
       const src = (e.sources || []).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join(' · ');
@@ -691,7 +720,7 @@
       </li>`;
     }).join('');
     const lg = document.getElementById('archiveLegend');
-    if (lg) lg.textContent = `Arquivo curado à mão · ${list.length} entradas · revisto a ${arc._meta?.last_review || '—'}. Cada entrada indica a fonte primária e o estado de verificação.`;
+    if (lg) lg.textContent = `Arquivo curado à mão · ${all.length} entradas · revisto a ${arc._meta?.last_review || '—'}. Cada entrada indica a fonte primária e o estado de verificação.`;
   }
 
   // ================================================================ COMUNICAR ERRO

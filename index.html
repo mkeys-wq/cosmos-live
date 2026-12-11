@@ -1530,7 +1530,7 @@
       <div class="page-header">
         <span class="eyebrow">Arquivo · eventos passados</span>
         <h1 class="page-h1">Eventos <em>Históricos</em></h1>
-        <p class="page-intro">Os grandes momentos do cosmos que já aconteceram — desde os últimos meses às décadas passadas. Um arquivo em construção.</p>
+        <p class="page-intro">Os grandes momentos do cosmos que já aconteceram, de Galileu aos últimos meses, cada um com a fonte e a data da última verificação. Filtra por categoria ou época, ou pesquisa.</p>
       </div>
 
       <!-- FEATURED HISTORIC: eclipse -->
@@ -1898,7 +1898,7 @@
         <span class="eyebrow">Planetas · Lua · APOD</span>
         <h1 class="page-h1">Sistema <em>Solar</em></h1>
         <p class="page-intro">Um orrery é um modelo mecânico do sistema solar. Este é digital e <em>ilustrativo, fora de escala</em>: Mercúrio dá uma volta em 6 segundos e Neptuno em 2 minutos e meio, mas na realidade Neptuno demora 684 vezes mais do que Mercúrio. Em baixo: a fase da Lua para hoje, calculada em tempo real, e a imagem astronómica do dia da NASA.</p>
-        <p class="page-intro"><a class="inline-cta" href="/universo/index.html">Ficha de cada corpo do Sistema Solar →</a> · <a class="inline-cta" href="/exoplanetas/index.html">Catálogo de exoplanetas →</a></p>
+        <p class="page-intro"><a class="inline-cta" href="/universo/index.html">Ficha de cada corpo do Sistema Solar →</a> · <a class="inline-cta" href="/exoplanetas/index.html">Catálogo de exoplanetas →</a> · <a class="inline-cta" href="/universo-profundo/index.html">Universo profundo →</a></p>
       </div>
 
       <div class="orrery-section">
@@ -2008,7 +2008,7 @@
 
       <section class="tonight" id="esta-noite" aria-labelledby="h-tonight">
         <h2 class="sec-h2" id="h-tonight" style="margin-top:0">O que posso observar <em>esta noite?</em></h2>
-        <p class="page-intro" style="margin-bottom:16px">Recomendações para <strong id="tonightLoc">Lisboa</strong>, ordenadas pelo que vale mais a pena, de acordo com o equipamento e os interesses que escolheres. Muda o local no planeador abaixo.</p>
+        <p class="page-intro" style="margin-bottom:16px">Recomendações para <strong id="tonightLoc">Lisboa</strong>, ordenadas pelo que vale mais a pena, de acordo com o equipamento e os interesses que escolheres. Muda o local no planeador abaixo. Para fotografar o céu, vê o <a class="inline-cta" href="/astrofotografia/index.html">guia de astrofotografia</a>.</p>
         <div class="tn-prefs">
           <fieldset id="tonightEquip"><legend>Equipamento</legend>
             <label><input type="radio" name="tnEquip" value="olho"> Olho nu</label>
@@ -2025,6 +2025,12 @@
           </fieldset>
         </div>
         <div id="tonightOut" aria-live="polite"><div class="home-empty">A preparar…</div></div>
+      </section>
+
+      <section class="eph" id="efemerides" aria-labelledby="h-eph">
+        <h2 class="sec-h2" id="h-eph">Sol, Lua e <em>efemérides</em></h2>
+        <p class="page-intro" style="margin-bottom:16px">Nascer e pôr do Sol e da Lua, crepúsculos, fases e calendário lunar para <strong id="ephLoc">Lisboa</strong>.</p>
+        <div id="ephOut" aria-live="polite"><div class="home-empty">A calcular…</div></div>
       </section>
 
       <section class="planner" id="planetas-mundo" aria-labelledby="h-plan" tabindex="-1">
@@ -2063,7 +2069,7 @@
           <div class="sky-side">
             <form id="skyFind" class="plan-search" role="search">
               <label for="skyQ" class="pn-date">Encontrar no céu</label>
-              <div class="plan-search-row"><input id="skyQ" list="skyList" type="search" placeholder="Júpiter, Vega, Orion, M31…" autocomplete="off"><button type="submit" class="sky-city">Mostrar</button></div>
+              <div class="plan-search-row"><input id="skyQ" list="skyList" type="search" placeholder="Júpiter, Vega, Orion, M31, NGC 869…" autocomplete="off"><button type="submit" class="sky-city">Mostrar</button></div>
               <datalist id="skyList"></datalist><p id="skyFindMsg" class="muted" role="status"></p>
             </form>
             <div class="sky-ctrl">
@@ -2082,14 +2088,17 @@
                 <label><input type="checkbox" id="skyCons" checked> Nomes das constelações</label>
                 <label><input type="checkbox" id="skyMessier" checked> Objetos Messier</label>
                 <label><input type="checkbox" id="skyGrid" checked> Grelha (30° e 60°)</label>
+                <label><input type="checkbox" id="skyNgc"> Catálogo NGC/IC (1286 objetos)</label>
               </fieldset>
+              <label class="pn-date">Céu profundo até à magnitude <strong id="skyDsoMagV">10,0</strong> <input type="range" id="skyDsoMag" min="6" max="12" step="0.5" value="10"></label>
+              <label class="pn-date">Tipo de objeto <select id="skyDsoType"><option value="">Todos</option><option value="gal">Galáxias</option><option value="enx">Enxames</option><option value="neb">Nebulosas</option></select></label>
               <button type="button" class="sky-city" id="skyRed" aria-pressed="false">Modo noturno vermelho</button>
             </div>
             <div id="skyInfo" class="sky-info" aria-live="polite"></div>
           </div>
         </div>
         <div id="skyNow" class="sky-now" aria-live="polite"><div class="home-empty">A preparar o mapa…</div></div>
-        <p class="sky-note">Posições calculadas no teu browser com o <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a> (precisão de cerca de 1 minuto de arco), com refração atmosférica. Estrelas até à magnitude 5,5, linhas das constelações e catálogo Messier do projeto <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a> (Olaf Frohn, licença BSD). Tamanhos dos astros ilustrativos.</p>
+        <p class="sky-note">Posições calculadas no teu browser com o <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a> (precisão de cerca de 1 minuto de arco), com refração atmosférica. Estrelas até à magnitude 5,5, linhas das constelações, catálogo Messier e objetos NGC/IC até à magnitude 12 (OpenNGC) do projeto <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a> (Olaf Frohn, licença BSD). Tamanhos dos astros ilustrativos.</p>
       </section>
 
       <h2 class="sec-h2">Onde observar em Portugal</h2>
@@ -2357,7 +2366,7 @@
       <div class="page-header">
         <span class="eyebrow">Academia COSMOS</span>
         <h1 class="page-h1">Aprender <em>o Universo e a Terra</em></h1>
-        <p class="page-intro">Explicações curtas, escritas para o público geral e para o ensino secundário, cada uma com as fontes científicas indicadas. Começa por onde a curiosidade te levar: cada tema abre na página onde estão também os dados ao vivo. Dúvidas de vocabulário? Consulta o <a class="inline-cta" href="/glossario/index.html">glossário</a>.</p>
+        <p class="page-intro">Explicações curtas, escritas para o público geral e para o ensino secundário, cada uma com as fontes científicas indicadas. Começa por onde a curiosidade te levar: cada tema abre na página onde estão também os dados ao vivo. Dúvidas de vocabulário? Consulta o <a class="inline-cta" href="/glossario/index.html">glossário</a>. Para experimentar, abre o <a class="inline-cta" href="/laboratorio/index.html">Laboratório COSMOS</a>, com simulações de gravidade, órbitas, fases da Lua, eclipses e marés.</p>
       </div>
       <div id="acadIndex">
         <h2 class="sec-h2" style="margin-top:0">Percursos</h2>
@@ -2379,11 +2388,16 @@
     <a href="#arquivo" data-route="arquivo">Arquivo</a>
     <a href="#comunidade" data-route="comunidade">Comunidade</a>
     <a href="#controlo" data-route="controlo">Estado das fontes</a>
+    <a href="/sol/index.html">Monitor solar</a>
+    <a href="/lancamentos/index.html">Lançamentos</a>
     <a href="/universo/index.html">Sistema Solar</a>
     <a href="/missoes/index.html">Missões</a>
     <a href="/eventos/index.html">Eventos</a>
     <a href="/exoplanetas/index.html">Exoplanetas</a>
     <a href="/glossario/index.html">Glossário</a>
+    <a href="/universo-profundo/index.html">Universo profundo</a>
+    <a href="/laboratorio/index.html">Laboratório</a>
+    <a href="/astrofotografia/index.html">Astrofotografia</a>
   </nav>
   <span>Nascido no dia do eclipse · 12.08.2026 · <em>Olha para cima</em></span>
 </footer>
@@ -3187,5 +3201,6 @@ loadTests();
 <script src="js/calendario.js" defer></script>
 <script src="js/estanoite.js" defer></script>
 <script src="js/alertas.js" defer></script>
+<script src="js/efemerides.js" defer></script>
 </body>
 </html>

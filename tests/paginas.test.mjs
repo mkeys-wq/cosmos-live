@@ -65,3 +65,32 @@ test('índice de pesquisa e glossário', () => {
   assert.ok(!/href="\/(universo|missoes|eventos|exoplanetas|asteroides|glossario|imagem-do-dia)\/"/.test(g), 'ligação com barra final (o Render não serve índices de pasta)');
   for (const t of J('data/curated/glossario.json').termos) assert.ok(g.includes(`id="${t.slug}"`), t.slug);
 });
+
+test('universo profundo: dados coerentes e uma página por objeto', () => {
+  const P = J('data/curated/profundo.json');
+  const cats = new Set(P.categories.map((c) => c.key));
+  for (const o of P.objects) {
+    assert.ok(cats.has(o.cat), `${o.slug}: categoria`);
+    assert.ok(o.sources.length && o.sources.every((s) => /^https:\/\//.test(s.url)), `${o.slug}: fontes`);
+    if (o.ra != null) { assert.ok(o.ra >= 0 && o.ra < 360, `${o.slug}: ra`); assert.ok(o.dec >= -90 && o.dec <= 90, `${o.slug}: dec`); }
+    for (const r of o.related) if (!r.startsWith('../')) assert.ok(P.objects.some((x) => x.slug === r), `${o.slug} → ${r}`);
+    checkPage(`/universo-profundo/${o.slug}.html`);
+  }
+  const ac = readFileSync('universo-profundo/alfa-centauri.html', 'utf8');
+  assert.match(ac, /Nunca nasce em Portugal/, 'Alfa Centauri não se vê de Portugal');
+  assert.match(readFileSync('universo-profundo/estrela-polar.html', 'utf8'), /Circumpolar em todo o continente/);
+});
+
+test('páginas novas: laboratório, astrofotografia, monitor solar, lançamentos', () => {
+  for (const [path, js] of [['/laboratorio/index.html', 'laboratorio.js'], ['/astrofotografia/index.html', 'astrofoto.js'], ['/sol/index.html', 'sol.js'], ['/lancamentos/index.html', 'lancamentos.js']]) {
+    const h = checkPage(path);
+    assert.ok(h.includes(`/js/${js}`), `${path} sem ${js}`);
+    assert.ok(existsSync(`js/${js}`), `falta js/${js}`);
+  }
+});
+
+test('catálogo NGC/IC: formato e limites', () => {
+  const N = J('data/curated/ngcic.json').objects;
+  assert.ok(N.length > 1000);
+  for (const r of N) { assert.match(r[0], /^(NGC|IC) \d+/); assert.ok(r[3] <= 12 && r[1] >= 0 && r[1] < 360 && Math.abs(r[2]) <= 90, r[0]); }
+});

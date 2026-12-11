@@ -378,12 +378,31 @@
     document.title = `${path.title} · Academia COSMOS`;
     if (parts[2] === 'professor') { view.innerHTML = teacherHtml(path); view.querySelector('#acadPrint').onclick = () => window.print(); view.querySelector('h2')?.focus(); return; }
     const st = pathState(path.id);
+    const complete = st.done.length === path.steps.length && st.best === path.quiz.length;
+    if (parts[2] === 'certificado') {
+      if (!complete) { view.innerHTML = `<p class="home-empty">O certificado fica disponível quando leres todos os temas e acertares todas as perguntas do questionário. <a href="#academia/${esc(path.id)}">Voltar ao percurso</a></p>`; return; }
+      const when = new Date(st.last?.date || Date.now()).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });
+      view.innerHTML = `<nav class="breadcrumb no-print" aria-label="Caminho"><a href="#academia">Academia</a> <span class="breadcrumb-sep">/</span> <a href="#academia/${esc(path.id)}">${esc(path.title)}</a> <span class="breadcrumb-sep">/</span> <span>Certificado</span></nav>
+        <div class="no-print acad-cert-form"><label class="pn-date">Nome a constar no certificado <input type="text" id="certName" maxlength="60" autocomplete="name" placeholder="O teu nome"></label><button type="button" class="btn-cosmos" id="certPrint">Imprimir ou guardar em PDF</button>
+        <p class="muted">O nome fica só neste browser, para imprimir; não é enviado para lado nenhum.</p></div>
+        <article class="acad-cert" aria-label="Certificado de conclusão"><p class="cert-kicker">Academia COSMOS</p><h2 tabindex="-1">Certificado de conclusão</h2>
+          <p>Certifica-se que</p><p class="cert-name" id="certOut">________________________</p>
+          <p>concluiu o percurso <strong>${esc(path.title)}</strong> (${esc(path.level)}, cerca de ${path.duration_min} minutos), leu os ${path.steps.length} temas e respondeu corretamente às ${path.quiz.length} perguntas do questionário.</p>
+          <p class="cert-date">${esc(when)}</p><p class="cert-note">Certificado de participação gerado no browser, sem valor oficial nem verificação de identidade.</p></article>`;
+      const inp = view.querySelector('#certName'), outN = view.querySelector('#certOut');
+      try { inp.value = localStorage.getItem('cosmos.certNome') || ''; } catch { /* ignora */ }
+      const upd = () => { outN.textContent = inp.value.trim() || '________________________'; try { localStorage.setItem('cosmos.certNome', inp.value.trim()); } catch { /* ignora */ } };
+      inp.addEventListener('input', upd); upd();
+      view.querySelector('#certPrint').onclick = () => window.print();
+      view.querySelector('h2').focus({ preventScroll: true });
+      return;
+    }
     view.innerHTML = `<nav class="breadcrumb" aria-label="Caminho"><a href="#academia">Academia</a> <span class="breadcrumb-sep">/</span> <span>${esc(path.title)}</span></nav>
       <h2 class="sec-h2" style="margin-top:12px" tabindex="-1">${esc(path.title)}</h2>
       <p class="page-intro">${esc(path.summary)} <span class="muted">(${esc(path.level)} · cerca de ${path.duration_min} min)</span></p>
       <div class="atm-grid" style="margin-top:24px"><div>
         <span class="home-kicker">Objetivos</span><ul class="acad-obj">${path.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
-        <p style="margin-top:18px"><a class="home-link" href="#academia/${esc(path.id)}/professor">Ficha para professores →</a></p>
+        <p style="margin-top:18px"><a class="home-link" href="#academia/${esc(path.id)}/professor">Ficha para professores →</a>${complete ? ` &nbsp; <a class="home-link" href="#academia/${esc(path.id)}/certificado">Certificado de conclusão →</a>` : ''}</p>
       </div><div>
         <span class="home-kicker">Temas, por esta ordem</span>
         <ol class="acad-steps">${path.steps.map((x, i) => `<li><label><input type="checkbox" data-step="${i}" ${st.done.includes(i) ? 'checked' : ''}> <span class="sr-only">Marcar como lido:</span></label>
@@ -411,7 +430,8 @@
         fb.innerHTML = `${ok ? '<strong>Certo.</strong>' : `<strong>Não é bem assim.</strong> Resposta certa: ${esc(q.options[q.answer])}.`} ${esc(q.explanation)} <a href="${esc(q.source)}" target="_blank" rel="noopener">Fonte</a>`;
       });
       const s2 = pathState(path.id); s2.best = Math.max(score, s2.best ?? 0); s2.last = { score, date: new Date().toISOString() }; const saved = setPathState(path.id, s2);
-      $('acadScore').textContent = `Acertaste ${score} de ${path.quiz.length}.${score === path.quiz.length ? ' Percurso concluído!' : ' Revê os temas das perguntas que falhaste e tenta de novo.'}${saved ? '' : ' (Este browser não permite guardar o progresso.)'}`;
+      const s3 = pathState(path.id), allRead = s3.done.length === path.steps.length;
+      $('acadScore').innerHTML = `Acertaste ${score} de ${path.quiz.length}.${score === path.quiz.length ? (allRead ? ` Percurso concluído! <a href="#academia/${esc(path.id)}/certificado">Obter o certificado →</a>` : ' Falta marcar todos os temas como lidos para obter o certificado.') : ' Revê os temas das perguntas que falhaste e tenta de novo.'}${saved ? '' : ' (Este browser não permite guardar o progresso.)'}`;
       $('acadScore').scrollIntoView({ block: 'nearest' });
     };
     $('acadReset').onclick = () => { setPathState(path.id, { done: [], best: null, last: null }); renderAcademia(); };

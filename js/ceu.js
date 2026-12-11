@@ -26,7 +26,7 @@
 
   // ---------- estado ----------
   const S = {
-    data: null, loc: null, time: new Date(), live: true, facing: 180, magLimit: 5, lines: true, cnames: true, messier: true, grid: true,
+    data: null, ngc: null, ngcOn: false, dsoMag: 10, dsoType: '', loc: null, time: new Date(), live: true, facing: 180, magLimit: 5, lines: true, cnames: true, messier: true, grid: true,
     selected: null, playing: false, objs: [], sun: null,
   };
   let canvas, ctx, W = 0, R = 0, CX = 0, CY = 0, raf = 0;
@@ -55,7 +55,13 @@
     const lines = [];
     if (S.lines) for (const [id, segs] of Object.entries(S.data.lines)) for (const seg of segs) lines.push({ id, pts: seg.map(([ra, de]) => toHor(ra, de)) });
     const cons = S.cnames ? S.data.constellations.map((c) => { const [alt, az] = toHor(c.ra, c.dec); return { ...c, alt, az }; }) : [];
-    if (S.messier) S.data.dsos.forEach((d, i) => { const [alt, az] = toHor(d.ra, d.dec); objs.push({ kind: 'dso', i, ...d, alt, az }); });
+    const typeOk = (t) => !S.dsoType || (S.dsoType === 'gal' ? /Galáxia/.test(t) : S.dsoType === 'enx' ? /Enxame|estrelas/.test(t) : /Nebulosa|Resto|Região/.test(t));
+    if (S.messier) S.data.dsos.forEach((d, i) => { if (!typeOk(d.type)) return; const [alt, az] = toHor(d.ra, d.dec); objs.push({ kind: 'dso', i, ...d, alt, az }); });
+    if (S.ngcOn && S.ngc) S.ngc.forEach((r, i) => {
+      const sel = S.selected && S.selected.kind === 'ngc' && S.selected.i === i;
+      if (!sel && (r[6] || r[3] > S.dsoMag || !typeOk(r[4]))) return;
+      const [alt, az] = toHor(r[1], r[2]); objs.push({ kind: 'ngc', i, id: r[0], ra: r[1], dec: r[2], mag: r[3], type: r[4], dim: r[5], alt, az });
+    });
     for (const [b, name, color] of BODIES) {
       const eq = A.Equator(b, t, obs, true, true);
       const h = A.Horizon(t, obs, eq.ra, eq.dec, 'normal');
@@ -120,6 +126,13 @@
       ctx.strokeStyle = `rgba(125,232,180,${0.7 * starsFade})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 2 * Math.PI); ctx.stroke();
       if (o.mag != null && o.mag < 6) { ctx.font = '10px "Space Mono", monospace'; ctx.fillStyle = `rgba(125,232,180,${0.85 * starsFade})`; ctx.textAlign = 'left'; ctx.fillText(o.id, x + 5, y - 4); }
     }
+    // NGC/IC
+    if (S.ngcOn) for (const o of S.objs) {
+      if (o.kind !== 'ngc' || o.alt < 0) continue;
+      const [x, y] = project(o.alt, o.az);
+      ctx.strokeStyle = `rgba(200,170,255,${0.65 * starsFade})`; ctx.lineWidth = 1; ctx.strokeRect(x - 2.5, y - 2.5, 5, 5);
+      if (o.mag < 8) { ctx.font = '9px "Space Mono", monospace'; ctx.fillStyle = `rgba(200,170,255,${0.8 * starsFade})`; ctx.textAlign = 'left'; ctx.fillText(o.id.replace(' ', ''), x + 5, y + 9); }
+    }
     // Sol, Lua e planetas
     for (const o of S.objs) {
       if (o.kind !== 'body' || o.alt < -1) continue;
@@ -150,6 +163,7 @@
     const s = S.selected; if (!s) return null;
     if (s.kind === 'body') return S.objs.find((o) => o.kind === 'body' && o.body === s.body);
     if (s.kind === 'dso') return S.objs.find((o) => o.kind === 'dso' && o.i === s.i);
+    if (s.kind === 'ngc') return S.objs.find((o) => o.kind === 'ngc' && o.i === s.i);
     return S.objs.find((o) => o.kind === 'star' && o.i === s.i);
   }
   function riseSet(o) {
@@ -166,6 +180,7 @@
   function label(o) {
     if (o.kind === 'body') return o.name;
     if (o.kind === 'dso') return `${o.id}${o.name ? ' · ' + o.name : ''}`;
+    if (o.kind === 'ngc') return o.id;
     const con = S.data.constellations.find((c) => c.id === o.con);
     return o.name || (o.bayer ? `${o.bayer} ${con ? con.name : o.con}` : `Estrela de magnitude ${nf(o.mag, 1)}`);
   }
@@ -173,7 +188,8 @@
     if (!o) return '';
     const tz = S.loc.tz || 'UTC';
     const con = o.con && S.data.constellations.find((c) => c.id === o.con);
-    const type = o.kind === 'body' ? (o.body === 'Sun' ? 'Estrela (o Sol)' : o.body === 'Moon' ? 'Satélite natural' : 'Planeta') : o.kind === 'dso' ? `${o.type}${o.ngc ? ' · ' + o.ngc : ''}` : `Estrela${con ? ' de ' + con.name : ''}`;
+    const type = o.kind === 'body' ? (o.body === 'Sun' ? 'Estrela (o Sol)' : o.body === 'Moon' ? 'Satélite natural' : 'Planeta') : o.kind === 'dso' ? `${o.type}${o.ngc ? ' · ' + o.ngc : ''}` : o.kind === 'ngc' ? `${o.type}${o.dim ? ` · ${o.dim.replace('x', ' × ')}′` : ''}` : `Estrela${con ? ' de ' + con.name : ''}`;
+    const equip = (o.kind === 'dso' || o.kind === 'ngc') && o.mag != null ? (o.mag <= 5 ? 'Visível a olho nu num céu escuro; melhor com binóculos.' : o.mag <= 8 ? 'Binóculos (7×50 ou 10×50) num céu escuro.' : `Telescópio; a partir de cerca de ${Math.max(70, Math.round(Math.pow(10, (o.mag + 1.5 - 2) / 5) / 5) * 5)} mm de abertura num céu escuro (objetos difusos parecem mais ténues do que a magnitude sugere).`) : '';
     let rs = null; try { rs = riseSet(o); } catch { /* ignora */ }
     const up = o.alt > 0;
     const vis = !rs ? '' : (rs.rise == null && rs.set == null) ? (o.alt > 0 ? 'Circumpolar: nunca se põe neste local.' : 'Nunca nasce neste local nesta data.')
@@ -190,7 +206,7 @@
         ${o.dist_au != null ? `<div><dt>Distância</dt><dd>${o.body === 'Moon' ? nf(o.dist_au * 149597870.7) + ' km' : nf(o.dist_au, 3) + ' UA'}</dd></div>` : ''}
         ${o.ill != null ? `<div><dt>Iluminação</dt><dd>${nf(o.ill * 100)} %</dd></div>` : ''}
       </dl>
-      ${vis ? `<p>${esc(vis)}</p>` : ''}${sunWarn}${day}
+      ${vis ? `<p>${esc(vis)}</p>` : ''}${equip ? `<p><strong>Equipamento:</strong> ${esc(equip)}</p>` : ''}${sunWarn}${day}
       <p class="muted">${o.kind === 'body' ? 'Coordenadas aparentes da data (cálculo Astronomy Engine).' : 'Coordenadas J2000 (catálogo). Altura e azimute calculados para a data, com refração.'}</p>`;
   }
   function select(sel) {
@@ -244,6 +260,7 @@
     BODIES.forEach(([b, n]) => items.push([n, { kind: 'body', body: b }]));
     S.data.stars.forEach((s, i) => { if (s[4]) items.push([s[4], { kind: 'star', i }]); });
     S.data.dsos.forEach((d, i) => items.push([`${d.id}${d.name ? ' ' + d.name : ''}`, { kind: 'dso', i }]));
+    (S.ngc || []).forEach((r, i) => { if (!r[6]) items.push([r[0], { kind: 'ngc', i }]); });
     S.data.constellations.forEach((c) => {
       let best = -1, bm = 99; S.data.stars.forEach((s, i) => { if (s[5] === c.id && s[2] < bm) { bm = s[2]; best = i; } });
       if (best >= 0) items.push([`${c.name} (constelação)`, { kind: 'star', i: best }]);
@@ -261,15 +278,19 @@
     if (!window.Astronomy) { $('skyNow').innerHTML = '<div class="home-empty">O motor de cálculo não carregou.</div>'; return; }
     size(); setTimeUI(); $('skyLoc').textContent = S.loc.name;
     const items = searchList();
+    window.__COSMOS_SKY.items = items;
     $('skyList').innerHTML = items.map(([n]) => `<option value="${esc(n)}"></option>`).join('');
     render(); select(null);
+    const want = new URLSearchParams(location.search).get('ceu');
+    if (want) { $('skyQ').value = want; setTimeout(() => { $('skyFind').requestSubmit(); document.getElementById('mapa-ceu')?.scrollIntoView({ block: 'start' }); }, 50); }
 
     window.addEventListener('resize', () => { size(); draw(); });
     canvas.addEventListener('click', (e) => { const b = canvas.getBoundingClientRect(); const o = nearest(e.clientX - b.left, e.clientY - b.top); if (o) select(o.kind === 'body' ? { kind: 'body', body: o.body } : { kind: o.kind, i: o.i }); });
     $('skyFind').addEventListener('submit', (e) => {
       e.preventDefault(); const q = $('skyQ').value.trim().toLowerCase(); if (!q) return;
-      const hit = items.find(([n]) => n.toLowerCase() === q) || items.find(([n]) => n.toLowerCase().startsWith(q)) || items.find(([n]) => n.toLowerCase().includes(q));
-      if (hit) { select(hit[1]); $('skyFindMsg').textContent = ''; } else $('skyFindMsg').textContent = 'Não encontrado. Experimenta um planeta, uma estrela brilhante, uma constelação ou um objeto Messier (ex.: M31).';
+      const qq = q.replace(/^(ngc|ic)\s*/, (m0) => m0.trim() + ' ');
+      const hit = items.find(([n]) => n.toLowerCase() === q || n.toLowerCase() === qq) || items.find(([n]) => n.toLowerCase().startsWith(q)) || items.find(([n]) => n.toLowerCase().includes(q));
+      if (hit) { select(hit[1]); $('skyFindMsg').textContent = ''; } else if (!/^(ngc|ic)\s*\d/.test(q) || S.ngcOn) $('skyFindMsg').textContent = 'Não encontrado. Experimenta um planeta, uma estrela brilhante, uma constelação ou um objeto Messier (ex.: M31).';
     });
     $('skyNowBtn').addEventListener('click', () => { S.time = new Date(); S.live = true; setTimeUI(); render(); select(S.selected); });
     $('skyTime').addEventListener('change', () => { const v = $('skyTime').value; if (!v) return; S.time = fromLocalInput(v, S.loc.tz || 'UTC'); S.live = false; render(); select(S.selected); });
@@ -281,6 +302,11 @@
     document.querySelectorAll('[data-sky-step]').forEach((b) => b.addEventListener('click', () => { S.time = new Date(S.time.getTime() + (+b.dataset.skyStep) * 60000); S.live = false; setTimeUI(); render(); select(S.selected); }));
     $('skyFacing').addEventListener('change', (e) => { S.facing = +e.target.value; draw(); });
     $('skyMag').addEventListener('input', (e) => { S.magLimit = +e.target.value; $('skyMagV').textContent = nf(S.magLimit, 1); render(); });
+    const loadNgc = async () => { if (S.ngc) return true; try { const r = await fetch('data/curated/ngcic.json'); S.ngc = (await r.json()).objects; const it = searchList(); items.splice(0, items.length, ...it); $('skyList').innerHTML = it.map(([n]) => `<option value="${esc(n)}"></option>`).join(''); return true; } catch { $('skyFindMsg').textContent = 'Não foi possível carregar o catálogo NGC/IC.'; return false; } };
+    $('skyNgc').addEventListener('change', async (e) => { S.ngcOn = e.target.checked; if (S.ngcOn) await loadNgc(); render(); });
+    $('skyDsoMag').addEventListener('input', (e) => { S.dsoMag = +e.target.value; $('skyDsoMagV').textContent = nf(S.dsoMag, 1); render(); });
+    $('skyDsoType').addEventListener('change', (e) => { S.dsoType = e.target.value; render(); });
+    $('skyFind').addEventListener('submit', async () => { const q = $('skyQ').value.trim().toLowerCase(); if (/^(ngc|ic)\s*\d/.test(q) && !S.ngcOn) { $('skyNgc').checked = true; S.ngcOn = true; await loadNgc(); const hit = items.find(([n]) => n.toLowerCase().replace(' ', '') === q.replace(/\s+/g, '')); if (hit) select(hit[1]); else $('skyFindMsg').textContent = 'Esse objeto não está no catálogo (só NGC/IC até à magnitude 12).'; } }, true);
     [['skyLines', 'lines'], ['skyCons', 'cnames'], ['skyMessier', 'messier'], ['skyGrid', 'grid']].forEach(([id, k]) => $(id).addEventListener('change', (e) => { S[k] = e.target.checked; render(); }));
     $('skyRed').addEventListener('click', () => { const cur = document.documentElement.dataset.theme === 'noite'; window.__COSMOS_PREFS?.set('mode', cur ? 'escuro' : 'noite'); $('skyRed').setAttribute('aria-pressed', String(!cur)); });
     $('skyNow').addEventListener('click', (e) => { const b = e.target.closest('.sky-pick'); if (!b) return; select(b.dataset.k === 'body' ? { kind: 'body', body: b.dataset.i } : { kind: b.dataset.k, i: +b.dataset.i }); });

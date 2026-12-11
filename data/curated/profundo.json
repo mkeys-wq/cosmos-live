@@ -1,0 +1,1025 @@
+{
+ "_meta": {
+  "note": "Enciclopédia curada; valores de referência arredondados, com a incerteza indicada quando é grande. Revista a 2026-12-11.",
+  "last_review": "2026-12-11"
+ },
+ "categories": [
+  {
+   "key": "estrelas",
+   "name": "Estrelas",
+   "text": "Bolas de gás quente que brilham por fusão nuclear. A cor indica a temperatura: as azuis são as mais quentes, as vermelhas as mais frias."
+  },
+  {
+   "key": "sistemas",
+   "name": "Sistemas estelares",
+   "text": "Mais de metade das estrelas parecidas com o Sol vive em pares ou grupos ligados pela gravidade."
+  },
+  {
+   "key": "nebulosas",
+   "name": "Nebulosas",
+   "text": "Nuvens de gás e poeira: berçários de estrelas, ou os restos de estrelas que morreram."
+  },
+  {
+   "key": "enxames",
+   "name": "Enxames de estrelas",
+   "text": "Estrelas nascidas juntas. Os enxames abertos são jovens e dispersos; os globulares são antigos e muito densos."
+  },
+  {
+   "key": "galaxias",
+   "name": "Galáxias",
+   "text": "Sistemas de milhares de milhões de estrelas, gás, poeira e matéria escura. Há centenas de milhares de milhões no Universo observável."
+  },
+  {
+   "key": "estrelas-de-neutroes",
+   "name": "Pulsares e estrelas de neutrões",
+   "text": "O núcleo esmagado de uma estrela que explodiu: uma esfera de cerca de 20 km com mais massa do que o Sol."
+  },
+  {
+   "key": "buracos-negros",
+   "name": "Buracos negros",
+   "text": "Regiões onde a gravidade impede até a luz de escapar. Vão de algumas massas solares a milhares de milhões."
+  },
+  {
+   "key": "supernovas",
+   "name": "Supernovas",
+   "text": "A explosão de uma estrela, que pode brilhar mais do que uma galáxia inteira e espalha os elementos de que somos feitos."
+  },
+  {
+   "key": "quasares",
+   "name": "Quasares",
+   "text": "Núcleos de galáxias distantes onde um buraco negro supermassivo devora matéria e emite mais luz do que toda a galáxia."
+  },
+  {
+   "key": "cosmologia",
+   "name": "Cosmologia",
+   "text": "A origem, a evolução e o destino do Universo como um todo."
+  }
+ ],
+ "objects": [
+  {
+   "slug": "sirio",
+   "name": "Sírio",
+   "cat": "estrelas",
+   "type": "Estrela dupla · branca (A1V) e anã branca",
+   "text": "A estrela mais brilhante do céu noturno, no Cão Maior. Tem uma companheira pequena e muito densa, Sírio B, uma anã branca do tamanho da Terra.",
+   "facts": [
+    [
+     "Distância",
+     "8,6 anos-luz"
+    ],
+    [
+     "Magnitude aparente",
+     "−1,46"
+    ],
+    [
+     "Luminosidade",
+     "cerca de 25 vezes a do Sol"
+    ],
+    [
+     "Companheira",
+     "Sírio B, anã branca (descoberta em 1862)"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Estrelas",
+     "url": "https://science.nasa.gov/universe/stars/"
+    }
+   ],
+   "ra": 101.287,
+   "dec": -16.716,
+   "mag": -1.46,
+   "sky": "Sírio",
+   "related": []
+  },
+  {
+   "slug": "betelgeuse",
+   "name": "Betelgeuse",
+   "cat": "estrelas",
+   "type": "Supergigante vermelha (M1-2 Ia)",
+   "text": "O ombro de Orion. Uma estrela enorme no fim da vida: se estivesse no lugar do Sol, chegaria perto da órbita de Júpiter. Vai explodir como supernova, mas daqui a talvez 100 000 anos.",
+   "facts": [
+    [
+     "Distância",
+     "cerca de 550 anos-luz (medição incerta)"
+    ],
+    [
+     "Magnitude aparente",
+     "variável, cerca de +0,5"
+    ],
+    [
+     "Raio",
+     "cerca de 700 a 1000 vezes o do Sol"
+    ],
+    [
+     "Acontecimento recente",
+     "\"Grande Escurecimento\" de 2019–2020, causado por uma nuvem de poeira expelida pela estrela"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Estrelas",
+     "url": "https://science.nasa.gov/universe/stars/"
+    },
+    {
+     "name": "ESO · Observatório Europeu do Sul",
+     "url": "https://www.eso.org/public/"
+    }
+   ],
+   "ra": 88.793,
+   "dec": 7.407,
+   "mag": 0.5,
+   "sky": "Betelgeuse",
+   "related": []
+  },
+  {
+   "slug": "estrela-polar",
+   "name": "Estrela Polar",
+   "cat": "estrelas",
+   "type": "Supergigante amarela, estrela variável cefeida",
+   "text": "Está quase no polo norte celeste, por isso parece imóvel enquanto o céu roda à volta dela. A sua altura acima do horizonte é igual à latitude do observador: cerca de 39° em Lisboa.",
+   "facts": [
+    [
+     "Distância",
+     "cerca de 430 anos-luz"
+    ],
+    [
+     "Magnitude aparente",
+     "+1,98"
+    ],
+    [
+     "Tipo",
+     "Cefeida: a luminosidade varia com um período de cerca de 4 dias"
+    ],
+    [
+     "Curiosidade",
+     "Por causa da precessão do eixo da Terra, Vega será a \"estrela polar\" daqui a cerca de 12 000 anos"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Estrelas",
+     "url": "https://science.nasa.gov/universe/stars/"
+    }
+   ],
+   "ra": 37.954,
+   "dec": 89.264,
+   "mag": 1.98,
+   "sky": "Estrela Polar",
+   "related": []
+  },
+  {
+   "slug": "vega",
+   "name": "Vega",
+   "cat": "estrelas",
+   "type": "Estrela branca (A0V)",
+   "text": "Uma das estrelas mais brilhantes do céu de verão em Portugal e um dos vértices do Triângulo de verão. Foi a primeira estrela, além do Sol, a ser fotografada (1850).",
+   "facts": [
+    [
+     "Distância",
+     "25 anos-luz"
+    ],
+    [
+     "Magnitude aparente",
+     "+0,03"
+    ],
+    [
+     "Rotação",
+     "Muito rápida: é achatada nos polos"
+    ],
+    [
+     "Disco",
+     "Rodeada por um disco de poeira onde poderão estar a formar-se planetas"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Estrelas",
+     "url": "https://science.nasa.gov/universe/stars/"
+    }
+   ],
+   "ra": 279.235,
+   "dec": 38.784,
+   "mag": 0.03,
+   "sky": "Vega",
+   "related": []
+  },
+  {
+   "slug": "alfa-centauri",
+   "name": "Alfa Centauri",
+   "cat": "sistemas",
+   "type": "Sistema triplo",
+   "text": "O sistema estelar mais próximo do Sol: duas estrelas parecidas com o Sol (A e B) e a pequena anã vermelha Proxima Centauri, que tem pelo menos um planeta. Não se vê de Portugal: está demasiado a sul.",
+   "facts": [
+    [
+     "Distância",
+     "4,37 anos-luz (Proxima: 4,24)"
+    ],
+    [
+     "Magnitude aparente",
+     "−0,27 (A e B juntas)"
+    ],
+    [
+     "Componentes",
+     "Alfa Centauri A, B e Proxima Centauri"
+    ],
+    [
+     "Visibilidade",
+     "Só a sul de cerca de 29° de latitude norte"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Estrelas",
+     "url": "https://science.nasa.gov/universe/stars/"
+    }
+   ],
+   "ra": 219.902,
+   "dec": -60.834,
+   "mag": -0.27,
+   "sky": null,
+   "related": [
+    "../exoplanetas/proxima-cen-b"
+   ]
+  },
+  {
+   "slug": "nebulosa-de-orion",
+   "name": "Nebulosa de Orion (M42)",
+   "cat": "nebulosas",
+   "type": "Região de formação estelar",
+   "text": "A maternidade de estrelas mais próxima de nós, visível a olho nu como uma mancha difusa na \"espada\" de Orion. No centro, as quatro estrelas do Trapézio iluminam o gás.",
+   "facts": [
+    [
+     "Distância",
+     "cerca de 1350 anos-luz"
+    ],
+    [
+     "Magnitude aparente",
+     "+4,0"
+    ],
+    [
+     "Dimensão",
+     "cerca de 24 anos-luz"
+    ],
+    [
+     "Melhor época em Portugal",
+     "De dezembro a março, à noite"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Catálogo Messier do Hubble",
+     "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/"
+    }
+   ],
+   "ra": 83.822,
+   "dec": -5.391,
+   "mag": 4.0,
+   "sky": "M42",
+   "related": []
+  },
+  {
+   "slug": "nebulosa-do-caranguejo",
+   "name": "Nebulosa do Caranguejo (M1)",
+   "cat": "nebulosas",
+   "type": "Resto de supernova",
+   "text": "Os restos da explosão de uma estrela vista na Terra em 1054 e registada por astrónomos chineses. No centro gira um pulsar.",
+   "facts": [
+    [
+     "Distância",
+     "cerca de 6500 anos-luz"
+    ],
+    [
+     "Magnitude aparente",
+     "+8,4"
+    ],
+    [
+     "Expansão",
+     "cerca de 1500 km/s"
+    ],
+    [
+     "Equipamento",
+     "Telescópio pequeno, num céu escuro"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Catálogo Messier do Hubble",
+     "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/"
+    }
+   ],
+   "ra": 83.633,
+   "dec": 22.015,
+   "mag": 8.4,
+   "sky": "M1",
+   "related": [
+    "pulsar-do-caranguejo",
+    "sn-1054"
+   ]
+  },
+  {
+   "slug": "nebulosa-do-anel",
+   "name": "Nebulosa do Anel (M57)",
+   "cat": "nebulosas",
+   "type": "Nebulosa planetária",
+   "text": "As camadas exteriores expelidas por uma estrela parecida com o Sol no fim da vida, à volta de uma anã branca. É o que acontecerá ao Sol daqui a uns 5 mil milhões de anos.",
+   "facts": [
+    [
+     "Distância",
+     "cerca de 2500 anos-luz"
+    ],
+    [
+     "Magnitude aparente",
+     "+8,8"
+    ],
+    [
+     "Constelação",
+     "Lira"
+    ],
+    [
+     "Equipamento",
+     "Telescópio a partir de 70 mm"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Catálogo Messier do Hubble",
+     "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/"
+    }
+   ],
+   "ra": 283.396,
+   "dec": 33.029,
+   "mag": 8.8,
+   "sky": "M57",
+   "related": []
+  },
+  {
+   "slug": "nebulosa-da-aguia",
+   "name": "Nebulosa da Águia (M16)",
+   "cat": "nebulosas",
+   "type": "Região de formação estelar",
+   "text": "Contém os \"Pilares da Criação\", colunas de gás e poeira onde nascem estrelas, fotografadas pelo Hubble em 1995 e pelo James Webb em 2022.",
+   "facts": [
+    [
+     "Distância",
+     "cerca de 7000 anos-luz"
+    ],
+    [
+     "Magnitude aparente",
+     "+6,0"
+    ],
+    [
+     "Constelação",
+     "Serpente"
+    ],
+    [
+     "Melhor época em Portugal",
+     "Verão"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Catálogo Messier do Hubble",
+     "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/"
+    }
+   ],
+   "ra": 274.7,
+   "dec": -13.807,
+   "mag": 6.0,
+   "sky": "M16",
+   "related": []
+  },
+  {
+   "slug": "pleiades",
+   "name": "Plêiades (M45)",
+   "cat": "enxames",
+   "type": "Enxame aberto",
+   "text": "O \"Sete-Estrelo\", no Touro: um enxame jovem de estrelas azuis envoltas numa nuvem de poeira que reflete a sua luz. A olho nu veem-se seis ou sete estrelas; com binóculos, dezenas.",
+   "facts": [
+    [
+     "Distância",
+     "cerca de 440 anos-luz"
+    ],
+    [
+     "Magnitude aparente",
+     "+1,6"
+    ],
+    [
+     "Idade",
+     "cerca de 100 milhões de anos"
+    ],
+    [
+     "Melhor época em Portugal",
+     "De outubro a março"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Catálogo Messier do Hubble",
+     "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/"
+    }
+   ],
+   "ra": 56.75,
+   "dec": 24.117,
+   "mag": 1.6,
+   "sky": "M45",
+   "related": []
+  },
+  {
+   "slug": "enxame-de-hercules",
+   "name": "Enxame de Hércules (M13)",
+   "cat": "enxames",
+   "type": "Enxame globular",
+   "text": "Centenas de milhares de estrelas muito antigas comprimidas numa bola. Em 1974, o radiotelescópio de Arecibo enviou uma mensagem nessa direção.",
+   "facts": [
+    [
+     "Distância",
+     "cerca de 25 000 anos-luz"
+    ],
+    [
+     "Magnitude aparente",
+     "+5,8"
+    ],
+    [
+     "Idade",
+     "mais de 11 mil milhões de anos"
+    ],
+    [
+     "Equipamento",
+     "Binóculos mostram uma bola difusa; telescópio resolve as estrelas"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Catálogo Messier do Hubble",
+     "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/"
+    }
+   ],
+   "ra": 250.423,
+   "dec": 36.461,
+   "mag": 5.8,
+   "sky": "M13",
+   "related": []
+  },
+  {
+   "slug": "omega-centauri",
+   "name": "Ómega Centauri",
+   "cat": "enxames",
+   "type": "Enxame globular",
+   "text": "O maior enxame globular da Via Láctea, com cerca de 10 milhões de estrelas. Pode ser o núcleo de uma galáxia anã engolida pela nossa. De Portugal só se vê muito baixo, a sul, do Algarve.",
+   "facts": [
+    [
+     "Distância",
+     "cerca de 17 000 anos-luz"
+    ],
+    [
+     "Magnitude aparente",
+     "+3,9"
+    ],
+    [
+     "Estrelas",
+     "cerca de 10 milhões"
+    ],
+    [
+     "Buraco negro",
+     "Indícios de um buraco negro de massa intermédia no centro (2024)"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "ESO · Observatório Europeu do Sul",
+     "url": "https://www.eso.org/public/"
+    }
+   ],
+   "ra": 201.697,
+   "dec": -47.48,
+   "mag": 3.9,
+   "sky": null,
+   "related": []
+  },
+  {
+   "slug": "via-lactea",
+   "name": "Via Láctea",
+   "cat": "galaxias",
+   "type": "Galáxia espiral barrada",
+   "text": "A nossa galáxia. O Sol está num dos braços, a cerca de 26 000 anos-luz do centro, e leva cerca de 230 milhões de anos a dar uma volta. Num céu escuro, como no Alqueva, vê-se como uma faixa leitosa.",
+   "facts": [
+    [
+     "Diâmetro",
+     "cerca de 100 000 anos-luz"
+    ],
+    [
+     "Estrelas",
+     "100 a 400 mil milhões"
+    ],
+    [
+     "Centro",
+     "Buraco negro Sagitário A*"
+    ],
+    [
+     "Melhor época em Portugal",
+     "Noites de verão, longe das luzes"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Galáxias",
+     "url": "https://science.nasa.gov/universe/galaxies/"
+    }
+   ],
+   "ra": null,
+   "dec": null,
+   "mag": null,
+   "sky": null,
+   "related": [
+    "sagitario-a"
+   ]
+  },
+  {
+   "slug": "andromeda",
+   "name": "Galáxia de Andrómeda (M31)",
+   "cat": "galaxias",
+   "type": "Galáxia espiral",
+   "text": "O objeto mais distante visível a olho nu. Maior do que a Via Láctea e a aproximar-se a cerca de 110 km/s; um estudo de 2025 dá cerca de 50 % de probabilidade de as duas se fundirem nos próximos 10 mil milhões de anos.",
+   "facts": [
+    [
+     "Distância",
+     "cerca de 2,5 milhões de anos-luz"
+    ],
+    [
+     "Magnitude aparente",
+     "+3,4"
+    ],
+    [
+     "Estrelas",
+     "cerca de um bilião"
+    ],
+    [
+     "Melhor época em Portugal",
+     "Outono"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Catálogo Messier do Hubble",
+     "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/"
+    },
+    {
+     "name": "NASA · Galáxias",
+     "url": "https://science.nasa.gov/universe/galaxies/"
+    }
+   ],
+   "ra": 10.685,
+   "dec": 41.269,
+   "mag": 3.4,
+   "sky": "M31",
+   "related": []
+  },
+  {
+   "slug": "triangulo",
+   "name": "Galáxia do Triângulo (M33)",
+   "cat": "galaxias",
+   "type": "Galáxia espiral",
+   "text": "A terceira maior galáxia do Grupo Local, depois de Andrómeda e da Via Láctea. Num céu muito escuro está no limite da visão a olho nu.",
+   "facts": [
+    [
+     "Distância",
+     "cerca de 2,7 milhões de anos-luz"
+    ],
+    [
+     "Magnitude aparente",
+     "+5,7"
+    ],
+    [
+     "Equipamento",
+     "Binóculos num céu escuro"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Catálogo Messier do Hubble",
+     "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/"
+    }
+   ],
+   "ra": 23.462,
+   "dec": 30.66,
+   "mag": 5.7,
+   "sky": "M33",
+   "related": []
+  },
+  {
+   "slug": "grande-nuvem-de-magalhaes",
+   "name": "Grande Nuvem de Magalhães",
+   "cat": "galaxias",
+   "type": "Galáxia anã irregular",
+   "text": "Uma galáxia satélite da Via Láctea, bem visível a olho nu no hemisfério sul. O nome vem da viagem de Fernão de Magalhães. Não se vê de Portugal.",
+   "facts": [
+    [
+     "Distância",
+     "cerca de 160 000 anos-luz"
+    ],
+    [
+     "Magnitude aparente",
+     "+0,9"
+    ],
+    [
+     "Acontecimento",
+     "Supernova 1987A"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Galáxias",
+     "url": "https://science.nasa.gov/universe/galaxies/"
+    }
+   ],
+   "ra": 80.894,
+   "dec": -69.756,
+   "mag": 0.9,
+   "sky": null,
+   "related": [
+    "sn-1987a"
+   ]
+  },
+  {
+   "slug": "m87",
+   "name": "M87 (Virgo A)",
+   "cat": "galaxias",
+   "type": "Galáxia elíptica gigante",
+   "text": "Uma das maiores galáxias do enxame da Virgem, com um jato de partículas que sai do centro quase à velocidade da luz. O buraco negro central foi o primeiro a ser fotografado.",
+   "facts": [
+    [
+     "Distância",
+     "cerca de 55 milhões de anos-luz"
+    ],
+    [
+     "Magnitude aparente",
+     "+8,6"
+    ],
+    [
+     "Enxames globulares",
+     "cerca de 12 000"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Catálogo Messier do Hubble",
+     "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/"
+    },
+    {
+     "name": "Event Horizon Telescope",
+     "url": "https://eventhorizontelescope.org/"
+    }
+   ],
+   "ra": 187.706,
+   "dec": 12.391,
+   "mag": 8.6,
+   "sky": "M87",
+   "related": [
+    "m87-buraco-negro"
+   ]
+  },
+  {
+   "slug": "pulsar-do-caranguejo",
+   "name": "Pulsar do Caranguejo",
+   "cat": "estrelas-de-neutroes",
+   "type": "Pulsar",
+   "text": "A estrela de neutrões no centro da Nebulosa do Caranguejo, que roda cerca de 30 vezes por segundo e varre a Terra com feixes de radiação, como um farol.",
+   "facts": [
+    [
+     "Rotação",
+     "cerca de 30 voltas por segundo"
+    ],
+    [
+     "Diâmetro",
+     "cerca de 20 km"
+    ],
+    [
+     "Origem",
+     "Supernova de 1054"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Catálogo Messier do Hubble",
+     "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/"
+    }
+   ],
+   "ra": 83.633,
+   "dec": 22.015,
+   "mag": null,
+   "sky": null,
+   "related": [
+    "nebulosa-do-caranguejo"
+   ]
+  },
+  {
+   "slug": "psr-b1919-21",
+   "name": "PSR B1919+21",
+   "cat": "estrelas-de-neutroes",
+   "type": "Primeiro pulsar descoberto",
+   "text": "Descoberto em 1967 por Jocelyn Bell Burnell, então estudante de doutoramento, como um sinal de rádio a repetir-se a cada 1,337 segundos. Chegou a ser alcunhado \"LGM-1\" (pequenos homens verdes).",
+   "facts": [
+    [
+     "Período",
+     "1,337 segundos"
+    ],
+    [
+     "Descoberta",
+     "28 de novembro de 1967"
+    ],
+    [
+     "Constelação",
+     "Raposa"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Estrelas de neutrões",
+     "url": "https://science.nasa.gov/universe/stars/"
+    }
+   ],
+   "ra": 290.0,
+   "dec": 21.88,
+   "mag": null,
+   "sky": null,
+   "related": []
+  },
+  {
+   "slug": "sagitario-a",
+   "name": "Sagitário A*",
+   "cat": "buracos-negros",
+   "type": "Buraco negro supermassivo",
+   "text": "O buraco negro no centro da Via Láctea. A massa foi medida seguindo as órbitas das estrelas à volta dele (Nobel da Física de 2020) e foi fotografado pelo Event Horizon Telescope em 2022.",
+   "facts": [
+    [
+     "Massa",
+     "cerca de 4 milhões de vezes a do Sol"
+    ],
+    [
+     "Distância",
+     "cerca de 27 000 anos-luz"
+    ],
+    [
+     "Imagem",
+     "Event Horizon Telescope, maio de 2022"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Buracos negros",
+     "url": "https://science.nasa.gov/universe/black-holes/"
+    },
+    {
+     "name": "Event Horizon Telescope",
+     "url": "https://eventhorizontelescope.org/"
+    }
+   ],
+   "ra": 266.417,
+   "dec": -29.008,
+   "mag": null,
+   "sky": null,
+   "related": [
+    "via-lactea"
+   ]
+  },
+  {
+   "slug": "m87-buraco-negro",
+   "name": "M87*",
+   "cat": "buracos-negros",
+   "type": "Buraco negro supermassivo",
+   "text": "O primeiro buraco negro fotografado, numa imagem do Event Horizon Telescope divulgada em abril de 2019: um anel de luz à volta de uma sombra escura.",
+   "facts": [
+    [
+     "Massa",
+     "cerca de 6500 milhões de vezes a do Sol"
+    ],
+    [
+     "Distância",
+     "cerca de 55 milhões de anos-luz"
+    ],
+    [
+     "Imagem",
+     "10 de abril de 2019"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Buracos negros",
+     "url": "https://science.nasa.gov/universe/black-holes/"
+    },
+    {
+     "name": "Event Horizon Telescope",
+     "url": "https://eventhorizontelescope.org/"
+    }
+   ],
+   "ra": 187.706,
+   "dec": 12.391,
+   "mag": null,
+   "sky": null,
+   "related": [
+    "m87"
+   ]
+  },
+  {
+   "slug": "cygnus-x-1",
+   "name": "Cygnus X-1",
+   "cat": "buracos-negros",
+   "type": "Buraco negro de massa estelar",
+   "text": "Um buraco negro que puxa gás de uma estrela supergigante companheira. Foi o primeiro objeto aceite pela maioria dos astrónomos como buraco negro, nos anos 1970.",
+   "facts": [
+    [
+     "Massa",
+     "cerca de 21 vezes a do Sol (estimativa de 2021)"
+    ],
+    [
+     "Distância",
+     "cerca de 7200 anos-luz"
+    ],
+    [
+     "Constelação",
+     "Cisne"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Buracos negros",
+     "url": "https://science.nasa.gov/universe/black-holes/"
+    }
+   ],
+   "ra": 299.59,
+   "dec": 35.202,
+   "mag": null,
+   "sky": null,
+   "related": []
+  },
+  {
+   "slug": "sn-1987a",
+   "name": "Supernova 1987A",
+   "cat": "supernovas",
+   "type": "Supernova de colapso do núcleo",
+   "text": "Explodiu na Grande Nuvem de Magalhães e foi vista a 23 e 24 de fevereiro de 1987: a supernova mais brilhante desde 1604 e a primeira em que se detetaram neutrinos.",
+   "facts": [
+    [
+     "Distância",
+     "cerca de 168 000 anos-luz"
+    ],
+    [
+     "Brilho máximo",
+     "magnitude +2,9"
+    ],
+    [
+     "Neutrinos",
+     "25 detetados em três observatórios"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "ESO · Observatório Europeu do Sul",
+     "url": "https://www.eso.org/public/"
+    }
+   ],
+   "ra": 83.867,
+   "dec": -69.27,
+   "mag": null,
+   "sky": null,
+   "related": [
+    "grande-nuvem-de-magalhaes"
+   ]
+  },
+  {
+   "slug": "sn-1054",
+   "name": "Supernova de 1054",
+   "cat": "supernovas",
+   "type": "Supernova histórica",
+   "text": "Astrónomos chineses registaram uma \"estrela convidada\" visível de dia durante 23 dias, em julho de 1054. Os restos são a Nebulosa do Caranguejo.",
+   "facts": [
+    [
+     "Data",
+     "julho de 1054"
+    ],
+    [
+     "Visível",
+     "de dia durante 23 dias e de noite cerca de dois anos"
+    ],
+    [
+     "Restos",
+     "Nebulosa do Caranguejo e o seu pulsar"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Catálogo Messier do Hubble",
+     "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/"
+    }
+   ],
+   "ra": 83.633,
+   "dec": 22.015,
+   "mag": null,
+   "sky": null,
+   "related": [
+    "nebulosa-do-caranguejo"
+   ]
+  },
+  {
+   "slug": "3c-273",
+   "name": "3C 273",
+   "cat": "quasares",
+   "type": "Quasar",
+   "text": "O primeiro quasar identificado, em 1963, por Maarten Schmidt. Apesar da distância, é o quasar mais brilhante do céu e pode ver-se com um telescópio de cerca de 200 mm.",
+   "facts": [
+    [
+     "Distância",
+     "cerca de 2400 milhões de anos-luz"
+    ],
+    [
+     "Magnitude aparente",
+     "+12,9"
+    ],
+    [
+     "Luminosidade",
+     "centenas de vezes a de toda a Via Láctea"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "NASA · Quasares",
+     "url": "https://science.nasa.gov/universe/galaxies/"
+    }
+   ],
+   "ra": 187.278,
+   "dec": 2.052,
+   "mag": 12.9,
+   "sky": null,
+   "related": []
+  },
+  {
+   "slug": "radiacao-cosmica-de-fundo",
+   "name": "Radiação cósmica de fundo",
+   "cat": "cosmologia",
+   "type": "Luz mais antiga do Universo",
+   "text": "A luz libertada cerca de 380 000 anos depois do Big Bang, quando o Universo arrefeceu o suficiente para ficar transparente. Descoberta por acaso em 1965 por Arno Penzias e Robert Wilson, foi cartografada em detalhe pelo satélite Planck.",
+   "facts": [
+    [
+     "Temperatura",
+     "2,725 K (−270,4 °C)"
+    ],
+    [
+     "Emitida",
+     "cerca de 380 000 anos depois do Big Bang"
+    ],
+    [
+     "Mapas",
+     "COBE, WMAP e Planck"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "ESA · Planck",
+     "url": "https://www.esa.int/Science_Exploration/Space_Science/Planck"
+    }
+   ],
+   "ra": null,
+   "dec": null,
+   "mag": null,
+   "sky": null,
+   "related": []
+  },
+  {
+   "slug": "idade-e-expansao",
+   "name": "Idade e expansão do Universo",
+   "cat": "cosmologia",
+   "type": "Modelo cosmológico",
+   "text": "O Universo tem cerca de 13,8 mil milhões de anos e expande-se cada vez mais depressa. A taxa de expansão atual (constante de Hubble) dá valores diferentes conforme o método, uma discordância chamada \"tensão de Hubble\" que ainda não está resolvida.",
+   "facts": [
+    [
+     "Idade",
+     "cerca de 13,8 mil milhões de anos (Planck)"
+    ],
+    [
+     "Constante de Hubble",
+     "cerca de 67 a 73 km/s por megaparsec, consoante o método"
+    ],
+    [
+     "Composição",
+     "cerca de 5 % matéria comum, 27 % matéria escura e 68 % energia escura"
+    ]
+   ],
+   "sources": [
+    {
+     "name": "ESA · Planck",
+     "url": "https://www.esa.int/Science_Exploration/Space_Science/Planck"
+    },
+    {
+     "name": "NASA · Universo",
+     "url": "https://science.nasa.gov/universe/"
+    }
+   ],
+   "ra": null,
+   "dec": null,
+   "mag": null,
+   "sky": null,
+   "related": []
+  }
+ ]
+}
