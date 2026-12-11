@@ -58,7 +58,7 @@ function L(){try{return JSON.parse(localStorage.getItem('cosmos.favoritos')||'[]
 function st(){var on=L().some(function(x){return x.url===u});f.setAttribute('aria-pressed',String(on));f.textContent=on?'★ Nos favoritos':'☆ Guardar nos favoritos'}
 f.addEventListener('click',function(){var l=L(),i=l.findIndex(function(x){return x.url===u});if(i>=0)l.splice(i,1);else l.unshift({type:'pagina',title:t,sub:(document.querySelector('.kicker')||{}).textContent||'',url:u,href:null,target:null});S(l.slice(0,40));st();m.textContent=i>=0?'Removido dos favoritos.':'Guardado. Vês os favoritos na pesquisa (Ctrl+K).'});
 document.getElementById('paShare').addEventListener('click',function(){var d={title:t,url:location.href};if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){m.textContent='Ligação copiada.'},function(){m.textContent=location.href})}else{m.textContent=location.href}});st()})();</script>
-<script src="/js/pesquisa.js?v=6a51df622b" defer></script>
+<script src="/js/pesquisa.js?v=d28686e650" defer></script>
 <script src="/js/vigia.js?v=432b850f76" defer></script>
 <script src="/js/laboratorio.js?v=e9ce4d80d2" defer></script>
 </body>

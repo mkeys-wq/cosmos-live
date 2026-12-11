@@ -1,0 +1,129 @@
+/* COSMOS · Sistema visual (Fase 1): componentes reutilizáveis com os tokens existentes do site.
+   vis-hero ......... cabeçalho de secção com visualização principal (ImageHero)
+   metric-row/metric  pequenas unidades de dados (MetricPanel)
+   object-panel/op-*  painel de um objeto selecionado (ObjectDetailPanel)
+   sky-disk ......... carta circular do céu calculada (InteractiveSkyMap, versão leve)
+   cx-* ............. carta e catálogo das constelações (ConstellationViewer) */
+
+/* ---------- vis-hero ---------- */
+.vis-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--hairline); background: radial-gradient(ellipse at 80% 40%, #111a33 0%, var(--bg) 60%); }
+.vis-hero-inner { position: relative; z-index: 1; padding-top: 28px; padding-bottom: 48px; max-width: 1200px; }
+.vis-hero-inner .page-intro { max-width: 46ch; }
+.vis-hero-media { position: absolute; z-index: 0; right: -4%; top: 50%; width: min(620px, 62vw); aspect-ratio: 1; transform: translateY(-50%); opacity: .9; pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 72%); mask-image: radial-gradient(circle, #000 55%, transparent 72%); }
+.vis-hero-media svg { width: 100%; height: 100%; }
+@media (max-width: 820px) { .vis-hero-media { opacity: .28; width: 120vw; right: -40vw; } }
+
+/* ---------- métricas ---------- */
+.metric-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); margin: 22px 0; }
+.metric { background: var(--bg-elev); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.metric-k { font-family: 'Space Mono', monospace; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-faint); }
+.metric-v { font-family: 'Chakra Petch', sans-serif; font-size: 1.35rem; line-height: 1.15; color: var(--text); overflow-wrap: anywhere; }
+.metric-s { font-size: .82rem; color: var(--text-muted); }
+
+/* ---------- painel de objeto ---------- */
+.object-panel { background: var(--bg-elev); border: 1px solid var(--hairline); padding: 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; align-self: start; }
+.object-panel h3 { font-family: 'Chakra Petch', sans-serif; font-size: 1.5rem; font-weight: 500; line-height: 1.15; }
+.op-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 4px 0; }
+.op-facts dt { font-family: 'Space Mono', monospace; font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-faint); }
+.op-facts dd { margin: 2px 0 0; color: var(--text); }
+.op-swatch { width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #fff 0%, var(--sw) 45%, transparent 72%); }
+.op-img { min-height: 60px; }
+.op-img img { display: block; width: 100%; max-height: 300px; object-fit: cover; background: #05070d; border: 1px solid var(--hairline); }
+.op-cap { font-size: .76rem; color: var(--text-muted); margin-top: 6px; line-height: 1.45; }
+.op-noimg { font-size: .85rem; }
+.sky-info .op-img { margin-top: 12px; }
+
+/* ---------- carta circular do céu ---------- */
+.sky-disk { display: block; width: 100%; height: auto; }
+.sky-disk .sd-sky { fill: #070b18; stroke: rgba(232,151,94,.7); stroke-width: 1.5; }
+.sky-disk .sd-grid circle { fill: none; stroke: rgba(123,180,227,.12); }
+.sky-disk .sd-lines polyline { fill: none; stroke: rgba(123,180,227,.32); stroke-width: 1; }
+.sky-disk .sd-lines polyline.hl { stroke: rgba(255,181,119,.85); stroke-width: 1.4; }
+.sky-disk .sd-labels text { font: 500 10px 'Space Grotesk', sans-serif; fill: rgba(160,195,230,.7); text-anchor: middle; text-transform: uppercase; letter-spacing: .08em; }
+.sky-disk .sd-labels text.hl { fill: var(--corona-bright); }
+.sky-disk .sd-card text { font: 600 12px 'Space Mono', monospace; fill: var(--corona-bright); text-anchor: middle; }
+
+/* ---------- constelações ---------- */
+.cx-sec { margin: 44px 0; }
+.cx-controls, .cx-filters { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; margin-bottom: 18px; }
+.cx-filters .pn-date { min-width: 150px; }
+.cx-filters input[type=search] { min-width: 240px; }
+.cx-locline { align-self: center; color: var(--text-muted); }
+.cx-note { color: var(--text-muted); margin-bottom: 14px; }
+.cx-tonight-grid { display: grid; grid-template-columns: minmax(260px, 440px) 1fr; gap: 28px; align-items: start; }
+@media (max-width: 860px) { .cx-tonight-grid { grid-template-columns: 1fr; } .cx-disk { max-width: 440px; margin: 0 auto; } }
+.cx-disk figcaption { font-size: .8rem; color: var(--text-muted); margin-top: 8px; }
+.cx-groups { display: grid; gap: 18px; }
+.cx-groups h3 { font-family: 'Space Mono', monospace; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.cx-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.cx-dot.ok { background: var(--status-green); } .cx-dot.up { background: var(--tech-blue); } .cx-dot.down { background: var(--status-amber); }
+.cx-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; }
+.cx-list li { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 8px 10px; background: var(--bg-elev); border: 1px solid var(--hairline); }
+.cx-list .cx-open { grid-column: 1; text-align: left; background: none; border: 0; color: var(--text); cursor: pointer; padding: 0; font: inherit; }
+.cx-list .cx-open:hover strong { color: var(--corona-bright); }
+.cx-pos { grid-column: 2; font-family: 'Space Mono', monospace; font-size: .78rem; color: var(--tech-blue); white-space: nowrap; }
+.cx-when { grid-column: 1 / -1; font-size: .8rem; color: var(--text-muted); }
+.cx-groups details summary { cursor: pointer; color: var(--text-muted); }
+
+.cx-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; }
+.cx-card .cx-open { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 10px 12px 12px; background: var(--bg-elev); border: 1px solid var(--hairline); color: var(--text); cursor: pointer; font: inherit; transition: border-color .2s; }
+.cx-card .cx-open:hover, .cx-card .cx-open:focus-visible { border-color: var(--corona-dim); }
+.cx-mini { width: 100%; aspect-ratio: 1; margin-bottom: 6px; background: radial-gradient(circle, #0d1326 0%, #070a14 80%); }
+.cx-card-t { font-family: 'Chakra Petch', sans-serif; font-size: 1.02rem; }
+.cx-card-s { font-size: .78rem; color: var(--text-muted); }
+.cx-card-m { font-family: 'Space Mono', monospace; font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-faint); margin-top: 2px; }
+
+.cx-bound polygon { fill: rgba(123,180,227,.035); stroke: rgba(232,200,125,.5); stroke-width: 1; stroke-dasharray: 4 4; }
+.cx-mini .cx-bound polygon { stroke-width: .8; stroke-dasharray: 3 3; }
+.cx-lines polyline { fill: none; stroke: rgba(123,180,227,.6); stroke-width: 1.3; }
+.cx-mini .cx-lines polyline { stroke-width: 1.1; }
+.cx-eqgrid polyline { stroke: rgba(123,180,227,.08); fill: none; }
+.cx-near circle { fill: rgba(201,214,232,.28); }
+.cx-labels text { font: 11px 'Space Grotesk', sans-serif; fill: rgba(220,228,240,.75); }
+.cx-labels text.cx-name { font-weight: 600; fill: var(--text); }
+.cx-dso rect { fill: none; stroke: var(--status-green); stroke-width: 1.2; }
+.cx-dso text { font: 10px 'Space Mono', monospace; fill: var(--status-green); }
+.cx-pick { cursor: pointer; }
+.cx-stars circle.sel, .cx-dso .sel rect { stroke: var(--corona-bright); stroke-width: 2.5; }
+.cx-detail { margin: 36px 0; padding: 24px; border: 1px solid var(--hairline-bright); background: linear-gradient(180deg, var(--bg-elev) 0%, var(--bg) 100%); scroll-margin-top: 80px; }
+.cx-det-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-end; margin-bottom: 16px; }
+.cx-det-head h2 { font-family: 'Chakra Petch', sans-serif; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 500; }
+.cx-det-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-det-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 22px; }
+@media (max-width: 900px) { .cx-det-grid { grid-template-columns: 1fr; } }
+.cx-chart-wrap { position: relative; min-width: 0; }
+.cx-chart { display: block; width: 100%; height: auto; aspect-ratio: 1; max-height: 78vh; background: radial-gradient(circle at 50% 45%, #0f1730 0%, #060912 75%); border: 1px solid var(--hairline); touch-action: none; cursor: grab; user-select: none; }
+.cx-chart:active { cursor: grabbing; }
+.cx-zoom { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 4px; }
+.cx-zoom .sky-city, .sky-zoomctl .sky-city { background: rgba(11,13,20,.85); min-width: 40px; min-height: 40px; font-size: 1rem; padding: 4px 10px; }
+.cx-det-cols { display: grid; grid-template-columns: 3fr 2fr; gap: 28px; }
+@media (max-width: 900px) { .cx-det-cols { grid-template-columns: 1fr; } }
+.cx-h3 { font-family: 'Space Mono', monospace; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
+.cx-dso-list { list-style: none; display: grid; gap: 6px; }
+.linkish { background: none; border: 0; padding: 0; color: var(--corona-bright); font: inherit; cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- mapa do céu: zoom ---------- */
+.sky-canvas-wrap { position: relative; }
+.sky-zoomctl { position: absolute; top: 8px; right: 8px; display: flex; align-items: center; gap: 4px; }
+.sky-zoomctl #skyZoomV { font-family: 'Space Mono', monospace; font-size: .72rem; min-width: 34px; text-align: center; }
+
+/* ---------- página inicial: céu de agora ---------- */
+.home-sky { display: grid; grid-template-columns: minmax(240px, 380px) 1fr; gap: 28px; align-items: center; }
+@media (max-width: 760px) { .home-sky { grid-template-columns: 1fr; } .home-sky-disk { max-width: 360px; margin: 0 auto; width: 100%; } }
+.home-sky-disk { display: block; text-decoration: none; }
+.home-sky-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; list-style: none; }
+.home-sky-chips a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--hairline-bright); color: var(--text); text-decoration: none; font-size: .9rem; }
+.home-sky-chips a:hover { border-color: var(--corona-dim); }
+.home-sky-chips small { color: var(--tech-blue); font-family: 'Space Mono', monospace; font-size: .7rem; }
+
+/* modo noturno vermelho */
+[data-theme=noite] .sky-disk .sd-lines polyline.hl, [data-theme=noite] .cx-lines polyline { stroke: rgba(255,90,70,.7); }
+@media (prefers-reduced-motion: reduce) { .cx-card .cx-open { transition: none; } }
+
+.vis-hero .subnav { justify-content: flex-start; }
+.vis-hero .subnav a { flex: none; }
+.sky-info a, .cx-locline a, .object-panel a:not(.inline-cta), .op-cap a { color: var(--corona-bright); }
+.cx-zoom .sky-city:disabled, .sky-zoomctl .sky-city:disabled { opacity: .4; cursor: default; }
+#cxTitle:focus { outline: none; }
+.sky-zoomctl [hidden], .cx-zoom [hidden] { display: none; }

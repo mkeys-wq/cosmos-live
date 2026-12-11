@@ -32,10 +32,10 @@
   const TYPE = {
     pagina: 'Página', seccao: 'Secção', planeta: 'Planeta', anao: 'Planeta anão', lua: 'Lua', estrela: 'Estrela', regiao: 'Região',
     missao: 'Missão', evento: 'Evento', satelite: 'Satélite', asteroide: 'Asteroide', arquivo: 'Arquivo', academia: 'Academia',
-    constelacao: 'Satélites', exoplaneta: 'Exoplaneta', conceito: 'Glossário', profundo: 'Universo profundo'
+    constelacao: 'Satélites', ceu_constelacao: 'Constelação', exoplaneta: 'Exoplaneta', conceito: 'Glossário', profundo: 'Universo profundo'
   };
   const PAGE_NAMES = {
-    home: 'Início', 'sistema-solar': 'Universo · Sistema Solar', missoes: 'Missões', controlo: 'Centro de Controlo',
+    home: 'Início', 'sistema-solar': 'Universo · Sistema Solar', constelacoes: 'Universo · Constelações', missoes: 'Missões', controlo: 'Centro de Controlo',
     satelites: 'Satélites e ISS', atmosfera: 'Atmosfera', oceanos: 'Oceanos', planeta: 'Planeta Terra agora',
     academia: 'Academia COSMOS', calendario: 'Calendário celeste', observar: 'Céu e observação', arquivo: 'Arquivo histórico',
     comunidade: 'Comunidade', fontes: 'Fontes e metodologia'
