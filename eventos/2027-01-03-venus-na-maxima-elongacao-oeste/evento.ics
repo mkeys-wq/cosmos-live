@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-01-03-venus-na-maxima-elongacao-oeste@cosmos
+DTSTAMP:20270103T175603Z
+DTSTART:20270103T175603Z
+DTEND:20270103T185603Z
+SUMMARY:Vénus na máxima elongação oeste
+DESCRIPTION:Antes do nascer do Sol · 47° do Sol https://cosmos-mzht.onrender.com/eventos/2027-01-03-venus-na-maxima-elongacao-oeste/
+URL:https://cosmos-mzht.onrender.com/eventos/2027-01-03-venus-na-maxima-elongacao-oeste/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Vénus na máxima elongação oeste daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

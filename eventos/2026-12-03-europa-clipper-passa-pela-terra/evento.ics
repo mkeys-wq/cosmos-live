@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-03-europa-clipper-passa-pela-terra@cosmos
+DTSTAMP:20261203T201400Z
+DTSTART:20261203T201400Z
+DTEND:20261203T211400Z
+SUMMARY:Europa Clipper passa pela Terra
+DESCRIPTION:Assistência gravitacional a 3 228 km de altitude https://cosmos-mzht.onrender.com/eventos/2026-12-03-europa-clipper-passa-pela-terra/
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-03-europa-clipper-passa-pela-terra/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Europa Clipper passa pela Terra daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

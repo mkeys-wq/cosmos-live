@@ -11,6 +11,7 @@ const PASSOS = [
   'fetch-apod.mjs', 'fetch-launches.mjs', 'fetch-news.mjs', 'fetch-space-weather.mjs',
   'fetch-close-approaches.mjs', 'fetch-tle.mjs', 'fetch-probes.mjs', 'fetch-mars-photos.mjs',
   'fetch-mission-images.mjs', 'fetch-satellites.mjs', 'fetch-ipma.mjs', 'fetch-openmeteo.mjs', 'fetch-gibs.mjs',
+  'fetch-exoplanets.mjs', 'fetch-small-bodies.mjs',
   'compute-sky.mjs', // por último: usa launches.json e close-approaches.json
 ];
 

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-10-27-asteroide-250680-passa-perto-da-terra@cosmos
+DTSTAMP:20271027T002700Z
+DTSTART:20271027T002700Z
+DTEND:20271027T012700Z
+SUMMARY:Asteroide 250680 passa perto da Terra
+DESCRIPTION:18\,9 distâncias lunares · ~320 m–700 m https://cosmos-mzht.onrender.com/eventos/2027-10-27-asteroide-250680-passa-perto-da-terra/
+URL:https://cosmos-mzht.onrender.com/eventos/2027-10-27-asteroide-250680-passa-perto-da-terra/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Asteroide 250680 passa perto da Terra daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

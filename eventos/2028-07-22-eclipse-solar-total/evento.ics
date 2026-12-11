@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2028-07-22-eclipse-solar-total@cosmos
+DTSTAMP:20280722T025524Z
+DTSTART:20280722T025524Z
+DTEND:20280722T035524Z
+SUMMARY:Eclipse solar total
+DESCRIPTION:Não visível de Portugal https://cosmos-mzht.onrender.com/eventos/2028-07-22-eclipse-solar-total/
+URL:https://cosmos-mzht.onrender.com/eventos/2028-07-22-eclipse-solar-total/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Eclipse solar total daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

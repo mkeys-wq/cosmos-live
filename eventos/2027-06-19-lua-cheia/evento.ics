@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-06-19-lua-cheia@cosmos
+DTSTAMP:20270619T004501Z
+DTSTART:20270619T004501Z
+DTEND:20270619T014501Z
+SUMMARY:Lua cheia
+DESCRIPTION:Lua cheia a 401 943 km https://cosmos-mzht.onrender.com/eventos/2027-06-19-lua-cheia/
+URL:https://cosmos-mzht.onrender.com/eventos/2027-06-19-lua-cheia/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lua cheia daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

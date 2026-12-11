@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-01-28-asteroide-2020-op3-passa-perto-da-terra@cosmos
+DTSTAMP:20270128T233300Z
+DTSTART:20270128T233300Z
+DTEND:20270129T003300Z
+SUMMARY:Asteroide 2020 OP3 passa perto da Terra
+DESCRIPTION:7\,6 distâncias lunares · ~170 m–380 m https://cosmos-mzht.onrender.com/eventos/2027-01-28-asteroide-2020-op3-passa-perto-da-terra/
+URL:https://cosmos-mzht.onrender.com/eventos/2027-01-28-asteroide-2020-op3-passa-perto-da-terra/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Asteroide 2020 OP3 passa perto da Terra daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

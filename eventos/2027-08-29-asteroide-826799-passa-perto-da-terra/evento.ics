@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-08-29-asteroide-826799-passa-perto-da-terra@cosmos
+DTSTAMP:20270829T055000Z
+DTSTART:20270829T055000Z
+DTEND:20270829T065000Z
+SUMMARY:Asteroide 826799 passa perto da Terra
+DESCRIPTION:16\,7 distâncias lunares · ~280 m–640 m https://cosmos-mzht.onrender.com/eventos/2027-08-29-asteroide-826799-passa-perto-da-terra/
+URL:https://cosmos-mzht.onrender.com/eventos/2027-08-29-asteroide-826799-passa-perto-da-terra/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Asteroide 826799 passa perto da Terra daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

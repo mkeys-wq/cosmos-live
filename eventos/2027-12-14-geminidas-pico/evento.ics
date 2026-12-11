@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-12-14-geminidas-pico@cosmos
+DTSTAMP:20271214T193812Z
+DTSTART:20271214T193812Z
+DTEND:20271214T203812Z
+SUMMARY:Gemínidas · pico
+DESCRIPTION:Até ~150/h em céu perfeito · Lua 97% https://cosmos-mzht.onrender.com/eventos/2027-12-14-geminidas-pico/
+URL:https://cosmos-mzht.onrender.com/eventos/2027-12-14-geminidas-pico/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Gemínidas · pico daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

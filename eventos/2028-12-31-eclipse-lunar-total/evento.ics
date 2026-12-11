@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2028-12-31-eclipse-lunar-total@cosmos
+DTSTAMP:20281231T165154Z
+DTSTART:20281231T165154Z
+DTEND:20281231T175154Z
+SUMMARY:Eclipse lunar total
+DESCRIPTION:Parcialmente visível de Portugal (Lua perto do horizonte) https://cosmos-mzht.onrender.com/eventos/2028-12-31-eclipse-lunar-total/
+URL:https://cosmos-mzht.onrender.com/eventos/2028-12-31-eclipse-lunar-total/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Eclipse lunar total daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

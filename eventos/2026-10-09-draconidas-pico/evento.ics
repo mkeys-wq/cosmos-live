@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-10-09-draconidas-pico@cosmos
+DTSTAMP:20261009T010256Z
+DTSTART:20261009T010256Z
+DTEND:20261009T020256Z
+SUMMARY:Dracónidas · pico
+DESCRIPTION:Até ~10/h em céu perfeito · Lua 4% https://cosmos-mzht.onrender.com/eventos/2026-10-09-draconidas-pico/
+URL:https://cosmos-mzht.onrender.com/eventos/2026-10-09-draconidas-pico/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Dracónidas · pico daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

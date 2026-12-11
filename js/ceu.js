@@ -1,0 +1,293 @@
+/* COSMOS · Mapa do céu interativo (planisfério para qualquer local, data e hora).
+   Efemérides: Astronomy Engine (window.Astronomy). Estrelas, constelações e Messier: data/curated/ceu.json
+   (d3-celestial, Olaf Frohn, BSD-3). Projeção azimutal equidistante: zénite no centro, horizonte no círculo. */
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const nf = (n, d = 0) => Number(n).toLocaleString('pt-PT', { maximumFractionDigits: d, minimumFractionDigits: d });
+  const LOC_KEY = 'cosmos-planetas-local';
+  const DIR16 = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'];
+  const DIRNAME = { N: 'norte', S: 'sul', E: 'este', O: 'oeste' };
+  const dir16 = (az) => DIR16[Math.round(((az % 360) + 360) % 360 / 22.5) % 16];
+  const BODIES = [['Sun', 'Sol', '#FFD27A'], ['Moon', 'Lua', '#E8E4DA'], ['Mercury', 'Mercúrio', '#C8B8A6'], ['Venus', 'Vénus', '#FFF2C4'], ['Mars', 'Marte', '#FF8A5C'],
+    ['Jupiter', 'Júpiter', '#F4DDB0'], ['Saturn', 'Saturno', '#EED38E'], ['Uranus', 'Urano', '#9EE6EE'], ['Neptune', 'Neptuno', '#7FA6FF']];
+
+  // ---------- fuso horário ----------
+  function tzOffsetMin(date, tz) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      .formatToParts(date).filter((x) => x.type !== 'literal').map((x) => [x.type, +x.value]));
+    return (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - date.getTime()) / 60000;
+  }
+  const toLocalInput = (d, tz) => { const x = new Date(d.getTime() + tzOffsetMin(d, tz) * 60000); return x.toISOString().slice(0, 16); };
+  const fromLocalInput = (s, tz) => { let t = Date.parse(s + ':00Z'); for (let i = 0; i < 2; i++) t = Date.parse(s + ':00Z') - tzOffsetMin(new Date(t), tz) * 60000; return new Date(t); };
+  const hm = (d, tz) => d ? d.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit', timeZone: tz }) : '—';
+  const dayhm = (d, tz) => d ? d.toLocaleString('pt-PT', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: tz }) : '—';
+
+  // ---------- estado ----------
+  const S = {
+    data: null, loc: null, time: new Date(), live: true, facing: 180, magLimit: 5, lines: true, cnames: true, messier: true, grid: true,
+    selected: null, playing: false, objs: [], sun: null,
+  };
+  let canvas, ctx, W = 0, R = 0, CX = 0, CY = 0, raf = 0;
+
+  function readLoc() {
+    let s = null; try { s = JSON.parse(localStorage.getItem(LOC_KEY) || 'null'); } catch { /* ignora */ }
+    return s && Number.isFinite(s.lat) ? s : { name: 'Lisboa, Portugal', lat: 38.7223, lon: -9.1393, tz: 'Europe/Lisbon' };
+  }
+
+  // ---------- cálculo ----------
+  function project(alt, az) {
+    const r = R * (90 - alt) / 90, th = (az - S.facing) * Math.PI / 180;
+    return [CX + r * Math.sin(th), CY + r * Math.cos(th)];
+  }
+  function compute() {
+    const A = window.Astronomy; const t = A.MakeTime(S.time);
+    const obs = new A.Observer(S.loc.lat, S.loc.lon, 0);
+    const rot = A.Rotation_EQJ_HOR(t, obs);
+    const toHor = (raDeg, dec) => { const v = A.VectorFromSphere(new A.Spherical(dec, raDeg, 1), t); const h = A.HorizonFromVector(A.RotateVector(rot, v), 'normal'); return [h.lat, h.lon]; };
+    const objs = [];
+    S.data.stars.forEach((s, i) => {
+      if (s[2] > S.magLimit && !(S.selected && S.selected.kind === 'star' && S.selected.i === i)) return;
+      const [alt, az] = toHor(s[0], s[1]);
+      objs.push({ kind: 'star', i, ra: s[0], dec: s[1], mag: s[2], bv: s[3], name: s[4] || '', con: s[5] || '', bayer: s[6] || '', alt, az });
+    });
+    const lines = [];
+    if (S.lines) for (const [id, segs] of Object.entries(S.data.lines)) for (const seg of segs) lines.push({ id, pts: seg.map(([ra, de]) => toHor(ra, de)) });
+    const cons = S.cnames ? S.data.constellations.map((c) => { const [alt, az] = toHor(c.ra, c.dec); return { ...c, alt, az }; }) : [];
+    if (S.messier) S.data.dsos.forEach((d, i) => { const [alt, az] = toHor(d.ra, d.dec); objs.push({ kind: 'dso', i, ...d, alt, az }); });
+    for (const [b, name, color] of BODIES) {
+      const eq = A.Equator(b, t, obs, true, true);
+      const h = A.Horizon(t, obs, eq.ra, eq.dec, 'normal');
+      const mag = b === 'Sun' ? -26.7 : A.Illumination(b, t).mag;
+      const o = { kind: 'body', body: b, name, color, ra: eq.ra * 15, dec: eq.dec, dist_au: eq.dist, mag, alt: h.altitude, az: h.azimuth };
+      if (b === 'Moon') { const ph = A.MoonPhase(t); o.phase = ph; o.ill = A.Illumination('Moon', t).phase_fraction; }
+      objs.push(o);
+      if (b === 'Sun') S.sun = o;
+    }
+    S.objs = objs; S.lineSegs = lines; S.cons = cons;
+  }
+
+  // ---------- desenho ----------
+  function starColor(bv) {
+    if (bv < 0) return '#bcd0ff'; if (bv < 0.3) return '#e6ecff'; if (bv < 0.6) return '#fff8ec'; if (bv < 1.0) return '#ffe8c4'; if (bv < 1.4) return '#ffd2a0'; return '#ffb88a';
+  }
+  function draw() {
+    if (!ctx) return;
+    const dpr = window.devicePixelRatio || 1;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, W);
+    const sunAlt = S.sun ? S.sun.alt : -90;
+    const sky = sunAlt > 0 ? ['#3c6aa6', '#7fa8d6'] : sunAlt > -6 ? ['#22365c', '#3b5378'] : sunAlt > -12 ? ['#111a33', '#1c2846'] : sunAlt > -18 ? ['#0a0f20', '#111830'] : ['#04060d', '#0a0e1a'];
+    const g = ctx.createRadialGradient(CX, CY, 0, CX, CY, R);
+    g.addColorStop(0, sky[0]); g.addColorStop(1, sky[1]);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(CX, CY, R, 0, 2 * Math.PI); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(CX, CY, R, 0, 2 * Math.PI); ctx.clip();
+    const starsFade = sunAlt > -6 ? 0.25 : 1;
+
+    if (S.grid) {
+      ctx.strokeStyle = 'rgba(123,180,227,.18)'; ctx.lineWidth = 1;
+      for (const a of [30, 60]) { ctx.beginPath(); ctx.arc(CX, CY, R * (90 - a) / 90, 0, 2 * Math.PI); ctx.stroke(); }
+      for (let az = 0; az < 360; az += 45) { const [x, y] = project(0, az); ctx.beginPath(); ctx.moveTo(CX, CY); ctx.lineTo(x, y); ctx.stroke(); }
+    }
+    // linhas das constelações
+    if (S.lines) {
+      ctx.strokeStyle = `rgba(123,180,227,${0.45 * starsFade})`; ctx.lineWidth = 1;
+      for (const l of S.lineSegs) {
+        ctx.beginPath(); let pen = false;
+        for (const [alt, az] of l.pts) { if (alt < -5) { pen = false; continue; } const [x, y] = project(alt, az); if (pen) ctx.lineTo(x, y); else { ctx.moveTo(x, y); pen = true; } }
+        ctx.stroke();
+      }
+    }
+    if (S.cnames) {
+      ctx.font = '500 11px "Space Grotesk", sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = `rgba(160,195,230,${0.75 * starsFade})`;
+      for (const c of S.cons) if (c.alt > 3 && c.rank <= 2) { const [x, y] = project(c.alt, c.az); ctx.fillText(c.name.toUpperCase(), x, y); }
+    }
+    // estrelas
+    for (const o of S.objs) {
+      if (o.kind !== 'star' || o.alt < 0) continue;
+      const [x, y] = project(o.alt, o.az);
+      const r = Math.max(0.6, 3.4 - 0.55 * o.mag);
+      ctx.globalAlpha = starsFade * Math.min(1, 1.25 - o.mag * 0.12);
+      ctx.fillStyle = starColor(o.bv); ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
+      if (o.name && o.mag < 1.6) { ctx.globalAlpha = starsFade * 0.9; ctx.font = '11px "Space Grotesk", sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#E8E1D2'; ctx.fillText(o.name, x + r + 3, y + 3); }
+    }
+    ctx.globalAlpha = 1;
+    // Messier
+    if (S.messier) for (const o of S.objs) {
+      if (o.kind !== 'dso' || o.alt < 0) continue;
+      const [x, y] = project(o.alt, o.az);
+      ctx.strokeStyle = `rgba(125,232,180,${0.7 * starsFade})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 2 * Math.PI); ctx.stroke();
+      if (o.mag != null && o.mag < 6) { ctx.font = '10px "Space Mono", monospace'; ctx.fillStyle = `rgba(125,232,180,${0.85 * starsFade})`; ctx.textAlign = 'left'; ctx.fillText(o.id, x + 5, y - 4); }
+    }
+    // Sol, Lua e planetas
+    for (const o of S.objs) {
+      if (o.kind !== 'body' || o.alt < -1) continue;
+      const [x, y] = project(o.alt, o.az);
+      const r = o.body === 'Sun' ? 9 : o.body === 'Moon' ? 8 : Math.max(2.6, 4.6 - 0.45 * o.mag);
+      ctx.fillStyle = o.color; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
+      ctx.font = '600 12px "Space Grotesk", sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = o.color; ctx.fillText(o.name, x + r + 4, y - 4);
+    }
+    // seleção
+    if (S.selected) {
+      const o = findSelected();
+      if (o && o.alt > -1) { const [x, y] = project(o.alt, o.az); ctx.strokeStyle = '#FFB577'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 13, 0, 2 * Math.PI); ctx.stroke(); }
+    }
+    ctx.restore();
+    // horizonte e pontos cardeais
+    ctx.strokeStyle = 'rgba(232,151,94,.75)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(CX, CY, R, 0, 2 * Math.PI); ctx.stroke();
+    ctx.font = '600 13px "Space Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (const [az, l] of [[0, 'N'], [45, 'NE'], [90, 'E'], [135, 'SE'], [180, 'S'], [225, 'SO'], [270, 'O'], [315, 'NO']]) {
+      const th = (az - S.facing) * Math.PI / 180, rr = R + 16;
+      ctx.fillStyle = l.length === 1 ? '#FFB577' : 'rgba(232,151,94,.6)';
+      ctx.fillText(l, CX + rr * Math.sin(th), CY + rr * Math.cos(th));
+    }
+    ctx.textBaseline = 'alphabetic';
+  }
+
+  // ---------- informação ----------
+  function findSelected() {
+    const s = S.selected; if (!s) return null;
+    if (s.kind === 'body') return S.objs.find((o) => o.kind === 'body' && o.body === s.body);
+    if (s.kind === 'dso') return S.objs.find((o) => o.kind === 'dso' && o.i === s.i);
+    return S.objs.find((o) => o.kind === 'star' && o.i === s.i);
+  }
+  function riseSet(o) {
+    const A = window.Astronomy; const obs = new A.Observer(S.loc.lat, S.loc.lon, 0);
+    const start = A.MakeTime(new Date(S.time.getTime() - 12 * 3600e3));
+    let body = o.body;
+    if (o.kind !== 'body') { A.DefineStar(A.Body.Star1, o.ra / 15, o.dec, 1000); body = A.Body.Star1; }
+    const r = A.SearchRiseSet(body, obs, +1, start, 2);
+    const from = r || start;
+    const tr = A.SearchHourAngle(body, obs, 0, from, +1);
+    const s = A.SearchRiseSet(body, obs, -1, from, 2);
+    return { rise: r?.date, set: s?.date, transit: tr?.time?.date, transitAlt: tr?.hor?.altitude };
+  }
+  function label(o) {
+    if (o.kind === 'body') return o.name;
+    if (o.kind === 'dso') return `${o.id}${o.name ? ' · ' + o.name : ''}`;
+    const con = S.data.constellations.find((c) => c.id === o.con);
+    return o.name || (o.bayer ? `${o.bayer} ${con ? con.name : o.con}` : `Estrela de magnitude ${nf(o.mag, 1)}`);
+  }
+  function describe(o) {
+    if (!o) return '';
+    const tz = S.loc.tz || 'UTC';
+    const con = o.con && S.data.constellations.find((c) => c.id === o.con);
+    const type = o.kind === 'body' ? (o.body === 'Sun' ? 'Estrela (o Sol)' : o.body === 'Moon' ? 'Satélite natural' : 'Planeta') : o.kind === 'dso' ? `${o.type}${o.ngc ? ' · ' + o.ngc : ''}` : `Estrela${con ? ' de ' + con.name : ''}`;
+    let rs = null; try { rs = riseSet(o); } catch { /* ignora */ }
+    const up = o.alt > 0;
+    const vis = !rs ? '' : (rs.rise == null && rs.set == null) ? (o.alt > 0 ? 'Circumpolar: nunca se põe neste local.' : 'Nunca nasce neste local nesta data.')
+      : `Nasce ${dayhm(rs.rise, tz)} · culmina ${dayhm(rs.transit, tz)} a ${nf(rs.transitAlt || 0)}° de altura · põe-se ${dayhm(rs.set, tz)}`;
+    const sunWarn = o.kind === 'body' && o.body === 'Sun' ? '<p class="sky-warn">Nunca olhes para o Sol sem filtro solar certificado.</p>' : '';
+    const day = S.sun && S.sun.alt > -6 && o.kind !== 'body' ? '<p class="muted">Com o Sol acima de −6°, o céu está claro demais para ver estrelas fracas.</p>' : '';
+    return `<h3>${esc(label(o))}</h3><p class="muted">${esc(type)}</p>
+      <dl class="sky-dl">
+        <div><dt>Altura</dt><dd>${nf(o.alt, 1)}° ${up ? '' : '(abaixo do horizonte)'}</dd></div>
+        <div><dt>Azimute</dt><dd>${nf(o.az, 1)}° · ${dir16(o.az)}</dd></div>
+        <div><dt>Magnitude</dt><dd>${o.mag != null ? nf(o.mag, 1) : '—'}</dd></div>
+        <div><dt>Ascensão reta</dt><dd>${nf(Math.floor(o.ra / 15))} h ${nf((o.ra / 15 % 1) * 60, 1)} min</dd></div>
+        <div><dt>Declinação</dt><dd>${o.dec >= 0 ? '+' : '−'}${nf(Math.abs(o.dec), 2)}°</dd></div>
+        ${o.dist_au != null ? `<div><dt>Distância</dt><dd>${o.body === 'Moon' ? nf(o.dist_au * 149597870.7) + ' km' : nf(o.dist_au, 3) + ' UA'}</dd></div>` : ''}
+        ${o.ill != null ? `<div><dt>Iluminação</dt><dd>${nf(o.ill * 100)} %</dd></div>` : ''}
+      </dl>
+      ${vis ? `<p>${esc(vis)}</p>` : ''}${sunWarn}${day}
+      <p class="muted">${o.kind === 'body' ? 'Coordenadas aparentes da data (cálculo Astronomy Engine).' : 'Coordenadas J2000 (catálogo). Altura e azimute calculados para a data, com refração.'}</p>`;
+  }
+  function select(sel) {
+    S.selected = sel; render();
+    const o = findSelected();
+    $('skyInfo').innerHTML = o ? describe(o) : '<p class="muted">Seleciona um astro no mapa ou na pesquisa.</p>';
+  }
+
+  // ---------- lista acessível ----------
+  function visibleList() {
+    const tz = S.loc.tz || 'UTC';
+    const list = S.objs.filter((o) => o.alt > 10 && ((o.kind === 'body' && o.body !== 'Sun' && o.mag < 6.5) || (o.kind === 'star' && o.mag < 1.5 && o.name)))
+      .sort((a, b) => a.mag - b.mag).slice(0, 14);
+    const sunAlt = S.sun ? S.sun.alt : -90;
+    const state = sunAlt > 0 ? 'É dia neste local' : sunAlt > -6 ? 'Crepúsculo civil' : sunAlt > -12 ? 'Crepúsculo náutico' : sunAlt > -18 ? 'Crepúsculo astronómico' : 'Noite escura';
+    $('skyNow').innerHTML = `<p><strong>${esc(state)}</strong> · Sol a ${nf(sunAlt, 0)}° · ${esc(S.loc.name)}, ${esc(dayhm(S.time, tz))}</p>
+      ${list.length ? `<table class="sky-tbl"><caption class="sr-only">Astros brilhantes acima de 10° de altura</caption><thead><tr><th scope="col">Astro</th><th scope="col">Direção</th><th scope="col">Altura</th><th scope="col">Magnitude</th></tr></thead><tbody>
+      ${list.map((o) => `<tr><th scope="row"><button type="button" class="sky-pick" data-k="${o.kind}" data-i="${o.kind === 'body' ? o.body : o.i}">${esc(label(o))}</button></th><td>${dir16(o.az)} (${nf(o.az)}°)</td><td>${nf(o.alt)}°</td><td>${nf(o.mag, 1)}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Nenhum astro brilhante acima de 10° neste momento.</p>'}`;
+    canvas.setAttribute('aria-label', `Mapa do céu para ${S.loc.name}. ${state}. ${list.length ? 'Visíveis: ' + list.map((o) => `${label(o)} a ${dir16(o.az)}, ${nf(o.alt)}° de altura`).join('; ') : 'Nenhum astro brilhante acima de 10°.'}`);
+  }
+
+  function render() { if (!S.data || !window.Astronomy) return; compute(); draw(); visibleList(); }
+
+  // ---------- interface ----------
+  function size() {
+    const box = canvas.parentElement; const w = Math.min(box.clientWidth, 760);
+    const dpr = window.devicePixelRatio || 1;
+    W = w; canvas.width = w * dpr; canvas.height = w * dpr; canvas.style.width = w + 'px'; canvas.style.height = w + 'px';
+    R = w / 2 - 30; CX = w / 2; CY = w / 2;
+  }
+  function setTimeUI() {
+    const tz = S.loc.tz || 'UTC';
+    $('skyTime').value = toLocalInput(S.time, tz);
+    $('skyTz').textContent = `Hora local (${tz})`;
+  }
+  function tick() {
+    if (S.playing) { S.time = new Date(S.time.getTime() + 4 * 60000); setTimeUI(); render(); raf = requestAnimationFrame(tick); }
+  }
+  function nearest(px, py) {
+    let best = null, bd = 14 * 14;
+    for (const o of S.objs) {
+      if (o.alt < 0) continue;
+      const [x, y] = project(o.alt, o.az); const d = (x - px) ** 2 + (y - py) ** 2;
+      const bias = o.kind === 'body' ? 0.5 : 1;
+      if (d * bias < bd) { bd = d * bias; best = o; }
+    }
+    return best;
+  }
+  function searchList() {
+    const items = [];
+    BODIES.forEach(([b, n]) => items.push([n, { kind: 'body', body: b }]));
+    S.data.stars.forEach((s, i) => { if (s[4]) items.push([s[4], { kind: 'star', i }]); });
+    S.data.dsos.forEach((d, i) => items.push([`${d.id}${d.name ? ' ' + d.name : ''}`, { kind: 'dso', i }]));
+    S.data.constellations.forEach((c) => {
+      let best = -1, bm = 99; S.data.stars.forEach((s, i) => { if (s[5] === c.id && s[2] < bm) { bm = s[2]; best = i; } });
+      if (best >= 0) items.push([`${c.name} (constelação)`, { kind: 'star', i: best }]);
+    });
+    return items;
+  }
+
+  async function init() {
+    if (init.done || !$('skyCanvas')) return; init.done = true;
+    canvas = $('skyCanvas'); ctx = canvas.getContext('2d');
+    S.loc = readLoc();
+    try {
+      const r = await fetch('data/curated/ceu.json'); if (!r.ok) throw new Error(r.status); S.data = await r.json();
+    } catch { $('skyNow').innerHTML = '<div class="home-empty">Não foi possível carregar o catálogo de estrelas. Recarrega a página.</div>'; return; }
+    if (!window.Astronomy) { $('skyNow').innerHTML = '<div class="home-empty">O motor de cálculo não carregou.</div>'; return; }
+    size(); setTimeUI(); $('skyLoc').textContent = S.loc.name;
+    const items = searchList();
+    $('skyList').innerHTML = items.map(([n]) => `<option value="${esc(n)}"></option>`).join('');
+    render(); select(null);
+
+    window.addEventListener('resize', () => { size(); draw(); });
+    canvas.addEventListener('click', (e) => { const b = canvas.getBoundingClientRect(); const o = nearest(e.clientX - b.left, e.clientY - b.top); if (o) select(o.kind === 'body' ? { kind: 'body', body: o.body } : { kind: o.kind, i: o.i }); });
+    $('skyFind').addEventListener('submit', (e) => {
+      e.preventDefault(); const q = $('skyQ').value.trim().toLowerCase(); if (!q) return;
+      const hit = items.find(([n]) => n.toLowerCase() === q) || items.find(([n]) => n.toLowerCase().startsWith(q)) || items.find(([n]) => n.toLowerCase().includes(q));
+      if (hit) { select(hit[1]); $('skyFindMsg').textContent = ''; } else $('skyFindMsg').textContent = 'Não encontrado. Experimenta um planeta, uma estrela brilhante, uma constelação ou um objeto Messier (ex.: M31).';
+    });
+    $('skyNowBtn').addEventListener('click', () => { S.time = new Date(); S.live = true; setTimeUI(); render(); select(S.selected); });
+    $('skyTime').addEventListener('change', () => { const v = $('skyTime').value; if (!v) return; S.time = fromLocalInput(v, S.loc.tz || 'UTC'); S.live = false; render(); select(S.selected); });
+    $('skyPlay').addEventListener('click', () => {
+      S.playing = !S.playing; $('skyPlay').setAttribute('aria-pressed', String(S.playing)); $('skyPlay').textContent = S.playing ? '❚❚ Parar' : '▶ Animar o céu';
+      if (document.documentElement.classList.contains('reduce-motion') && S.playing) { S.time = new Date(S.time.getTime() + 3600e3); S.playing = false; $('skyPlay').textContent = '▶ Animar o céu'; $('skyPlay').setAttribute('aria-pressed', 'false'); setTimeUI(); render(); return; }
+      if (S.playing) tick(); else { cancelAnimationFrame(raf); select(S.selected); }
+    });
+    document.querySelectorAll('[data-sky-step]').forEach((b) => b.addEventListener('click', () => { S.time = new Date(S.time.getTime() + (+b.dataset.skyStep) * 60000); S.live = false; setTimeUI(); render(); select(S.selected); }));
+    $('skyFacing').addEventListener('change', (e) => { S.facing = +e.target.value; draw(); });
+    $('skyMag').addEventListener('input', (e) => { S.magLimit = +e.target.value; $('skyMagV').textContent = nf(S.magLimit, 1); render(); });
+    [['skyLines', 'lines'], ['skyCons', 'cnames'], ['skyMessier', 'messier'], ['skyGrid', 'grid']].forEach(([id, k]) => $(id).addEventListener('change', (e) => { S[k] = e.target.checked; render(); }));
+    $('skyRed').addEventListener('click', () => { const cur = document.documentElement.dataset.theme === 'noite'; window.__COSMOS_PREFS?.set('mode', cur ? 'escuro' : 'noite'); $('skyRed').setAttribute('aria-pressed', String(!cur)); });
+    $('skyNow').addEventListener('click', (e) => { const b = e.target.closest('.sky-pick'); if (!b) return; select(b.dataset.k === 'body' ? { kind: 'body', body: b.dataset.i } : { kind: b.dataset.k, i: +b.dataset.i }); });
+    window.addEventListener('cosmos:local', () => { S.loc = readLoc(); $('skyLoc').textContent = S.loc.name; setTimeUI(); render(); select(S.selected); });
+    setInterval(() => { if (S.live && !S.playing && document.visibilityState === 'visible' && location.hash.startsWith('#observar')) { S.time = new Date(); setTimeUI(); render(); } }, 60000);
+  }
+  window.addEventListener('cosmos:route', (e) => { if (e.detail === 'observar') init(); });
+  window.addEventListener('cosmos:data', () => { if (location.hash.slice(1).split('/')[0] === 'observar') init(); }, { once: true });
+  window.__COSMOS_SKY = { state: S, render, select };
+})();

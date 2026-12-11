@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2028-12-31-mercurio-na-maxima-elongacao-este@cosmos
+DTSTAMP:20281231T003724Z
+DTSTART:20281231T003724Z
+DTEND:20281231T013724Z
+SUMMARY:Mercúrio na máxima elongação este
+DESCRIPTION:Depois do pôr do Sol · 20° do Sol https://cosmos-mzht.onrender.com/eventos/2028-12-31-mercurio-na-maxima-elongacao-este/
+URL:https://cosmos-mzht.onrender.com/eventos/2028-12-31-mercurio-na-maxima-elongacao-este/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Mercúrio na máxima elongação este daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

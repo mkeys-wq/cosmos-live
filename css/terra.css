@@ -140,3 +140,114 @@
 .plan-time-lbl { font-family: 'Chakra Petch', sans-serif; font-size: 2rem; margin: 6px 0; }
 #planTime { width: 100%; accent-color: var(--corona); }
 @media (max-width: 760px) { .plan-chart-wrap { grid-template-columns: 1fr; } }
+
+/* ---------- Mapa do céu ---------- */
+.sky-map { margin: 48px 0; scroll-margin-top: 90px; }
+.sky-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 900px) { .sky-layout { grid-template-columns: 1fr; } }
+.sky-canvas-wrap { display: flex; justify-content: center; }
+#skyCanvas { max-width: 100%; cursor: crosshair; touch-action: manipulation; }
+.sky-side { display: grid; gap: 16px; }
+.sky-ctrl { display: grid; gap: 10px; }
+.sky-ctrl select, .sky-ctrl input[type=datetime-local] { background: var(--bg); color: var(--text); border: 1px solid var(--hairline-bright); padding: 8px 10px; font: inherit; min-height: 40px; }
+.sky-ctrl input[type=range] { width: 100%; accent-color: var(--corona); }
+.sky-toggles { border: 0; display: grid; gap: 4px; }
+.sky-toggles label { display: flex; align-items: center; gap: 8px; min-height: 32px; color: var(--text); }
+.sky-toggles input { width: 18px; height: 18px; accent-color: var(--corona); }
+#skyPlay[aria-pressed="true"], #skyRed[aria-pressed="true"] { border-color: var(--corona); color: var(--corona-bright); }
+.sky-info { background: var(--bg-elev); border: 1px solid var(--hairline); padding: 16px; min-height: 120px; }
+.sky-info h3 { margin-bottom: 2px; }
+.sky-dl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin: 12px 0; }
+.sky-dl dt { color: var(--text-muted); font-size: .8rem; }
+.sky-dl dd { font-family: 'Space Mono', monospace; font-size: .9rem; }
+.sky-warn { color: var(--status-red); margin-top: 8px; }
+.sky-now { margin-top: 18px; }
+.sky-tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .92rem; }
+.sky-tbl th, .sky-tbl td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--hairline); }
+.sky-tbl thead th { color: var(--text-muted); font-weight: 500; font-size: .8rem; }
+.sky-pick { background: none; border: 0; color: var(--corona-bright); font: inherit; cursor: pointer; padding: 4px 0; min-height: 28px; text-align: left; text-decoration: underline dotted; }
+
+/* ---------- Calendário: vistas, filtros ---------- */
+.cal-tools { position: relative; z-index: 1; margin-bottom: 26px; }
+.cal-tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--hairline); margin-bottom: 14px; }
+.cal-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--text-muted); font: 500 .76rem 'Space Mono', monospace; letter-spacing: .12em; text-transform: uppercase; padding: 10px 14px; min-height: 42px; cursor: pointer; }
+.cal-tabs button[aria-selected="true"] { color: var(--corona); border-bottom-color: var(--corona); }
+.cal-filters { background: var(--bg-elev); border: 1px solid var(--hairline); padding: 12px 16px; margin-bottom: 18px; }
+.cal-filters summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; color: var(--text); }
+.cal-filters fieldset { border: 0; margin-top: 10px; }
+.cal-filters legend { color: var(--text-muted); font-size: .85rem; margin-bottom: 6px; }
+.cal-catf { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.cal-catf label, .cal-check { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; }
+.cal-catf label { border-left: 3px solid var(--c); padding-left: 8px; }
+.cal-catf input, .cal-check input { width: 18px; height: 18px; accent-color: var(--corona); }
+.cal-frow { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; margin-top: 12px; }
+.cal-frow select { background: var(--bg); color: var(--text); border: 1px solid var(--hairline-bright); padding: 8px 10px; font: inherit; min-height: 40px; }
+.cal-mhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.cal-mtitle { font-size: 1.3rem; flex: 1; min-width: 220px; }
+.cal-mtitle .muted { text-transform: none; font-size: .9rem; font-weight: 400; }
+.cal-grid { border: 1px solid var(--hairline); }
+.cal-row, .cal-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal-dow { padding: 6px 8px; font: .7rem 'Space Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--hairline); }
+.cal-cell { min-height: 96px; padding: 6px; border-right: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 3px; background: var(--bg); min-width: 0; }
+.cal-cell:nth-child(7n) { border-right: 0; }
+.cal-empty { background: transparent; }
+.cal-dnum { font: .78rem 'Space Mono', monospace; color: var(--text-muted); }
+.cal-today { box-shadow: inset 0 0 0 2px var(--corona); }
+.cal-today .cal-dnum { color: var(--corona-bright); font-weight: 700; }
+.cal-chip { display: block; font-size: .74rem; line-height: 1.25; padding: 3px 5px; border-left: 3px solid var(--c); background: var(--bg-elev-2); color: var(--text); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 22px; }
+.cal-chip:hover, .cal-chip:focus-visible { background: var(--bg-elev); color: var(--corona-bright); }
+@media (max-width: 700px) {
+  .cal-cell { min-height: 58px; padding: 3px; }
+  .cal-chip { font-size: 0; padding: 0; height: 8px; min-height: 8px; border-left: 0; background: var(--c); border-radius: 4px; }
+}
+.cal-year { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.cal-ymonth { background: var(--bg-elev); border: 1px solid var(--hairline); padding: 12px 14px; }
+.cal-ymonth h3 { font-size: 1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.cal-goto { background: none; border: 0; color: var(--text); font: inherit; cursor: pointer; padding: 4px 0; min-height: 28px; text-decoration: underline dotted; }
+.cal-ymonth ul, .cal-list { list-style: none; display: grid; gap: 4px; }
+.cal-ymonth li { display: flex; gap: 6px; align-items: baseline; font-size: .86rem; }
+.cal-ymonth time { font: .74rem 'Space Mono', monospace; color: var(--text-muted); min-width: 18px; }
+.cal-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: 0 0 8px; display: inline-block; }
+.cal-ymonth a, .cal-list a { color: var(--text); }
+.cal-lmonth { font-size: 1rem; margin: 22px 0 8px; color: var(--corona); }
+.cal-list li { display: grid; grid-template-columns: 140px 12px 1fr; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--hairline); }
+.cal-list time { font: .78rem 'Space Mono', monospace; color: var(--text-muted); }
+@media (max-width: 600px) { .cal-list li { grid-template-columns: 12px 1fr; } .cal-list time { grid-column: 1 / -1; } }
+
+/* ---------- Passagens de satélites ---------- */
+.pass-box { margin: 10px 0 40px; }
+.pass-box select { background: var(--bg); color: var(--text); border: 1px solid var(--hairline-bright); padding: 8px 10px; font: inherit; min-height: 40px; }
+.pass-box a.sky-city { display: inline-flex; align-items: center; text-decoration: none; }
+.tbl-scroll { overflow-x: auto; }
+.pass-tbl { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .92rem; }
+.pass-tbl th, .pass-tbl td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--hairline); white-space: nowrap; }
+.pass-tbl thead th { color: var(--text-muted); font-weight: 500; font-size: .8rem; }
+.pass-tbl tbody th { font-weight: 500; }
+#catBento[hidden], .cal-tools[hidden] { display: none !important; }
+
+/* ---------- O que ver esta noite ---------- */
+.tonight { margin-bottom: 48px; scroll-margin-top: 90px; }
+.tn-prefs { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-bottom: 16px; }
+.tn-prefs fieldset { border: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
+.tn-prefs legend { color: var(--text-muted); font: .72rem 'Space Mono', monospace; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; width: 100%; }
+.tn-prefs label { display: inline-flex; gap: 8px; align-items: center; min-height: 36px; }
+.tn-prefs input { width: 18px; height: 18px; accent-color: var(--corona); }
+.tn-head { margin-bottom: 14px; }
+.tn-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; counter-reset: tn; }
+.tn-card { background: var(--bg-elev); border: 1px solid var(--hairline); padding: 16px; display: flex; flex-direction: column; gap: 6px; counter-increment: tn; position: relative; }
+.tn-card::before { content: counter(tn); position: absolute; top: 12px; right: 14px; font: 600 .9rem 'Space Mono', monospace; color: var(--text-faint); }
+.tn-kind { font: .68rem 'Space Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--corona); }
+.tn-card h3 { font-size: 1.1rem; }
+.tn-more { margin-top: auto; padding-top: 6px; color: var(--corona-bright); min-height: 28px; display: inline-flex; align-items: center; }
+
+/* ---------- Alertas ---------- */
+.alert-box { margin-top: 24px; }
+.alert-grid { display: grid; gap: 8px; margin-bottom: 12px; }
+.alert-grid label, .alert-cats label { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; flex-wrap: wrap; }
+.alert-grid input, .alert-cats input { width: 18px; height: 18px; accent-color: var(--corona); }
+.alert-grid select { background: var(--bg); color: var(--text); border: 1px solid var(--hairline-bright); padding: 4px 6px; font: inherit; min-height: 32px; }
+.alert-cats { border: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 12px; }
+.alert-cats legend { color: var(--text-muted); font-size: .85rem; margin-bottom: 4px; width: 100%; }
+#alertToggle[aria-pressed="true"] { border-color: var(--corona); color: var(--corona-bright); }
+.alert-log { list-style: none; display: grid; gap: 4px; font-size: .88rem; margin-top: 8px; }
+.panel-head p a { color: var(--corona-bright); text-decoration: underline; }

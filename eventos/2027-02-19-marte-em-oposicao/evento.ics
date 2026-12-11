@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-02-19-marte-em-oposicao@cosmos
+DTSTAMP:20270219T154417Z
+DTSTART:20270219T154417Z
+DTEND:20270219T164417Z
+SUMMARY:Marte em oposição
+DESCRIPTION:Visível toda a noite · magnitude -1.2 https://cosmos-mzht.onrender.com/eventos/2027-02-19-marte-em-oposicao/
+URL:https://cosmos-mzht.onrender.com/eventos/2027-02-19-marte-em-oposicao/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Marte em oposição daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

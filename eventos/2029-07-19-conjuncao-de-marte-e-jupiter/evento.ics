@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2029-07-19-conjuncao-de-marte-e-jupiter@cosmos
+DTSTAMP:20290719T140653Z
+DTSTART:20290719T140653Z
+DTEND:20290719T150653Z
+SUMMARY:Conjunção de Marte e Júpiter
+DESCRIPTION:1.6° de separação · anoitecer https://cosmos-mzht.onrender.com/eventos/2029-07-19-conjuncao-de-marte-e-jupiter/
+URL:https://cosmos-mzht.onrender.com/eventos/2029-07-19-conjuncao-de-marte-e-jupiter/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Conjunção de Marte e Júpiter daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

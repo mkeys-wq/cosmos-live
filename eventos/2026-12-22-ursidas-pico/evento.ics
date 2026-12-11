@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-22-ursidas-pico@cosmos
+DTSTAMP:20261222T215412Z
+DTSTART:20261222T215412Z
+DTEND:20261222T225412Z
+SUMMARY:Úrsidas · pico
+DESCRIPTION:Até ~10/h em céu perfeito · Lua 99% https://cosmos-mzht.onrender.com/eventos/2026-12-22-ursidas-pico/
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-22-ursidas-pico/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Úrsidas · pico daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

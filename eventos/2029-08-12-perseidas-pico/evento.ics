@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2029-08-12-perseidas-pico@cosmos
+DTSTAMP:20290812T202356Z
+DTSTART:20290812T202356Z
+DTEND:20290812T212356Z
+SUMMARY:Perseidas · pico
+DESCRIPTION:Até ~100/h em céu perfeito · Lua 13% https://cosmos-mzht.onrender.com/eventos/2029-08-12-perseidas-pico/
+URL:https://cosmos-mzht.onrender.com/eventos/2029-08-12-perseidas-pico/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Perseidas · pico daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

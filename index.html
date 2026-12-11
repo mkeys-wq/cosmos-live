@@ -1503,6 +1503,23 @@
         <span class="legend-item"><span class="kbadge kbadge-sim">Simulação</span> modelo ilustrativo</span>
       </div>
       <div class="ctrl-grid" id="ctrlGrid"><div class="panel panel-wide"><div class="panel-empty">A carregar dados…</div></div></div>
+      <section class="panel alert-box" id="alertas" aria-labelledby="h-alertas">
+        <div class="panel-head"><div><h2 id="h-alertas">Alertas no browser</h2><p>Opcionais. Funcionam enquanto o COSMOS estiver aberto num separador; nada é enviado para servidores. Para lembretes com o site fechado, exporta os acontecimentos do <a href="#calendario">calendário</a> para o teu calendário.</p></div></div>
+        <div class="panel-body alert-body">
+          <div class="alert-grid">
+            <label><input type="checkbox" data-a="iss"> Passagens da ISS no meu local, <select data-a="issMin" aria-label="Antecedência para a ISS"><option value="5">5</option><option value="10">10</option><option value="15">15</option></select> min antes</label>
+            <label><input type="checkbox" data-a="launches"> Lançamentos confirmados, <select data-a="launchMin" aria-label="Antecedência para lançamentos"><option value="15">15</option><option value="30">30</option><option value="60">60</option></select> min antes</label>
+            <label><input type="checkbox" data-a="kp"> Tempestade geomagnética a partir de Kp <select data-a="kpMin" aria-label="Limiar do índice Kp"><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
+            <label><input type="checkbox" data-a="events"> Acontecimentos do calendário, <select data-a="eventMin" aria-label="Antecedência para acontecimentos"><option value="30">30 min</option><option value="60">1 h</option><option value="1440">1 dia</option></select> antes</label>
+          </div>
+          <fieldset class="alert-cats"><legend>Categorias do calendário</legend>
+            <label><input type="checkbox" data-acat value="eclipses"> Eclipses</label><label><input type="checkbox" data-acat value="meteoros"> Chuvas de meteoros</label><label><input type="checkbox" data-acat value="luas"> Luas</label><label><input type="checkbox" data-acat value="planetas"> Planetas</label><label><input type="checkbox" data-acat value="missoes"> Missões</label><label><input type="checkbox" data-acat value="estacoes"> Estações</label><label><input type="checkbox" data-acat value="cometas"> Asteroides e cometas</label>
+          </fieldset>
+          <div class="plan-row"><button type="button" class="sky-city" id="alertToggle" aria-pressed="false">Ativar alertas</button><span class="muted" id="alertState" role="status"></span></div>
+          <p class="muted" id="alertNext"></p>
+          <ul class="alert-log" id="alertLog" aria-label="Alertas recebidos"></ul>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -1670,6 +1687,18 @@
         <div class="simulation-notice" id="simNotice" style="display:none"><strong>Modo simulação:</strong> A API externa está bloqueada pelo sandbox do artifact. A posição mostrada é calculada a partir dos elementos orbitais reais da ISS (período 92.68 min, inclinação 51.6°) — é uma aproximação, não a posição exata em tempo real. Se abrires este ficheiro diretamente no browser, os dados passam a ser reais.</div>
       </div>
 
+      <section class="pass-box" id="passagens" aria-labelledby="h-pass">
+        <h2 class="sec-h2" id="h-pass">Quando posso ver <em>passar?</em></h2>
+        <p class="page-intro" style="margin-bottom:16px">Passagens visíveis a olho nu da ISS, da estação chinesa Tiangong e do Hubble, para o local escolhido: <strong id="passLoc">Lisboa</strong>.</p>
+        <div class="plan-row">
+          <label class="pn-date">Satélite <select id="passObj"></select></label>
+          <label class="pn-date">Período <select id="passDays"><option value="3">3 dias</option><option value="7" selected>7 dias</option><option value="10">10 dias</option></select></label>
+          <button type="button" class="sky-city" id="passGeo">Usar a minha localização</button>
+          <a class="sky-city" href="#observar">Escolher outro local</a>
+        </div>
+        <p class="muted" id="passMsg" role="status"></p>
+        <div id="passOut" aria-live="polite"><div class="panel-empty">A preparar…</div></div>
+      </section>
       <div id="satLive"><div class="panel-empty">A carregar o catálogo de satélites…</div></div>
 
       <div class="orbit-types">
@@ -1711,6 +1740,7 @@
         <span class="eyebrow">Sondas · rovers · telescópios</span>
         <h1 class="page-h1">Missões <em>em Curso</em></h1>
         <p class="page-intro">Enquanto lês isto, dezenas de máquinas construídas pela humanidade estão a explorar o sistema solar. Duas viajam pelo espaço interestelar, dois rovers percorrem Marte e o BepiColombo acaba de chegar a Mercúrio. Estado revisto a 6 de dezembro de 2026; as fotografias de Marte e as distâncias das sondas atualizam-se sozinhas.</p>
+        <p class="page-intro"><a class="inline-cta" href="/missoes/">Base de dados com todas as missões, ativas e históricas →</a></p>
       </div>
 
       <div class="missions-grid">
@@ -1868,6 +1898,7 @@
         <span class="eyebrow">Planetas · Lua · APOD</span>
         <h1 class="page-h1">Sistema <em>Solar</em></h1>
         <p class="page-intro">Um orrery é um modelo mecânico do sistema solar. Este é digital e <em>ilustrativo, fora de escala</em>: Mercúrio dá uma volta em 6 segundos e Neptuno em 2 minutos e meio, mas na realidade Neptuno demora 684 vezes mais do que Mercúrio. Em baixo: a fase da Lua para hoje, calculada em tempo real, e a imagem astronómica do dia da NASA.</p>
+        <p class="page-intro"><a class="inline-cta" href="/universo/">Ficha de cada corpo do Sistema Solar →</a> · <a class="inline-cta" href="/exoplanetas/">Catálogo de exoplanetas →</a></p>
       </div>
 
       <div class="orrery-section">
@@ -1959,6 +1990,7 @@
           <div class="apod-title" id="apodTitle">—</div>
           <div class="apod-date" id="apodDate">—</div>
           <a class="apod-link" id="apodLink" href="https://apod.nasa.gov/" target="_blank" rel="noopener">Ver na NASA →</a>
+          <a class="apod-link" href="/imagem-do-dia/">Arquivo das imagens do dia →</a>
         </div>
       </div>
     </div>
@@ -1973,6 +2005,27 @@
         <h1 class="page-h1">Onde <em>Observar</em></h1>
         <p class="page-intro">Portugal tem uma vantagem invisível: <strong>algumas das mais escuras noites do sul da Europa</strong>. O Alqueva foi o primeiro Destino Turístico Starlight do mundo. Aqui estão os melhores sítios, uma explicação da escala de escuridão, e o guia prático do observador.</p>
       </div>
+
+      <section class="tonight" id="esta-noite" aria-labelledby="h-tonight">
+        <h2 class="sec-h2" id="h-tonight" style="margin-top:0">O que posso observar <em>esta noite?</em></h2>
+        <p class="page-intro" style="margin-bottom:16px">Recomendações para <strong id="tonightLoc">Lisboa</strong>, ordenadas pelo que vale mais a pena, de acordo com o equipamento e os interesses que escolheres. Muda o local no planeador abaixo.</p>
+        <div class="tn-prefs">
+          <fieldset id="tonightEquip"><legend>Equipamento</legend>
+            <label><input type="radio" name="tnEquip" value="olho"> Olho nu</label>
+            <label><input type="radio" name="tnEquip" value="binoculos"> Binóculos</label>
+            <label><input type="radio" name="tnEquip" value="telescopio"> Telescópio</label>
+          </fieldset>
+          <fieldset id="tonightInt"><legend>Interesses</legend>
+            <label><input type="checkbox" value="planetas"> Planetas</label>
+            <label><input type="checkbox" value="lua"> Lua</label>
+            <label><input type="checkbox" value="estrelas"> Estrelas e constelações</label>
+            <label><input type="checkbox" value="ceu-profundo"> Céu profundo</label>
+            <label><input type="checkbox" value="satelites"> Satélites</label>
+            <label><input type="checkbox" value="meteoros"> Chuvas de meteoros</label>
+          </fieldset>
+        </div>
+        <div id="tonightOut" aria-live="polite"><div class="home-empty">A preparar…</div></div>
+      </section>
 
       <section class="planner" id="planetas-mundo" aria-labelledby="h-plan" tabindex="-1">
         <h2 class="sec-h2" id="h-plan" style="margin-top:0">Que planetas posso ver, <em>e onde?</em></h2>
@@ -2000,6 +2053,43 @@
           <p class="sky-note">A localização fica neste browser. Para obter o fuso horário e as nuvens previstas, as coordenadas são enviadas ao Open-Meteo arredondadas a cerca de 1 km.</p>
         </div>
         <div id="planOut" aria-live="polite"><div class="home-empty">A preparar…</div></div>
+      </section>
+
+      <section class="sky-map" id="mapa-ceu" aria-labelledby="h-sky" tabindex="-1">
+        <h2 class="sec-h2" id="h-sky">Mapa do <em>céu</em></h2>
+        <p class="page-intro" style="margin-bottom:18px">O céu tal como se vê no local escolhido acima (<strong id="skyLoc">Lisboa</strong>), à hora que quiseres. O centro do círculo é o ponto por cima da tua cabeça e a borda é o horizonte. Segura o mapa por cima da cabeça, virado para a direção indicada em baixo. Toca num astro para ver a posição, a magnitude e quando nasce e se põe.</p>
+        <div class="sky-layout">
+          <div class="sky-canvas-wrap"><canvas id="skyCanvas" role="img" aria-label="Mapa do céu"></canvas></div>
+          <div class="sky-side">
+            <form id="skyFind" class="plan-search" role="search">
+              <label for="skyQ" class="pn-date">Encontrar no céu</label>
+              <div class="plan-search-row"><input id="skyQ" list="skyList" type="search" placeholder="Júpiter, Vega, Orion, M31…" autocomplete="off"><button type="submit" class="sky-city">Mostrar</button></div>
+              <datalist id="skyList"></datalist><p id="skyFindMsg" class="muted" role="status"></p>
+            </form>
+            <div class="sky-ctrl">
+              <label class="pn-date">Data e hora <input type="datetime-local" id="skyTime"></label>
+              <span class="muted" id="skyTz"></span>
+              <div class="plan-row">
+                <button type="button" class="sky-city" id="skyNowBtn">Agora</button>
+                <button type="button" class="sky-city" data-sky-step="-60" aria-label="Recuar 1 hora">−1 h</button>
+                <button type="button" class="sky-city" data-sky-step="60" aria-label="Avançar 1 hora">+1 h</button>
+                <button type="button" class="sky-city" id="skyPlay" aria-pressed="false">▶ Animar o céu</button>
+              </div>
+              <label class="pn-date">Virado para <select id="skyFacing"><option value="180" selected>Sul</option><option value="0">Norte</option><option value="90">Este</option><option value="270">Oeste</option></select></label>
+              <label class="pn-date">Estrelas até à magnitude <strong id="skyMagV">5,0</strong> <input type="range" id="skyMag" min="2" max="5.5" step="0.5" value="5"></label>
+              <fieldset class="sky-toggles"><legend class="sr-only">Camadas</legend>
+                <label><input type="checkbox" id="skyLines" checked> Linhas das constelações</label>
+                <label><input type="checkbox" id="skyCons" checked> Nomes das constelações</label>
+                <label><input type="checkbox" id="skyMessier" checked> Objetos Messier</label>
+                <label><input type="checkbox" id="skyGrid" checked> Grelha (30° e 60°)</label>
+              </fieldset>
+              <button type="button" class="sky-city" id="skyRed" aria-pressed="false">Modo noturno vermelho</button>
+            </div>
+            <div id="skyInfo" class="sky-info" aria-live="polite"></div>
+          </div>
+        </div>
+        <div id="skyNow" class="sky-now" aria-live="polite"><div class="home-empty">A preparar o mapa…</div></div>
+        <p class="sky-note">Posições calculadas no teu browser com o <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a> (precisão de cerca de 1 minuto de arco), com refração atmosférica. Estrelas até à magnitude 5,5, linhas das constelações e catálogo Messier do projeto <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a> (Olaf Frohn, licença BSD). Tamanhos dos astros ilustrativos.</p>
       </section>
 
       <h2 class="sec-h2">Onde observar em Portugal</h2>
@@ -2267,7 +2357,7 @@
       <div class="page-header">
         <span class="eyebrow">Academia COSMOS</span>
         <h1 class="page-h1">Aprender <em>o Universo e a Terra</em></h1>
-        <p class="page-intro">Explicações curtas, escritas para o público geral e para o ensino secundário, cada uma com as fontes científicas indicadas. Começa por onde a curiosidade te levar: cada tema abre na página onde estão também os dados ao vivo.</p>
+        <p class="page-intro">Explicações curtas, escritas para o público geral e para o ensino secundário, cada uma com as fontes científicas indicadas. Começa por onde a curiosidade te levar: cada tema abre na página onde estão também os dados ao vivo. Dúvidas de vocabulário? Consulta o <a class="inline-cta" href="/glossario/">glossário</a>.</p>
       </div>
       <div id="acadIndex">
         <h2 class="sec-h2" style="margin-top:0">Percursos</h2>
@@ -2289,6 +2379,11 @@
     <a href="#arquivo" data-route="arquivo">Arquivo</a>
     <a href="#comunidade" data-route="comunidade">Comunidade</a>
     <a href="#controlo" data-route="controlo">Estado das fontes</a>
+    <a href="/universo/">Sistema Solar</a>
+    <a href="/missoes/">Missões</a>
+    <a href="/eventos/">Eventos</a>
+    <a href="/exoplanetas/">Exoplanetas</a>
+    <a href="/glossario/">Glossário</a>
   </nav>
   <span>Nascido no dia do eclipse · 12.08.2026 · <em>Olha para cima</em></span>
 </footer>
@@ -2768,7 +2863,7 @@ function downloadIcs(catKey, idx) {
   const uid = `${catKey}-${idx}-${d.getTime()}@cosmos.pt`;
   const now = fmt(new Date());
   const desc = (ev.description || ev.short).replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
-  const ics = `BEGIN:VCALENDAR
+  const ics = (`BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//COSMOS//Almanaque Celeste//PT
 CALSCALE:GREGORIAN
@@ -2780,8 +2875,13 @@ DTEND:${end}
 SUMMARY:${ev.title.replace(/,/g, '\\,')}
 DESCRIPTION:${desc}
 CATEGORIES:${cat.name}
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lembrete COSMOS
+END:VALARM
 END:VEVENT
-END:VCALENDAR`;
+END:VCALENDAR`).replace(/\n/g, '\r\n');
   const blob = new Blob([ics], { type: 'text/calendar' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -2789,7 +2889,7 @@ END:VCALENDAR`;
   a.download = `cosmos-${catKey}-${idx}.ics`;
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showToast('Ficheiro descarregado — abre para adicionar ao calendário');
+  showToast('Ficheiro descarregado, com lembrete 1 hora antes. Abre-o para adicionar ao calendário.');
 }
 
 // Share event URL (copy to clipboard)
@@ -3083,5 +3183,9 @@ loadTests();
 <script src="js/terra.js" defer></script>
 <script src="js/planetas.js" defer></script>
 <script src="js/pesquisa.js" defer></script>
+<script src="js/ceu.js" defer></script>
+<script src="js/calendario.js" defer></script>
+<script src="js/estanoite.js" defer></script>
+<script src="js/alertas.js" defer></script>
 </body>
 </html>

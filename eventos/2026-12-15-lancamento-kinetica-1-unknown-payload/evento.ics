@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-15-lancamento-kinetica-1-unknown-payload@cosmos
+DTSTAMP:20261215T031500Z
+DTSTART:20261215T031500Z
+DTEND:20261215T041500Z
+SUMMARY:Lançamento · Kinetica 1 | Unknown Payload
+DESCRIPTION:CAS Space · Confirmado https://cosmos-mzht.onrender.com/eventos/2026-12-15-lancamento-kinetica-1-unknown-payload/
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-15-lancamento-kinetica-1-unknown-payload/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Kinetica 1 | Unknown Payload daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

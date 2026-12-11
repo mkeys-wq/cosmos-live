@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-14-lancamento-long-march-12-satnet-leo-group-tbd@cosmos
+DTSTAMP:20261214T072500Z
+DTSTART:20261214T072500Z
+DTEND:20261214T082500Z
+SUMMARY:Lançamento · Long March 12 | SatNet LEO Group TBD?
+DESCRIPTION:China Aerospace Science and Technology Corporation · Confirmado https://cosmos-mzht.onrender.com/eventos/2026-12-14-lancamento-long-march-12-satnet-leo-group-tbd/
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-14-lancamento-long-march-12-satnet-leo-group-tbd/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Long March 12 | SatNet LEO Group TBD? daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

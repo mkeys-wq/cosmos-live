@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2029-01-14-eclipse-solar-parcial@cosmos
+DTSTAMP:20290114T171228Z
+DTSTART:20290114T171228Z
+DTEND:20290114T181228Z
+SUMMARY:Eclipse solar parcial
+DESCRIPTION:Não visível de Portugal https://cosmos-mzht.onrender.com/eventos/2029-01-14-eclipse-solar-parcial/
+URL:https://cosmos-mzht.onrender.com/eventos/2029-01-14-eclipse-solar-parcial/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Eclipse solar parcial daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2029-01-03-quadrantidas-pico@cosmos
+DTSTAMP:20290103T154022Z
+DTSTART:20290103T154022Z
+DTEND:20290103T164022Z
+SUMMARY:Quadrântidas · pico
+DESCRIPTION:Até ~80/h em céu perfeito · Lua 92% https://cosmos-mzht.onrender.com/eventos/2029-01-03-quadrantidas-pico/
+URL:https://cosmos-mzht.onrender.com/eventos/2029-01-03-quadrantidas-pico/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Quadrântidas · pico daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR
