@@ -4,7 +4,7 @@
     "source": "NASA · Global Imagery Browse Services (GIBS)",
     "source_url": "https://www.earthdata.nasa.gov/",
     "kind": "periodico",
-    "fetched_at": "2026-12-11T09:23:39.722Z"
+    "fetched_at": "2026-12-11T22:13:44.313Z"
   },
   "layers": [
     {
@@ -58,8 +58,8 @@
       "matrix_set": "GoogleMapsCompatible_Level7",
       "max_zoom": 7,
       "ext": "png",
-      "default_date": "2026-12-09",
-      "range": "2026-02-08/2026-12-09/P1D",
+      "default_date": "2026-12-10",
+      "range": "2026-02-08/2026-12-10/P1D",
       "legend": null,
       "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/GHRSST_L4_MUR_Sea_Surface_Temperature/default/{time}/GoogleMapsCompatible_Level7/{z}/{y}/{x}.png"
     },
@@ -72,8 +72,8 @@
       "matrix_set": "GoogleMapsCompatible_Level6",
       "max_zoom": 6,
       "ext": "png",
-      "default_date": "2026-12-09",
-      "range": "2026-05-27/2026-12-09/P1D",
+      "default_date": "2026-12-10",
+      "range": "2026-05-27/2026-12-10/P1D",
       "legend": null,
       "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/IMERG_Precipitation_Rate/default/{time}/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png"
     },
@@ -114,8 +114,8 @@
       "matrix_set": "GoogleMapsCompatible_Level7",
       "max_zoom": 7,
       "ext": "png",
-      "default_date": "2026-12-10",
-      "range": "2025-12-29/2026-12-10/P1D",
+      "default_date": "2026-12-11",
+      "range": "2025-12-29/2026-12-11/P1D",
       "legend": null,
       "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Aqua_L2_Chlorophyll_A/default/{time}/GoogleMapsCompatible_Level7/{z}/{y}/{x}.png"
     },
@@ -128,8 +128,8 @@
       "matrix_set": "GoogleMapsCompatible_Level6",
       "max_zoom": 6,
       "ext": "png",
-      "default_date": "2026-12-07",
-      "range": "2026-03-29/2026-12-07/P1D",
+      "default_date": "2026-12-08",
+      "range": "2026-03-29/2026-12-08/P1D",
       "legend": null,
       "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/SMAP_L3_Sea_Surface_Salinity_CAP_8Day_RunningMean/default/{time}/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png"
     },
@@ -160,10 +160,38 @@
       "range": null,
       "legend": null,
       "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/Reference_Labels_15m/default/GoogleMapsCompatible_Level13/{z}/{y}/{x}.png"
+    },
+    {
+      "id": "MODIS_Terra_NDVI_8Day",
+      "title": "Vegetação (NDVI)",
+      "group": "overlay",
+      "kind": "observacao",
+      "what": "Índice de vegetação por diferença normalizada: verde mais intenso indica vegetação mais densa e ativa. Composição de vários dias.",
+      "matrix_set": "GoogleMapsCompatible_Level9",
+      "max_zoom": 9,
+      "ext": "png",
+      "default_date": "2026-12-01",
+      "range": "2026-02-10/2026-12-01/P1D",
+      "legend": null,
+      "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_NDVI_8Day/default/{time}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.png"
+    },
+    {
+      "id": "MODIS_Combined_Value_Added_AOD",
+      "title": "Aerossóis (poeiras, fumo, poluição)",
+      "group": "overlay",
+      "kind": "estimativa",
+      "what": "Espessura ótica dos aerossóis: poeiras do Sara, fumo de incêndios e poluição. Valores altos indicam ar mais carregado; não mede a qualidade do ar ao nível do solo.",
+      "matrix_set": "GoogleMapsCompatible_Level6",
+      "max_zoom": 6,
+      "ext": "png",
+      "default_date": "2026-12-10",
+      "range": "2026-12-03/2026-12-10/P1D",
+      "legend": null,
+      "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Combined_Value_Added_AOD/default/{time}/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png"
     }
   ],
   "missing": [
-    "VIIRS_SNPP_Thermal_Anomalies_375m_All"
+    "Incêndios e anomalias térmicas"
   ],
   "wms": {
     "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&STYLES=&CRS=EPSG:4326&BBOX=-90,-180,90,180&FORMAT=image/jpeg&LAYERS={layers}&WIDTH={w}&HEIGHT={h}&TIME={time}",

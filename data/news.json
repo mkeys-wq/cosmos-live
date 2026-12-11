@@ -4,171 +4,171 @@
     "source": "Spaceflight News API · The Space Devs",
     "source_url": "https://spaceflightnewsapi.net/",
     "kind": "periodico",
-    "fetched_at": "2026-12-11T09:23:22.597Z"
+    "fetched_at": "2026-12-11T22:11:52.557Z"
   },
   "language": "en",
   "articles": [
     {
-      "id": 41165,
-      "title": "Leonardo to Boost Stake in Italian Rocket Builder Avio From 18% to Nearly 30%",
-      "url": "https://europeanspaceflight.com/leonardo-to-boost-stake-in-italian-rocket-builder-avio-from-18-to-nearly-30/",
-      "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/Leonardo-to-Boost-Stake-in-Italian-Rocket-Builder-Avio-From-18-to-Nearly-30-Percent.webp",
-      "site": "European Spaceflight",
-      "summary": "Italian aerospace and defence giant Leonardo has announced plans to increase its stake in Avio from 18.04% to as much as 29.9%. Despite the move, the company has expressed support for Finnish satellite operator ICEYE’s interest in acquiring Avio and ruled out launching a competing bid. In a 10 December announcement, Leonardo confirmed that its […]\nThe post Leonardo to Boost Stake in Italian Rocket",
-      "published_at": "2026-12-11T06:00:47Z"
-    },
-    {
-      "id": 41163,
-      "title": "APOD: 2026 December 11 – Galaxies in the Furnace",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-11-galaxies-in-the-furnace/",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/2000x1321NGRST_Fornax.jpg",
+      "id": 41414,
+      "title": "Rise of “Rise”: NASA’s Artemis II Mission’s Beloved ZGI, Moon Mascot",
+      "url": "https://www.nasa.gov/general/rise-of-rise-nasas-artemis-ii-missions-beloved-zgi-moon-mascot/",
+      "image": "https://images-assets.nasa.gov/image/NHQ202605120023/NHQ202605120023~large.jpg",
       "site": "NASA",
-      "summary": "APOD Science APOD APOD: 2026 December 11 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Galaxies in the […]",
-      "published_at": "2026-12-11T05:05:00Z"
+      "summary": "NASA’s historic Artemis II mission, which took place in April 2026, flew astronauts around the Moon for the first time since NASA’s Apollo program ended more than fifty years ago. These crew members included NASA astronauts Reid Wiseman, Victor Glover, and Christina Koch and CSA (Canadian Space Agency) astronaut Jeremy Hansen. But the astronauts were […]",
+      "published_at": "2026-12-11T21:39:41Z"
     },
     {
-      "id": 41164,
-      "title": "Twin Cyclones, Opposite Spin",
-      "url": "https://science.nasa.gov/earth/earth-observatory/twin-cyclones-opposite-spin/",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/twin-cyclones,-opposite-spin/twincyclones_vir_20261210.jpg",
-      "site": "NASA",
-      "summary": "Separated by the equator, tropical cyclones Kaani and Bertrand spun over the Indian Ocean as near-mirror images.",
-      "published_at": "2026-12-11T05:00:00Z"
-    },
-    {
-      "id": 41162,
-      "title": "Amazon secures at least 70 launches on Relativity’s unflown Terran R rocket",
-      "url": "https://spaceflightnow.com/2026/12/11/amazon-secures-at-least-70-launches-on-relativitys-unflown-terran-r-rocket/",
-      "image": "https://spaceflightnow.com/wp-content/uploads/2026/12/20261210_TerranR_Amazon_Hero_Render.png",
-      "site": "Spaceflight Now",
-      "summary": "Amazon ordered 28 flights out of the at least 70 reserved for the tech giant. Relativity Space will begin launching Amazon Leo satellites on its Terran R rockets in 2028.",
-      "published_at": "2026-12-11T02:11:23Z"
-    },
-    {
-      "id": 41161,
-      "title": "Relativity plans second Cape pad for Terran R alongside expanded Amazon Leo deal",
-      "url": "https://www.nasaspaceflight.com/2026/12/relativity-second-cape-pad-terran-r-expanded-amazon-leo/",
-      "image": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/NSF-2026-12-10-23-21-32-337.jpg",
-      "site": "NASASpaceflight",
-      "summary": "Relativity Space has secured a Right of Entry (ROE) from the US Space Force to…\nThe post Relativity plans second Cape pad for Terran R alongside expanded Amazon Leo deal appeared first on NASASpaceFlight.com.",
-      "published_at": "2026-12-11T01:46:57Z"
-    },
-    {
-      "id": 41160,
-      "title": "More Than 1000 NASA Volunteers Have Co-Authored Scientific Papers",
-      "url": "https://science.nasa.gov/get-involved/citizen-science/1000-nasa-volunteers-have-co-authored-scientific-papers/",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/citizen-science/highlights/2026/NASA_citizen_scientists_collage.jpg",
-      "site": "NASA",
-      "summary": "After a recent count, NASA is proud to report that more than 1000 people who have volunteered for NASA science projects have co-authored peer-reviewed research papers with scientists on those project teams. Thirty of these papers have volunteers as first authors! These volunteers made incredible contributions like: And all of them saw their passion and […]",
-      "published_at": "2026-12-10T22:55:00Z"
-    },
-    {
-      "id": 41159,
-      "title": "NASA’s Space Station Research Advances Future Moon, Mars Infrastructure",
-      "url": "https://www.nasa.gov/missions/station/iss-research/nasas-space-station-research-advances-future-moon-mars-infrastructure/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/iss066e078282medium.jpg",
-      "site": "NASA",
-      "summary": "Getting humans to the Moon and Mars is one challenge. Staying there is another, requiring new ways to build habitats, manufacture materials, and repair equipment far from Earth. The International Space Station provides a unique environment to test technology outside of Earth’s gravity and protective atmosphere, helping advance the tools and capabilities future explorers will […]",
-      "published_at": "2026-12-10T16:30:00Z"
-    },
-    {
-      "id": 41158,
-      "title": "Replica Spacesuit at Embassy of Italy",
-      "url": "https://www.nasa.gov/image-article/replica-spacesuit-at-embassy-of-italy/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/55696944157-65bb477c31-o.jpg",
-      "site": "NASA",
-      "summary": "A spacesuit replica is seen at Italian Space Day at the Embassy of Italy in Washington, Tuesday, Dec. 8, 2026. NASA Administrator Jared Isaacman and Ambassador and Special Commissioner Mario Cospito of the Italian Space Agency signed an agreement for the Multi-Purpose Habitation module at the event, formalizing Italy’s role in supporting NASA’s Moon Base […]",
-      "published_at": "2026-12-10T16:12:40Z"
-    },
-    {
-      "id": 41142,
-      "title": "Space Force targets budget and procurement rules in next phase of reforms",
-      "url": "https://spacenews.com/space-force-targets-budget-and-procurement-rules-in-next-phase-of-reforms/",
-      "image": "https://i0.wp.com/spacenews.com/wp-content/uploads/2026/12/261208-F-AT849-5349-scaled.jpg?fit=1024%2C681&ssl=1",
-      "site": "SpaceNews",
-      "summary": "Schiess outlines plans to delegate authority over technical requirements and seek greater flexibility from Congress.\nThe post Space Force targets budget and procurement rules in next phase of reforms appeared first on SpaceNews.",
-      "published_at": "2026-12-10T15:36:06Z"
-    },
-    {
-      "id": 41141,
-      "title": "ESA Awards MaiaSpace Launcher Challenge Contract Months After Others",
-      "url": "https://europeanspaceflight.com/esa-awards-maiaspace-launcher-challenge-contract-months-after-others/",
-      "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/ESA-Awards-MaiaSpace-Launcher-Challenge-Contract-Months-After-Others.webp",
-      "site": "European Spaceflight",
-      "summary": "The European Space Agency (ESA) has signed a €173 million European Launcher Challenge contract with ArianeGroup subsidiary MaiaSpace. The award comes more than three months after the agency announced contracts with the company’s three competitors. In a 10 December update to its original 27 August announcement, ESA confirmed that it had signed the contract with […]\r\nThe post ESA Awards MaiaSpace La",
-      "published_at": "2026-12-10T15:25:45Z"
-    },
-    {
-      "id": 41140,
-      "title": "A new test for Space Force acquisition",
-      "url": "https://spacenews.com/a-new-test-for-space-force-acquisition/",
-      "image": "https://i0.wp.com/spacenews.com/wp-content/uploads/2026/12/space-minds-spacepower-2000-1500-hernandez-baquero-scaled.jpg?fit=1024%2C768&ssl=1",
-      "site": "SpaceNews",
-      "summary": "In this episode, SpaceNews’ Mike Gruss talks with Space Force acquisition chief Erich Hernandez-Baquero at the Spacepower conference. He describes the bottlenecks to moving faster, what needs to be done […]\nThe post A new test for Space Force acquisition appeared first on SpaceNews.",
-      "published_at": "2026-12-10T15:03:03Z"
-    },
-    {
-      "id": 41139,
-      "title": "Two years after a near-death experience, Relativity Space is roaring back to life",
-      "url": "https://arstechnica.com/space/2026/12/two-years-after-a-near-death-experience-relativity-space-is-roaring-back-to-life/",
-      "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/LB_-S1-Stage-Mate_00.png",
+      "id": 41413,
+      "title": "Voyager 1 stopped communicating, so NASA tried turning it off and on again",
+      "url": "https://arstechnica.com/space/2026/12/voyager-1-stopped-communicating-so-nasa-tried-turning-it-off-and-on-again/",
+      "image": "https://cdn.arstechnica.net/wp-content/uploads/2023/07/GettyImages-1157145069.jpg",
       "site": "Arstechnica",
-      "summary": "\"Launch capacity remains the biggest constraint to unlocking the global space economy.\"",
-      "published_at": "2026-12-10T15:00:00Z"
+      "summary": "Voyager 1 is now more than one light-day from Earth.",
+      "published_at": "2026-12-11T20:07:30Z"
     },
     {
-      "id": 41138,
-      "title": "NASA’s HiCAM Project Advances Aircraft Manufacturing Technologies",
-      "url": "https://www.nasa.gov/centers-and-facilities/langley/nasas-hicam-project-advances-aircraft-manufacturing-technologies/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/november-2026-group-photo.jpg",
+      "id": 41412,
+      "title": "Historical Wind Tunnel Gallery",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/historical-wind-tunnel-gallery/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/e-7-stoval-wind-tunnel-test.jpg",
       "site": "NASA",
-      "summary": "NASA’s Hi-Rate Composite Aircraft Manufacturing (HiCAM) project reached a key milestone in advancing faster aircraft production when its manufacturing teams reached agreement on designs for large-scale wing and fuselage demonstrations planned for 2028 and 2029.  The progress was highlighted during a technical review and working group meetings held Nov. 3-5 at NASA’s Langley Research Center […]",
-      "published_at": "2026-12-10T14:40:16Z"
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS As an additional feature for the Beginner’s Guide to Wind Tunnels, we are including a gallery of photographs of wind tunnels. These are historical photographs of wind tunnels currently used by NASA. Historical Wind Tunnel Gallery Wind Tunnels Build by Students Wright Memorial Tunnel Gallery Kirkwood High School Wind Tunnel Under the direction of […]",
+      "published_at": "2026-12-11T19:22:28Z"
     },
     {
-      "id": 41143,
-      "title": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury",
-      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
-      "image": "https://media.esa.int/global/public/common/misc/2026/12/403033/image-thumb__403033__fit_large/bepicolombo-mpo-simbio-sys-first-mercury-image-2026-10-18.ded0b972.webp",
-      "site": "ESA",
-      "summary": "From the ESA Blogs.",
-      "published_at": "2026-12-10T09:40:00Z"
-    },
-    {
-      "id": 41137,
-      "title": "ESA to Redesign Space Rider Recovery System Following Failed Drop Test",
-      "url": "https://europeanspaceflight.com/esa-to-redesign-space-rider-recovery-system-following-failed-drop-test/",
-      "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/ESA-to-Redesign-Space-Rider-Recovery-System-Following-Failed-Drop-Test.webp",
-      "site": "European Spaceflight",
-      "summary": "The European Space Agency has identified shortcomings in the design of Space Rider’s recovery system as one of three factors likely to have contributed to a failed drop test. The test resulted in the loss of a full-scale model of the reusable spacecraft in October. On 9 December, ESA published a summary of the preliminary […]\r\nThe post ESA to Redesign Space Rider Recovery System Following Failed D",
-      "published_at": "2026-12-10T06:00:28Z"
-    },
-    {
-      "id": 41135,
-      "title": "APOD: 2026 December 10 – Toward the Galactic Center Roman",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/STScI-01M91239P2E7R443PXVB8R7Y3H.jpg",
+      "id": 41402,
+      "title": "Basic Object Motion",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/basic-object-motion/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/bmotion.jpg",
       "site": "NASA",
-      "summary": "APOD Science APOD APOD: 2026 December 10 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Toward the Galactic […]",
-      "published_at": "2026-12-10T05:05:00Z"
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time dimension. Objects move within this domain in two ways. An object translates, or changes location, from one point to another. And an object rotates, or changes its attitude. In general, the motion of any object involves […]",
+      "published_at": "2026-12-11T17:05:34Z"
     },
     {
-      "id": 41136,
-      "title": "A Wet Turnaround for the Four Corners",
-      "url": "https://science.nasa.gov/earth/earth-observatory/a-wet-turnaround-for-the-four-corners/",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/drought-and-then-deluge-for-the-four-corners/fourcornersgws_grc_20260907.jpg",
+      "id": 41403,
+      "title": "Motion of Free Falling Object",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/motion-of-free-falling-object/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2025/06/bga-motion-of-free-falling.jpg",
       "site": "NASA",
-      "summary": "Satellite-based groundwater maps show how quickly fall rains reversed drought in much of the Southwest.",
-      "published_at": "2026-12-10T05:01:00Z"
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Motion of Free Falling Object Free Falling An object that falls through a vacuum is subjected to only one external force, the gravitational force, expressed as the weight of the object. An object that is moving only because of the action of gravity is said to be free falling and its motion is described by Newton’s second law of […]",
+      "published_at": "2026-12-11T17:04:57Z"
     },
     {
-      "id": 41134,
-      "title": "Live coverage: SpaceX to launch classified payload for the National Reconnaissance Office",
-      "url": "https://spaceflightnow.com/2026/12/10/live-coverage-spacex-to-launch-classified-payload-for-the-national-reconnaissance-office-2/",
-      "image": "https://spaceflightnow.com/wp-content/uploads/2026/12/20261205_NROL_132_Vertical_pad.jpg",
-      "site": "Spaceflight Now",
-      "summary": "The NROL-53 mission will see a SpaceX Falcon 9 rocket launch the payload into a rarely used retrograde orbit. Liftoff from pad 4E at Vandenberg Space Force Base is scheduled during a window that opens at 6 a.m. PST (9 a.m. EST / 1400 UTC).",
-      "published_at": "2026-12-10T02:03:43Z"
+      "id": 41404,
+      "title": "Free Fall without Air Resistance",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/free-fall-without-air-resistance/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2025/06/bga-free-fall-without-air-resistance.jpg",
+      "site": "NASA",
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Free Fall without Air Resistance Weight Equation An object that falls through a vacuum is subjected to only one external force, the gravitational force, expressed as the weight of the object. The weight equation defines the weight W to be equal to the mass of the object m times the gravitational acceleration g: \\[\\LARGE W=m\\cdot g\\ \\] Free Falling the value of g is ",
+      "published_at": "2026-12-11T17:04:40Z"
+    },
+    {
+      "id": 41405,
+      "title": "Falling Object with Air Resistance",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/falling-object-with-air-resistance/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2025/06/bga-falling-object-with-air-resistance.jpg",
+      "site": "NASA",
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Falling Object with Air Resistance Force An object that is falling through the atmosphere is subjected to two external forces. The first force is the gravitational force, expressed as the weight of the object, and the second force is the aerodynamic drag of the object. The weight equation defines the weight W to be equal to the mass m of the object times the gravita",
+      "published_at": "2026-12-11T17:04:24Z"
+    },
+    {
+      "id": 41406,
+      "title": "Aircraft Motion – Newton’s first law",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/aircraft-motion-newtons-first-law/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2025/07/bga-aircraft-motion-newton1st-law.jpg",
+      "site": "NASA",
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Aircraft Motion – Newton’s First Law Newton’s Laws of Motion Sir Isaac Newton first presented his three laws of motion in the “Principia Mathematica Philosophiae Naturalis” in 1686. His first law states that every object remains at rest or in uniform motion in a straight line unless compelled to change its state by the […]",
+      "published_at": "2026-12-11T17:03:30Z"
+    },
+    {
+      "id": 41407,
+      "title": "Aircraft Translations",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/aircraft-translations/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2025/07/bga-aircraft-translations.jpg",
+      "site": "NASA",
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Aircraft Translations Object We live in world that is defined by three spatial dimensions and one time dimension. Objects can move within this domain in two ways. An object can translate, or change location, from one point to another. And an object can rotate, or change its attitude. In general, the motion of an object […]",
+      "published_at": "2026-12-11T17:03:11Z"
+    },
+    {
+      "id": 41408,
+      "title": "Airplane Parts and Function",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/airplane-parts-and-function/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/airplane-parts-call-ou-16x9-1.jpg",
+      "site": "NASA",
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Airplane Parts and Function This page shows the parts of an airplane and their functions. Airplanes are transportation devices which are designed to move people and cargo from one place to another. Airplanes come in many different shapes and sizes depending on the mission of the aircraft. The airplane shown on this slide is a […]",
+      "published_at": "2026-12-11T17:02:03Z"
+    },
+    {
+      "id": 41409,
+      "title": "Fuselage",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/fuselage/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/02/airplane-parts-fuselage.jpg",
+      "site": "NASA",
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Fuselage Airplane Airplanes are transportation devices which are designed to move people and cargo from one place to another. Airplanes come in many different shapes and sizes depending on the mission of the aircraft. The airplane shown on this slide is a turbine-powered airliner which has been chosen as a representative aircraft. Fuselage The fuselage, or body […]",
+      "published_at": "2026-12-11T17:01:46Z"
+    },
+    {
+      "id": 41410,
+      "title": "Winglets",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/winglets/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/05/airplane-parts-winglets.jpg",
+      "site": "NASA",
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Winglets Factors of Aerodynamic Drag There are many factors which influence the amount of aerodynamic drag which a body generates. Drag depends on the shape, size, and inclination, of the object, and on flow conditions of the air passing the object. For a three dimensional wing, there is an additional component of drag, called induced drag, or drag due to lift. Indu",
+      "published_at": "2026-12-11T17:01:11Z"
+    },
+    {
+      "id": 41411,
+      "title": "Ailerons",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/ailerons/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/05/ailerons.jpg",
+      "site": "NASA",
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Ailerons Ailerons can be used to generate a rolling motion for an aircraft. Ailerons are small hinged sections on the outboard portion of a wing. Ailerons usually work in opposition: as the right aileron is deflected upward, the left is deflected downward, and vice versa. This slide shows what happens when the pilot […]",
+      "published_at": "2026-12-11T17:00:31Z"
+    },
+    {
+      "id": 41392,
+      "title": "What is Weight?",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/what-is-weight/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/what-is-weight.jpg",
+      "site": "NASA",
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS What is Weight? Weight Weight is the force generated by the gravitational attraction of the earth on the airplane. We are more familiar with weight than with the other forces acting on an airplane, because each of us have our own weight which we can measure every morning on the bathroom scale. We know when one […]",
+      "published_at": "2026-12-11T16:59:22Z"
+    },
+    {
+      "id": 41393,
+      "title": "What is Lift?",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/what-is-lift/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/what-is-lift.jpg",
+      "site": "NASA",
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS What is Lift? Lift is the force that directly opposes the weight of an airplane and holds the airplane in the air. Lift is generated by every part of the airplane, but most of the lift on a normal airliner is generated by the wings. Lift is a mechanical aerodynamic force produced by the motion of the airplane through […]",
+      "published_at": "2026-12-11T16:59:08Z"
+    },
+    {
+      "id": 41394,
+      "title": "What is Drag?",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/what-is-drag/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/what-is-drag.jpg",
+      "site": "NASA",
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Drag Drag is the aerodynamic force that opposes an aircraft’s motion through the air. Drag is generated by every part of the airplane (even the engines!). How is drag generated? Drag is a mechanical force. It is generated by the interaction and contact of a solid body with a fluid (liquid or gas). It is not generated […]",
+      "published_at": "2026-12-11T16:58:52Z"
+    },
+    {
+      "id": 41395,
+      "title": "What is Thrust",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/what-is-thrust/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/what-is-thrust.jpg",
+      "site": "NASA",
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Thrust Thrust is the force which moves an aircraft through the air. Thrust is used to overcome the drag of an airplane, and to overcome the weight of a rocket. Thrust is generated by the engines of the aircraft through some kind of propulsion system. Thrust is a mechanical force, so […]",
+      "published_at": "2026-12-11T16:58:36Z"
+    },
+    {
+      "id": 41396,
+      "title": "Lift to Drag Ratio",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/lift-to-drag-ratio/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/lift-to-drag-ratio.jpg",
+      "site": "NASA",
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Lift to Drag Four Forces There are four forces that act on an aircraft in flight: lift, weight, thrust, and drag. Forces are vector quantities having both a magnitude and a direction. The motion of the aircraft through the air depends on the relative magnitude and direction of the various forces. The weight of an airplane is determined […]",
+      "published_at": "2026-12-11T16:58:19Z"
     }
   ]
 }
