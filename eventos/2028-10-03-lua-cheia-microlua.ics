@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2028-10-03-lua-cheia-microlua.html@cosmos
+DTSTAMP:20281003T162538Z
+DTSTART:20281003T162538Z
+DTEND:20281003T172538Z
+SUMMARY:Lua cheia (microlua)
+DESCRIPTION:Lua cheia a 405 146 km https://cosmos-mzht.onrender.com/eventos/2028-10-03-lua-cheia-microlua.html
+URL:https://cosmos-mzht.onrender.com/eventos/2028-10-03-lua-cheia-microlua.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lua cheia (microlua) daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

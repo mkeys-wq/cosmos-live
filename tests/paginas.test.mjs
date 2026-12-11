@@ -11,7 +11,7 @@ const missoes = J('data/curated/missoes.json').missoes;
 const sitemap = readFileSync('sitemap.xml', 'utf8');
 
 function checkPage(path) {
-  const f = path.replace(/^\//, '') + 'index.html';
+  const f = path.replace(/^\//, '');
   assert.ok(existsSync(f), `falta ${f}`);
   const h = readFileSync(f, 'utf8');
   assert.match(h, /<link rel="canonical" href="https:\/\/cosmos-mzht\.onrender\.com\//, `${f} sem canonical`);
@@ -24,7 +24,7 @@ function checkPage(path) {
 
 test('cada corpo do Sistema Solar tem página com dados e fonte', () => {
   for (const c of corpos) {
-    const h = checkPage(`/universo/${c.slug}/`);
+    const h = checkPage(`/universo/${c.slug}.html`);
     assert.match(h, /BreadcrumbList/);
     if (c.diameter_km) assert.ok(h.includes('km'), c.slug);
   }
@@ -34,7 +34,7 @@ test('cada missão tem página com cronologia e estado', () => {
   for (const m of missoes) {
     assert.ok(['ativa', 'a-caminho', 'concluida', 'futura', 'incerta'].includes(m.status), `${m.slug}: estado inválido`);
     assert.ok(m.sources.length > 0 && m.sources.every((s) => /^https:\/\//.test(s.url)), `${m.slug}: fontes`);
-    const h = checkPage(`/missoes/${m.slug}/`);
+    const h = checkPage(`/missoes/${m.slug}.html`);
     assert.match(h, /class="timeline"/);
   }
 });
@@ -48,11 +48,11 @@ test('os corpos e missões ligados entre si existem', () => {
 test('cada evento do calendário tem página e ficheiro .ics', () => {
   const ev = J('data/events.json');
   const total = ev.categories.reduce((n, c) => n + c.events.length, 0);
-  const dirs = readdirSync('eventos', { withFileTypes: true }).filter((d) => d.isDirectory());
-  assert.equal(dirs.length, total);
-  for (const d of dirs.slice(0, 40)) {
-    checkPage(`/eventos/${d.name}/`);
-    const ics = readFileSync(`eventos/${d.name}/evento.ics`, 'utf8');
+  const pages = readdirSync('eventos').filter((f) => f.endsWith('.html') && f !== 'index.html');
+  assert.equal(pages.length, total);
+  for (const f of pages.slice(0, 40)) {
+    checkPage(`/eventos/${f}`);
+    const ics = readFileSync(`eventos/${f.replace(/\.html$/, '.ics')}`, 'utf8');
     assert.match(ics, /BEGIN:VEVENT[\s\S]*DTSTART:\d{8}T\d{6}Z[\s\S]*BEGIN:VALARM/);
   }
 });
@@ -62,5 +62,6 @@ test('índice de pesquisa e glossário', () => {
   assert.ok(idx.items.length >= corpos.length + missoes.length);
   assert.ok(idx.items.every((i) => i.title && (i.url || i.href)));
   const g = readFileSync('glossario/index.html', 'utf8');
+  assert.ok(!/href="\/(universo|missoes|eventos|exoplanetas|asteroides|glossario|imagem-do-dia)\/"/.test(g), 'ligação com barra final (o Render não serve índices de pasta)');
   for (const t of J('data/curated/glossario.json').termos) assert.ok(g.includes(`id="${t.slug}"`), t.slug);
 });

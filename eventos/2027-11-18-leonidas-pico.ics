@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-11-18-leonidas-pico.html@cosmos
+DTSTAMP:20271118T054510Z
+DTSTART:20271118T054510Z
+DTEND:20271118T064510Z
+SUMMARY:Leónidas · pico
+DESCRIPTION:Até ~15/h em céu perfeito · Lua 80% https://cosmos-mzht.onrender.com/eventos/2027-11-18-leonidas-pico.html
+URL:https://cosmos-mzht.onrender.com/eventos/2027-11-18-leonidas-pico.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Leónidas · pico daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

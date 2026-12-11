@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-02-14-asteroide-893859-passa-perto-da-terra.html@cosmos
+DTSTAMP:20270214T191200Z
+DTSTART:20270214T191200Z
+DTEND:20270214T201200Z
+SUMMARY:Asteroide 893859 passa perto da Terra
+DESCRIPTION:3\,7 distâncias lunares · ~60 m–140 m https://cosmos-mzht.onrender.com/eventos/2027-02-14-asteroide-893859-passa-perto-da-terra.html
+URL:https://cosmos-mzht.onrender.com/eventos/2027-02-14-asteroide-893859-passa-perto-da-terra.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Asteroide 893859 passa perto da Terra daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

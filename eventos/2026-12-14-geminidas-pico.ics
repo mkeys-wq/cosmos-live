@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-14-geminidas-pico.html@cosmos
+DTSTAMP:20261214T132648Z
+DTSTART:20261214T132648Z
+DTEND:20261214T142648Z
+SUMMARY:Gemínidas · pico
+DESCRIPTION:Até ~150/h em céu perfeito · Lua 30% https://cosmos-mzht.onrender.com/eventos/2026-12-14-geminidas-pico.html
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-14-geminidas-pico.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Gemínidas · pico daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

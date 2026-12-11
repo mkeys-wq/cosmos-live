@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2028-07-06-eclipse-lunar-parcial.html@cosmos
+DTSTAMP:20280706T181938Z
+DTSTART:20280706T181938Z
+DTEND:20280706T191938Z
+SUMMARY:Eclipse lunar parcial
+DESCRIPTION:Não visível de Portugal (Lua abaixo do horizonte) https://cosmos-mzht.onrender.com/eventos/2028-07-06-eclipse-lunar-parcial.html
+URL:https://cosmos-mzht.onrender.com/eventos/2028-07-06-eclipse-lunar-parcial.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Eclipse lunar parcial daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

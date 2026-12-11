@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2028-10-08-draconidas-pico.html@cosmos
+DTSTAMP:20281008T132235Z
+DTSTART:20281008T132235Z
+DTEND:20281008T142235Z
+SUMMARY:Dracónidas · pico
+DESCRIPTION:Até ~10/h em céu perfeito · Lua 77% https://cosmos-mzht.onrender.com/eventos/2028-10-08-draconidas-pico.html
+URL:https://cosmos-mzht.onrender.com/eventos/2028-10-08-draconidas-pico.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Dracónidas · pico daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

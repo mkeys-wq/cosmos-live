@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-14-lancamento-falcon-9-block-5-ussf-321.html@cosmos
+DTSTAMP:20261214T001100Z
+DTSTART:20261214T001100Z
+DTEND:20261214T011100Z
+SUMMARY:Lançamento · Falcon 9 Block 5 | USSF-321
+DESCRIPTION:SpaceX · Confirmado https://cosmos-mzht.onrender.com/eventos/2026-12-14-lancamento-falcon-9-block-5-ussf-321.html
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-14-lancamento-falcon-9-block-5-ussf-321.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Falcon 9 Block 5 | USSF-321 daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

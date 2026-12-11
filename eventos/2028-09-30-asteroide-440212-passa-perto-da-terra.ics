@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2028-09-30-asteroide-440212-passa-perto-da-terra.html@cosmos
+DTSTAMP:20280930T142300Z
+DTSTART:20280930T142300Z
+DTEND:20280930T152300Z
+SUMMARY:Asteroide 440212 passa perto da Terra
+DESCRIPTION:5\,8 distâncias lunares · ~430 m–960 m https://cosmos-mzht.onrender.com/eventos/2028-09-30-asteroide-440212-passa-perto-da-terra.html
+URL:https://cosmos-mzht.onrender.com/eventos/2028-09-30-asteroide-440212-passa-perto-da-terra.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Asteroide 440212 passa perto da Terra daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

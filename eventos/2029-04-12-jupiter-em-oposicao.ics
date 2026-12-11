@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2029-04-12-jupiter-em-oposicao.html@cosmos
+DTSTAMP:20290412T035251Z
+DTSTART:20290412T035251Z
+DTEND:20290412T045251Z
+SUMMARY:Júpiter em oposição
+DESCRIPTION:Visível toda a noite · magnitude -2.5 https://cosmos-mzht.onrender.com/eventos/2029-04-12-jupiter-em-oposicao.html
+URL:https://cosmos-mzht.onrender.com/eventos/2029-04-12-jupiter-em-oposicao.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Júpiter em oposição daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

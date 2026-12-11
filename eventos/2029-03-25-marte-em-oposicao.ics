@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2029-03-25-marte-em-oposicao.html@cosmos
+DTSTAMP:20290325T074112Z
+DTSTART:20290325T074112Z
+DTEND:20290325T084112Z
+SUMMARY:Marte em oposição
+DESCRIPTION:Visível toda a noite · magnitude -1.3 https://cosmos-mzht.onrender.com/eventos/2029-03-25-marte-em-oposicao.html
+URL:https://cosmos-mzht.onrender.com/eventos/2029-03-25-marte-em-oposicao.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Marte em oposição daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

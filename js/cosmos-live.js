@@ -580,10 +580,10 @@
     // --- Asteroides
     const CA = (D.closeApproaches?.approaches || []).filter(x => new Date(x.date) > Date.now()).slice(0, 7);
     parts.push(panel('p-neo', 'Asteroides próximos', 'Próximas passagens a menos de ~19 distâncias lunares, de objetos com ≥ ~30 m.', 'previsao', CA.length ? `
-      <ul class="rowlist">${CA.map(x => `<li><div><div class="r-title"><a href="/asteroides/">${esc(x.designation)}</a></div>
+      <ul class="rowlist">${CA.map(x => `<li><div><div class="r-title"><a href="/asteroides/index.html">${esc(x.designation)}</a></div>
         <div class="r-sub">~${esc(x.diameter_label)} · ${nf(x.v_rel_kms, 1)} km/s</div></div>
         <div class="r-right">${nf(x.dist_ld, 1)} LD<small>${fmtShort(x.date)} ${new Date(x.date).getFullYear()}</small></div></li>`).join('')}</ul>
-      <div class="src-line">LD = distância Terra–Lua (384 400 km). Nenhuma destas passagens tem risco de impacto. <a href="/asteroides/">Órbitas, classes e lista de vigilância de impacto →</a></div>${srcLine(D.closeApproaches._meta, { staleHours: 50 })}`
+      <div class="src-line">LD = distância Terra–Lua (384 400 km). Nenhuma destas passagens tem risco de impacto. <a href="/asteroides/index.html">Órbitas, classes e lista de vigilância de impacto →</a></div>${srcLine(D.closeApproaches._meta, { staleHours: 50 })}`
       : '<div class="panel-empty">A aguardar a primeira recolha automática ao JPL (Small-Body Database).</div>', 'panel-third'));
 
     // --- Notícias

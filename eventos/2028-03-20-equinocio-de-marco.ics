@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2028-03-20-equinocio-de-marco.html@cosmos
+DTSTAMP:20280320T021701Z
+DTSTART:20280320T021701Z
+DTEND:20280320T031701Z
+SUMMARY:Equinócio de março
+DESCRIPTION:Dia e noite quase iguais https://cosmos-mzht.onrender.com/eventos/2028-03-20-equinocio-de-marco.html
+URL:https://cosmos-mzht.onrender.com/eventos/2028-03-20-equinocio-de-marco.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Equinócio de março daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

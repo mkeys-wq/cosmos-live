@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-11-lancamento-angara-1-2-kosmos-unknown-payload.html@cosmos
+DTSTAMP:20261211T060000Z
+DTSTART:20261211T060000Z
+DTEND:20261211T070000Z
+SUMMARY:Lançamento · Angara 1.2 | Kosmos (Unknown Payload)
+DESCRIPTION:Russian Space Forces · Confirmado https://cosmos-mzht.onrender.com/eventos/2026-12-11-lancamento-angara-1-2-kosmos-unknown-payload.html
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-11-lancamento-angara-1-2-kosmos-unknown-payload.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Angara 1.2 | Kosmos (Unknown Payload) daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR
