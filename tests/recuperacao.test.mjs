@@ -1,0 +1,32 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { due } from '../scripts/feeds-due.mjs';
+import { pickLatest } from '../scripts/fetch-gibs.mjs';
+
+const st = (min, h) => {
+  const now = Date.parse('2026-12-11T22:00:00Z');
+  const t = (m) => new Date(now - m * 60000).toISOString();
+  return [{ feeds: { atmosfera: { last_attempt: t(min) }, apod: { last_attempt: t(min) }, gibs: { last_attempt: t(h * 60) }, probes: { last_attempt: t(h * 60) } } }, now];
+};
+
+test('recolhas: nada em atraso logo depois de uma recolha', () => {
+  assert.deepEqual(due(...st(30, 2)), { frequent: false, daily: false });
+});
+test('recolhas: frequentes em atraso ao fim de 2,5 h', () => {
+  assert.deepEqual(due(...st(160, 3)), { frequent: true, daily: false });
+});
+test('recolhas: diárias em atraso ao fim de 20 h (o caso de 13 h sem execuções)', () => {
+  assert.deepEqual(due(...st(13 * 60, 21)), { frequent: true, daily: true });
+});
+test('recolhas: sem status.json recolhe tudo', () => {
+  assert.deepEqual(due(null), { frequent: true, daily: true });
+});
+test('GIBS: entre candidatos escolhe a imagem mais recente', () => {
+  const caps = {
+    VIIRS_SNPP_CorrectedReflectance_TrueColor: { default_date: '2026-11-02' },
+    VIIRS_NOAA20_CorrectedReflectance_TrueColor: { default_date: '2026-12-10' },
+    VIIRS_NOAA21_CorrectedReflectance_TrueColor: { default_date: '2026-12-09' },
+  };
+  assert.equal(pickLatest(Object.keys(caps), caps), 'VIIRS_NOAA20_CorrectedReflectance_TrueColor');
+  assert.equal(pickLatest([], caps), null);
+});

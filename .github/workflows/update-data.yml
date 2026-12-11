@@ -1,12 +1,15 @@
 name: Atualizar dados do COSMOS
 
-# A cada 3 horas: APOD, lançamentos, notícias, clima espacial, órbitas, Marte, asteroides, calendário.
-# Uma vez por dia (05:23 UTC): também sondas (JPL Horizons), imagens das missões e contagem de satélites
-# (o CelesTrak pede no máximo uma descarga do catálogo completo a cada 2 horas).
+# O agendamento do GitHub falha muitas vezes (com um cron de 3 h houve intervalos reais de até 13 h).
+# Por isso o workflow acorda de hora a hora e scripts/feeds-due.mjs decide o que está em atraso:
+#  - recolhas frequentes (APOD, lançamentos, notícias, clima espacial, órbitas, Marte, IPMA, mar) quando
+#    a última tentativa tem mais de 2,5 h;
+#  - recolhas diárias (sondas, imagens das missões, satélites, GIBS, exoplanetas, pequenos corpos) quando
+#    tem mais de 20 h (o CelesTrak pede no máximo uma descarga do catálogo completo a cada 2 horas).
+# Uma hora sem nada em atraso termina em poucos segundos e não faz commit nem deploy.
 on:
   schedule:
-    - cron: '17 */3 * * *'
-    - cron: '23 5 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       completo:
@@ -28,37 +31,49 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: O que está em atraso?
+        id: due
+        run: node scripts/feeds-due.mjs ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+
       - uses: actions/setup-node@v4
+        if: steps.due.outputs.frequent == 'true' || steps.due.outputs.daily == 'true'
         with:
           node-version: '20'
           cache: npm
 
       - run: npm ci
+        if: steps.due.outputs.frequent == 'true' || steps.due.outputs.daily == 'true'
 
       - name: Recolhas frequentes
+        if: steps.due.outputs.frequent == 'true' || steps.due.outputs.daily == 'true'
         env:
           NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
         run: node scripts/update-all.mjs apod launches news space-weather close-approaches tle mars ipma openmeteo
 
       - name: Recolhas diárias
-        if: github.event.schedule == '23 5 * * *' || (github.event_name == 'workflow_dispatch' && inputs.completo)
+        if: steps.due.outputs.daily == 'true' && (github.event_name != 'workflow_dispatch' || inputs.completo)
         run: node scripts/update-all.mjs probes mission-images satellites gibs exoplanets small-bodies
 
       - name: Arquivo da imagem do dia
+        if: steps.due.outputs.frequent == 'true' || steps.due.outputs.daily == 'true'
         env:
           NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
         run: node scripts/apod-archive.mjs
 
       - name: Calcular o calendário
+        if: steps.due.outputs.frequent == 'true' || steps.due.outputs.daily == 'true'
         run: node scripts/compute-sky.mjs
 
       - name: Testar o calendário calculado
+        if: steps.due.outputs.frequent == 'true' || steps.due.outputs.daily == 'true'
         run: npm test
 
       - name: Gerar páginas próprias, índice de pesquisa e sitemap
+        if: steps.due.outputs.frequent == 'true' || steps.due.outputs.daily == 'true'
         run: node scripts/build-pages.mjs
 
       - name: Guardar alterações
+        if: steps.due.outputs.frequent == 'true' || steps.due.outputs.daily == 'true'
         run: |
           git config user.name "cosmos-bot"
           git config user.email "cosmos-bot@users.noreply.github.com"

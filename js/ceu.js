@@ -79,7 +79,7 @@
     if (bv < 0) return '#bcd0ff'; if (bv < 0.3) return '#e6ecff'; if (bv < 0.6) return '#fff8ec'; if (bv < 1.0) return '#ffe8c4'; if (bv < 1.4) return '#ffd2a0'; return '#ffb88a';
   }
   function draw() {
-    if (!ctx) return;
+    if (!ctx || !(R > 0)) return; // secção escondida (largura 0): desenha-se quando voltar a estar visível
     const dpr = window.devicePixelRatio || 1;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, W);
@@ -233,9 +233,11 @@
   // ---------- interface ----------
   function size() {
     const box = canvas.parentElement; const w = Math.min(box.clientWidth, 760);
+    if (!(w > 80)) return false; // ainda escondido: não estragar as medidas atuais
     const dpr = window.devicePixelRatio || 1;
     W = w; canvas.width = w * dpr; canvas.height = w * dpr; canvas.style.width = w + 'px'; canvas.style.height = w + 'px';
     R = w / 2 - 30; CX = w / 2; CY = w / 2;
+    return true;
   }
   function setTimeUI() {
     const tz = S.loc.tz || 'UTC';
@@ -274,7 +276,7 @@
     S.loc = readLoc();
     try {
       const r = await fetch('data/curated/ceu.json'); if (!r.ok) throw new Error(r.status); S.data = await r.json();
-    } catch { $('skyNow').innerHTML = '<div class="home-empty">Não foi possível carregar o catálogo de estrelas. Recarrega a página.</div>'; return; }
+    } catch { init.done = false; $('skyNow').innerHTML = '<div class="home-empty">Não foi possível carregar o catálogo de estrelas. <button type="button" class="sky-city" id="skyRetry">Tentar de novo</button></div>'; $('skyRetry')?.addEventListener('click', init); return; }
     if (!window.Astronomy) { $('skyNow').innerHTML = '<div class="home-empty">O motor de cálculo não carregou.</div>'; return; }
     size(); setTimeUI(); $('skyLoc').textContent = S.loc.name;
     const items = searchList();
@@ -313,7 +315,10 @@
     window.addEventListener('cosmos:local', () => { S.loc = readLoc(); $('skyLoc').textContent = S.loc.name; setTimeUI(); render(); select(S.selected); });
     setInterval(() => { if (S.live && !S.playing && document.visibilityState === 'visible' && location.hash.startsWith('#observar')) { S.time = new Date(); setTimeUI(); render(); } }, 60000);
   }
-  window.addEventListener('cosmos:route', (e) => { if (e.detail === 'observar') init(); });
+  // Se o utilizador sair da página antes de o catálogo chegar, a tela fica com largura 0;
+  // ao voltar, volta-se a medir e a desenhar em vez de deixar o mapa vazio.
+  function reshow() { if (init.done && canvas && S.data) { requestAnimationFrame(() => { if (size()) render(); }); } }
+  window.addEventListener('cosmos:route', (e) => { if (e.detail === 'observar') { if (init.done) reshow(); else init(); } });
   window.addEventListener('cosmos:data', () => { if (location.hash.slice(1).split('/')[0] === 'observar') init(); }, { once: true });
   window.__COSMOS_SKY = { state: S, render, select };
 })();

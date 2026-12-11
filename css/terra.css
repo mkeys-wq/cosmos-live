@@ -300,3 +300,4 @@
 @media print { body:has(.acad-cert) * { visibility: hidden; } .acad-cert, .acad-cert * { visibility: visible; } .acad-cert { position: absolute; left: 0; top: 0; width: 100%; background: #fff; color: #000; border-color: #000; } }
 .vigia-falha { color: var(--text-muted); }
 .vigia-retry { margin-left: 8px; min-height: 32px; padding: 4px 10px; background: transparent; color: var(--corona-bright); border: 1px solid var(--corona); font: inherit; cursor: pointer; }
+.pn-stale { color: var(--warn, #f0b35a); }
