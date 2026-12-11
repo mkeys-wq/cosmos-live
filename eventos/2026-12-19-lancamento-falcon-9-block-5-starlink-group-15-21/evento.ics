@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-19-lancamento-falcon-9-block-5-starlink-group-15-21@cosmos
+DTSTAMP:20261219T163500Z
+DTSTART:20261219T163500Z
+DTEND:20261219T173500Z
+SUMMARY:Lançamento · Falcon 9 Block 5 | Starlink Group 15-21
+DESCRIPTION:SpaceX · Confirmado https://cosmos-mzht.onrender.com/eventos/2026-12-19-lancamento-falcon-9-block-5-starlink-group-15-21/
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-19-lancamento-falcon-9-block-5-starlink-group-15-21/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Falcon 9 Block 5 | Starlink Group 15-21 daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

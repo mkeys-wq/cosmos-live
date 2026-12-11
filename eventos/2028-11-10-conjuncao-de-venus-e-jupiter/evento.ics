@@ -3,9 +3,9 @@ VERSION:2.0
 PRODID:-//COSMOS//Calendario celeste//PT
 BEGIN:VEVENT
 UID:eventos2028-11-10-conjuncao-de-venus-e-jupiter@cosmos
-DTSTAMP:20281110T010653Z
-DTSTART:20281110T010653Z
-DTEND:20281110T020653Z
+DTSTAMP:20281110T002416Z
+DTSTART:20281110T002416Z
+DTEND:20281110T012416Z
 SUMMARY:Conjunção de Vénus e Júpiter
 DESCRIPTION:0.6° de separação · madrugada https://cosmos-mzht.onrender.com/eventos/2028-11-10-conjuncao-de-venus-e-jupiter/
 URL:https://cosmos-mzht.onrender.com/eventos/2028-11-10-conjuncao-de-venus-e-jupiter/

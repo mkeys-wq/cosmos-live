@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-11-lancamento-long-march-4b-gaofen-7-02@cosmos
+DTSTAMP:20261211T031100Z
+DTSTART:20261211T031100Z
+DTEND:20261211T041100Z
+SUMMARY:Lançamento · Long March 4B | Gaofen 7-02
+DESCRIPTION:China Aerospace Science and Technology Corporation · Sucesso https://cosmos-mzht.onrender.com/eventos/2026-12-11-lancamento-long-march-4b-gaofen-7-02/
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-11-lancamento-long-march-4b-gaofen-7-02/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Long March 4B | Gaofen 7-02 daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

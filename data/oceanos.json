@@ -4,7 +4,7 @@
     "source": "IPMA · previsão do estado do mar",
     "source_url": "https://www.ipma.pt/pt/maritima/",
     "kind": "previsao",
-    "fetched_at": "2026-12-11T09:17:46.191Z"
+    "fetched_at": "2026-12-11T09:23:29.729Z"
   },
   "model_note": "Previsão numérica do IPMA (ondulação e temperatura da água à superfície).",
   "updated": "2026-12-11T08:31:02",
