@@ -2,9 +2,9 @@
   "_meta": {
     "feed": "sky",
     "kind": "calculo",
-    "generated_at": "2026-12-10T21:06:54.305Z",
+    "generated_at": "2026-12-11T09:17:50.324Z",
     "window": {
-      "from": "2026-09-26T21:06:53.732Z",
+      "from": "2026-09-27T09:17:49.612Z",
       "to": "2029-09-01T00:00:00.000Z"
     },
     "engine": "Astronomy Engine 2.1.19",
@@ -1959,37 +1959,20 @@
           "forecast": false
         },
         {
-          "date": "2026-12-09T23:27:00.000Z",
-          "title": "Lançamento · Long March 4B | Yaogan 56-22 to 27",
+          "date": "2026-12-11T03:11:00.000Z",
+          "title": "Lançamento · Long March 4B | Gaofen 7-02",
           "short": "China Aerospace Science and Technology Corporation · Sucesso",
-          "description": "6 Chinese military “remote sensing” satellite of unknown purposes. Estado atual: Sucesso. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "description": "Gaofen 7-02 is an optical satellite for mapping purposes for the National Administration of Surveying, Mapping, and Geoinformation of China (NASMG). It is similar to the earlier Gaofen 7. Estado atual: Sucesso. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
           "tags": [
             "China Aerospace Science and Technology Corporation",
             "Long March 4B",
-            "LEO"
-          ],
-          "location": "Jiuquan Satellite Launch Center, People's Republic of China",
-          "method": "feed",
-          "source": "Launch Library 2 (The Space Devs)",
-          "sourceUrl": "https://thespacedevs.com/llapi",
-          "precision": "minuto",
-          "forecast": true
-        },
-        {
-          "date": "2026-12-11T03:10:00.000Z",
-          "title": "Lançamento · Long March 4B | Unknown Payload",
-          "short": "China Aerospace Science and Technology Corporation · Confirmado",
-          "description": "Details TBD. Estado atual: Confirmado. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
-          "tags": [
-            "China Aerospace Science and Technology Corporation",
-            "Long March 4B",
-            "N/A"
+            "SSO"
           ],
           "location": "Taiyuan Satellite Launch Center, People's Republic of China",
           "method": "feed",
           "source": "Launch Library 2 (The Space Devs)",
           "sourceUrl": "https://thespacedevs.com/llapi",
-          "precision": "hora",
+          "precision": "minuto",
           "forecast": true
         },
         {
@@ -2010,23 +1993,6 @@
           "forecast": true
         },
         {
-          "date": "2026-12-11T13:15:00.000Z",
-          "title": "Lançamento · Electron | BlackSky Gen-3 6",
-          "short": "Rocket Lab · Confirmado",
-          "description": "Note: Payload and customer identities are uncertain.\r\n\r\n6th of the BlackSky Gen-3 high resolution Earth-imaging satellites. Estado atual: Confirmado. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
-          "tags": [
-            "Rocket Lab",
-            "Electron",
-            "LEO"
-          ],
-          "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-          "method": "feed",
-          "source": "Launch Library 2 (The Space Devs)",
-          "sourceUrl": "https://thespacedevs.com/llapi",
-          "precision": "hora",
-          "forecast": true
-        },
-        {
           "date": "2026-12-11T14:00:00.000Z",
           "title": "Lançamento · Falcon 9 Block 5 | NROL-53",
           "short": "SpaceX · Confirmado",
@@ -2041,6 +2007,23 @@
           "source": "Launch Library 2 (The Space Devs)",
           "sourceUrl": "https://thespacedevs.com/llapi",
           "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2026-12-12T12:45:00.000Z",
+          "title": "Lançamento · Electron | BlackSky Gen-3 6",
+          "short": "Rocket Lab · Confirmado",
+          "description": "Note: Payload and customer identities are uncertain.\r\n\r\n6th of the BlackSky Gen-3 high resolution Earth-imaging satellites. Estado atual: Confirmado. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "tags": [
+            "Rocket Lab",
+            "Electron",
+            "LEO"
+          ],
+          "location": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+          "method": "feed",
+          "source": "Launch Library 2 (The Space Devs)",
+          "sourceUrl": "https://thespacedevs.com/llapi",
+          "precision": "hora",
           "forecast": true
         },
         {
@@ -2112,7 +2095,7 @@
           "forecast": true
         },
         {
-          "date": "2026-12-16T02:35:00.000Z",
+          "date": "2026-12-17T02:21:00.000Z",
           "title": "Lançamento · Falcon 9 Block 5 | USSF-xxx (\"R-8\")",
           "short": "SpaceX · A confirmar",
           "description": "Note: USSF official designation is TBD.\r\n\r\nA classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions. Estado atual: A confirmar. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
@@ -2156,6 +2139,23 @@
             "LEO"
           ],
           "location": "Cape Canaveral SFS, FL, USA",
+          "method": "feed",
+          "source": "Launch Library 2 (The Space Devs)",
+          "sourceUrl": "https://thespacedevs.com/llapi",
+          "precision": "minuto",
+          "forecast": true
+        },
+        {
+          "date": "2026-12-19T16:35:00.000Z",
+          "title": "Lançamento · Falcon 9 Block 5 | Starlink Group 15-21",
+          "short": "SpaceX · Confirmado",
+          "description": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system. Estado atual: Confirmado. As datas de lançamento mudam com frequência — esta é a previsão mais recente publicada.",
+          "tags": [
+            "SpaceX",
+            "Falcon 9 Block 5",
+            "LEO"
+          ],
+          "location": "Vandenberg SFB, CA, USA",
           "method": "feed",
           "source": "Launch Library 2 (The Space Devs)",
           "sourceUrl": "https://thespacedevs.com/llapi",
@@ -2389,7 +2389,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2026-11-16T02:06:53.732Z",
+          "date": "2026-11-16T02:17:49.612Z",
           "title": "Conjunção de Marte e Júpiter",
           "short": "1.2° de separação · madrugada",
           "description": "Marte e Júpiter aparecem muito próximos no céu, separados por apenas 1.2° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -2453,7 +2453,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "minuto",
-          "date": "2027-01-03T17:56:03.407Z",
+          "date": "2027-01-03T17:56:03.410Z",
           "title": "Vénus na máxima elongação oeste",
           "short": "Antes do nascer do Sol · 47° do Sol",
           "description": "Vénus atinge o maior afastamento aparente do Sol (47.0°). É a melhor altura para o observar de madrugada, baixo no horizonte a leste.",
@@ -2560,7 +2560,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2027-05-07T19:06:53.732Z",
+          "date": "2027-05-07T18:17:49.612Z",
           "title": "Conjunção de Vénus e Saturno",
           "short": "0.6° de separação · madrugada",
           "description": "Vénus e Saturno aparecem muito próximos no céu, separados por apenas 0.6° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -2709,7 +2709,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2027-11-25T01:06:53.732Z",
+          "date": "2027-11-25T00:17:49.612Z",
           "title": "Conjunção de Vénus e Marte",
           "short": "0.3° de separação · anoitecer",
           "description": "Vénus e Marte aparecem muito próximos no céu, separados por apenas 0.3° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto depois do pôr do Sol, a oeste.",
@@ -2752,7 +2752,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2028-01-09T00:06:53.732Z",
+          "date": "2028-01-08T23:17:49.612Z",
           "title": "Conjunção de Mercúrio e Marte",
           "short": "0.7° de separação · anoitecer",
           "description": "Mercúrio e Marte aparecem muito próximos no céu, separados por apenas 0.7° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto depois do pôr do Sol, a oeste.",
@@ -2985,7 +2985,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2028-10-22T13:06:53.732Z",
+          "date": "2028-10-22T13:17:49.612Z",
           "title": "Conjunção de Mercúrio e Júpiter",
           "short": "1.0° de separação · madrugada",
           "description": "Mercúrio e Júpiter aparecem muito próximos no céu, separados por apenas 1.0° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -3028,7 +3028,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2028-11-10T01:06:53.732Z",
+          "date": "2028-11-10T01:17:49.612Z",
           "title": "Conjunção de Vénus e Júpiter",
           "short": "0.6° de separação · madrugada",
           "description": "Vénus e Júpiter aparecem muito próximos no céu, separados por apenas 0.6° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -3178,7 +3178,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2029-05-24T04:06:53.732Z",
+          "date": "2029-05-24T03:17:49.612Z",
           "title": "Conjunção de Mercúrio e Saturno",
           "short": "1.2° de separação · madrugada",
           "description": "Mercúrio e Saturno aparecem muito próximos no céu, separados por apenas 1.2° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto antes do amanhecer, a leste.",
@@ -3220,7 +3220,7 @@
           "source": "Astronomy Engine 2.1.19",
           "sourceUrl": "https://github.com/cosinekitty/astronomy",
           "precision": "hora",
-          "date": "2029-07-19T14:06:53.732Z",
+          "date": "2029-07-19T14:17:49.612Z",
           "title": "Conjunção de Marte e Júpiter",
           "short": "1.6° de separação · anoitecer",
           "description": "Marte e Júpiter aparecem muito próximos no céu, separados por apenas 1.6° (a Lua cheia mede cerca de 0,5°). É um alinhamento de perspetiva: na realidade estão a centenas de milhões de km um do outro. Melhor visto depois do pôr do Sol, a oeste.",

@@ -4,10 +4,64 @@
     "source": "Spaceflight News API · The Space Devs",
     "source_url": "https://spaceflightnewsapi.net/",
     "kind": "periodico",
-    "fetched_at": "2026-12-10T21:05:29.375Z"
+    "fetched_at": "2026-12-11T09:17:39.815Z"
   },
   "language": "en",
   "articles": [
+    {
+      "id": 41165,
+      "title": "Leonardo to Boost Stake in Italian Rocket Builder Avio From 18% to Nearly 30%",
+      "url": "https://europeanspaceflight.com/leonardo-to-boost-stake-in-italian-rocket-builder-avio-from-18-to-nearly-30/",
+      "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/Leonardo-to-Boost-Stake-in-Italian-Rocket-Builder-Avio-From-18-to-Nearly-30-Percent.webp",
+      "site": "European Spaceflight",
+      "summary": "Italian aerospace and defence giant Leonardo has announced plans to increase its stake in Avio from 18.04% to as much as 29.9%. Despite the move, the company has expressed support for Finnish satellite operator ICEYE’s interest in acquiring Avio and ruled out launching a competing bid. In a 10 December announcement, Leonardo confirmed that its […]\nThe post Leonardo to Boost Stake in Italian Rocket",
+      "published_at": "2026-12-11T06:00:47Z"
+    },
+    {
+      "id": 41163,
+      "title": "APOD: 2026 December 11 – Galaxies in the Furnace",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-11-galaxies-in-the-furnace/",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/2000x1321NGRST_Fornax.jpg",
+      "site": "NASA",
+      "summary": "APOD Science APOD APOD: 2026 December 11 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Galaxies in the […]",
+      "published_at": "2026-12-11T05:05:00Z"
+    },
+    {
+      "id": 41164,
+      "title": "Twin Cyclones, Opposite Spin",
+      "url": "https://science.nasa.gov/earth/earth-observatory/twin-cyclones-opposite-spin/",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/twin-cyclones,-opposite-spin/twincyclones_vir_20261210.jpg",
+      "site": "NASA",
+      "summary": "Separated by the equator, tropical cyclones Kaani and Bertrand spun over the Indian Ocean as near-mirror images.",
+      "published_at": "2026-12-11T05:00:00Z"
+    },
+    {
+      "id": 41162,
+      "title": "Amazon secures at least 70 launches on Relativity’s unflown Terran R rocket",
+      "url": "https://spaceflightnow.com/2026/12/11/amazon-secures-at-least-70-launches-on-relativitys-unflown-terran-r-rocket/",
+      "image": "https://spaceflightnow.com/wp-content/uploads/2026/12/20261210_TerranR_Amazon_Hero_Render.png",
+      "site": "Spaceflight Now",
+      "summary": "Amazon ordered 28 flights out of the at least 70 reserved for the tech giant. Relativity Space will begin launching Amazon Leo satellites on its Terran R rockets in 2028.",
+      "published_at": "2026-12-11T02:11:23Z"
+    },
+    {
+      "id": 41161,
+      "title": "Relativity plans second Cape pad for Terran R alongside expanded Amazon Leo deal",
+      "url": "https://www.nasaspaceflight.com/2026/12/relativity-second-cape-pad-terran-r-expanded-amazon-leo/",
+      "image": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/NSF-2026-12-10-23-21-32-337.jpg",
+      "site": "NASASpaceflight",
+      "summary": "Relativity Space has secured a Right of Entry (ROE) from the US Space Force to…\nThe post Relativity plans second Cape pad for Terran R alongside expanded Amazon Leo deal appeared first on NASASpaceFlight.com.",
+      "published_at": "2026-12-11T01:46:57Z"
+    },
+    {
+      "id": 41160,
+      "title": "More Than 1000 NASA Volunteers Have Co-Authored Scientific Papers",
+      "url": "https://science.nasa.gov/get-involved/citizen-science/1000-nasa-volunteers-have-co-authored-scientific-papers/",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/citizen-science/highlights/2026/NASA_citizen_scientists_collage.jpg",
+      "site": "NASA",
+      "summary": "After a recent count, NASA is proud to report that more than 1000 people who have volunteered for NASA science projects have co-authored peer-reviewed research papers with scientists on those project teams. Thirty of these papers have volunteers as first authors! These volunteers made incredible contributions like: And all of them saw their passion and […]",
+      "published_at": "2026-12-10T22:55:00Z"
+    },
     {
       "id": 41159,
       "title": "NASA’s Space Station Research Advances Future Moon, Mars Infrastructure",
@@ -115,60 +169,6 @@
       "site": "Spaceflight Now",
       "summary": "The NROL-53 mission will see a SpaceX Falcon 9 rocket launch the payload into a rarely used retrograde orbit. Liftoff from pad 4E at Vandenberg Space Force Base is scheduled during a window that opens at 6 a.m. PST (9 a.m. EST / 1400 UTC).",
       "published_at": "2026-12-10T02:03:43Z"
-    },
-    {
-      "id": 41133,
-      "title": "NASA Science Activation Program Supports Young Scientists from Kindergarten Through Life",
-      "url": "https://science.nasa.gov/learning-resources/science-activation/nasa-science-activation-program-supports-young-scientists-from-kindergarten-through-life/",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/learn/science-activation-stories/2026/Teslin_Teaching_K_Water_Quality-Tori_Brannan.jpg",
-      "site": "NASA",
-      "summary": "In 2012, kindergartner Teslin Brannan, who grew up in a small rural community nestled against the boreal forest of interior Alaska, began her participation in a schoolwide 10-year environmental impact/water quality study of the Piledriver Slough. As a young student at a school focused on place-based learning, contributing to this study – which was part […]",
-      "published_at": "2026-12-09T23:16:19Z"
-    },
-    {
-      "id": 41132,
-      "title": "NASA Awards Moon Base Transportation Engineering Support Contract",
-      "url": "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-engineering-support-contract/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2022/02/nasa_meatball_large.jpg",
-      "site": "NASA",
-      "summary": "NASA has selected a.i. solutions Inc. to provide engineering and mission operations support to the Moon Base Transportation Office at the agency’s Kennedy Space Center in Florida. The office works with commercial providers to deliver the equipment and supplies needed to build and sustain the Moon Base. The Moon Base Transportation Engineering Support (TENS) award […]",
-      "published_at": "2026-12-09T21:58:09Z"
-    },
-    {
-      "id": 41131,
-      "title": "NASA Upgrades Weather Models for Weeks, Months Ahead",
-      "url": "https://science.nasa.gov/earth/nasa-upgrades-weather-models-for-weeks-months-ahead/",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/esnt/Beyond%20the%20Weather%20Forecast_16x9%20(1).jpg",
-      "site": "NASA",
-      "summary": "NASA’s newly upgraded modeling system uses satellite observations and a cutting-edge atmosphere-ocean model to help bridge a gap in our weather knowledge.",
-      "published_at": "2026-12-09T20:41:16Z"
-    },
-    {
-      "id": 41129,
-      "title": "The catastrophic New Glenn failure appears to have transformed Blue Origin",
-      "url": "https://arstechnica.com/space/2026/12/the-catastrophic-new-glenn-failure-appears-to-have-transformed-blue-origin/",
-      "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/0c66dd11-7311-4fe6-a5cb-e8162e45c945.jpeg",
-      "site": "Arstechnica",
-      "summary": "Has the sleeping giant of the US space industry finally awoken?",
-      "published_at": "2026-12-09T19:50:20Z"
-    },
-    {
-      "id": 41128,
-      "title": "NASA Invites Media to Artemis III Short Stack Tanking Test",
-      "url": "https://www.nasa.gov/news-release/nasa-invites-media-to-artemis-iii-short-stack-tanking-test/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/shortstack.jpg",
-      "site": "NASA",
-      "summary": "Media accreditation is open for activities surrounding NASA’s Artemis III short stack tanking test at the agency’s Kennedy Space Center in Florida. This is the second SLS (Space Launch System) rocket NASA will send to the launch pad this year, following its successful Artemis II mission in April. The short stack consists of the core […]",
-      "published_at": "2026-12-09T19:47:42Z"
-    },
-    {
-      "id": 41130,
-      "title": "NASA’s Chandra Confirms Record-Breaking Black Hole Pair",
-      "url": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/chandra/2026/doubleagn.jpg",
-      "site": "NASA",
-      "summary": "Astronomers found direct evidence for the tightest orbiting pair of supermassive black holes in the young universe using NASA’s Chandra X-ray Observatory, according to new research published Wednesday. These cosmic giants appear to be only 570 light-years apart, which is the smallest separation of any confirmed black hole pair at its distance, when the universe […]",
-      "published_at": "2026-12-09T19:46:11Z"
     }
   ]
 }
