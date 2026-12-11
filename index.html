@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="css/home.css?v=c03b1d9b0f">
 <link rel="stylesheet" href="css/terra.css?v=f0028c33a4">
 <link rel="stylesheet" href="css/pesquisa.css?v=fdb001bb42">
+<link rel="stylesheet" href="css/visual.css?v=d33a0b9558">
 <script>try{var p=JSON.parse(localStorage.getItem('cosmos.prefs')||'{}');if(p.mode)document.documentElement.dataset.theme=p.mode;if(p.reduceMotion)document.documentElement.classList.add('reduce-motion')}catch(e){}</script>
 <script src="js/compat.js?v=5b2a980d29"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three-0.170.0/three.module.min.js"}}</script>
@@ -1364,7 +1365,7 @@
   </a>
   <div class="nav-links" id="navLinks">
     <a href="#home" data-route="home" class="active">Início</a>
-    <a href="#sistema-solar" data-route="sistema-solar">Universo</a>
+    <a href="#sistema-solar" data-route="sistema-solar" data-group="sistema-solar constelacoes">Universo</a>
     <a href="#missoes" data-route="missoes" data-group="missoes controlo satelites">Exploração Espacial</a>
     <a href="#atmosfera" data-route="atmosfera">Atmosfera</a>
     <a href="#oceanos" data-route="oceanos">Oceanos</a>
@@ -1453,6 +1454,13 @@
         <div class="sky-cities" id="skyCities" role="group" aria-label="Escolher local"></div>
         <div class="sky-grid" id="skyTonight"><div><p class="muted">A calcular…</p></div><div></div></div>
         <p class="home-src">Cálculo no teu browser com o <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>. Não inclui nebulosidade: confirma a previsão meteorológica antes de sair.</p>
+      </section>
+
+      <!-- 6 · O CÉU AGORA: carta calculada e constelações visíveis -->
+      <section class="home-sec" aria-labelledby="h-skynow">
+        <div class="home-sec-head"><div><span class="home-kicker">O céu agora</span><h2 id="h-skynow">As constelações <em>por cima de ti</em></h2></div>
+          <a class="home-link" href="#constelacoes" data-route="constelacoes">As 88 constelações →</a></div>
+        <div class="home-sky" id="homeSkyNow"><p class="muted">A desenhar o céu…</p></div>
       </section>
 
       <!-- 7 · CALENDÁRIO CELESTE -->
@@ -1894,6 +1902,7 @@
   <section class="page" id="page-sistema-solar" hidden>
     <div class="container">
       <div class="page-header">
+        <nav class="subnav" aria-label="Universo"><a href="#sistema-solar" data-route="sistema-solar" aria-current="page">Sistema Solar</a><a href="#constelacoes" data-route="constelacoes">Constelações</a><a href="/universo-profundo/index.html">Universo profundo</a><a href="/exoplanetas/index.html">Exoplanetas</a></nav>
         <span class="eyebrow">Planetas · Lua · APOD</span>
         <h1 class="page-h1">Sistema <em>Solar</em></h1>
         <p class="page-intro">Um orrery é um modelo mecânico do sistema solar. Este é digital e <em>ilustrativo, fora de escala</em>: Mercúrio dá uma volta em 6 segundos e Neptuno em 2 minutos e meio, mas na realidade Neptuno demora 684 vezes mais do que Mercúrio. Em baixo: a fase da Lua para hoje, calculada em tempo real, e a imagem astronómica do dia da NASA.</p>
@@ -1996,6 +2005,45 @@
   </section>
 
   <!-- ==================== OBSERVAR ==================== -->
+  <section class="page" id="page-constelacoes" hidden>
+    <header class="vis-hero" aria-labelledby="cxH1">
+      <div class="vis-hero-media" id="cxHeroSky" aria-hidden="true"></div>
+      <div class="container vis-hero-inner">
+        <nav class="subnav" aria-label="Universo"><a href="#sistema-solar" data-route="sistema-solar">Sistema Solar</a><a href="#constelacoes" data-route="constelacoes" aria-current="page">Constelações</a><a href="/universo-profundo/index.html">Universo profundo</a><a href="/exoplanetas/index.html">Exoplanetas</a></nav>
+        <span class="eyebrow">Universo · 88 constelações</span>
+        <h1 class="page-h1" id="cxH1">As <em>constelações</em></h1>
+        <p class="page-intro">O céu inteiro está dividido em 88 regiões oficiais, fixadas pela União Astronómica Internacional em 1928. Descobre quais estão por cima de ti esta noite e explora cada uma com as estrelas nas posições reais.</p>
+      </div>
+    </header>
+    <div class="container">
+      <section class="cx-sec" id="esta-noite-constelacoes" aria-labelledby="cxTonightH">
+        <div class="home-sec-head"><div><span class="home-kicker">Calculado para o teu local</span><h2 id="cxTonightH" class="sec-h2">Que constelações consigo ver <em>esta noite</em>?</h2></div></div>
+        <div class="cx-controls">
+          <span class="cx-locline">Local: <strong id="cxLoc">Lisboa, Portugal</strong> <a href="#observar" data-route="observar" data-anchor="planetas-mundo" class="muted">mudar →</a></span>
+          <label class="pn-date">Data e hora <input type="datetime-local" id="cxTime"></label>
+          <div class="plan-row"><button type="button" class="sky-city" id="cxNow">Agora</button><button type="button" class="sky-city" data-cx-step="-1" aria-label="Recuar 1 hora">−1 h</button><button type="button" class="sky-city" data-cx-step="1" aria-label="Avançar 1 hora">+1 h</button><button type="button" class="sky-city" data-cx-step="24" aria-label="Avançar 1 dia">+1 dia</button></div>
+        </div>
+        <div id="cxTonight" aria-live="polite"><div class="home-empty">A calcular o céu desta noite…</div></div>
+      </section>
+
+      <div id="cxDetail" class="cx-detail" hidden></div>
+
+      <section class="cx-sec" aria-labelledby="cxCatH">
+        <div class="home-sec-head"><div><span class="home-kicker">Catálogo</span><h2 id="cxCatH" class="sec-h2">As 88 <em>constelações</em></h2></div></div>
+        <div class="cx-filters" role="search">
+          <label class="pn-date">Procurar constelação ou estrela <input type="search" id="cxQ" placeholder="Orion, Cisne, Vega, Antares…" autocomplete="off"></label>
+          <label class="pn-date">Hemisfério <select id="cxHemi"><option value="">Todos</option><option value="N">Norte</option><option value="E">Equatorial</option><option value="S">Sul</option></select></label>
+          <label class="pn-date">Melhor estação <select id="cxSeason"><option value="">Todas</option><option value="inverno">Inverno</option><option value="primavera">Primavera</option><option value="verão">Verão</option><option value="outono">Outono</option></select></label>
+          <label class="pn-date">Em Portugal <select id="cxVis"><option value="">Todas</option><option value="total">Visíveis</option><option value="parcial">Só em parte</option><option value="nunca">Nunca visíveis</option></select></label>
+          <label class="pn-date">Ordenar <select id="cxSort"><option value="name">Nome</option><option value="area">Área</option><option value="bright">Estrela mais brilhante</option><option value="month">Melhor mês</option></select></label>
+        </div>
+        <p class="muted" id="cxCount" role="status"></p><p id="cxHint" role="status"></p>
+        <ul class="cx-grid" id="cxGrid"><li class="home-empty">A carregar o catálogo…</li></ul>
+      </section>
+      <p class="sky-note">Linhas das figuras, fronteiras oficiais da UAI (época J2000) e catálogo Messier: <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a> (Olaf Frohn, licença BSD-3). Estrelas até à magnitude 6, distâncias e tipos espectrais: <a href="https://github.com/astronexus/HYG-Database" target="_blank" rel="noopener">HYG Database 4.1</a> (astronexus, a partir dos catálogos Hipparcos, Yale e Gliese e do Gaia), licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Áreas, épocas de observação e visibilidade a partir de Portugal calculadas pelo COSMOS a partir destas fronteiras. Nomes portugueses das constelações segundo o uso corrente.</p>
+    </div>
+  </section>
+
   <section class="page" id="page-observar" hidden>
     <div class="container">
       <nav class="subnav" aria-label="Almanaque"><a href="#calendario" data-route="calendario">Calendário celeste</a><a href="#observar" data-route="observar" aria-current="page">Céu e observação</a><a href="#arquivo" data-route="arquivo">Arquivo histórico</a></nav>
@@ -2064,7 +2112,8 @@
         <h2 class="sec-h2" id="h-sky">Mapa do <em>céu</em></h2>
         <p class="page-intro" style="margin-bottom:18px">O céu tal como se vê no local escolhido acima (<strong id="skyLoc">Lisboa</strong>), à hora que quiseres. O centro do círculo é o ponto por cima da tua cabeça e a borda é o horizonte. Segura o mapa por cima da cabeça, virado para a direção indicada em baixo. Toca num astro para ver a posição, a magnitude e quando nasce e se põe.</p>
         <div class="sky-layout">
-          <div class="sky-canvas-wrap"><canvas id="skyCanvas" role="img" aria-label="Mapa do céu"></canvas></div>
+          <div class="sky-canvas-wrap"><canvas id="skyCanvas" role="img" aria-label="Mapa do céu"></canvas>
+            <div class="sky-zoomctl" role="group" aria-label="Zoom do mapa"><button type="button" class="sky-city" data-sky-zoom="1.5" aria-label="Aproximar">+</button><span id="skyZoomV" class="muted" aria-live="polite">1,0×</span><button type="button" class="sky-city" data-sky-zoom="0.667" aria-label="Afastar" hidden>−</button><button type="button" class="sky-city" data-sky-zoom="0" aria-label="Repor a vista" hidden>⟲</button></div></div>
           <div class="sky-side">
             <form id="skyFind" class="plan-search" role="search">
               <label for="skyQ" class="pn-date">Encontrar no céu</label>
@@ -2087,6 +2136,7 @@
                 <label><input type="checkbox" id="skyCons" checked> Nomes das constelações</label>
                 <label><input type="checkbox" id="skyMessier" checked> Objetos Messier</label>
                 <label><input type="checkbox" id="skyGrid" checked> Grelha (30° e 60°)</label>
+                <label><input type="checkbox" id="skyBounds"> Fronteiras das constelações (UAI)</label>
                 <label><input type="checkbox" id="skyNgc"> Catálogo NGC/IC (1286 objetos)</label>
               </fieldset>
               <label class="pn-date">Céu profundo até à magnitude <strong id="skyDsoMagV">10,0</strong> <input type="range" id="skyDsoMag" min="6" max="12" step="0.5" value="10"></label>
@@ -2097,7 +2147,7 @@
           </div>
         </div>
         <div id="skyNow" class="sky-now" aria-live="polite"><div class="home-empty">A preparar o mapa…</div></div>
-        <p class="sky-note">Posições calculadas no teu browser com o <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a> (precisão de cerca de 1 minuto de arco), com refração atmosférica. Estrelas até à magnitude 5,5, linhas das constelações, catálogo Messier e objetos NGC/IC até à magnitude 12 (OpenNGC) do projeto <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a> (Olaf Frohn, licença BSD). Tamanhos dos astros ilustrativos.</p>
+        <p class="sky-note">Posições calculadas no teu browser com o <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a> (precisão de cerca de 1 minuto de arco), com refração atmosférica. Estrelas até à magnitude 5,5, linhas das constelações, catálogo Messier e objetos NGC/IC até à magnitude 12 (OpenNGC) do projeto <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a> (Olaf Frohn, licença BSD). Fronteiras oficiais da UAI (J2000) e distâncias das estrelas (paralaxes Hipparcos/Gaia) do <a href="https://github.com/astronexus/HYG-Database" target="_blank" rel="noopener">catálogo HYG</a> (CC BY-SA 4.0). Imagens de nebulosas, galáxias e enxames: <a href="https://images.nasa.gov/" target="_blank" rel="noopener">NASA Image and Video Library</a>, com o título e os créditos originais. Tamanhos dos astros ilustrativos. Zoom: botões, ou Ctrl + roda do rato; com o mapa ampliado, arrasta para mover.</p>
       </section>
 
       <h2 class="sec-h2">Onde observar em Portugal</h2>
@@ -2405,7 +2455,7 @@
 // ============================================================
 // ROUTER — supports #calendario, #calendario/eclipses, #calendario/eclipses/2
 // ============================================================
-const routes = ['home', 'controlo', 'calendario', 'satelites', 'missoes', 'sistema-solar', 'observar', 'arquivo', 'comunidade', 'fontes', 'atmosfera', 'oceanos', 'planeta', 'academia'];
+const routes = ['home', 'controlo', 'calendario', 'satelites', 'missoes', 'sistema-solar', 'constelacoes', 'observar', 'arquivo', 'comunidade', 'fontes', 'atmosfera', 'oceanos', 'planeta', 'academia'];
 let currentRoute = null;
 
 function parseHash() {
@@ -3205,8 +3255,10 @@ loadTests();
 <script src="js/home.js?v=fda6d9efcd" defer></script>
 <script src="js/terra.js?v=2001d52c2b" defer></script>
 <script src="js/planetas.js?v=d9ad894368" defer></script>
-<script src="js/pesquisa.js?v=6a51df622b" defer></script>
-<script src="js/ceu.js?v=0d62ede924" defer></script>
+<script src="js/pesquisa.js?v=d28686e650" defer></script>
+<script src="js/nasa-img.js?v=599b2029d5" defer></script>
+<script src="js/constelacoes.js?v=1015b88e59" defer></script>
+<script src="js/ceu.js?v=e28cfef081" defer></script>
 <script src="js/calendario.js?v=a0c0347d3d" defer></script>
 <script src="js/estanoite.js?v=f96ad651d7" defer></script>
 <script src="js/alertas.js?v=2a2a541f4c" defer></script>

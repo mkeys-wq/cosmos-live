@@ -529,6 +529,18 @@ if (prof?.objects?.length) {
   addIdx({ type: 'pagina', title: 'Guia de astrofotografia', sub: 'Equipamento, técnicas, calculadoras', url: '/astrofotografia/index.html', keys: 'astrofotografia fotografia câmara exposição npf regra 500 empilhamento siril via láctea telescópio' });
 }
 
+// as 88 constelações (vista própria dentro da aplicação)
+{
+  const cx = JSON.parse(readFileSync(join(ROOT, 'data/curated/constelacoes.json'), 'utf8'));
+  const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const nameIdx = cx._meta.star_fields.indexOf('name'), conIdx = cx._meta.star_fields.indexOf('con');
+  for (const c of cx.constellations) {
+    const named = cx.stars.filter((s) => s[conIdx] === c.id && s[nameIdx]).map((s) => s[nameIdx]).slice(0, 8);
+    addIdx({ type: 'ceu_constelacao', title: c.name, sub: `Constelação · ${c.la} (${c.id}) · melhor em ${MES[c.month - 1]}`, url: `/#constelacoes/${c.id}`, keys: [c.la, c.gen, c.id, ...named, ...c.messier].join(' ') });
+  }
+  addIdx({ type: 'pagina', title: 'As 88 constelações', sub: 'Catálogo, cartas e o que ver esta noite', url: '/#constelacoes', keys: 'constelações estrelas carta celeste esta noite zodíaco uai' });
+}
+
 // páginas-índice na pesquisa
 addIdx({ type: 'pagina', title: 'Sistema Solar, corpo a corpo', sub: 'Planetas, planetas anões, luas e regiões', url: '/universo/index.html', keys: 'universo planetas anões luas' });
 addIdx({ type: 'pagina', title: 'Base de dados de missões', sub: `${missoes.length} missões`, url: '/missoes/index.html', keys: 'missões sondas nasa esa jaxa' });
