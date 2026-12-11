@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-01-22-superlua-cheia.html@cosmos
+DTSTAMP:20270122T121750Z
+DTSTART:20270122T121750Z
+DTEND:20270122T131750Z
+SUMMARY:Superlua cheia
+DESCRIPTION:Lua cheia muito próxima da Terra · 357 635 km https://cosmos-mzht.onrender.com/eventos/2027-01-22-superlua-cheia.html
+URL:https://cosmos-mzht.onrender.com/eventos/2027-01-22-superlua-cheia.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Superlua cheia daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

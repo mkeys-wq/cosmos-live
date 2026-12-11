@@ -109,14 +109,14 @@ for (const dir of ['universo', 'missoes', 'eventos', 'exoplanetas', 'glossario',
 // ---------------------------------------------------------------- corpos
 const REVIEW = (d) => `<p class="muted">Dados revistos a ${fmtLooseDate(d)}.</p>`;
 for (const c of corpos) {
-  const path = `/universo/${c.slug}/`;
+  const path = `/universo/${c.slug}.html`;
   const parent = c.parent ? bySlug[c.parent] : null;
   const moons = corpos.filter((x) => x.parent === c.slug);
   const mis = c.mission ? misBySlug[c.mission] : null;
   const related = missoes.filter((m) => (m.bodies || []).includes(c.slug));
   const kind = TYPE_LABEL[c.type] || 'Corpo';
   const facts = dl([
-    ['Tipo', kind + (parent ? ` de <a href="/universo/${parent.slug}/">${esc(parent.name)}</a>` : '')],
+    ['Tipo', kind + (parent ? ` de <a href="/universo/${parent.slug}.html">${esc(parent.name)}</a>` : '')],
     ['Diâmetro', c.diameter_km ? `${nf(c.diameter_km, 1)} km` : null],
     ['Massa', c.mass && esc(c.mass)],
     ['Gravidade à superfície', c.gravity != null ? `${nf(c.gravity, 2)} m/s² (${nf(c.gravity / 9.81 * 100, 0)} % da terrestre)` : null],
@@ -139,14 +139,14 @@ for (const c of corpos) {
     <div>
       ${c.curiosity ? `<section class="block callout"><h2>Sabias que…</h2><p>${esc(c.curiosity)}</p></section>` : ''}
       ${['planeta', 'lua'].includes(c.type) && ['mercurio', 'venus', 'marte', 'jupiter', 'saturno', 'urano', 'neptuno', 'lua'].includes(c.slug) ? `<section class="block"><h2>Observar</h2><p>Vê a que horas e em que direção ${c.slug === 'lua' ? 'está a Lua' : 'está ' + esc(c.name)} esta noite, em qualquer lugar do mundo.</p><p><a class="btn" href="/#observar">Abrir o planeador de observação</a></p></section>` : ''}
-      ${moons.length ? `<section class="block"><h2>Luas com página própria</h2><ul class="chips">${moons.map((m) => `<li><a href="/universo/${m.slug}/">${esc(m.name)}</a></li>`).join('')}</ul></section>` : ''}
-      ${related.length ? `<section class="block"><h2>Missões</h2><ul class="links">${related.map((m) => `<li><a href="/missoes/${m.slug}/">${esc(m.name)}</a> <span class="muted">· ${esc(m.agency)} · ${STATUS[m.status][0]}</span></li>`).join('')}</ul></section>` : (mis ? `<section class="block"><h2>Missão</h2><p><a href="/missoes/${mis.slug}/">${esc(mis.name)}</a></p></section>` : '')}
+      ${moons.length ? `<section class="block"><h2>Luas com página própria</h2><ul class="chips">${moons.map((m) => `<li><a href="/universo/${m.slug}.html">${esc(m.name)}</a></li>`).join('')}</ul></section>` : ''}
+      ${related.length ? `<section class="block"><h2>Missões</h2><ul class="links">${related.map((m) => `<li><a href="/missoes/${m.slug}.html">${esc(m.name)}</a> <span class="muted">· ${esc(m.agency)} · ${STATUS[m.status][0]}</span></li>`).join('')}</ul></section>` : (mis ? `<section class="block"><h2>Missão</h2><p><a href="/missoes/${mis.slug}.html">${esc(mis.name)}</a></p></section>` : '')}
     </div>
   </div>
   ${sourcesBlock([c.source], REVIEW(corposD._meta.last_review).replace(/<\/?p[^>]*>/g, ''))}
 </article>`;
-  write(path.slice(1) + 'index.html', page({ path, title: `${c.name} — ${kind.toLowerCase()}`, description: desc, active: 'Universo',
-    crumbs: [['Início', '/'], ['Universo', '/universo/'], [c.name, path]], body,
+  write(path.slice(1), page({ path, title: `${c.name} — ${kind.toLowerCase()}`, description: desc, active: 'Universo',
+    crumbs: [['Início', '/'], ['Universo', '/universo/index.html'], [c.name, path]], body,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: c.name, description: desc, inLanguage: 'pt-PT', dateModified: corposD._meta.last_review, about: { '@type': 'Thing', name: c.name }, publisher: { '@type': 'Organization', name: 'COSMOS' } }] }));
   addIdx({ type: c.type === 'lua' ? 'lua' : c.type === 'planeta-anao' ? 'anao' : c.type === 'regiao' ? 'regiao' : c.type === 'estrela' ? 'estrela' : 'planeta', title: c.name, sub: kind + (parent ? ' de ' + parent.name : ''), url: path, keys: [c.composition, parent?.name].filter(Boolean).join(' ') });
 }
@@ -156,15 +156,15 @@ for (const c of corpos) {
   const groups = [['estrela', 'A estrela'], ['planeta', 'Planetas'], ['planeta-anao', 'Planetas anões'], ['lua', 'Luas principais'], ['regiao', 'Regiões']];
   const max = Math.max(...corpos.filter((c) => c.type === 'planeta').map((c) => c.diameter_km));
   const body = `<header class="ent-head"><span class="kicker">Universo</span><h1>O Sistema Solar, corpo a corpo</h1><p class="lede">O Sol, os oito planetas, os cinco planetas anões reconhecidos, as principais luas e as grandes regiões de pequenos corpos. Cada página tem os dados de referência e a fonte.</p></header>
-  <section class="block"><h2>Planetas à escala (diâmetro)</h2><div class="scale" aria-label="Diâmetros dos planetas à mesma escala">${corpos.filter((c) => c.type === 'planeta').map((c) => `<a href="/universo/${c.slug}/" class="scale-item"><span class="scale-dot" style="width:${Math.max(4, c.diameter_km / max * 140).toFixed(1)}px;height:${Math.max(4, c.diameter_km / max * 140).toFixed(1)}px"></span><span>${esc(c.name)}<br><small>${nf(c.diameter_km)} km</small></span></a>`).join('')}</div><p class="muted">Tamanhos à escala entre si; as distâncias não estão à escala.</p></section>
-  ${groups.map(([t, n]) => `<section class="block"><h2>${n}</h2><ul class="cards">${corpos.filter((c) => c.type === t).map((c) => `<li><a href="/universo/${c.slug}/"><strong>${esc(c.name)}</strong><span>${c.diameter_km ? nf(c.diameter_km, 1) + ' km' : esc(c.distance_au) + ' UA'}${c.parent ? ' · ' + esc(bySlug[c.parent]?.name) : ''}</span></a></li>`).join('')}</ul></section>`).join('')}
-  <section class="block"><h2>Para lá do Sistema Solar</h2><p><a href="/exoplanetas/">Catálogo de exoplanetas</a> · <a href="/glossario/">Glossário</a></p></section>`;
-  write('universo/index.html', page({ path: '/universo/', title: 'O Sistema Solar, corpo a corpo', description: 'Dados de referência do Sol, planetas, planetas anões, luas e regiões do Sistema Solar, com fontes da NASA.', crumbs: [['Início', '/'], ['Universo', '/universo/']], body, active: 'Universo', ogType: 'website' }));
+  <section class="block"><h2>Planetas à escala (diâmetro)</h2><div class="scale" aria-label="Diâmetros dos planetas à mesma escala">${corpos.filter((c) => c.type === 'planeta').map((c) => `<a href="/universo/${c.slug}.html" class="scale-item"><span class="scale-dot" style="width:${Math.max(4, c.diameter_km / max * 140).toFixed(1)}px;height:${Math.max(4, c.diameter_km / max * 140).toFixed(1)}px"></span><span>${esc(c.name)}<br><small>${nf(c.diameter_km)} km</small></span></a>`).join('')}</div><p class="muted">Tamanhos à escala entre si; as distâncias não estão à escala.</p></section>
+  ${groups.map(([t, n]) => `<section class="block"><h2>${n}</h2><ul class="cards">${corpos.filter((c) => c.type === t).map((c) => `<li><a href="/universo/${c.slug}.html"><strong>${esc(c.name)}</strong><span>${c.diameter_km ? nf(c.diameter_km, 1) + ' km' : esc(c.distance_au) + ' UA'}${c.parent ? ' · ' + esc(bySlug[c.parent]?.name) : ''}</span></a></li>`).join('')}</ul></section>`).join('')}
+  <section class="block"><h2>Para lá do Sistema Solar</h2><p><a href="/exoplanetas/index.html">Catálogo de exoplanetas</a> · <a href="/glossario/index.html">Glossário</a></p></section>`;
+  write('universo/index.html', page({ path: '/universo/index.html', title: 'O Sistema Solar, corpo a corpo', description: 'Dados de referência do Sol, planetas, planetas anões, luas e regiões do Sistema Solar, com fontes da NASA.', crumbs: [['Início', '/'], ['Universo', '/universo/index.html']], body, active: 'Universo', ogType: 'website' }));
 }
 
 // ---------------------------------------------------------------- missões
 for (const m of missoes) {
-  const path = `/missoes/${m.slug}/`;
+  const path = `/missoes/${m.slug}.html`;
   const [st, stc] = STATUS[m.status] || ['', 'muted'];
   const now = new Date().toISOString().slice(0, 10);
   const tl = m.timeline.map((t) => `<li class="${t.date > now ? 'future' : 'past'}"><time datetime="${esc(t.date)}">${fmtLooseDate(t.date)}</time><span>${esc(t.text)}</span>${t.date > now ? ' ' + badge('prev', 'previsto') : ''}</li>`).join('');
@@ -181,14 +181,14 @@ for (const m of missoes) {
       ${m.live ? `<section class="block"><h2>Distância agora</h2><p class="live" data-probe="${esc(m.live)}">A carregar…</p><p class="muted">Calculada a partir das efemérides do JPL Horizons, atualizadas diariamente pelo COSMOS.</p></section>` : ''}
       <section class="block"><h2>Instrumentos</h2><ul class="links">${m.instruments.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></section>
       <section class="block"><h2>Descobertas e resultados</h2><ul class="links">${m.findings.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></section>
-      ${bodies.length ? `<section class="block"><h2>Corpos estudados</h2><ul class="chips">${bodies.map((b) => `<li><a href="/universo/${b.slug}/">${esc(b.name)}</a></li>`).join('')}</ul></section>` : ''}
+      ${bodies.length ? `<section class="block"><h2>Corpos estudados</h2><ul class="chips">${bodies.map((b) => `<li><a href="/universo/${b.slug}.html">${esc(b.name)}</a></li>`).join('')}</ul></section>` : ''}
     </div>
   </div>
   ${sourcesBlock(m.sources, `Estado verificado a ${fmtLooseDate(missoesD._meta.last_review)}.`)}
 </article>
 ${m.live ? `<script>fetch('/data/probes.json').then(function(r){return r.json()}).then(function(d){var el=document.querySelector('[data-probe]');var k=el.dataset.probe;var p=(d.probes||[]).find(function(x){return (x.key||x.id||'').toString().toLowerCase().replace(/[^a-z0-9]/g,'')===k});if(!p){el.textContent='Sem dados recentes.';return}var km=p.dist_earth_km||p.distance_km;el.innerHTML=km?(Math.round(km/1e6).toLocaleString('pt-PT')+' milhões de km da Terra · a luz demora '+(km/299792.458/3600).toLocaleString('pt-PT',{maximumFractionDigits:1})+' h'):'Sem dados recentes.'}).catch(function(){document.querySelector('[data-probe]').textContent='Dados indisponíveis de momento.'});</script>` : ''}`;
-  write(path.slice(1) + 'index.html', page({ path, title: `${m.name} — missão ${m.agency.split(' ·')[0]}`, description: desc, active: 'Exploração Espacial',
-    crumbs: [['Início', '/'], ['Missões', '/missoes/'], [m.name, path]], body,
+  write(path.slice(1), page({ path, title: `${m.name} — missão ${m.agency.split(' ·')[0]}`, description: desc, active: 'Exploração Espacial',
+    crumbs: [['Início', '/'], ['Missões', '/missoes/index.html'], [m.name, path]], body,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: m.name, description: desc, inLanguage: 'pt-PT', dateModified: missoesD._meta.last_review, publisher: { '@type': 'Organization', name: 'COSMOS' } }] }));
   addIdx({ type: 'missao', title: m.name, sub: `${m.agency} · ${st}`, url: path, keys: [m.target, m.kind, m.agency].join(' ') });
 }
@@ -198,9 +198,9 @@ ${m.live ? `<script>fetch('/data/probes.json').then(function(r){return r.json()}
   const agencies = [...new Set(missoes.flatMap((m) => m.agency.split(' · ')))].sort();
   const body = `<header class="ent-head"><span class="kicker">Exploração espacial</span><h1>Base de dados de missões</h1><p class="lede">${missoes.length} missões de ${agencies.filter((a) => ['NASA', 'ESA', 'JAXA', 'CNSA', 'ISRO', 'CSA', 'ASI'].includes(a)).join(', ')} e parceiros, com cronologia, instrumentos, resultados e fontes. O estado de cada missão foi verificado em fontes oficiais.</p></header>
   <div class="filters" role="group" aria-label="Filtrar por agência"><button type="button" aria-pressed="true" data-f="">Todas</button>${['NASA', 'ESA', 'JAXA', 'CNSA', 'ISRO'].map((a) => `<button type="button" aria-pressed="false" data-f="${a}">${a}</button>`).join('')}</div>
-  ${order.filter((o) => missoes.some((m) => m.status === o)).map((o) => `<section class="block"><h2>${names[o]}</h2><ul class="cards">${missoes.filter((m) => m.status === o).map((m) => `<li data-ag="${esc(m.agency)}"><a href="/missoes/${m.slug}/"><strong>${esc(m.name)}</strong><span>${esc(m.agency)} · ${fmtLooseDate(m.launch).replace(/^\d+ de /, '')}</span><span class="muted">${esc(m.target)}</span></a></li>`).join('')}</ul></section>`).join('')}
+  ${order.filter((o) => missoes.some((m) => m.status === o)).map((o) => `<section class="block"><h2>${names[o]}</h2><ul class="cards">${missoes.filter((m) => m.status === o).map((m) => `<li data-ag="${esc(m.agency)}"><a href="/missoes/${m.slug}.html"><strong>${esc(m.name)}</strong><span>${esc(m.agency)} · ${fmtLooseDate(m.launch).replace(/^\d+ de /, '')}</span><span class="muted">${esc(m.target)}</span></a></li>`).join('')}</ul></section>`).join('')}
   <script>document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});var f=b.dataset.f;document.querySelectorAll('[data-ag]').forEach(function(li){li.hidden=!!f&&li.dataset.ag.split(' · ').indexOf(f)<0})})});</script>`;
-  write('missoes/index.html', page({ path: '/missoes/', title: 'Base de dados de missões espaciais', description: 'Missões ativas, a caminho e históricas da NASA, ESA, JAXA, CNSA e ISRO, com cronologia, instrumentos e fontes.', crumbs: [['Início', '/'], ['Missões', '/missoes/']], body, active: 'Exploração Espacial', ogType: 'website' }));
+  write('missoes/index.html', page({ path: '/missoes/index.html', title: 'Base de dados de missões espaciais', description: 'Missões ativas, a caminho e históricas da NASA, ESA, JAXA, CNSA e ISRO, com cronologia, instrumentos e fontes.', crumbs: [['Início', '/'], ['Missões', '/missoes/index.html']], body, active: 'Exploração Espacial', ogType: 'website' }));
 }
 
 // ---------------------------------------------------------------- eventos
@@ -212,7 +212,7 @@ if (events?.categories) {
       let slug = `${ev.date.slice(0, 10)}-${slugify(ev.title)}`;
       if (used.has(slug)) slug += '-' + cat.key;
       used.add(slug);
-      const path = `/eventos/${slug}/`;
+      const path = `/eventos/${slug}.html`;
       evPaths.push({ ev, cat, i, slug, path });
     });
   }
@@ -225,7 +225,7 @@ if (events?.categories) {
     const desc = `${ev.title} — ${fmtDate(ev.date, ev.precision).replace(' (hora de Portugal continental)', '')}. ${ev.short || ''}`.slice(0, 155);
     const icsDate = (d) => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//COSMOS//Calendario celeste//PT', 'BEGIN:VEVENT', `UID:${path.replace(/\//g, '')}@cosmos`, `DTSTAMP:${icsDate(ev.date)}`, `DTSTART:${icsDate(ev.date)}`, `DTEND:${icsDate(new Date(ev.date).getTime() + 3600e3)}`, `SUMMARY:${ev.title.replace(/[,;]/g, '\\$&')}`, `DESCRIPTION:${(ev.short || '').replace(/[,;]/g, '\\$&')} ${SITE}${path}`, `URL:${SITE}${path}`, 'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', `DESCRIPTION:${ev.title.replace(/[,;]/g, '\\$&')} daqui a 1 hora`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-    write(path.slice(1) + 'evento.ics', ics);
+    write(path.slice(1).replace(/\.html$/, '.ics'), ics);
     const same = evPaths.filter((x) => x.cat.key === cat.key && x.path !== path && new Date(x.ev.date).getTime() > Math.max(now, new Date(ev.date).getTime())).sort((x, y) => new Date(x.ev.date) - new Date(y.ev.date)).slice(0, 5);
     const body = `
 <article class="entity">
@@ -241,14 +241,14 @@ if (events?.categories) {
     <div>
       <section class="block">${dl([['Data', fmtDate(ev.date, ev.precision)], ['Precisão', esc(ev.precision || '')], ['Visível de Portugal', ev.visibleFromPT == null ? null : ev.visibleFromPT ? 'Sim' : 'Não'], ['Locais', ev.location && esc(ev.location)], ['Intensidade', ev.magnitude && esc(ev.magnitude)], ['Método', ev.method === 'calculo' ? `Cálculo astronómico (${esc(ev.source)})` : esc(ev.source || '')]])}</section>
       ${equip ? `<section class="block"><h2>Equipamento</h2><p>${esc(equip)}</p></section>` : ''}
-      ${past ? '' : `<section class="block"><h2>Lembrete</h2><p><a class="btn" href="evento.ics" download>Adicionar ao calendário (.ics)</a></p><p class="muted">Inclui um alarme 1 hora antes. Funciona no Google Calendar, Apple e Outlook.</p></section>`}
+      ${past ? '' : `<section class="block"><h2>Lembrete</h2><p><a class="btn" href="${path.replace(/\.html$/, '.ics')}" download>Adicionar ao calendário (.ics)</a></p><p class="muted">Inclui um alarme 1 hora antes. Funciona no Google Calendar, Apple e Outlook.</p></section>`}
       ${same.length ? `<section class="block"><h2>A seguir em ${esc(cat.name)}</h2><ul class="links">${same.map((x) => `<li><a href="${x.path}">${esc(x.ev.title)}</a> <span class="muted">· ${new Date(x.ev.date).toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: 'numeric', timeZone: TZ })}</span></li>`).join('')}</ul></section>` : ''}
     </div>
   </div>
   ${sourcesBlock([...(ev.references || []), ev.sourceUrl ? { name: ev.source, url: ev.sourceUrl } : null, ev.link && !(ev.references || []).some((r) => r.url === ev.link) ? { name: 'Mais informação', url: ev.link } : null].filter(Boolean).filter((s, k, a) => a.findIndex((x) => x.url === s.url) === k), `Gerado a partir do calendário COSMOS (${esc(events._meta.engine)}, observador de referência ${esc(events._meta.reference_observer)}). <a href="/#calendario/${cat.key}/${i}">Ver no calendário interativo</a>.`)}
 </article>`;
-    write(path.slice(1) + 'index.html', page({ path, title: `${ev.title} · ${new Date(ev.date).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ })}`, description: desc, active: 'Almanaque',
-      crumbs: [['Início', '/'], ['Calendário', '/eventos/'], [cat.name, `/eventos/#${cat.key}`], [ev.title, path]], body,
+    write(path.slice(1), page({ path, title: `${ev.title} · ${new Date(ev.date).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ })}`, description: desc, active: 'Almanaque',
+      crumbs: [['Início', '/'], ['Calendário', '/eventos/index.html'], [cat.name, `/eventos/index.html#${cat.key}`], [ev.title, path]], body,
       jsonld: [{ '@context': 'https://schema.org', '@type': 'Event', name: ev.title, startDate: ev.date, description: ev.short || ev.description?.slice(0, 200), eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@type': 'Place', name: ev.location || 'Céu visível de Portugal', address: { '@type': 'PostalAddress', addressCountry: 'PT' } }, organizer: { '@type': 'Organization', name: 'COSMOS', url: SITE } }] }));
     addIdx({ type: 'evento', title: ev.title, sub: `${cat.name} · ${new Date(ev.date).toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: 'numeric', timeZone: TZ })}`, url: path, when: ev.date, keys: [(ev.tags || []).join(' '), ev.short].join(' ') });
   }
@@ -257,7 +257,7 @@ if (events?.categories) {
   const body = `<header class="ent-head"><span class="kicker">Almanaque</span><h1>Calendário celeste</h1><p class="lede">Todos os acontecimentos calculados para Portugal nos próximos anos, cada um com página própria, horários e fontes. Para vistas por mês e filtros, usa o <a href="/#calendario">calendário interativo</a>.</p></header>
   <nav class="toc" aria-label="Categorias"><ul class="chips">${events.categories.map((c) => `<li><a href="#${c.key}">${esc(c.name)} <span class="muted">${upcoming(c.key).length}</span></a></li>`).join('')}</ul></nav>
   ${events.categories.map((c) => `<section class="block" id="${c.key}"><h2>${esc(c.name)}</h2><p class="muted">${esc(c.description || c.tagline || '')}</p><ul class="evlist">${upcoming(c.key).map((x) => `<li><time datetime="${esc(x.ev.date)}">${new Date(x.ev.date).toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: 'numeric', timeZone: TZ })}</time><a href="${x.path}">${esc(x.ev.title)}</a><span class="muted">${esc(x.ev.short || '')}</span></li>`).join('') || '<li class="muted">Sem acontecimentos futuros nesta janela.</li>'}</ul></section>`).join('')}`;
-  write('eventos/index.html', page({ path: '/eventos/', title: 'Calendário celeste para Portugal', description: 'Eclipses, chuvas de meteoros, luas cheias, planetas, estações, missões e asteroides, calculados para Portugal, cada um com página própria.', crumbs: [['Início', '/'], ['Calendário', '/eventos/']], body, active: 'Almanaque', ogType: 'website' }));
+  write('eventos/index.html', page({ path: '/eventos/index.html', title: 'Calendário celeste para Portugal', description: 'Eclipses, chuvas de meteoros, luas cheias, planetas, estações, missões e asteroides, calculados para Portugal, cada um com página própria.', crumbs: [['Início', '/'], ['Calendário', '/eventos/index.html']], body, active: 'Almanaque', ogType: 'website' }));
 }
 
 // ---------------------------------------------------------------- glossário
@@ -268,9 +268,9 @@ if (glossD) {
   <nav class="toc" aria-label="Letras"><ul class="chips">${letters.map((l) => `<li><a href="#letra-${l}">${l}</a></li>`).join('')}</ul></nav>
   ${letters.map((l) => `<section class="block" id="letra-${l}"><h2>${l}</h2><dl class="gloss">${terms.filter((t) => t.term[0].normalize('NFD')[0].toUpperCase() === l).map((t) => `<div id="${t.slug}"><dt>${esc(t.term)}</dt><dd>${esc(t.def)}</dd></div>`).join('')}</dl></section>`).join('')}
   <p class="muted">Revisto a ${fmtLooseDate(glossD._meta.last_review)}. Encontraste um erro? <a href="/#comunidade">Diz-nos</a>.</p>`;
-  write('glossario/index.html', page({ path: '/glossario/', title: 'Glossário de astronomia', description: 'Termos de astronomia e ciências do espaço explicados em português: magnitude, azimute, eclíptica, oposição, índice Kp e mais.', crumbs: [['Início', '/'], ['Glossário', '/glossario/']], body, active: 'Academia', ogType: 'website',
-    jsonld: [{ '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: 'Glossário COSMOS', inLanguage: 'pt-PT', hasDefinedTerm: terms.map((t) => ({ '@type': 'DefinedTerm', name: t.term, description: t.def, url: `${SITE}/glossario/#${t.slug}` })) }] }));
-  terms.forEach((t) => addIdx({ type: 'conceito', title: t.term, sub: t.def.slice(0, 80) + '…', url: `/glossario/#${t.slug}`, keys: t.def }));
+  write('glossario/index.html', page({ path: '/glossario/index.html', title: 'Glossário de astronomia', description: 'Termos de astronomia e ciências do espaço explicados em português: magnitude, azimute, eclíptica, oposição, índice Kp e mais.', crumbs: [['Início', '/'], ['Glossário', '/glossario/index.html']], body, active: 'Academia', ogType: 'website',
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: 'Glossário COSMOS', inLanguage: 'pt-PT', hasDefinedTerm: terms.map((t) => ({ '@type': 'DefinedTerm', name: t.term, description: t.def, url: `${SITE}/glossario/index.html#${t.slug}` })) }] }));
+  terms.forEach((t) => addIdx({ type: 'conceito', title: t.term, sub: t.def.slice(0, 80) + '…', url: `/glossario/index.html#${t.slug}`, keys: t.def }));
 }
 
 // ---------------------------------------------------------------- exoplanetas
@@ -279,12 +279,12 @@ if (exo?.planets?.length) {
   const fx = (v, d = 2) => v == null ? '—' : nf(v, d);
   const method = (m) => ({ Transit: 'Trânsito', 'Radial Velocity': 'Velocidade radial', Imaging: 'Imagem direta', Microlensing: 'Microlente gravitacional', 'Transit Timing Variations': 'Variação do tempo de trânsito', 'Eclipse Timing Variations': 'Variação do tempo de eclipse', 'Orbital Brightness Modulation': 'Modulação de brilho orbital', Astrometry: 'Astrometria', 'Pulsar Timing': 'Temporização de pulsar', 'Pulsation Timing Variations': 'Variação de pulsação', 'Disk Kinematics': 'Cinemática do disco' }[m] || m);
   for (const p of P.filter((x) => x.featured)) {
-    const path = `/exoplanetas/${slugify(p.name)}/`;
+    const path = `/exoplanetas/${slugify(p.name)}.html`;
     const desc = `${p.name}: exoplaneta a ${fx(p.dist_ly, 0)} anos-luz, descoberto em ${p.year} por ${method(p.method).toLowerCase()}.`;
     const body = `<article class="entity"><header class="ent-head"><span class="kicker">Exoplaneta · ${esc(p.host)}</span><h1>${esc(p.name)}</h1><p class="lede">${esc(p.note || `Orbita a estrela ${p.host}, a ${fx(p.dist_ly, 0)} anos-luz da Terra.`)}</p></header>
     <section class="block"><h2>Dados ${badge('per', 'NASA Exoplanet Archive')}</h2>${dl([['Estrela', esc(p.host)], ['Distância', p.dist_ly != null ? `${fx(p.dist_ly, 1)} anos-luz (${fx(p.dist_pc, 2)} parsecs)` : null], ['Raio', p.radius_e != null ? `${fx(p.radius_e)} × Terra` : null], ['Massa', p.mass_e != null ? `${fx(p.mass_e)} × Terra` + (p.mass_e > 50 ? ` (${fx(p.mass_e / 317.8)} × Júpiter)` : '') : null], ['Período orbital', p.period_d != null ? `${fx(p.period_d, p.period_d < 10 ? 3 : 1)} dias` : null], ['Temperatura de equilíbrio', p.teq_k != null ? `${fx(p.teq_k, 0)} K (${fx(p.teq_k - 273.15, 0)} °C)` : null], ['Método de deteção', method(p.method)], ['Ano da descoberta', p.year], ['Instalação', p.facility && esc(p.facility)]])}<p class="muted">Valores do conjunto de parâmetros por omissão do arquivo. "—" quando a medição não existe. A temperatura de equilíbrio é calculada, não medida.</p></section>
     ${sourcesBlock([{ name: 'NASA Exoplanet Archive · ' + p.name, url: `https://exoplanetarchive.ipac.caltech.edu/overview/${encodeURIComponent(p.name)}` }], `Dados atualizados ${new Date(exo._meta.fetched_at).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' })}. Este trabalho usa o NASA Exoplanet Archive, operado pelo Caltech com financiamento da NASA.`)}</article>`;
-    write(path.slice(1) + 'index.html', page({ path, title: `${p.name} — exoplaneta`, description: desc, crumbs: [['Início', '/'], ['Exoplanetas', '/exoplanetas/'], [p.name, path]], body, active: 'Universo' }));
+    write(path.slice(1), page({ path, title: `${p.name} — exoplaneta`, description: desc, crumbs: [['Início', '/'], ['Exoplanetas', '/exoplanetas/index.html'], [p.name, path]], body, active: 'Universo' }));
     addIdx({ type: 'exoplaneta', title: p.name, sub: `Exoplaneta · ${p.host} · ${fx(p.dist_ly, 0)} anos-luz`, url: path, keys: p.host });
   }
   const body = `<header class="ent-head"><span class="kicker">Universo profundo</span><h1>Catálogo de exoplanetas</h1><p class="lede">${nf(exo.total)} planetas confirmados à volta de outras estrelas, segundo o NASA Exoplanet Archive. Pesquisa, ordena e compara.</p></header>
@@ -295,7 +295,7 @@ if (exo?.planets?.length) {
     <div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabela de exoplanetas"><table class="tbl" id="exoT"><thead><tr>
       <th scope="col"><button type="button" data-k="name">Planeta</button></th><th scope="col"><button type="button" data-k="host">Estrela</button></th><th scope="col"><button type="button" data-k="dist_ly">Distância (anos-luz)</button></th><th scope="col"><button type="button" data-k="radius_e">Raio (Terra)</button></th><th scope="col"><button type="button" data-k="mass_e">Massa (Terra)</button></th><th scope="col"><button type="button" data-k="period_d">Período (dias)</button></th><th scope="col">Método</th><th scope="col"><button type="button" data-k="year">Ano</button></th></tr></thead><tbody></tbody></table></div>
     <p class="muted">Mostra os primeiros 200 resultados. Raio e massa em múltiplos da Terra; "—" quando não medido.</p></section>
-  <section class="block"><h2>Em destaque</h2><ul class="cards">${P.filter((p) => p.featured).map((p) => `<li><a href="/exoplanetas/${slugify(p.name)}/"><strong>${esc(p.name)}</strong><span>${fx(p.dist_ly, 0)} anos-luz · ${esc(method(p.method))}</span></a></li>`).join('')}</ul></section>
+  <section class="block"><h2>Em destaque</h2><ul class="cards">${P.filter((p) => p.featured).map((p) => `<li><a href="/exoplanetas/${slugify(p.name)}.html"><strong>${esc(p.name)}</strong><span>${fx(p.dist_ly, 0)} anos-luz · ${esc(method(p.method))}</span></a></li>`).join('')}</ul></section>
   ${sourcesBlock([{ name: 'NASA Exoplanet Archive', url: 'https://exoplanetarchive.ipac.caltech.edu/' }], `Atualizado ${new Date(exo._meta.fetched_at).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' })}. Este trabalho usa o NASA Exoplanet Archive, operado pelo Caltech com financiamento da NASA.`)}
   <script>
   (function(){var M=${JSON.stringify(Object.fromEntries([...new Set(P.map((p) => p.method))].map((m) => [m, method(m)])))};var feat=${JSON.stringify(Object.fromEntries(P.filter((p) => p.featured).map((p) => [p.name, slugify(p.name)])))};
@@ -305,14 +305,14 @@ if (exo?.planets?.length) {
    var r=D.filter(function(p){return(!q||p.name.toLowerCase().indexOf(q)>=0||p.host.toLowerCase().indexOf(q)>=0)&&(!m||p.method===m)&&(!h||(p.radius_e>=.5&&p.radius_e<=1.6))});
    r.sort(function(a,b){var x=a[key],y=b[key];if(x==null)return 1;if(y==null)return -1;return(x>y?1:x<y?-1:0)*dir});
    document.getElementById('exoN').textContent=r.length.toLocaleString('pt-PT')+' planetas';
-   document.querySelector('#exoT tbody').innerHTML=r.slice(0,200).map(function(p){var n=feat[p.name]?'<a href="/exoplanetas/'+feat[p.name]+'/">'+esc(p.name)+'</a>':'<a href="https://exoplanetarchive.ipac.caltech.edu/overview/'+encodeURIComponent(p.name)+'" target="_blank" rel="noopener">'+esc(p.name)+'</a>';
+   document.querySelector('#exoT tbody').innerHTML=r.slice(0,200).map(function(p){var n=feat[p.name]?'<a href="/exoplanetas/'+feat[p.name]+'.html">'+esc(p.name)+'</a>':'<a href="https://exoplanetarchive.ipac.caltech.edu/overview/'+encodeURIComponent(p.name)+'" target="_blank" rel="noopener">'+esc(p.name)+'</a>';
     return '<tr><th scope="row">'+n+'</th><td>'+esc(p.host)+'</td><td>'+f(p.dist_ly,1)+'</td><td>'+f(p.radius_e,2)+'</td><td>'+f(p.mass_e,1)+'</td><td>'+f(p.period_d,2)+'</td><td>'+esc(M[p.method]||p.method)+'</td><td>'+p.year+'</td></tr>'}).join('')}
   document.querySelectorAll('#exoT th button').forEach(function(b){b.addEventListener('click',function(){if(key===b.dataset.k)dir=-dir;else{key=b.dataset.k;dir=1}document.querySelectorAll('#exoT th').forEach(function(th){th.removeAttribute('aria-sort')});b.parentNode.setAttribute('aria-sort',dir>0?'ascending':'descending');draw()})});
   ['exoQ','exoM','exoHab'].forEach(function(id){document.getElementById(id).addEventListener('input',draw)});
   fetch('/data/exoplanets.json').then(function(r){return r.json()}).then(function(d){D=d.planets;draw()}).catch(function(){document.getElementById('exoN').textContent='Não foi possível carregar o catálogo.'});})();
   </script>`;
-  write('exoplanetas/index.html', page({ path: '/exoplanetas/', title: 'Catálogo de exoplanetas', description: `${nf(exo.total)} exoplanetas confirmados, com estrela, distância, raio, massa, período e método de deteção, a partir do NASA Exoplanet Archive.`, crumbs: [['Início', '/'], ['Universo', '/universo/'], ['Exoplanetas', '/exoplanetas/']], body, active: 'Universo', ogType: 'website' }));
-  addIdx({ type: 'pagina', title: 'Catálogo de exoplanetas', sub: `${nf(exo.total)} planetas confirmados`, url: '/exoplanetas/', keys: 'exoplanetas planetas extrassolares kepler tess' });
+  write('exoplanetas/index.html', page({ path: '/exoplanetas/index.html', title: 'Catálogo de exoplanetas', description: `${nf(exo.total)} exoplanetas confirmados, com estrela, distância, raio, massa, período e método de deteção, a partir do NASA Exoplanet Archive.`, crumbs: [['Início', '/'], ['Universo', '/universo/index.html'], ['Exoplanetas', '/exoplanetas/index.html']], body, active: 'Universo', ogType: 'website' }));
+  addIdx({ type: 'pagina', title: 'Catálogo de exoplanetas', sub: `${nf(exo.total)} planetas confirmados`, url: '/exoplanetas/index.html', keys: 'exoplanetas planetas extrassolares kepler tess' });
 }
 
 // ---------------------------------------------------------------- asteroides
@@ -339,7 +339,7 @@ if (ca?.approaches?.length) {
   const rows = ca.approaches.filter((a) => new Date(a.date) > Date.now() - 864e5);
   for (const a of rows) {
     const o = orbits[a.designation]; if (!o) continue;
-    const slug = slugify(a.designation), path = `/asteroides/${slug}/`;
+    const slug = slugify(a.designation), path = `/asteroides/${slug}.html`;
     const desc = `${a.designation}: asteroide que passa a ${nf(a.dist_ld, 2)} distâncias lunares da Terra a ${new Date(a.date).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ })}, sem risco de colisão.`;
     const inSentry = sentrySet.has(a.designation.replace(/^\(|\)$/g, ''));
     const body = `<article class="entity"><header class="ent-head"><span class="kicker">Asteroide próximo da Terra${o.pha ? ' · potencialmente perigoso' : ''}</span><h1>${esc(a.designation)}</h1>
@@ -347,29 +347,29 @@ if (ca?.approaches?.length) {
     <div class="grid2"><section class="block"><h2>Aproximação ${badge('prev', 'previsão')}</h2>${dl([['Data', fmtDate(a.date, 'minuto')], ['Distância', `${nf(a.dist_km)} km · ${nf(a.dist_ld, 2)} distâncias lunares`], ['Velocidade relativa', `${nf(a.v_rel_kms, 1)} km/s (${nf(a.v_rel_kms * 3600)} km/h)`], ['Diâmetro estimado', `${esc(a.diameter_label)} (a partir do brilho; o tamanho real depende da refletividade)`], ['Magnitude absoluta (H)', nf(a.h, 1)]])}</section>
     <section class="block"><h2>Órbita ${badge('ref', 'NASA/JPL SBDB')}</h2>${orbitSvg(o, a.designation)}${dl([['Classe', esc(KIND[o.class_code] || o.kind || '—')], ['Semieixo maior', `${nf(o.a, 3)} UA`], ['Excentricidade', nf(o.e, 3)], ['Inclinação', `${nf(o.i, 2)}°`], ['Periélio / afélio', `${nf(o.q, 3)} / ${nf(o.ad, 3)} UA`], ['Período orbital', o.per_d ? `${nf(o.per_d, 0)} dias (${nf(o.per_d / 365.25, 2)} anos)` : null], ['Distância mínima entre órbitas (MOID)', o.moid_au != null ? `${nf(o.moid_au, 4)} UA (${nf(o.moid_au * 149597870.7)} km)` : null], ['Potencialmente perigoso (PHA)', o.pha ? 'Sim: maior que ~140 m e órbita a menos de 0,05 UA da terrestre. É uma categoria de vigilância, não uma previsão de impacto.' : 'Não']])}<p class="muted">Vista de cima do plano da órbita da Terra; a inclinação não está representada.</p></section></div>
     ${sourcesBlock([{ name: `NASA/JPL Small-Body Database · ${a.designation}`, url: `https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=${encodeURIComponent(a.designation)}` }, { name: 'NASA/JPL CNEOS · aproximações à Terra', url: 'https://cneos.jpl.nasa.gov/ca/' }], 'Dados atualizados diariamente pelo COSMOS.')}</article>`;
-    write(path.slice(1) + 'index.html', page({ path, title: `Asteroide ${a.designation}`, description: desc, crumbs: [['Início', '/'], ['Asteroides', '/asteroides/'], [a.designation, path]], body, active: 'Universo' }));
+    write(path.slice(1), page({ path, title: `Asteroide ${a.designation}`, description: desc, crumbs: [['Início', '/'], ['Asteroides', '/asteroides/index.html'], [a.designation, path]], body, active: 'Universo' }));
     addIdx({ type: 'asteroide', title: a.designation, sub: `Passa a ${nf(a.dist_ld, 1)} distâncias lunares · ${new Date(a.date).toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: 'numeric', timeZone: TZ })}`, url: path, keys: 'asteroide aproximação neo' });
   }
   const body = `<header class="ent-head"><span class="kicker">Pequenos corpos</span><h1>Asteroides e cometas próximos da Terra</h1>
     <p class="lede">Os objetos que vão passar perto da Terra nos próximos anos e os que a NASA vigia por terem uma probabilidade, quase sempre minúscula, de impacto num futuro distante.</p></header>
-  <section class="block callout"><h2>Aproximação não é colisão</h2><p>Uma "aproximação" é uma passagem a menos de 0,05 UA (cerca de 19 vezes a distância da Lua). Nenhum dos objetos listados vai colidir com a Terra nestas passagens. O risco de impacto é avaliado à parte pelo sistema Sentry da NASA, com a <a href="/glossario/#escala-de-torino">escala de Torino</a> (0 a 10) e a escala de Palermo (abaixo de −2 significa risco desprezável face ao risco de fundo).</p></section>
+  <section class="block callout"><h2>Aproximação não é colisão</h2><p>Uma "aproximação" é uma passagem a menos de 0,05 UA (cerca de 19 vezes a distância da Lua). Nenhum dos objetos listados vai colidir com a Terra nestas passagens. O risco de impacto é avaliado à parte pelo sistema Sentry da NASA, com a <a href="/glossario/index.html#escala-de-torino">escala de Torino</a> (0 a 10) e a escala de Palermo (abaixo de −2 significa risco desprezável face ao risco de fundo).</p></section>
   <section class="block"><h2>Próximas aproximações ${badge('prev', 'previsão')}</h2><div class="tbl-wrap" tabindex="0" role="region" aria-label="Próximas aproximações"><table class="tbl"><thead><tr><th scope="col">Objeto</th><th scope="col">Data</th><th scope="col">Distância (lunar)</th><th scope="col">Diâmetro estimado</th><th scope="col">Velocidade</th><th scope="col">Classe</th></tr></thead><tbody>
-  ${rows.map((a) => { const o = orbits[a.designation]; return `<tr><th scope="row">${o ? `<a href="/asteroides/${slugify(a.designation)}/">${esc(a.designation)}</a>` : esc(a.designation)}${o?.pha ? ' <span class="badge badge-prev">PHA</span>' : ''}</th><td>${new Date(a.date).toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: 'numeric', timeZone: TZ })}</td><td>${nf(a.dist_ld, 2)}</td><td>${esc(a.diameter_label)}</td><td>${nf(a.v_rel_kms, 1)} km/s</td><td>${o ? esc((KIND[o.class_code] || o.kind || '').split(' (')[0]) : '—'}</td></tr>`; }).join('')}
+  ${rows.map((a) => { const o = orbits[a.designation]; return `<tr><th scope="row">${o ? `<a href="/asteroides/${slugify(a.designation)}.html">${esc(a.designation)}</a>` : esc(a.designation)}${o?.pha ? ' <span class="badge badge-prev">PHA</span>' : ''}</th><td>${new Date(a.date).toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: 'numeric', timeZone: TZ })}</td><td>${nf(a.dist_ld, 2)}</td><td>${esc(a.diameter_label)}</td><td>${nf(a.v_rel_kms, 1)} km/s</td><td>${o ? esc((KIND[o.class_code] || o.kind || '').split(' (')[0]) : '—'}</td></tr>`; }).join('')}
   </tbody></table></div><p class="muted">Critério: passagens a menos de 0,05 UA de objetos com magnitude absoluta H ≤ 24 (maiores que cerca de 30 a 70 m), segundo a NASA/JPL.</p></section>
   ${sentry.length ? `<section class="block"><h2>Lista de vigilância de impacto (Sentry) ${badge('prev', 'previsão')}</h2><p>${nf(sb.sentry_count)} objetos têm alguma solução orbital compatível com um impacto nos próximos 100 anos. Para quase todos, novas observações acabam por excluir o impacto. Os 15 com maior risco cumulativo:</p>
   <div class="tbl-wrap" tabindex="0" role="region" aria-label="Objetos com maior risco"><table class="tbl"><thead><tr><th scope="col">Objeto</th><th scope="col">Anos possíveis</th><th scope="col">Probabilidade cumulativa</th><th scope="col">Torino (máx.)</th><th scope="col">Palermo (cum.)</th><th scope="col">Diâmetro</th></tr></thead><tbody>
   ${sentry.slice(0, 15).map((x) => `<tr><th scope="row"><a href="https://cneos.jpl.nasa.gov/sentry/details.html#?des=${encodeURIComponent(x.des)}" target="_blank" rel="noopener">${esc(x.name)}</a></th><td>${esc(x.range)}</td><td>${x.ip != null ? (x.ip >= 1e-4 ? nf(x.ip * 100, 3) + ' %' : '1 em ' + nf(Math.round(1 / x.ip))) : '—'}</td><td>${esc(torino(x.ts_max))}</td><td>${x.ps_cum != null ? nf(x.ps_cum, 2) : '—'}</td><td>${x.diameter_km != null ? (x.diameter_km >= 1 ? nf(x.diameter_km, 2) + ' km' : nf(x.diameter_km * 1000) + ' m') : '—'}</td></tr>`).join('')}
   </tbody></table></div></section>` : ''}
   ${sourcesBlock([{ name: 'NASA/JPL CNEOS · Sentry', url: 'https://cneos.jpl.nasa.gov/sentry/' }, { name: 'NASA/JPL CNEOS · Close Approaches', url: 'https://cneos.jpl.nasa.gov/ca/' }, { name: 'NASA/JPL Small-Body Database', url: 'https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html' }], `Aproximações atualizadas ${ca._meta?.fetched_at ? new Date(ca._meta.fetched_at).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}${sb?._meta?.fetched_at ? '; risco e órbitas ' + new Date(sb._meta.fetched_at).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}.`)}`;
-  write('asteroides/index.html', page({ path: '/asteroides/', title: 'Asteroides próximos da Terra e risco de impacto', description: 'Próximas aproximações de asteroides à Terra, órbitas e lista de vigilância de impacto Sentry da NASA, explicadas em português.', crumbs: [['Início', '/'], ['Asteroides', '/asteroides/']], body, active: 'Universo', ogType: 'website' }));
-  addIdx({ type: 'pagina', title: 'Asteroides próximos da Terra', sub: 'Aproximações, órbitas e risco de impacto', url: '/asteroides/', keys: 'asteroides cometas neo sentry torino impacto' });
+  write('asteroides/index.html', page({ path: '/asteroides/index.html', title: 'Asteroides próximos da Terra e risco de impacto', description: 'Próximas aproximações de asteroides à Terra, órbitas e lista de vigilância de impacto Sentry da NASA, explicadas em português.', crumbs: [['Início', '/'], ['Asteroides', '/asteroides/index.html']], body, active: 'Universo', ogType: 'website' }));
+  addIdx({ type: 'pagina', title: 'Asteroides próximos da Terra', sub: 'Aproximações, órbitas e risco de impacto', url: '/asteroides/index.html', keys: 'asteroides cometas neo sentry torino impacto' });
 }
 
 if (!exo?.planets?.length) {
   // Ainda sem dados (a recolha é diária): página honesta em vez de uma ligação partida.
   const body = `<header class="ent-head"><span class="kicker">Universo profundo</span><h1>Catálogo de exoplanetas</h1><p class="lede">O catálogo vem do NASA Exoplanet Archive e é atualizado uma vez por dia. Ainda não foi feita a primeira recolha: volta a esta página depois da próxima atualização.</p></header>
   ${sourcesBlock([{ name: 'NASA Exoplanet Archive', url: 'https://exoplanetarchive.ipac.caltech.edu/' }])}`;
-  write('exoplanetas/index.html', page({ path: '/exoplanetas/', title: 'Catálogo de exoplanetas', description: 'Catálogo de exoplanetas confirmados a partir do NASA Exoplanet Archive.', crumbs: [['Início', '/'], ['Universo', '/universo/'], ['Exoplanetas', '/exoplanetas/']], body, active: 'Universo', ogType: 'website' }));
+  write('exoplanetas/index.html', page({ path: '/exoplanetas/index.html', title: 'Catálogo de exoplanetas', description: 'Catálogo de exoplanetas confirmados a partir do NASA Exoplanet Archive.', crumbs: [['Início', '/'], ['Universo', '/universo/index.html'], ['Exoplanetas', '/exoplanetas/index.html']], body, active: 'Universo', ogType: 'website' }));
 }
 
 // ---------------------------------------------------------------- imagem do dia (arquivo)
@@ -385,15 +385,15 @@ if (apodArc?.entries?.length) {
   <p class="muted">Só mostramos aqui a imagem quando é de domínio público. As restantes pertencem aos autores indicados e abrem na página da NASA.</p></section>
   ${sourcesBlock([{ name: 'NASA · Astronomy Picture of the Day (arquivo)', url: 'https://apod.nasa.gov/apod/archivepix.html' }])}
   <script>(function(){var q=document.getElementById('apodQ'),items=[].slice.call(document.querySelectorAll('.apod-card')),n=document.getElementById('apodN');q.addEventListener('input',function(){var v=q.value.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim(),c=0;items.forEach(function(li){var h=!v||li.dataset.q.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').indexOf(v)>=0;li.hidden=!h;if(h)c++});n.textContent=c+' imagens'})})();</script>`;
-  write('imagem-do-dia/index.html', page({ path: '/imagem-do-dia/', title: 'Arquivo da Imagem Astronómica do Dia', description: 'Arquivo pesquisável das imagens astronómicas do dia da NASA (APOD), com créditos e ligação às páginas originais.', crumbs: [['Início', '/'], ['Universo', '/universo/'], ['Imagem do dia', '/imagem-do-dia/']], body, active: 'Universo', ogType: 'website' }));
-  addIdx({ type: 'pagina', title: 'Arquivo da Imagem Astronómica do Dia', sub: `${E.length} imagens da NASA`, url: '/imagem-do-dia/', keys: 'apod imagem do dia fotografias arquivo nasa' });
+  write('imagem-do-dia/index.html', page({ path: '/imagem-do-dia/index.html', title: 'Arquivo da Imagem Astronómica do Dia', description: 'Arquivo pesquisável das imagens astronómicas do dia da NASA (APOD), com créditos e ligação às páginas originais.', crumbs: [['Início', '/'], ['Universo', '/universo/index.html'], ['Imagem do dia', '/imagem-do-dia/index.html']], body, active: 'Universo', ogType: 'website' }));
+  addIdx({ type: 'pagina', title: 'Arquivo da Imagem Astronómica do Dia', sub: `${E.length} imagens da NASA`, url: '/imagem-do-dia/index.html', keys: 'apod imagem do dia fotografias arquivo nasa' });
 }
 
 // páginas-índice na pesquisa
-addIdx({ type: 'pagina', title: 'Sistema Solar, corpo a corpo', sub: 'Planetas, planetas anões, luas e regiões', url: '/universo/', keys: 'universo planetas anões luas' });
-addIdx({ type: 'pagina', title: 'Base de dados de missões', sub: `${missoes.length} missões`, url: '/missoes/', keys: 'missões sondas nasa esa jaxa' });
-addIdx({ type: 'pagina', title: 'Calendário celeste (todas as páginas)', sub: 'Eventos com página própria', url: '/eventos/', keys: 'eventos calendário' });
-addIdx({ type: 'pagina', title: 'Glossário', sub: 'Termos de astronomia', url: '/glossario/', keys: 'glossário termos conceitos definições' });
+addIdx({ type: 'pagina', title: 'Sistema Solar, corpo a corpo', sub: 'Planetas, planetas anões, luas e regiões', url: '/universo/index.html', keys: 'universo planetas anões luas' });
+addIdx({ type: 'pagina', title: 'Base de dados de missões', sub: `${missoes.length} missões`, url: '/missoes/index.html', keys: 'missões sondas nasa esa jaxa' });
+addIdx({ type: 'pagina', title: 'Calendário celeste (todas as páginas)', sub: 'Eventos com página própria', url: '/eventos/index.html', keys: 'eventos calendário' });
+addIdx({ type: 'pagina', title: 'Glossário', sub: 'Termos de astronomia', url: '/glossario/index.html', keys: 'glossário termos conceitos definições' });
 
 writeFileSync(join(ROOT, 'data/search-index.json'), JSON.stringify({ _meta: { generated_at: new Date().toISOString(), count: index.length }, items: index }));
 
@@ -402,7 +402,7 @@ const today = new Date().toISOString().slice(0, 10);
 const urls = ['/', ...written];
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod>${u === '/' ? '<changefreq>hourly</changefreq><priority>1.0</priority>' : u.split('/').length <= 3 ? '<changefreq>daily</changefreq><priority>0.8</priority>' : ''}</url>`).join('\n')}
+${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod>${u === '/' ? '<changefreq>hourly</changefreq><priority>1.0</priority>' : u.endsWith('/index.html') ? '<changefreq>daily</changefreq><priority>0.8</priority>' : ''}</url>`).join('\n')}
 </urlset>
 `);
 console.log(`Páginas: ${written.length} · índice de pesquisa: ${index.length} entradas`);

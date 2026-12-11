@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2029-04-22-liridas-pico.html@cosmos
+DTSTAMP:20290422T135632Z
+DTSTART:20290422T135632Z
+DTEND:20290422T145632Z
+SUMMARY:Líridas · pico
+DESCRIPTION:Até ~18/h em céu perfeito · Lua 54% https://cosmos-mzht.onrender.com/eventos/2029-04-22-liridas-pico.html
+URL:https://cosmos-mzht.onrender.com/eventos/2029-04-22-liridas-pico.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Líridas · pico daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

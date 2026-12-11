@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2028-07-25-asteroide-2011-lj19-passa-perto-da-terra.html@cosmos
+DTSTAMP:20280725T182700Z
+DTSTART:20280725T182700Z
+DTEND:20280725T192700Z
+SUMMARY:Asteroide 2011 LJ19 passa perto da Terra
+DESCRIPTION:3\,3 distâncias lunares · ~150 m–330 m https://cosmos-mzht.onrender.com/eventos/2028-07-25-asteroide-2011-lj19-passa-perto-da-terra.html
+URL:https://cosmos-mzht.onrender.com/eventos/2028-07-25-asteroide-2011-lj19-passa-perto-da-terra.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Asteroide 2011 LJ19 passa perto da Terra daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

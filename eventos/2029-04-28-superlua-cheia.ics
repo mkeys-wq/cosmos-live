@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2029-04-28-superlua-cheia.html@cosmos
+DTSTAMP:20290428T103718Z
+DTSTART:20290428T103718Z
+DTEND:20290428T113718Z
+SUMMARY:Superlua cheia
+DESCRIPTION:Lua cheia muito próxima da Terra · 358 370 km https://cosmos-mzht.onrender.com/eventos/2029-04-28-superlua-cheia.html
+URL:https://cosmos-mzht.onrender.com/eventos/2029-04-28-superlua-cheia.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Superlua cheia daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

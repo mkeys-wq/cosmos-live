@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-08-17-eclipse-lunar-penumbral.html@cosmos
+DTSTAMP:20270817T071344Z
+DTSTART:20270817T071344Z
+DTEND:20270817T081344Z
+SUMMARY:Eclipse lunar penumbral
+DESCRIPTION:Parcialmente visível de Portugal (Lua perto do horizonte) https://cosmos-mzht.onrender.com/eventos/2027-08-17-eclipse-lunar-penumbral.html
+URL:https://cosmos-mzht.onrender.com/eventos/2027-08-17-eclipse-lunar-penumbral.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Eclipse lunar penumbral daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

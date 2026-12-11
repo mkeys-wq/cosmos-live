@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-11-14-lua-cheia.html@cosmos
+DTSTAMP:20271114T032625Z
+DTSTART:20271114T032625Z
+DTEND:20271114T042625Z
+SUMMARY:Lua cheia
+DESCRIPTION:Lua cheia a 378 754 km https://cosmos-mzht.onrender.com/eventos/2027-11-14-lua-cheia.html
+URL:https://cosmos-mzht.onrender.com/eventos/2027-11-14-lua-cheia.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lua cheia daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

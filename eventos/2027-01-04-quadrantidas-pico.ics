@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-01-04-quadrantidas-pico.html@cosmos
+DTSTAMP:20270104T033001Z
+DTSTART:20270104T033001Z
+DTEND:20270104T043001Z
+SUMMARY:Quadrântidas · pico
+DESCRIPTION:Até ~80/h em céu perfeito · Lua 11% https://cosmos-mzht.onrender.com/eventos/2027-01-04-quadrantidas-pico.html
+URL:https://cosmos-mzht.onrender.com/eventos/2027-01-04-quadrantidas-pico.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Quadrântidas · pico daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

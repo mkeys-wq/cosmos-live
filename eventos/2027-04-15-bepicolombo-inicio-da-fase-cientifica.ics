@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-04-15-bepicolombo-inicio-da-fase-cientifica.html@cosmos
+DTSTAMP:20270415T120000Z
+DTSTART:20270415T120000Z
+DTEND:20270415T130000Z
+SUMMARY:BepiColombo · início da fase científica
+DESCRIPTION:Os dois orbitadores começam a estudar Mercúrio https://cosmos-mzht.onrender.com/eventos/2027-04-15-bepicolombo-inicio-da-fase-cientifica.html
+URL:https://cosmos-mzht.onrender.com/eventos/2027-04-15-bepicolombo-inicio-da-fase-cientifica.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:BepiColombo · início da fase científica daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

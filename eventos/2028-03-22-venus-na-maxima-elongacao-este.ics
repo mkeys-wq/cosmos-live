@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2028-03-22-venus-na-maxima-elongacao-este.html@cosmos
+DTSTAMP:20280322T122156Z
+DTSTART:20280322T122156Z
+DTEND:20280322T132156Z
+SUMMARY:Vénus na máxima elongação este
+DESCRIPTION:Depois do pôr do Sol · 46° do Sol https://cosmos-mzht.onrender.com/eventos/2028-03-22-venus-na-maxima-elongacao-este.html
+URL:https://cosmos-mzht.onrender.com/eventos/2028-03-22-venus-na-maxima-elongacao-este.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Vénus na máxima elongação este daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-12-lancamento-electron-blacksky-gen-3-6.html@cosmos
+DTSTAMP:20261212T124500Z
+DTSTART:20261212T124500Z
+DTEND:20261212T134500Z
+SUMMARY:Lançamento · Electron | BlackSky Gen-3 6
+DESCRIPTION:Rocket Lab · Confirmado https://cosmos-mzht.onrender.com/eventos/2026-12-12-lancamento-electron-blacksky-gen-3-6.html
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-12-lancamento-electron-blacksky-gen-3-6.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Electron | BlackSky Gen-3 6 daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

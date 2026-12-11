@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-11-16-conjuncao-de-marte-e-jupiter.html@cosmos
+DTSTAMP:20261116T022416Z
+DTSTART:20261116T022416Z
+DTEND:20261116T032416Z
+SUMMARY:Conjunção de Marte e Júpiter
+DESCRIPTION:1.2° de separação · madrugada https://cosmos-mzht.onrender.com/eventos/2026-11-16-conjuncao-de-marte-e-jupiter.html
+URL:https://cosmos-mzht.onrender.com/eventos/2026-11-16-conjuncao-de-marte-e-jupiter.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Conjunção de Marte e Júpiter daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

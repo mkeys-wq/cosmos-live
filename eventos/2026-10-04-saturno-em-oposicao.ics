@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-10-04-saturno-em-oposicao.html@cosmos
+DTSTAMP:20261004T121254Z
+DTSTART:20261004T121254Z
+DTEND:20261004T131254Z
+SUMMARY:Saturno em oposição
+DESCRIPTION:Visível toda a noite · magnitude 0.2 https://cosmos-mzht.onrender.com/eventos/2026-10-04-saturno-em-oposicao.html
+URL:https://cosmos-mzht.onrender.com/eventos/2026-10-04-saturno-em-oposicao.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Saturno em oposição daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

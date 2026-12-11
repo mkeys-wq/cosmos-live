@@ -310,7 +310,7 @@
       const slug = MIS[m.dataset.mission];
       if (!slug || m.querySelector('.mission-page')) return;
       const a = document.createElement('a');
-      a.className = 'mission-page'; a.href = `/missoes/${slug}/`;
+      a.className = 'mission-page'; a.href = `/missoes/${slug}.html`;
       a.textContent = 'Ficha completa da missão →';
       (m.querySelector('.mission-body') || m).appendChild(a);
     });
@@ -334,7 +334,7 @@
     if (!slug || det.querySelector('.event-page-link')) return;
     const p = document.createElement('p');
     p.className = 'event-page-link';
-    p.innerHTML = `<a href="/eventos/${slug}/">Página própria deste acontecimento, para partilhar ou guardar →</a>`;
+    p.innerHTML = `<a href="/eventos/${slug}.html">Página própria deste acontecimento, para partilhar ou guardar →</a>`;
     const back = det.querySelector('.detail-back');
     (back ? back.parentNode : det).insertBefore(p, back ? back.nextSibling : det.firstChild);
   }

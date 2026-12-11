@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2028-05-15-asteroide-612267-passa-perto-da-terra.html@cosmos
+DTSTAMP:20280515T170900Z
+DTSTART:20280515T170900Z
+DTEND:20280515T180900Z
+SUMMARY:Asteroide 612267 passa perto da Terra
+DESCRIPTION:18\,6 distâncias lunares · ~170 m–390 m https://cosmos-mzht.onrender.com/eventos/2028-05-15-asteroide-612267-passa-perto-da-terra.html
+URL:https://cosmos-mzht.onrender.com/eventos/2028-05-15-asteroide-612267-passa-perto-da-terra.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Asteroide 612267 passa perto da Terra daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

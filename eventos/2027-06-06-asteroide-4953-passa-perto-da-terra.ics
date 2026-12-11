@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-06-06-asteroide-4953-passa-perto-da-terra.html@cosmos
+DTSTAMP:20270606T224300Z
+DTSTART:20270606T224300Z
+DTEND:20270606T234300Z
+SUMMARY:Asteroide 4953 passa perto da Terra
+DESCRIPTION:12 distâncias lunares · ~2\,8 km–6\,3 km https://cosmos-mzht.onrender.com/eventos/2027-06-06-asteroide-4953-passa-perto-da-terra.html
+URL:https://cosmos-mzht.onrender.com/eventos/2027-06-06-asteroide-4953-passa-perto-da-terra.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Asteroide 4953 passa perto da Terra daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

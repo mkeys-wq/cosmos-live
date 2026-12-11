@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-08-17-lua-cheia-microlua.html@cosmos
+DTSTAMP:20270817T072919Z
+DTSTART:20270817T072919Z
+DTEND:20270817T082919Z
+SUMMARY:Lua cheia (microlua)
+DESCRIPTION:Lua cheia a 405 069 km https://cosmos-mzht.onrender.com/eventos/2027-08-17-lua-cheia-microlua.html
+URL:https://cosmos-mzht.onrender.com/eventos/2027-08-17-lua-cheia-microlua.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lua cheia (microlua) daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

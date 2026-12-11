@@ -64,7 +64,7 @@
     const mBest = bestAlt(A, obs, 0, 0, 'Moon', win);
     const moonName = phase < 22.5 || phase > 337.5 ? 'Lua nova' : phase < 67.5 ? 'Lua crescente' : phase < 112.5 ? 'Quarto crescente' : phase < 157.5 ? 'Crescente gibosa' : phase < 202.5 ? 'Lua cheia' : phase < 247.5 ? 'Minguante gibosa' : phase < 292.5 ? 'Quarto minguante' : 'Lua minguante';
     const moonBright = ill > 0.6 && mBest.alt > 10;
-    if (want('lua')) cards.push({ score: mBest.alt > 10 ? 50 + (ill > 0.2 && ill < 0.8 ? 20 : 0) : 0, html: `<h3>${moonName}</h3><p>${nf(ill * 100)} % iluminada. ${mBest.alt > 10 ? `Mais alta por volta das ${hm(mBest.t, tz)}, a ${dir(mBest.az)} (${nf(mBest.alt)}°).` : 'Abaixo do horizonte durante a noite escura.'} ${ill > 0.15 && ill < 0.85 ? 'Fase ótima para ver crateras junto à linha de sombra' + (P.equip === 'olho' ? ', melhor ainda com binóculos.' : '.') : ''}</p>`, kind: 'Lua', href: '/universo/lua/' });
+    if (want('lua')) cards.push({ score: mBest.alt > 10 ? 50 + (ill > 0.2 && ill < 0.8 ? 20 : 0) : 0, html: `<h3>${moonName}</h3><p>${nf(ill * 100)} % iluminada. ${mBest.alt > 10 ? `Mais alta por volta das ${hm(mBest.t, tz)}, a ${dir(mBest.az)} (${nf(mBest.alt)}°).` : 'Abaixo do horizonte durante a noite escura.'} ${ill > 0.15 && ill < 0.85 ? 'Fase ótima para ver crateras junto à linha de sombra' + (P.equip === 'olho' ? ', melhor ainda com binóculos.' : '.') : ''}</p>`, kind: 'Lua', href: '/universo/lua.html' });
 
     // Planetas
     if (want('planetas')) for (const [b, n, slug] of PL) {
@@ -72,7 +72,7 @@
       const mag = A.Illumination(b, A.MakeTime(best.t || win.mid)).mag;
       if (best.alt < 12 || mag > lim) continue;
       const tip = { Jupiter: P.equip === 'olho' ? 'Com binóculos firmes vês as quatro luas galileanas.' : 'Vês as quatro luas galileanas e, ao telescópio, as faixas de nuvens.', Saturn: P.equip === 'telescopio' ? 'Os anéis e a lua Titã veem-se bem a 50× ou mais.' : 'Os anéis precisam de um telescópio (a partir de cerca de 30×).', Venus: 'Com binóculos ou telescópio vês a fase, como uma pequena Lua.', Mars: P.equip === 'telescopio' ? 'Procura a calote polar e manchas escuras.' : 'Reconhece-se pela cor alaranjada.', Mercury: 'Procura-o baixo, perto do horizonte, logo depois do pôr ou antes do nascer do Sol.', Uranus: 'Parece uma estrela ténue esverdeada; usa um mapa.', Neptune: 'Só com telescópio, como um ponto azulado.' }[b] || '';
-      cards.push({ score: 40 + best.alt / 2 - mag * 4, kind: 'Planeta', href: `/universo/${slug}/`, html: `<h3>${n}</h3><p>Magnitude ${nf(mag, 1)}. Mais alto às ${hm(best.t, tz)}, a ${dir(best.az)}, ${nf(best.alt)}° acima do horizonte. ${esc(tip)}</p>` });
+      cards.push({ score: 40 + best.alt / 2 - mag * 4, kind: 'Planeta', href: `/universo/${slug}.html`, html: `<h3>${n}</h3><p>Magnitude ${nf(mag, 1)}. Mais alto às ${hm(best.t, tz)}, a ${dir(best.az)}, ${nf(best.alt)}° acima do horizonte. ${esc(tip)}</p>` });
     }
     // Estrelas e constelações (a meio da noite)
     const t = A.MakeTime(win.mid), rot = A.Rotation_EQJ_HOR(t, obs);

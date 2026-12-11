@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2028-05-05-eta-aquaridas-pico.html@cosmos
+DTSTAMP:20280505T211730Z
+DTSTART:20280505T211730Z
+DTEND:20280505T221730Z
+SUMMARY:Eta Aquáridas · pico
+DESCRIPTION:Até ~50/h em céu perfeito · Lua 91% https://cosmos-mzht.onrender.com/eventos/2028-05-05-eta-aquaridas-pico.html
+URL:https://cosmos-mzht.onrender.com/eventos/2028-05-05-eta-aquaridas-pico.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Eta Aquáridas · pico daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

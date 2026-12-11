@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2028-01-12-eclipse-lunar-parcial.html@cosmos
+DTSTAMP:20280112T041300Z
+DTSTART:20280112T041300Z
+DTEND:20280112T051300Z
+SUMMARY:Eclipse lunar parcial
+DESCRIPTION:Visível de Portugal · Lua a 43° de altura no máximo https://cosmos-mzht.onrender.com/eventos/2028-01-12-eclipse-lunar-parcial.html
+URL:https://cosmos-mzht.onrender.com/eventos/2028-01-12-eclipse-lunar-parcial.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Eclipse lunar parcial daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-11-15-hera-chega-ao-sistema-didymos-dimorphos.html@cosmos
+DTSTAMP:20261115T120000Z
+DTSTART:20261115T120000Z
+DTEND:20261115T130000Z
+SUMMARY:Hera chega ao sistema Didymos–Dimorphos
+DESCRIPTION:A ESA estuda o resultado do impacto da DART https://cosmos-mzht.onrender.com/eventos/2026-11-15-hera-chega-ao-sistema-didymos-dimorphos.html
+URL:https://cosmos-mzht.onrender.com/eventos/2026-11-15-hera-chega-ao-sistema-didymos-dimorphos.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Hera chega ao sistema Didymos–Dimorphos daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

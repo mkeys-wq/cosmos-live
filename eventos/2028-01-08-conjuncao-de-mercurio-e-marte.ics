@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2028-01-08-conjuncao-de-mercurio-e-marte.html@cosmos
+DTSTAMP:20280108T232416Z
+DTSTART:20280108T232416Z
+DTEND:20280109T002416Z
+SUMMARY:Conjunção de Mercúrio e Marte
+DESCRIPTION:0.7° de separação · anoitecer https://cosmos-mzht.onrender.com/eventos/2028-01-08-conjuncao-de-mercurio-e-marte.html
+URL:https://cosmos-mzht.onrender.com/eventos/2028-01-08-conjuncao-de-mercurio-e-marte.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Conjunção de Mercúrio e Marte daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

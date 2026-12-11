@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2029-02-09-mercurio-na-maxima-elongacao-oeste.html@cosmos
+DTSTAMP:20290209T014303Z
+DTSTART:20290209T014303Z
+DTEND:20290209T024303Z
+SUMMARY:Mercúrio na máxima elongação oeste
+DESCRIPTION:Antes do nascer do Sol · 26° do Sol https://cosmos-mzht.onrender.com/eventos/2029-02-09-mercurio-na-maxima-elongacao-oeste.html
+URL:https://cosmos-mzht.onrender.com/eventos/2029-02-09-mercurio-na-maxima-elongacao-oeste.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Mercúrio na máxima elongação oeste daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

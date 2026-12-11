@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-24-superlua-cheia.html@cosmos
+DTSTAMP:20261224T012845Z
+DTSTART:20261224T012845Z
+DTEND:20261224T022845Z
+SUMMARY:Superlua cheia
+DESCRIPTION:Lua cheia muito próxima da Terra · 356 729 km https://cosmos-mzht.onrender.com/eventos/2026-12-24-superlua-cheia.html
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-24-superlua-cheia.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Superlua cheia daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

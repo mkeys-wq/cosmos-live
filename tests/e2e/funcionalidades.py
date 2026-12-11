@@ -60,7 +60,7 @@ with sync_playwright() as p:
     verifica('Dia' in pg.inner_text('#passOut') or 'Nenhuma' in pg.inner_text('#passOut'), 'passagens calculadas para a localização escolhida')
 
     # Páginas próprias
-    for path in ['universo/saturno/', 'missoes/juice/', 'glossario/', 'eventos/']:
+    for path in ['universo/saturno.html', 'missoes/juice.html', 'glossario/index.html', 'eventos/index.html']:
         r = pg.goto(BASE + path)
         verifica(r.status == 200 and pg.locator('h1').count() == 1, f'/{path} abre')
     verifica(not erros, 'sem erros de JavaScript' + (': ' + '; '.join(erros[:3]) if erros else ''))

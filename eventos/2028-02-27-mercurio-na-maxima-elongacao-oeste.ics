@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2028-02-27-mercurio-na-maxima-elongacao-oeste.html@cosmos
+DTSTAMP:20280227T163058Z
+DTSTART:20280227T163058Z
+DTEND:20280227T173058Z
+SUMMARY:Mercúrio na máxima elongação oeste
+DESCRIPTION:Antes do nascer do Sol · 27° do Sol https://cosmos-mzht.onrender.com/eventos/2028-02-27-mercurio-na-maxima-elongacao-oeste.html
+URL:https://cosmos-mzht.onrender.com/eventos/2028-02-27-mercurio-na-maxima-elongacao-oeste.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Mercúrio na máxima elongação oeste daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-04-23-liridas-pico.html@cosmos
+DTSTAMP:20270423T013840Z
+DTSTART:20270423T013840Z
+DTEND:20270423T023840Z
+SUMMARY:Líridas · pico
+DESCRIPTION:Até ~18/h em céu perfeito · Lua 94% https://cosmos-mzht.onrender.com/eventos/2027-04-23-liridas-pico.html
+URL:https://cosmos-mzht.onrender.com/eventos/2027-04-23-liridas-pico.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Líridas · pico daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR
