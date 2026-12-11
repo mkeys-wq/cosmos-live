@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://cosmos-mzht.onrender.com';
@@ -27,6 +28,9 @@ const fmtLooseDate = (s) => {
 };
 
 const written = [];
+// Versão de cada ficheiro estático (hash do conteúdo), para o browser não usar cópias antigas depois de uma publicação.
+const vcache = {};
+const ver = (rel) => { rel = rel.replace(/^\//, ''); if (!(rel in vcache)) { try { vcache[rel] = createHash('sha1').update(readFileSync(join(ROOT, rel))).digest('hex').slice(0, 10); } catch { vcache[rel] = ''; } } return vcache[rel] ? `/${rel}?v=${vcache[rel]}` : `/${rel}`; };
 function write(rel, html) {
   const file = join(ROOT, rel);
   mkdirSync(dirname(file), { recursive: true });
@@ -54,10 +58,10 @@ function page({ path, title, description, crumbs, body, jsonld = [], active, ogT
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0B0D14">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/paginas.css">
-<link rel="stylesheet" href="/css/pesquisa.css">
+<link rel="stylesheet" href="${ver('/vendor/fonts/fonts.css')}">
+<script src="${ver('/js/compat.js')}"></script>
+<link rel="stylesheet" href="${ver('/css/paginas.css')}">
+<link rel="stylesheet" href="${ver('/css/pesquisa.css')}">
 <script>try{var p=JSON.parse(localStorage.getItem('cosmos.prefs')||'{}');if(p.mode)document.documentElement.dataset.theme=p.mode;if(p.reduceMotion)document.documentElement.classList.add('reduce-motion')}catch(e){}</script>
 ${ld}
 </head>
@@ -83,8 +87,9 @@ function L(){try{return JSON.parse(localStorage.getItem('cosmos.favoritos')||'[]
 function st(){var on=L().some(function(x){return x.url===u});f.setAttribute('aria-pressed',String(on));f.textContent=on?'★ Nos favoritos':'☆ Guardar nos favoritos'}
 f.addEventListener('click',function(){var l=L(),i=l.findIndex(function(x){return x.url===u});if(i>=0)l.splice(i,1);else l.unshift({type:'pagina',title:t,sub:(document.querySelector('.kicker')||{}).textContent||'',url:u,href:null,target:null});S(l.slice(0,40));st();m.textContent=i>=0?'Removido dos favoritos.':'Guardado. Vês os favoritos na pesquisa (Ctrl+K).'});
 document.getElementById('paShare').addEventListener('click',function(){var d={title:t,url:location.href};if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){m.textContent='Ligação copiada.'},function(){m.textContent=location.href})}else{m.textContent=location.href}});st()})();</script>
-<script src="/js/pesquisa.js" defer></script>
-${scripts.map((src) => `<script src="${src}" defer></script>`).join('\n')}
+<script src="${ver('/js/pesquisa.js')}" defer></script>
+<script src="${ver('/js/vigia.js')}" defer></script>
+${scripts.map((src) => `<script src="${ver(src)}" defer></script>`).join('\n')}
 </body>
 </html>
 `;
@@ -540,4 +545,10 @@ writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod>${u === '/' ? '<changefreq>hourly</changefreq><priority>1.0</priority>' : u.endsWith('/index.html') ? '<changefreq>daily</changefreq><priority>0.8</priority>' : ''}</url>`).join('\n')}
 </urlset>
 `);
+for (const f of ['index.html', 'admin.html']) {
+  const file = join(ROOT, f); if (!existsSync(file)) continue;
+  const html = readFileSync(file, 'utf8');
+  const out = html.replace(/(src|href)="\/?((?:js|css|vendor)\/[^"?#]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"/g, (m, attr, rel) => `${attr}="${ver(rel).replace(/^\//, f === 'index.html' && !m.includes('="/') ? '' : '/')}"`);
+  if (out !== html) writeFileSync(file, out);
+}
 console.log(`Páginas: ${written.length} · índice de pesquisa: ${index.length} entradas`);

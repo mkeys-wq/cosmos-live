@@ -48,16 +48,18 @@
     // a noite continua no dia seguinte
     const d2 = new Date(ymd + 'T12:00:00Z'); d2.setUTCDate(d2.getUTCDate() + 1); q.set('end_date', d2.toISOString().slice(0, 10));
     try {
-      const r = await fetch(`https://api.open-meteo.com/v1/forecast?${q}`, { signal: AbortSignal.timeout(10000) });
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?${q}`, { signal: AbortSignal.timeout(6000) });
       if (!r.ok) throw new Error(r.status);
       const j = await r.json();
       const offs = (j.utc_offset_seconds || 0) * 1000;
       const clouds = (j.hourly?.time || []).map((t, i) => ({ t: new Date(Date.parse(t + 'Z') - offs), c: j.hourly.cloud_cover[i] })).filter(x => x.c != null);
       return { tz: j.timezone, clouds };
-    } catch {
+    } catch (e) {
+      // serviço sem resposta: não esperar outra vez (usa-se a hora solar aproximada)
+      if (e && (e.name === 'AbortError' || e.name === 'TimeoutError' || e instanceof TypeError)) return { tz: null, clouds: [] };
       // datas fora do alcance da previsão: pedir só o fuso
       try {
-        const r = await fetch(`https://api.open-meteo.com/v1/forecast?${new URLSearchParams({ latitude: lat.toFixed(2), longitude: lon.toFixed(2), timezone: 'auto', forecast_days: 1 })}`, { signal: AbortSignal.timeout(10000) });
+        const r = await fetch(`https://api.open-meteo.com/v1/forecast?${new URLSearchParams({ latitude: lat.toFixed(2), longitude: lon.toFixed(2), timezone: 'auto', forecast_days: 1 })}`, { signal: AbortSignal.timeout(5000) });
         const j = await r.json(); return { tz: j.timezone, clouds: [] };
       } catch { return { tz: null, clouds: [] }; }
     }

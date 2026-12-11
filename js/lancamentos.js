@@ -42,7 +42,7 @@
     out.querySelector('#lanProv').onchange = (e) => { f.prov = e.target.value; render(); };
     out.querySelector('#lanWhen').onchange = (e) => { f.when = e.target.value; render(); };
   }
-  fetch('/data/launches.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+  (window.cosmosFetch || fetch)('/data/launches.json', {}, 20000).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
     D = d; if (!d.launches?.length) { out.innerHTML = '<p class="muted">Sem lançamentos nesta recolha.</p>'; return; }
     render(); setInterval(() => document.querySelectorAll('[data-net]').forEach((n) => { n.textContent = 'T− ' + cd(n.dataset.net); }), 30000);
   }).catch(() => { out.innerHTML = '<p class="status status-warn">Não foi possível carregar os lançamentos. Tenta mais tarde.</p>'; });

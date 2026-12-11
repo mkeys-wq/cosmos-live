@@ -76,7 +76,7 @@
 
   async function getJson(name) {
     try {
-      const r = await fetch(`data/${name}`, { cache: 'no-cache' });
+      const r = await (window.cosmosFetch || fetch)(`data/${name}`, { cache: 'no-cache' }, 20000);
       if (!r.ok) return null;
       return await r.json();
     } catch { return null; }
@@ -298,6 +298,7 @@
       if (status) status.textContent = 'INDISPONÍVEL';
       if (ind) ind.className = 'live-indicator error';
       if (note) { note.style.display = 'block'; note.innerHTML = 'Sem elementos orbitais disponíveis neste momento. A posição da ISS não é mostrada para não apresentar dados inventados.'; }
+      ['issLat', 'issLng', 'issAlt', 'issVel', 'issOver'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = 'sem dados'; });
       return;
     }
     if (note) { note.style.display = 'block'; note.className = 'simulation-notice'; note.innerHTML = `<strong>Como calculamos:</strong> posição obtida em tempo real no teu browser com o modelo SGP4 (o mesmo usado pelo NORAD) a partir dos elementos orbitais publicados pelo CelesTrak em ${esc(fmtDate(iss.epoch))}, ${esc(fmtTime(iss.epoch))}. Erro típico: poucos quilómetros.`; }
@@ -371,7 +372,7 @@
     const wrap = document.querySelector('.apod-image-wrap');
     if (wrap) wrap.outerHTML = `<div class="apod-image-wrap" style="padding:0;background:none;border:none">${apodMedia(a)}</div>`;
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    if (!a) { set('apodTitle', 'Indisponível'); return; }
+    if (!a) { set('apodTitle', 'Imagem do dia indisponível de momento'); set('apodDate', ''); return; }
     set('apodTitle', a.title);
     set('apodDate', fmtDate(a.date + 'T12:00:00Z').toUpperCase());
     const link = document.getElementById('apodLink'); if (link) link.href = a.page_url || 'https://science.nasa.gov/apod/';
@@ -666,7 +667,9 @@
   function tickNow() {
     const iss = DATA.tle?.objects?.find(o => o.key === 'iss');
     const s = iss && satState(iss);
-    const e1 = document.getElementById('now-iss'); if (e1 && s) { e1.textContent = regionHint(s.lat, s.lon); document.getElementById('now-iss-sub').textContent = `${s.lat.toFixed(1)}°, ${s.lon.toFixed(1)}° · ${nf(s.alt)} km de altitude`; }
+    const e1 = document.getElementById('now-iss');
+    if (e1 && !s && DATA.tle !== undefined) { e1.textContent = 'Sem dados'; const sub = document.getElementById('now-iss-sub'); if (sub) sub.textContent = 'Elementos orbitais indisponíveis de momento.'; }
+    if (e1 && s) { e1.textContent = regionHint(s.lat, s.lon); document.getElementById('now-iss-sub').textContent = `${s.lat.toFixed(1)}°, ${s.lon.toFixed(1)}° · ${nf(s.alt)} km de altitude`; }
     const e2 = document.getElementById('now-launch'); if (e2) e2.textContent = `T− ${countdown(e2.dataset.net)}`;
     const e3 = document.getElementById('now-moon');
     if (e3 && window.Astronomy && !e3.dataset.done) {
@@ -742,10 +745,10 @@
       if (!target || typeof API_BASE === 'undefined') return;
       btn.disabled = true; st.textContent = 'A enviar…';
       try {
-        const r = await fetch(`${API_BASE}/api/reports`, {
+        const r = await (window.cosmosFetch || fetch)(`${API_BASE}/api/reports`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ref: target.ref, page: target.page, title: target.title, message: document.getElementById('reportText').value.trim(), source_url: document.getElementById('reportUrl').value.trim() || null }),
-        });
+        }, 60000);
         if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `HTTP ${r.status}`);
         st.textContent = 'Obrigado. O relatório foi registado para revisão editorial.';
         setTimeout(() => dlg.close(), 1800);

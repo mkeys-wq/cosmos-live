@@ -15,7 +15,7 @@
   const cache = {};
   async function get(name) {
     if (name in cache) return cache[name];
-    try { const r = await fetch(`data/${name}`, { cache: 'no-cache' }); cache[name] = r.ok ? await r.json() : null; } catch { cache[name] = null; }
+    try { const r = await (window.cosmosFetch || fetch)(`data/${name}`, { cache: 'no-cache' }, 20000); cache[name] = r.ok ? await r.json() : null; } catch { cache[name] = null; }
     return cache[name];
   }
   const PENDING = 'Os dados do IPMA ficam disponíveis depois da próxima atualização automática (a cada 3 horas). Entretanto, consulta diretamente o <a href="https://www.ipma.pt/" target="_blank" rel="noopener">IPMA</a>.';

@@ -11,10 +11,10 @@
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0B0D14">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/paginas.css">
-<link rel="stylesheet" href="/css/pesquisa.css">
+<link rel="stylesheet" href="/vendor/fonts/fonts.css?v=0fdd6bdb0f">
+<script src="/js/compat.js?v=5b2a980d29"></script>
+<link rel="stylesheet" href="/css/paginas.css?v=02a2215095">
+<link rel="stylesheet" href="/css/pesquisa.css?v=fdb001bb42">
 <script>try{var p=JSON.parse(localStorage.getItem('cosmos.prefs')||'{}');if(p.mode)document.documentElement.dataset.theme=p.mode;if(p.reduceMotion)document.documentElement.classList.add('reduce-motion')}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://cosmos-mzht.onrender.com/"},{"@type":"ListItem","position":2,"name":"Universo","item":"https://cosmos-mzht.onrender.com/universo/index.html"},{"@type":"ListItem","position":3,"name":"Sol","item":"https://cosmos-mzht.onrender.com/universo/sol.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sol","description":"Sol: Uma estrela anã amarela, de tipo espectral G2V, que reúne 99,86 % da massa do Sistema Solar. A energia vem da fusão de hidrogénio em hélio no núcleo e","inLanguage":"pt-PT","dateModified":"2026-12-10","about":{"@type":"Thing","name":"Sol"},"publisher":{"@type":"Organization","name":"COSMOS"}}</script>
@@ -54,7 +54,8 @@ function L(){try{return JSON.parse(localStorage.getItem('cosmos.favoritos')||'[]
 function st(){var on=L().some(function(x){return x.url===u});f.setAttribute('aria-pressed',String(on));f.textContent=on?'★ Nos favoritos':'☆ Guardar nos favoritos'}
 f.addEventListener('click',function(){var l=L(),i=l.findIndex(function(x){return x.url===u});if(i>=0)l.splice(i,1);else l.unshift({type:'pagina',title:t,sub:(document.querySelector('.kicker')||{}).textContent||'',url:u,href:null,target:null});S(l.slice(0,40));st();m.textContent=i>=0?'Removido dos favoritos.':'Guardado. Vês os favoritos na pesquisa (Ctrl+K).'});
 document.getElementById('paShare').addEventListener('click',function(){var d={title:t,url:location.href};if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){m.textContent='Ligação copiada.'},function(){m.textContent=location.href})}else{m.textContent=location.href}});st()})();</script>
-<script src="/js/pesquisa.js" defer></script>
+<script src="/js/pesquisa.js?v=6a51df622b" defer></script>
+<script src="/js/vigia.js?v=432b850f76" defer></script>
 
 </body>
 </html>

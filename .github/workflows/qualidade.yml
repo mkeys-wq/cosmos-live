@@ -29,8 +29,10 @@ jobs:
           node scripts/fetch-small-bodies.mjs --check
           node scripts/fetch-gibs.mjs && node -e "const d=require('./data/gibs.json');console.log('[gibs]',d.layers.map(l=>l.title).join(' | '))"
           node scripts/fetch-space-weather.mjs && node -e "const d=require('./data/space-weather.json');console.log('[space-weather] kp',d.kp.length,'vento',d.wind?.length,'raiosX',d.xray?.length,'erupções',d.flares?.length,'CME',d.cmes?.length,'aurora',d.aurora?.points?.length,'borda UE',d.aurora?.south_edge_eu_lat)"
-      - name: Gerar páginas próprias
-        run: node scripts/build-pages.mjs
+      - name: Gerar páginas próprias e confirmar que as versões dos ficheiros estão atualizadas
+        run: |
+          node scripts/build-pages.mjs
+          git diff --exit-code -- index.html admin.html || (echo "::error::index.html tem versões (?v=) desatualizadas: corre node scripts/build-pages.mjs e faz commit" && exit 1)
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -45,6 +47,8 @@ jobs:
           python3 tests/e2e/auditoria_navegacao.py http://localhost:8765/ --externos
       - name: Pesquisa, favoritos, modos e calendário
         run: python3 tests/e2e/pesquisa_modos.py http://localhost:8765/
+      - name: Resiliência (serviços externos sem resposta)
+        run: python3 tests/e2e/resiliencia.py http://localhost:8765/
       - name: Mapa do céu, calendário, passagens e páginas próprias
         run: python3 tests/e2e/funcionalidades.py http://localhost:8765/
       - name: Guardar relatório
