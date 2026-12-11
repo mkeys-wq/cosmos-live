@@ -47,8 +47,13 @@ await runFeed({
     // Vento solar (DSCOVR/ACE, últimas 24 h, médias de 30 min para ficar leve)
     let wind = null;
     try {
-      const pl = rows(await http('https://services.swpc.noaa.gov/products/solar-wind/plasma-1-day.json'));
-      const mg = rows(await http('https://services.swpc.noaa.gov/products/solar-wind/mag-1-day.json'));
+      // Produtos clássicos; se tiverem mudado de sítio, o serviço RTSW (Real-Time Solar Wind) da NOAA.
+      const get2 = async (a, b) => { try { return rows(await http(a)); } catch { return rows(await http(b)); } };
+      const since = Date.now() - 26 * 3600e3;
+      const keep = (list) => list.filter(r => (r.active === undefined || r.active === true || r.active === 'true') && new Date(toIso(r.time_tag)).getTime() >= since);
+      const pl = keep(await get2('https://services.swpc.noaa.gov/products/solar-wind/plasma-1-day.json', 'https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json'))
+        .map(r => ({ ...r, speed: r.speed ?? r.proton_speed, density: r.density ?? r.proton_density }));
+      const mg = keep(await get2('https://services.swpc.noaa.gov/products/solar-wind/mag-1-day.json', 'https://services.swpc.noaa.gov/json/rtsw/rtsw_mag_1m.json'));
       const bucket = (list, f) => { const m = new Map(); for (const r of list) { const t = new Date(toIso(r.time_tag)); if (isNaN(t)) continue; t.setUTCMinutes(Math.floor(t.getUTCMinutes() / 30) * 30, 0, 0); const k = t.toISOString(); const v = f(r); if (v.some(x => x == null || isNaN(x))) continue; const a = m.get(k) || []; a.push(v); m.set(k, a); } return m; };
       const P = bucket(pl, r => [Number(r.speed), Number(r.density)]), M = bucket(mg, r => [Number(r.bz_gsm), Number(r.bt)]);
       const avg = (a, i) => a.reduce((s, x) => s + x[i], 0) / a.length;

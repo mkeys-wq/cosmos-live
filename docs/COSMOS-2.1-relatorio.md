@@ -70,7 +70,7 @@ Data: 11 de dezembro de 2026. Base: o código de `main` depois do PR #10, com os
   - fase e iluminação da Lua, próximas fases, perigeu e apogeu;
   - calendário lunar mensal, tudo para o local escolhido.
 - **Academia:** certificado de conclusão para imprimir, quando todos os temas estão lidos e o questionário está todo certo. Indica que não tem valor oficial.
-- **Planeta agora:** as camadas de incêndios, vegetação (NDVI) e aerossóis passam a ser escolhidas por padrão a partir do documento de capacidades do GIBS.
+- **Planeta agora:** entram as camadas de vegetação (NDVI) e aerossóis, escolhidas por padrão a partir do documento de capacidades do GIBS. Confirmado no GitHub: o serviço publica 13 camadas. Os incêndios continuam de fora, porque o GIBS só os publica em formato vetorial e o mapa atual só usa imagens.
 
 ## 5. Áreas novas
 
@@ -82,7 +82,7 @@ Data: 11 de dezembro de 2026. Base: o código de `main` depois do PR #10, com os
 | D · Astrofotografia | `/astrofotografia/` | Guia de equipamento, captura, calibração, empilhamento, processamento e planeamento em Portugal, com calculadoras NPF e de campo de visão. | Curados. |
 | E · Exploração espacial | `/lancamentos/` | Próximos lançamentos e resultados, com contagem decrescente, operador, órbita, local, transmissão oficial e filtros. | Launch Library 2. |
 | F · Monitor solar e auroras | `/sol/` | Kp medido e previsto, escalas G/R/S, vento solar e Bz, raios X, erupções, ejeções de massa coronal e auroras para o local escolhido, sem prometer o que não há. | NOAA SWPC (recolha alargada), NASA DONKI e OVATION. |
-| G · Terra e oceanos | Planeta agora | 3 camadas novas. As séries temporais usam a animação por datas que já existia. | NASA GIBS. |
+| G · Terra e oceanos | Planeta agora | 2 camadas novas (vegetação e aerossóis). As séries temporais usam a animação por datas que já existia. | NASA GIBS. |
 | H · Academia | Academia | Certificados. O Laboratório serve de exercício prático. | |
 | I · Comunidade | — | **Não implementado**: precisa de contas e de moderação (ver ponto 7). | |
 | Transversal | Páginas próprias | Botões para partilhar e guardar nos favoritos; pesquisa global com os tipos novos. | |
