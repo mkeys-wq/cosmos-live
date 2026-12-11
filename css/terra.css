@@ -251,3 +251,50 @@
 #alertToggle[aria-pressed="true"] { border-color: var(--corona); color: var(--corona-bright); }
 .alert-log { list-style: none; display: grid; gap: 4px; font-size: .88rem; margin-top: 8px; }
 .panel-head p a { color: var(--corona-bright); text-decoration: underline; }
+
+/* ---------- Arquivo: filtros ---------- */
+.archive-tools { margin: 0 0 22px; }
+.archive-tools .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.archive-tools .filters button { min-height: 38px; padding: 6px 14px; background: transparent; color: var(--text); border: 1px solid var(--hairline-bright); font: inherit; cursor: pointer; }
+.archive-tools .filters button[aria-pressed="true"] { border-color: var(--corona); color: var(--corona-bright); }
+.archive-row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+.archive-row select, .archive-row input { background: var(--bg); color: var(--text); border: 1px solid var(--hairline-bright); padding: 8px 10px; font: inherit; min-height: 40px; }
+
+/* ---------- Efemérides ---------- */
+.eph { margin: 0 0 48px; }
+.eph-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.eph-card { background: var(--bg-elev); border: 1px solid var(--hairline); padding: 18px; }
+.eph-card h3 { margin-bottom: 10px; } .eph-card h4 { margin: 16px 0 6px; font-size: .78rem; font-family: 'Space Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; }
+.eph-dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.eph-dl dt { color: var(--text-muted); font-size: .8rem; } .eph-dl dd { font: 1.15rem 'Space Mono', monospace; }
+.eph-tbl { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.eph-tbl caption { text-align: left; color: var(--text-muted); font-size: .8rem; padding-bottom: 4px; }
+.eph-tbl th, .eph-tbl td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--hairline); }
+.eph-tbl thead th { color: var(--text-muted); font-weight: 500; font-size: .78rem; }
+.eph-tbl tbody th { font-weight: 400; }
+.eph-moon { display: flex; gap: 16px; align-items: center; }
+.eph-phase { font-size: 1.2rem; font-weight: 600; }
+.eph-list { list-style: none; display: grid; gap: 6px; }
+.eph-list li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.eph-cal { margin-top: 20px; }
+.eph-dow, .eph-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; list-style: none; }
+.eph-dow span { font: .7rem 'Space Mono', monospace; text-transform: uppercase; letter-spacing: .1em; color: var(--text-muted); padding: 4px; }
+.eph-day { background: var(--bg-elev); border: 1px solid var(--hairline); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; min-height: 74px; }
+.eph-empty { background: transparent; border-color: transparent; }
+.eph-dn { font: .75rem 'Space Mono', monospace; color: var(--text-muted); align-self: flex-start; padding-left: 4px; }
+.eph-today { box-shadow: inset 0 0 0 2px var(--corona); }
+.eph-q { border-color: var(--corona-dim); }
+.eph-qn { font-size: .66rem; color: var(--corona-bright); text-align: center; line-height: 1.1; }
+.eph-pct { font-size: .66rem; color: var(--text-muted); }
+@media (max-width: 560px) { .eph-pct, .eph-qn { display: none; } .eph-day { min-height: 54px; } }
+
+/* ---------- Academia: certificado ---------- */
+.acad-cert-form { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; margin: 18px 0; }
+.acad-cert-form input { background: var(--bg); color: var(--text); border: 1px solid var(--hairline-bright); padding: 8px 10px; font: inherit; min-height: 40px; min-width: 260px; }
+.acad-cert { max-width: 760px; margin: 10px auto 40px; padding: 48px 40px; border: 2px solid var(--corona); text-align: center; background: var(--bg-elev); display: grid; gap: 12px; }
+.acad-cert h2 { font-size: 2rem; text-transform: uppercase; }
+.cert-kicker { font: .78rem 'Space Mono', monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--corona); }
+.cert-name { font-size: 1.7rem; font-weight: 600; border-bottom: 1px solid var(--hairline-bright); padding-bottom: 6px; margin: 0 auto; min-width: 60%; }
+.cert-date { font-family: 'Space Mono', monospace; color: var(--text-muted); }
+.cert-note { font-size: .78rem; color: var(--text-muted); }
+@media print { body:has(.acad-cert) * { visibility: hidden; } .acad-cert, .acad-cert * { visibility: visible; } .acad-cert { position: absolute; left: 0; top: 0; width: 100%; background: #fff; color: #000; border-color: #000; } }

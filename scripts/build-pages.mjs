@@ -36,7 +36,7 @@ function write(rel, html) {
 const NAV = [['/#home', 'Início'], ['/#sistema-solar', 'Universo'], ['/#missoes', 'Exploração Espacial'], ['/#atmosfera', 'Atmosfera'], ['/#oceanos', 'Oceanos'],
   ['/#planeta', 'Planeta Terra'], ['/#academia', 'Academia'], ['/#calendario', 'Almanaque'], ['/#comunidade', 'Comunidade']];
 
-function page({ path, title, description, crumbs, body, jsonld = [], active, ogType = 'article' }) {
+function page({ path, title, description, crumbs, body, jsonld = [], active, ogType = 'article', scripts = [] }) {
   const url = SITE + path;
   const bc = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) };
   const ld = [bc, ...jsonld].map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n');
@@ -69,6 +69,7 @@ ${ld}
   <button class="mobile-menu-toggle" id="menuToggle" aria-controls="navLinks" aria-expanded="false">Menu</button>
 </nav>
 <main id="conteudo" class="wrap">
+  <div class="page-actions"><button type="button" class="pa-btn" id="paShare">Partilhar</button><button type="button" class="pa-btn" id="paFav" aria-pressed="false">☆ Guardar nos favoritos</button><span class="muted" id="paMsg" role="status"></span></div>
   <nav class="crumbs" aria-label="Caminho"><ol>${crumbs.map(([n, u], i) => i === crumbs.length - 1 ? `<li aria-current="page">${esc(n)}</li>` : `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ol></nav>
 ${body}
 </main>
@@ -77,7 +78,13 @@ ${body}
   <p>Página gerada automaticamente a partir dos dados indicados em cada secção.</p>
 </div></footer>
 <script>document.getElementById('menuToggle').addEventListener('click',function(e){var o=document.getElementById('navLinks').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(o))});</script>
+<script>(function(){var t=document.title.replace(/ · COSMOS$/,''),u=location.pathname,m=document.getElementById('paMsg'),f=document.getElementById('paFav');
+function L(){try{return JSON.parse(localStorage.getItem('cosmos.favoritos')||'[]')}catch(e){return[]}}function S(v){try{localStorage.setItem('cosmos.favoritos',JSON.stringify(v))}catch(e){}}
+function st(){var on=L().some(function(x){return x.url===u});f.setAttribute('aria-pressed',String(on));f.textContent=on?'★ Nos favoritos':'☆ Guardar nos favoritos'}
+f.addEventListener('click',function(){var l=L(),i=l.findIndex(function(x){return x.url===u});if(i>=0)l.splice(i,1);else l.unshift({type:'pagina',title:t,sub:(document.querySelector('.kicker')||{}).textContent||'',url:u,href:null,target:null});S(l.slice(0,40));st();m.textContent=i>=0?'Removido dos favoritos.':'Guardado. Vês os favoritos na pesquisa (Ctrl+K).'});
+document.getElementById('paShare').addEventListener('click',function(){var d={title:t,url:location.href};if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){m.textContent='Ligação copiada.'},function(){m.textContent=location.href})}else{m.textContent=location.href}});st()})();</script>
 <script src="/js/pesquisa.js" defer></script>
+${scripts.map((src) => `<script src="${src}" defer></script>`).join('\n')}
 </body>
 </html>
 `;
@@ -104,7 +111,7 @@ const TYPE_LABEL = { estrela: 'Estrela', planeta: 'Planeta', 'planeta-anao': 'Pl
 const STATUS = { ativa: ['Ativa', 'ok'], 'a-caminho': ['A caminho', 'info'], concluida: ['Concluída', 'muted'], futura: ['Futura', 'info'], incerta: ['Estado por confirmar', 'warn'] };
 
 // limpar páginas geradas antes (para não deixar eventos antigos órfãos)
-for (const dir of ['universo', 'missoes', 'eventos', 'exoplanetas', 'glossario', 'asteroides', 'imagem-do-dia']) if (existsSync(join(ROOT, dir))) rmSync(join(ROOT, dir), { recursive: true, force: true });
+for (const dir of ['universo', 'missoes', 'eventos', 'exoplanetas', 'glossario', 'asteroides', 'imagem-do-dia', 'sol', 'lancamentos', 'universo-profundo', 'laboratorio', 'astrofotografia']) if (existsSync(join(ROOT, dir))) rmSync(join(ROOT, dir), { recursive: true, force: true });
 
 // ---------------------------------------------------------------- corpos
 const REVIEW = (d) => `<p class="muted">Dados revistos a ${fmtLooseDate(d)}.</p>`;
@@ -377,8 +384,8 @@ const apodArc = read('data/apod-archive.json');
 if (apodArc?.entries?.length) {
   const E = apodArc.entries;
   const card = (e) => `<li class="apod-card" data-q="${esc((e.title + ' ' + (e.explanation || '') + ' ' + (e.copyright || '')).toLowerCase())}">
-    ${!e.copyright && e.url && e.media_type !== 'video' ? `<a href="${esc(e.page_url)}" target="_blank" rel="noopener" class="apod-img"><img src="${esc(e.url)}" alt="${esc(e.title)}" loading="lazy" decoding="async"></a>` : `<a href="${esc(e.page_url)}" target="_blank" rel="noopener" class="apod-img apod-noimg"><span>${e.media_type === 'video' ? 'Vídeo' : 'Imagem com direitos de autor'}: ver na NASA</span></a>`}
-    <div><time datetime="${esc(e.date)}">${fmtLooseDate(e.date)}</time><h3><a href="${esc(e.page_url)}" target="_blank" rel="noopener">${esc(e.title)}</a></h3><p class="muted">${e.copyright ? 'Crédito e direitos: ' + esc(e.copyright) : 'Domínio público (NASA)'}</p></div></li>`;
+    ${e.pd && e.url && e.media_type !== 'video' ? `<a href="${esc(e.page_url)}" target="_blank" rel="noopener" class="apod-img"><img src="${esc(e.url)}" alt="${esc(e.title)}" loading="lazy" decoding="async"></a>` : `<a href="${esc(e.page_url)}" target="_blank" rel="noopener" class="apod-img apod-noimg"><span>${e.media_type === 'video' ? 'Vídeo' : e.copyright ? 'Imagem com direitos de autor' : 'Crédito na página original'}: ver na NASA</span></a>`}
+    <div><time datetime="${esc(e.date)}">${fmtLooseDate(e.date)}</time><h3><a href="${esc(e.page_url)}" target="_blank" rel="noopener">${esc(e.title)}</a></h3><p class="muted">${e.copyright ? 'Crédito e direitos: ' + esc(e.copyright) : e.pd ? 'Domínio público (NASA)' : 'Crédito indicado na página da NASA'}</p></div></li>`;
   const body = `<header class="ent-head"><span class="kicker">Universo</span><h1>Arquivo da Imagem Astronómica do Dia</h1><p class="lede">As imagens escolhidas pela NASA para a APOD desde que o COSMOS as recolhe, com pesquisa. Cada uma liga à página original, com a explicação completa (em inglês) dos astrónomos que a selecionaram.</p></header>
   <section class="block"><div class="exo-tools"><label>Pesquisar <input type="search" id="apodQ" placeholder="Ex.: nebulosa, Marte, eclipse, Webb"></label></div><p class="muted" id="apodN" role="status">${E.length} imagens</p>
   <ul class="apod-grid" id="apodGrid">${E.map(card).join('')}</ul>
@@ -387,6 +394,134 @@ if (apodArc?.entries?.length) {
   <script>(function(){var q=document.getElementById('apodQ'),items=[].slice.call(document.querySelectorAll('.apod-card')),n=document.getElementById('apodN');q.addEventListener('input',function(){var v=q.value.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim(),c=0;items.forEach(function(li){var h=!v||li.dataset.q.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').indexOf(v)>=0;li.hidden=!h;if(h)c++});n.textContent=c+' imagens'})})();</script>`;
   write('imagem-do-dia/index.html', page({ path: '/imagem-do-dia/index.html', title: 'Arquivo da Imagem Astronómica do Dia', description: 'Arquivo pesquisável das imagens astronómicas do dia da NASA (APOD), com créditos e ligação às páginas originais.', crumbs: [['Início', '/'], ['Universo', '/universo/index.html'], ['Imagem do dia', '/imagem-do-dia/index.html']], body, active: 'Universo', ogType: 'website' }));
   addIdx({ type: 'pagina', title: 'Arquivo da Imagem Astronómica do Dia', sub: `${E.length} imagens da NASA`, url: '/imagem-do-dia/index.html', keys: 'apod imagem do dia fotografias arquivo nasa' });
+}
+
+// ---------------------------------------------------------------- monitor solar e auroras (dados lidos no browser)
+{
+  const body = `<header class="ent-head"><span class="kicker">Clima espacial</span><h1>Monitor solar e auroras</h1><p class="lede">O que o Sol está a fazer agora e o efeito na Terra: atividade geomagnética, vento solar, erupções, ejeções de massa coronal e a previsão de auroras da NOAA. Os dados são atualizados a cada 3 horas.</p></header>
+  <div id="solOut" aria-live="polite"><p class="muted">A carregar os dados de clima espacial…</p></div>
+  <section class="block"><h2>Como ler estes dados</h2><dl class="facts">
+    <div><dt>Índice Kp</dt><dd>Perturbação do campo magnético terrestre, de 0 a 9, medida de 3 em 3 horas. A partir de 5 há tempestade geomagnética (escala G1 a G5).</dd></div>
+    <div><dt>Vento solar</dt><dd>Partículas que saem do Sol a 300–800 km/s. Velocidades altas e o campo magnético Bz negativo (a apontar para sul) favorecem tempestades e auroras.</dd></div>
+    <div><dt>Erupções (raios X)</dt><dd>Classes A, B, C, M e X, cada uma 10 vezes mais intensa do que a anterior. As M e X podem causar apagões de rádio no lado iluminado da Terra (escala R).</dd></div>
+    <div><dt>Ejeções de massa coronal</dt><dd>Nuvens de plasma que, se vierem na direção da Terra, chegam em 1 a 3 dias e podem causar tempestades geomagnéticas.</dd></div>
+    <div><dt>Auroras em Portugal</dt><dd>Raríssimas: só com tempestades extremas (G4–G5), como em maio e outubro de 2024, e normalmente como um brilho avermelhado baixo no horizonte norte. Uma previsão de auroras noutras latitudes não significa que se vejam aqui.</dd></div></dl></section>
+  ${sourcesBlock([{ name: 'NOAA · Space Weather Prediction Center', url: 'https://www.swpc.noaa.gov/' }, { name: 'NOAA · Previsão de auroras OVATION', url: 'https://www.swpc.noaa.gov/products/aurora-30-minute-forecast' }, { name: 'NASA · DONKI (ejeções de massa coronal)', url: 'https://kauai.ccmc.gsfc.nasa.gov/DONKI/' }])}`;
+  write('sol/index.html', page({ path: '/sol/index.html', title: 'Monitor solar e auroras', description: 'Índice Kp, vento solar, erupções solares, ejeções de massa coronal e previsão de auroras, com dados da NOAA e da NASA, explicados em português.', crumbs: [['Início', '/'], ['Exploração Espacial', '/#controlo'], ['Monitor solar', '/sol/index.html']], body, active: 'Exploração Espacial', ogType: 'website', scripts: ['/js/sol.js'] }));
+  addIdx({ type: 'pagina', title: 'Monitor solar e auroras', sub: 'Kp, vento solar, erupções, CME e auroras', url: '/sol/index.html', keys: 'sol clima espacial kp aurora auroras vento solar erupção cme tempestade geomagnética' });
+}
+
+// ---------------------------------------------------------------- lançamentos (dados lidos no browser)
+{
+  const body = `<header class="ent-head"><span class="kicker">Exploração espacial</span><h1>Calendário de lançamentos</h1><p class="lede">Os próximos lançamentos orbitais em todo o mundo e os resultados mais recentes, com veículo, operador, local, órbita e transmissão oficial quando existe. Horas de Portugal continental.</p></header>
+  <div id="lanOut" aria-live="polite"><p class="muted">A carregar os lançamentos…</p></div>
+  ${sourcesBlock([{ name: 'The Space Devs · Launch Library 2', url: 'https://thespacedevs.com/llapi' }], 'Descrições das missões no original (em inglês), tal como publicadas pela Launch Library. As datas mudam com frequência: confirma no próprio dia.')}`;
+  write('lancamentos/index.html', page({ path: '/lancamentos/index.html', title: 'Calendário de lançamentos espaciais', description: 'Próximos lançamentos de foguetões em todo o mundo, com hora de Portugal, veículo, operador, órbita e transmissões oficiais.', crumbs: [['Início', '/'], ['Exploração Espacial', '/#missoes'], ['Lançamentos', '/lancamentos/index.html']], body, active: 'Exploração Espacial', ogType: 'website', scripts: ['/js/lancamentos.js'] }));
+  addIdx({ type: 'pagina', title: 'Calendário de lançamentos', sub: 'Próximos lançamentos e resultados', url: '/lancamentos/index.html', keys: 'lançamentos foguetões spacex falcon ariane rocket lab transmissão' });
+}
+
+// ---------------------------------------------------------------- universo profundo
+const prof = read('data/curated/profundo.json');
+if (prof?.objects?.length) {
+  const O = prof.objects, CAT = Object.fromEntries(prof.categories.map((c) => [c.key, c]));
+  const byS = Object.fromEntries(O.map((o) => [o.slug, o]));
+  const vis = (o) => {
+    if (o.dec == null) return null;
+    const hi = 90 - 37 + o.dec, lo = 90 - 42 + o.dec; // altura máxima em Faro (37° N) e Bragança (42° N)
+    if (hi <= 0) return 'Nunca nasce em Portugal: está demasiado a sul.';
+    if (o.dec > 90 - 37) return 'Circumpolar em todo o continente: está sempre acima do horizonte.';
+    if (o.dec > 90 - 42) return 'Circumpolar no norte do país; no sul põe-se brevemente perto do horizonte norte.';
+    if (lo <= 5) return `Muito baixo em Portugal: no máximo cerca de ${nf(Math.max(0, hi))}° acima do horizonte sul no Algarve.`;
+    return `Visível em Portugal, culminando entre ${nf(Math.min(90, lo))}° (Bragança) e ${nf(Math.min(90, 180 - hi > 90 ? hi : 180 - hi))}° (Faro) de altura.`;
+  };
+  const raTxt = (ra) => `${Math.floor(ra / 15)} h ${nf((ra / 15 % 1) * 60, 1)} min`;
+  for (const o of O) {
+    const path = `/universo-profundo/${o.slug}.html`;
+    const rel = (o.related || []).map((r) => r.startsWith('../') ? { href: `/${r.slice(3)}.html`, name: r.includes('proxima') ? 'Proxima Cen b (exoplaneta)' : r } : byS[r] ? { href: `/universo-profundo/${r}.html`, name: byS[r].name } : null).filter(Boolean);
+    const same = O.filter((x) => x.cat === o.cat && x.slug !== o.slug);
+    const v = vis(o);
+    const body = `<article class="entity"><header class="ent-head"><span class="kicker">${esc(CAT[o.cat].name)} · ${esc(o.type)}</span><h1>${esc(o.name)}</h1><p class="lede">${esc(o.text)}</p></header>
+    <div class="grid2"><section class="block"><h2>Dados ${badge('ref', 'referência')}</h2>${dl([...o.facts.map(([k, val]) => [k, esc(val)]), ['Ascensão reta (J2000)', o.ra != null ? raTxt(o.ra) : null], ['Declinação (J2000)', o.dec != null ? `${o.dec >= 0 ? '+' : '−'}${nf(Math.abs(o.dec), 2)}°` : null]])}<p class="muted">Valores arredondados; as distâncias de objetos muito afastados têm incertezas de vários por cento.</p></section>
+    <div>${v ? `<section class="block"><h2>Ver de Portugal</h2><p>${esc(v)}</p>${o.sky ? `<p><a class="btn" href="/?ceu=${encodeURIComponent(o.sky)}#observar">Encontrar no mapa do céu</a></p><p class="muted">O mapa mostra onde está esta noite, a que horas nasce e o equipamento necessário.</p>` : ''}</section>` : ''}
+      ${rel.length ? `<section class="block"><h2>Relacionado</h2><ul class="links">${rel.map((r) => `<li><a href="${r.href}">${esc(r.name)}</a></li>`).join('')}</ul></section>` : ''}
+      ${same.length ? `<section class="block"><h2>Mais em ${esc(CAT[o.cat].name)}</h2><ul class="chips">${same.map((x) => `<li><a href="/universo-profundo/${x.slug}.html">${esc(x.name)}</a></li>`).join('')}</ul></section>` : ''}</div></div>
+    ${sourcesBlock(o.sources, `Revisto a ${fmtLooseDate(prof._meta.last_review)}.`)}</article>`;
+    write(path.slice(1), page({ path, title: `${o.name} — ${o.type.split(' · ')[0].toLowerCase()}`, description: `${o.name}: ${o.text}`.slice(0, 155), crumbs: [['Início', '/'], ['Universo profundo', '/universo-profundo/index.html'], [o.name, path]], body, active: 'Universo',
+      jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: o.name, inLanguage: 'pt-PT', dateModified: prof._meta.last_review, publisher: { '@type': 'Organization', name: 'COSMOS' } }] }));
+    addIdx({ type: 'profundo', title: o.name, sub: `${CAT[o.cat].name} · ${o.type}`, url: path, keys: `${CAT[o.cat].name} ${o.type} ${o.sky || ''}` });
+  }
+  const body = `<header class="ent-head"><span class="kicker">Universo</span><h1>Universo profundo</h1><p class="lede">Para lá do Sistema Solar: estrelas, nebulosas, enxames, galáxias, pulsares, buracos negros, supernovas, quasares e a história do próprio Universo. Cada ficha diz se e quando se vê de Portugal.</p></header>
+  <nav class="toc" aria-label="Categorias"><ul class="chips">${prof.categories.map((c) => `<li><a href="#${c.key}">${esc(c.name)}</a></li>`).join('')}</ul></nav>
+  ${prof.categories.map((c) => `<section class="block" id="${c.key}"><h2>${esc(c.name)}</h2><p class="muted">${esc(c.text)}</p><ul class="cards" style="margin-top:12px">${O.filter((o) => o.cat === c.key).map((o) => `<li><a href="/universo-profundo/${o.slug}.html"><strong>${esc(o.name)}</strong><span>${esc(o.type)}</span><span class="muted">${esc(o.facts[0][1])}</span></a></li>`).join('')}</ul></section>`).join('')}
+  <section class="block"><h2>Continuar a explorar</h2><p><a href="/exoplanetas/index.html">Catálogo de exoplanetas</a> · <a href="/#observar">Mapa do céu com 1286 objetos NGC/IC</a> · <a href="/glossario/index.html">Glossário</a></p></section>`;
+  write('universo-profundo/index.html', page({ path: '/universo-profundo/index.html', title: 'Universo profundo: estrelas, galáxias, buracos negros e cosmologia', description: 'Enciclopédia em português de estrelas, nebulosas, enxames, galáxias, pulsares, buracos negros, supernovas, quasares e cosmologia, com dados e fontes.', crumbs: [['Início', '/'], ['Universo profundo', '/universo-profundo/index.html']], body, active: 'Universo', ogType: 'website' }));
+  addIdx({ type: 'pagina', title: 'Universo profundo', sub: 'Estrelas, galáxias, buracos negros, cosmologia', url: '/universo-profundo/index.html', keys: 'universo profundo estrelas nebulosas galáxias buracos negros supernovas quasares cosmologia pulsares' });
+}
+
+// ---------------------------------------------------------------- laboratório
+{
+  const sim = (id, title, intro, controls, extra = '', note = '') => `<section class="block lab" id="${id}"><h2>${title}</h2><p>${intro}</p>
+    <div class="lab-grid"><div class="lab-ctrl">${controls}</div><div>${extra}</div></div><p class="lab-out" id="${({ fases: 'p', mares: 't' })[id] || id.charAt(0)}Out" aria-live="polite"></p>${note ? `<p class="muted">${note}</p>` : ''}</section>`;
+  const rng = (id, label, min, max, step, val, unit = '') => `<label>${label}: <strong id="${id}V">${val}</strong>${unit} <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"></label>`;
+  const body = `<header class="ent-head"><span class="kicker">Laboratório COSMOS</span><h1>Simulações interativas</h1><p class="lede">Muda os valores e vê o que acontece. Cada simulação usa a física real, simplificada para caber num ecrã; as simplificações estão indicadas. É conteúdo educativo, não uma ferramenta de cálculo de missões.</p></header>
+  <nav class="toc" aria-label="Simulações"><ul class="chips">${[['gravidade', 'Gravidade'], ['orbitas', 'Órbitas'], ['kepler', 'Movimento orbital'], ['fases', 'Fases da Lua'], ['eclipses', 'Eclipses'], ['mares', 'Marés'], ['luz', 'Velocidade da luz'], ['viagens', 'Viagens espaciais']].map(([k, n]) => `<li><a href="#${k}">${n}</a></li>`).join('')}</ul></nav>
+  ${sim('gravidade', 'Gravidade noutros mundos', 'Quanto pesarias e quanto demora a cair um objeto noutros planetas?', `<label>Corpo <select id="gBody"></select></label>${rng('gMass', 'Massa', 20, 150, 1, 70, ' kg')}${rng('gH', 'Altura da queda', 1, 50, 1, 10, ' m')}<button type="button" class="filters-btn" id="gDrop">Largar outra vez</button>`, '<canvas id="gCanvas" class="lab-canvas" role="img" aria-label="Queda de dois objetos: na Terra e no corpo escolhido"></canvas>', 'Sem resistência do ar. Peso = massa × aceleração da gravidade à superfície (NASA).')}
+  ${sim('orbitas', 'Pôr um satélite em órbita', 'Lança uma nave na horizontal a partir de uma altitude e escolhe a velocidade em relação à velocidade circular.', `${rng('oAlt', 'Altitude inicial', 200, 36000, 100, 400, ' km')}${rng('oV', 'Velocidade', 60, 150, 1, 100, ' % da circular')}`, '<canvas id="oCanvas" class="lab-canvas lab-tall" role="img" aria-label="Trajetória da nave à volta da Terra"></canvas>', 'Integração numérica da gravidade de Newton, com a Terra esférica e sem atmosfera acima de 100 km. A 141 % da velocidade circular atinge-se a velocidade de escape.')}
+  ${sim('kepler', 'Movimento orbital e leis de Kepler', 'Um planeta à volta do Sol: altera o tamanho e o achatamento da órbita.', `${rng('kA', 'Semieixo maior', 0.3, 30, 0.01, 1, ' UA')}${rng('kE', 'Excentricidade', 0, 0.9, 0.01, 0.3)}`, '<canvas id="kCanvas" class="lab-canvas lab-tall" role="img" aria-label="Órbita elíptica com áreas iguais varridas em tempos iguais"></canvas>', 'As duas áreas sombreadas são varridas no mesmo tempo. Órbita kepleriana à volta de uma estrela com a massa do Sol.')}
+  ${sim('fases', 'Fases da Lua', 'Arrasta para avançar no mês lunar (29,5 dias) e vê a posição da Lua e o aspeto visto da Terra.', `${rng('pDay', 'Dia do ciclo', 0, 29.5, 0.1, 7.4)}<button type="button" class="filters-btn" id="pPlay">Avançar um mês</button>`, '<div class="lab-two"><canvas id="pCanvas" class="lab-canvas" role="img" aria-label="Sol, Terra e Lua vistos de cima"></canvas><div id="pView"></div></div>', 'Vista de cima do polo norte; aspeto da Lua visto do hemisfério norte. As fases devem-se ao ângulo entre o Sol, a Terra e a Lua, não à sombra da Terra.')}
+  ${sim('eclipses', 'Porque não há eclipses todos os meses?', 'A órbita da Lua está inclinada 5,1° em relação à da Terra. Só há eclipse quando a Lua nova ou cheia está perto de um dos "nodos", onde as órbitas se cruzam.', `<label class="pn-date">Tipo <select id="eType"><option value="solar">Lua nova (eclipse do Sol)</option><option value="lunar">Lua cheia (eclipse da Lua)</option></select></label>${rng('eNode', 'Distância ao nodo', 0, 40, 0.5, 6, '°')}${rng('eDist', 'Distância Terra–Lua', 356500, 406700, 100, 384400, ' km')}`, '<canvas id="eCanvas" class="lab-canvas" role="img" aria-label="Sol, Lua e Terra vistos de lado"></canvas>', 'Limites eclípticos médios. A distância da Lua decide se um eclipse central do Sol é total ou anular.')}
+  ${sim('mares', 'Marés vivas e marés mortas', 'Muda o ângulo entre a Lua e o Sol, vistos da Terra.', `${rng('tAng', 'Ângulo Sol–Terra–Lua', 0, 180, 1, 0, '°')}`, '<canvas id="tCanvas" class="lab-canvas" role="img" aria-label="Protuberâncias de maré da Terra"></canvas>', 'Modelo de equilíbrio com as duas protuberâncias exageradas. As marés reais dependem também da forma das costas e do fundo do mar; para Portugal, vê a previsão em <a href="/#oceanos">Oceanos</a>.')}
+  ${sim('luz', 'Quanto demora a luz?', 'A luz é a coisa mais rápida do Universo, mas o espaço é enorme.', `<label class="pn-date">De onde vem a luz <select id="lDest"></select></label>`, '<canvas id="lCanvas" class="lab-canvas" role="img" aria-label="Distâncias em escala logarítmica e um pulso de luz"></canvas>', 'Distâncias médias ou indicadas; a de Marte varia entre a oposição mais próxima e a conjunção.')}
+  ${sim('viagens', 'Viagens espaciais', 'Quanto tempo demoraria a chegar lá com cada meio de transporte?', `<label class="pn-date">Veículo <select id="vVeh"></select></label><label class="pn-date">Destino <select id="vDest"></select></label>`, '', 'Velocidade constante em linha reta: uma simplificação que mostra a escala das distâncias.')}
+  ${sourcesBlock([{ name: 'NASA · Planetary Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/' }, { name: 'NASA · Leis de Kepler e órbitas', url: 'https://science.nasa.gov/learn/basics-of-space-flight/chapter3-1/' }, { name: 'NASA · Eclipses (Fred Espenak)', url: 'https://eclipse.gsfc.nasa.gov/' }])}`;
+  write('laboratorio/index.html', page({ path: '/laboratorio/index.html', title: 'Laboratório COSMOS: simulações de gravidade, órbitas, fases, eclipses e marés', description: 'Simulações interativas em português: gravidade noutros planetas, órbitas de satélites, leis de Kepler, fases da Lua, eclipses, marés, velocidade da luz e viagens espaciais.', crumbs: [['Início', '/'], ['Academia', '/#academia'], ['Laboratório', '/laboratorio/index.html']], body, active: 'Academia', ogType: 'website', scripts: ['/js/laboratorio.js'] }));
+  addIdx({ type: 'pagina', title: 'Laboratório COSMOS', sub: 'Simulações: gravidade, órbitas, fases, eclipses, marés', url: '/laboratorio/index.html', keys: 'laboratório simulação simulador gravidade órbita kepler fases lua eclipse marés velocidade luz viagem' });
+}
+
+// ---------------------------------------------------------------- astrofotografia
+{
+  const body = `<header class="ent-head"><span class="kicker">Céu e observação</span><h1>Astrofotografia</h1><p class="lede">Do telemóvel ao telescópio: que equipamento usar, como expor, focar, empilhar e processar, e como planear a noite em Portugal. Com calculadoras para acertar a exposição antes de sair de casa.</p></header>
+  <section class="block"><h2>Equipamento, por etapas</h2><dl class="facts">
+    <div><dt>1. Telemóvel</dt><dd>Os modos noturnos dos telemóveis recentes já captam a Lua, conjunções de planetas e até a Via Láctea num céu escuro. Usa um tripé pequeno e o temporizador para não tremer.</dd></div>
+    <div><dt>2. Câmara e tripé</dt><dd>Uma câmara com modo manual e ficheiros RAW, uma objetiva grande angular luminosa (f/2,8 ou mais aberta) e um tripé firme bastam para paisagens com Via Láctea, chuvas de meteoros e rastos de estrelas.</dd></div>
+    <div><dt>3. Montagem com seguimento</dt><dd>Um "star tracker" compensa a rotação da Terra e permite exposições de minutos com teleobjetivas: nebulosas grandes, a Galáxia de Andrómeda, cometas.</dd></div>
+    <div><dt>4. Telescópio</dt><dd>Montagem equatorial motorizada, telescópio (refrator pequeno para começar) e câmara dedicada. Para planetas e Lua usa-se vídeo e a técnica de "lucky imaging".</dd></div></dl></section>
+  <section class="block lab" id="calc-exposicao"><h2>Calculadora de exposição máxima (estrelas pontuais)</h2><p>Com a câmara fixa num tripé, a rotação da Terra transforma as estrelas em traços. A regra NPF (Frédéric Michaud) é mais exata do que a antiga regra dos 500, sobretudo em sensores com píxeis pequenos.</p>
+    <div class="lab-grid"><div class="lab-ctrl">
+      <label>Distância focal (mm) <input type="number" id="afF" min="8" max="600" value="24"></label>
+      <label>Abertura (f/) <input type="number" id="afN" min="1" max="22" step="0.1" value="2.8"></label>
+      <label>Sensor <select id="afS"><option value="36x24|1">Full frame (36 × 24 mm)</option><option value="23.5x15.6|1.53" selected>APS-C (23,5 × 15,6 mm)</option><option value="17.3x13|2">Micro 4/3 (17,3 × 13 mm)</option><option value="13.2x8.8|2.73">1 polegada (13,2 × 8,8 mm)</option></select></label>
+      <label>Píxeis na largura <input type="number" id="afPx" min="1000" max="12000" value="6000"></label>
+    </div><div><p class="lab-out" id="afOut" aria-live="polite"></p></div></div>
+    <p class="muted">NPF simplificada: t = (35 × N + 30 × p) ÷ f, com N a abertura, p o tamanho do píxel em micrómetros e f a distância focal. Para estrelas perto do equador celeste; junto à Estrela Polar podes expor mais tempo.</p></section>
+  <section class="block lab" id="calc-campo"><h2>Calculadora de campo de visão</h2><p>Quanto céu cabe na fotografia? Compara com o tamanho de alguns objetos.</p>
+    <div class="lab-grid"><div class="lab-ctrl">
+      <label>Distância focal (mm) <input type="number" id="fvF" min="8" max="4000" value="400"></label>
+      <label>Sensor <select id="fvS"><option value="36x24">Full frame (36 × 24 mm)</option><option value="23.5x15.6" selected>APS-C (23,5 × 15,6 mm)</option><option value="17.3x13">Micro 4/3 (17,3 × 13 mm)</option><option value="11.3x7.1">Câmara astronómica 1/1,2" (11,3 × 7,1 mm)</option></select></label>
+      <label>Tamanho do píxel (µm) <input type="number" id="fvP" min="1" max="10" step="0.01" value="3.76"></label>
+    </div><div><p class="lab-out" id="fvOut" aria-live="polite"></p></div></div></section>
+  <section class="block"><h2>Técnica de captura</h2><ul class="links">
+    <li><strong>RAW e modo manual.</strong> Desliga a redução de ruído de longa exposição se fores empilhar (fazes os "darks" à parte).</li>
+    <li><strong>Foco manual.</strong> Em visão direta, amplia uma estrela brilhante ao máximo e roda o anel até ficar o ponto mais pequeno possível. O "infinito" da objetiva raramente é exato.</li>
+    <li><strong>ISO.</strong> Entre 800 e 3200 na maioria das câmaras recentes; mais ISO não capta mais luz, só amplifica.</li>
+    <li><strong>Lua.</strong> É muito brilhante: para a Lua cheia, a regra "Looney 11" dá f/11 com 1/ISO de segundo (por exemplo, ISO 100 a 1/100 s).</li>
+    <li><strong>Imagens de calibração.</strong> <em>Darks</em> (com a tampa, mesma exposição e temperatura), <em>flats</em> (luz uniforme, para corrigir pó e vinhetagem) e <em>bias</em> (exposição mínima). Melhoram muito o resultado do empilhamento.</li></ul></section>
+  <section class="block"><h2>Empilhamento e processamento</h2><p>Juntar dezenas de fotografias iguais reduz o ruído: com 16 imagens o ruído aleatório cai para um quarto. Depois "estica-se" o histograma para revelar o que é ténue, sem queimar as estrelas.</p><dl class="facts">
+    <div><dt>Siril</dt><dd>Gratuito e de código aberto (Windows, macOS, Linux): empilhamento e processamento de céu profundo, em português.</dd></div>
+    <div><dt>DeepSkyStacker</dt><dd>Gratuito (Windows): empilhamento simples para começar.</dd></div>
+    <div><dt>AutoStakkert!</dt><dd>Gratuito: escolhe e empilha os melhores fotogramas de vídeos de planetas, Sol e Lua (lucky imaging).</dd></div>
+    <div><dt>Processamento</dt><dd>Níveis e curvas, calibração de cor, redução de ruído e realce de detalhe, com moderação. Guarda sempre os ficheiros originais.</dd></div></dl></section>
+  <section class="block"><h2>Planear a noite em Portugal</h2><ul class="links">
+    <li><strong>Lua.</strong> Para céu profundo e Via Láctea escolhe noites perto da Lua nova: vê o <a href="/#observar">calendário lunar e as efemérides</a>.</li>
+    <li><strong>Céu escuro.</strong> Fugir das cidades faz mais diferença do que qualquer equipamento: Alqueva, Serra da Estrela, interior do Alentejo e de Trás-os-Montes. Consulta <a href="/#observar">onde observar</a> e a escala de Bortle.</li>
+    <li><strong>Via Láctea.</strong> O centro galáctico vê-se a sul de março a outubro; o melhor é de junho a agosto, a meio da noite.</li>
+    <li><strong>Nuvens e humidade.</strong> O planeador de observação mostra a nebulosidade prevista hora a hora para o teu local.</li>
+    <li><strong>Alvos.</strong> O <a href="/#observar">mapa do céu</a> diz a que horas cada objeto culmina e que equipamento precisa; "O que posso observar esta noite?" sugere os melhores.</li>
+    <li><strong>Passagens da ISS.</strong> Dão bons traços de luz em exposições de 30 s ou mais: vê as <a href="/#satelites">passagens para o teu local</a>.</li></ul></section>
+  <section class="block"><h2>Galeria</h2><p>A galeria de fotografias da comunidade COSMOS precisa de contas de utilizador e de moderação, e ainda não está disponível. Até lá, inspira-te no <a href="/imagem-do-dia/index.html">arquivo da imagem astronómica do dia</a>, muitas vezes captada por amadores.</p></section>
+  ${sourcesBlock([{ name: 'Siril', url: 'https://siril.org/' }, { name: 'DeepSkyStacker', url: 'https://github.com/deepskystacker/DSS' }, { name: 'AutoStakkert!', url: 'https://www.autostakkert.com/' }, { name: 'NASA · Como fotografar o céu noturno', url: 'https://science.nasa.gov/skywatching/' }])}`;
+  write('astrofotografia/index.html', page({ path: '/astrofotografia/index.html', title: 'Guia de astrofotografia', description: 'Guia de astrofotografia em português: equipamento, exposição, foco, empilhamento, processamento e planeamento em Portugal, com calculadoras NPF e de campo de visão.', crumbs: [['Início', '/'], ['Céu e observação', '/#observar'], ['Astrofotografia', '/astrofotografia/index.html']], body, active: 'Almanaque', ogType: 'website', scripts: ['/js/astrofoto.js'] }));
+  addIdx({ type: 'pagina', title: 'Guia de astrofotografia', sub: 'Equipamento, técnicas, calculadoras', url: '/astrofotografia/index.html', keys: 'astrofotografia fotografia câmara exposição npf regra 500 empilhamento siril via láctea telescópio' });
 }
 
 // páginas-índice na pesquisa

@@ -257,7 +257,9 @@
       const list = (await r.json()).testimonials || [];
       el.innerHTML = list.length ? list.slice(0, 2).map(x => `<div class="test-card"><div class="test-quote">&ldquo;${U.esc(x.story.slice(0, 260))}${x.story.length > 260 ? '…' : ''}&rdquo;</div>
         <div class="test-meta">${x.name ? `<span><strong>${U.esc(x.name)}</strong></span>` : ''}${x.place ? `<span>${U.esc(x.place)}</span>` : ''}</div></div>`).join('')
-        : '<div class="home-empty">Ainda não há testemunhos. <a href="#comunidade" data-route="comunidade" style="color:var(--corona)">Sê o primeiro a partilhar.</a></div>';
+        : `<div class="test-card test-invite"><div class="test-quote">Onde estavas a 12 de agosto de 2026, quando a Lua tapou o Sol? Viste uma chuva de estrelas, a ISS a passar ou uma aurora rara em Portugal?</div>
+            <div class="test-meta"><span>Os primeiros testemunhos da comunidade COSMOS podem ser os teus.</span></div>
+            <a class="btn-cosmos" href="#comunidade" data-route="comunidade">Partilhar a minha observação →</a></div>`;
     } catch {
       el.innerHTML = '<div class="home-empty">O serviço de testemunhos está a arrancar ou indisponível. <a href="#comunidade" data-route="comunidade" style="color:var(--corona)">Ver a Comunidade →</a></div>';
     }

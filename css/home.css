@@ -170,3 +170,10 @@ a.upcoming-item:focus-visible, .rowlist a.row-a:focus-visible { outline: 2px sol
 .rowlist a.row-a { display: flex; justify-content: space-between; gap: 12px; width: 100%; color: inherit; text-decoration: none; }
 .sky-note a { color: var(--corona); }
 .rowlist li:has(> .row-a) { display: block; }
+.test-invite { border-style: dashed; display: flex; flex-direction: column; gap: 14px; }
+.test-invite .btn-cosmos { align-self: flex-start; }
+.apod-explain { margin-top: 10px; }
+.apod-credit { color: var(--text-muted); font-size: .85rem; }
+.apod-explain details { margin-top: 8px; }
+.apod-explain summary { cursor: pointer; color: var(--corona-bright); min-height: 32px; display: flex; align-items: center; }
+.apod-explain p[lang="en"] { color: var(--text); opacity: .9; font-size: .92rem; line-height: 1.6; margin-top: 8px; }

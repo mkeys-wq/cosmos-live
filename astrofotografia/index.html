@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de astrofotografia · COSMOS</title>
+<meta name="description" content="Guia de astrofotografia em português: equipamento, exposição, foco, empilhamento, processamento e planeamento em Portugal, com calculadoras NPF e de campo de visão.">
+<link rel="canonical" href="https://cosmos-mzht.onrender.com/astrofotografia/index.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="COSMOS"><meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="Guia de astrofotografia"><meta property="og:description" content="Guia de astrofotografia em português: equipamento, exposição, foco, empilhamento, processamento e planeamento em Portugal, com calculadoras NPF e de campo de visão."><meta property="og:url" content="https://cosmos-mzht.onrender.com/astrofotografia/index.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0B0D14">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/paginas.css">
+<link rel="stylesheet" href="/css/pesquisa.css">
+<script>try{var p=JSON.parse(localStorage.getItem('cosmos.prefs')||'{}');if(p.mode)document.documentElement.dataset.theme=p.mode;if(p.reduceMotion)document.documentElement.classList.add('reduce-motion')}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://cosmos-mzht.onrender.com/"},{"@type":"ListItem","position":2,"name":"Céu e observação","item":"https://cosmos-mzht.onrender.com/#observar"},{"@type":"ListItem","position":3,"name":"Astrofotografia","item":"https://cosmos-mzht.onrender.com/astrofotografia/index.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<nav aria-label="Principal">
+  <a class="brand" href="/#home" aria-label="COSMOS, página inicial"><span class="brand-dot"></span>COSMOS</a>
+  <div class="nav-links" id="navLinks"><a href="/#home">Início</a><a href="/#sistema-solar">Universo</a><a href="/#missoes">Exploração Espacial</a><a href="/#atmosfera">Atmosfera</a><a href="/#oceanos">Oceanos</a><a href="/#planeta">Planeta Terra</a><a href="/#academia">Academia</a><a href="/#calendario" aria-current="true" class="active">Almanaque</a><a href="/#comunidade">Comunidade</a></div>
+  <button class="mobile-menu-toggle" id="menuToggle" aria-controls="navLinks" aria-expanded="false">Menu</button>
+</nav>
+<main id="conteudo" class="wrap">
+  <div class="page-actions"><button type="button" class="pa-btn" id="paShare">Partilhar</button><button type="button" class="pa-btn" id="paFav" aria-pressed="false">☆ Guardar nos favoritos</button><span class="muted" id="paMsg" role="status"></span></div>
+  <nav class="crumbs" aria-label="Caminho"><ol><li><a href="/">Início</a></li><li><a href="/#observar">Céu e observação</a></li><li aria-current="page">Astrofotografia</li></ol></nav>
+<header class="ent-head"><span class="kicker">Céu e observação</span><h1>Astrofotografia</h1><p class="lede">Do telemóvel ao telescópio: que equipamento usar, como expor, focar, empilhar e processar, e como planear a noite em Portugal. Com calculadoras para acertar a exposição antes de sair de casa.</p></header>
+  <section class="block"><h2>Equipamento, por etapas</h2><dl class="facts">
+    <div><dt>1. Telemóvel</dt><dd>Os modos noturnos dos telemóveis recentes já captam a Lua, conjunções de planetas e até a Via Láctea num céu escuro. Usa um tripé pequeno e o temporizador para não tremer.</dd></div>
+    <div><dt>2. Câmara e tripé</dt><dd>Uma câmara com modo manual e ficheiros RAW, uma objetiva grande angular luminosa (f/2,8 ou mais aberta) e um tripé firme bastam para paisagens com Via Láctea, chuvas de meteoros e rastos de estrelas.</dd></div>
+    <div><dt>3. Montagem com seguimento</dt><dd>Um "star tracker" compensa a rotação da Terra e permite exposições de minutos com teleobjetivas: nebulosas grandes, a Galáxia de Andrómeda, cometas.</dd></div>
+    <div><dt>4. Telescópio</dt><dd>Montagem equatorial motorizada, telescópio (refrator pequeno para começar) e câmara dedicada. Para planetas e Lua usa-se vídeo e a técnica de "lucky imaging".</dd></div></dl></section>
+  <section class="block lab" id="calc-exposicao"><h2>Calculadora de exposição máxima (estrelas pontuais)</h2><p>Com a câmara fixa num tripé, a rotação da Terra transforma as estrelas em traços. A regra NPF (Frédéric Michaud) é mais exata do que a antiga regra dos 500, sobretudo em sensores com píxeis pequenos.</p>
+    <div class="lab-grid"><div class="lab-ctrl">
+      <label>Distância focal (mm) <input type="number" id="afF" min="8" max="600" value="24"></label>
+      <label>Abertura (f/) <input type="number" id="afN" min="1" max="22" step="0.1" value="2.8"></label>
+      <label>Sensor <select id="afS"><option value="36x24|1">Full frame (36 × 24 mm)</option><option value="23.5x15.6|1.53" selected>APS-C (23,5 × 15,6 mm)</option><option value="17.3x13|2">Micro 4/3 (17,3 × 13 mm)</option><option value="13.2x8.8|2.73">1 polegada (13,2 × 8,8 mm)</option></select></label>
+      <label>Píxeis na largura <input type="number" id="afPx" min="1000" max="12000" value="6000"></label>
+    </div><div><p class="lab-out" id="afOut" aria-live="polite"></p></div></div>
+    <p class="muted">NPF simplificada: t = (35 × N + 30 × p) ÷ f, com N a abertura, p o tamanho do píxel em micrómetros e f a distância focal. Para estrelas perto do equador celeste; junto à Estrela Polar podes expor mais tempo.</p></section>
+  <section class="block lab" id="calc-campo"><h2>Calculadora de campo de visão</h2><p>Quanto céu cabe na fotografia? Compara com o tamanho de alguns objetos.</p>
+    <div class="lab-grid"><div class="lab-ctrl">
+      <label>Distância focal (mm) <input type="number" id="fvF" min="8" max="4000" value="400"></label>
+      <label>Sensor <select id="fvS"><option value="36x24">Full frame (36 × 24 mm)</option><option value="23.5x15.6" selected>APS-C (23,5 × 15,6 mm)</option><option value="17.3x13">Micro 4/3 (17,3 × 13 mm)</option><option value="11.3x7.1">Câmara astronómica 1/1,2" (11,3 × 7,1 mm)</option></select></label>
+      <label>Tamanho do píxel (µm) <input type="number" id="fvP" min="1" max="10" step="0.01" value="3.76"></label>
+    </div><div><p class="lab-out" id="fvOut" aria-live="polite"></p></div></div></section>
+  <section class="block"><h2>Técnica de captura</h2><ul class="links">
+    <li><strong>RAW e modo manual.</strong> Desliga a redução de ruído de longa exposição se fores empilhar (fazes os "darks" à parte).</li>
+    <li><strong>Foco manual.</strong> Em visão direta, amplia uma estrela brilhante ao máximo e roda o anel até ficar o ponto mais pequeno possível. O "infinito" da objetiva raramente é exato.</li>
+    <li><strong>ISO.</strong> Entre 800 e 3200 na maioria das câmaras recentes; mais ISO não capta mais luz, só amplifica.</li>
+    <li><strong>Lua.</strong> É muito brilhante: para a Lua cheia, a regra "Looney 11" dá f/11 com 1/ISO de segundo (por exemplo, ISO 100 a 1/100 s).</li>
+    <li><strong>Imagens de calibração.</strong> <em>Darks</em> (com a tampa, mesma exposição e temperatura), <em>flats</em> (luz uniforme, para corrigir pó e vinhetagem) e <em>bias</em> (exposição mínima). Melhoram muito o resultado do empilhamento.</li></ul></section>
+  <section class="block"><h2>Empilhamento e processamento</h2><p>Juntar dezenas de fotografias iguais reduz o ruído: com 16 imagens o ruído aleatório cai para um quarto. Depois "estica-se" o histograma para revelar o que é ténue, sem queimar as estrelas.</p><dl class="facts">
+    <div><dt>Siril</dt><dd>Gratuito e de código aberto (Windows, macOS, Linux): empilhamento e processamento de céu profundo, em português.</dd></div>
+    <div><dt>DeepSkyStacker</dt><dd>Gratuito (Windows): empilhamento simples para começar.</dd></div>
+    <div><dt>AutoStakkert!</dt><dd>Gratuito: escolhe e empilha os melhores fotogramas de vídeos de planetas, Sol e Lua (lucky imaging).</dd></div>
+    <div><dt>Processamento</dt><dd>Níveis e curvas, calibração de cor, redução de ruído e realce de detalhe, com moderação. Guarda sempre os ficheiros originais.</dd></div></dl></section>
+  <section class="block"><h2>Planear a noite em Portugal</h2><ul class="links">
+    <li><strong>Lua.</strong> Para céu profundo e Via Láctea escolhe noites perto da Lua nova: vê o <a href="/#observar">calendário lunar e as efemérides</a>.</li>
+    <li><strong>Céu escuro.</strong> Fugir das cidades faz mais diferença do que qualquer equipamento: Alqueva, Serra da Estrela, interior do Alentejo e de Trás-os-Montes. Consulta <a href="/#observar">onde observar</a> e a escala de Bortle.</li>
+    <li><strong>Via Láctea.</strong> O centro galáctico vê-se a sul de março a outubro; o melhor é de junho a agosto, a meio da noite.</li>
+    <li><strong>Nuvens e humidade.</strong> O planeador de observação mostra a nebulosidade prevista hora a hora para o teu local.</li>
+    <li><strong>Alvos.</strong> O <a href="/#observar">mapa do céu</a> diz a que horas cada objeto culmina e que equipamento precisa; "O que posso observar esta noite?" sugere os melhores.</li>
+    <li><strong>Passagens da ISS.</strong> Dão bons traços de luz em exposições de 30 s ou mais: vê as <a href="/#satelites">passagens para o teu local</a>.</li></ul></section>
+  <section class="block"><h2>Galeria</h2><p>A galeria de fotografias da comunidade COSMOS precisa de contas de utilizador e de moderação, e ainda não está disponível. Até lá, inspira-te no <a href="/imagem-do-dia/index.html">arquivo da imagem astronómica do dia</a>, muitas vezes captada por amadores.</p></section>
+  <section class="block"><h2>Fontes</h2><ul class="src"><li><a href="https://siril.org/" target="_blank" rel="noopener">Siril</a></li><li><a href="https://github.com/deepskystacker/DSS" target="_blank" rel="noopener">DeepSkyStacker</a></li><li><a href="https://www.autostakkert.com/" target="_blank" rel="noopener">AutoStakkert!</a></li><li><a href="https://science.nasa.gov/skywatching/" target="_blank" rel="noopener">NASA · Como fotografar o céu noturno</a></li></ul></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p><strong>COSMOS</strong> · O conhecimento do Universo, ao alcance de todos. <a href="/#fontes">Fontes e metodologia</a> · <a href="/#comunidade">Comunicar um erro</a></p>
+  <p>Página gerada automaticamente a partir dos dados indicados em cada secção.</p>
+</div></footer>
+<script>document.getElementById('menuToggle').addEventListener('click',function(e){var o=document.getElementById('navLinks').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(o))});</script>
+<script>(function(){var t=document.title.replace(/ · COSMOS$/,''),u=location.pathname,m=document.getElementById('paMsg'),f=document.getElementById('paFav');
+function L(){try{return JSON.parse(localStorage.getItem('cosmos.favoritos')||'[]')}catch(e){return[]}}function S(v){try{localStorage.setItem('cosmos.favoritos',JSON.stringify(v))}catch(e){}}
+function st(){var on=L().some(function(x){return x.url===u});f.setAttribute('aria-pressed',String(on));f.textContent=on?'★ Nos favoritos':'☆ Guardar nos favoritos'}
+f.addEventListener('click',function(){var l=L(),i=l.findIndex(function(x){return x.url===u});if(i>=0)l.splice(i,1);else l.unshift({type:'pagina',title:t,sub:(document.querySelector('.kicker')||{}).textContent||'',url:u,href:null,target:null});S(l.slice(0,40));st();m.textContent=i>=0?'Removido dos favoritos.':'Guardado. Vês os favoritos na pesquisa (Ctrl+K).'});
+document.getElementById('paShare').addEventListener('click',function(){var d={title:t,url:location.href};if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){m.textContent='Ligação copiada.'},function(){m.textContent=location.href})}else{m.textContent=location.href}});st()})();</script>
+<script src="/js/pesquisa.js" defer></script>
+<script src="/js/astrofoto.js" defer></script>
+</body>
+</html>

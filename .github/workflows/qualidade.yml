@@ -27,6 +27,8 @@ jobs:
         run: |
           node scripts/fetch-exoplanets.mjs --check
           node scripts/fetch-small-bodies.mjs --check
+          node scripts/fetch-gibs.mjs && node -e "const d=require('./data/gibs.json');console.log('[gibs]',d.layers.map(l=>l.title).join(' | '))"
+          node scripts/fetch-space-weather.mjs && node -e "const d=require('./data/space-weather.json');console.log('[space-weather] kp',d.kp.length,'vento',d.wind?.length,'raiosX',d.xray?.length,'erupções',d.flares?.length,'CME',d.cmes?.length,'aurora',d.aurora?.points?.length,'borda UE',d.aurora?.south_edge_eu_lat)"
       - name: Gerar páginas próprias
         run: node scripts/build-pages.mjs
       - uses: actions/setup-python@v5

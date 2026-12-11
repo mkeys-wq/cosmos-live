@@ -21,7 +21,12 @@ const CAMADAS = [
     title: 'Salinidade da superfície do mar', group: 'overlay', kind: 'observacao', what: 'Salinidade medida por micro-ondas a partir do satélite SMAP (média móvel de 8 dias, baixa resolução).' },
   { id: 'Coastlines_15m', title: 'Linhas de costa', group: 'ref', kind: 'referencia', what: 'Contornos da costa (OpenStreetMap, via GIBS).' },
   { id: 'Reference_Labels_15m', title: 'Nomes de lugares', group: 'ref', kind: 'referencia', what: 'Etiquetas de referência (OpenStreetMap, via GIBS).' },
-  { id: 'VIIRS_SNPP_Thermal_Anomalies_375m_All', title: 'Incêndios e anomalias térmicas', group: 'overlay', kind: 'observacao', what: 'Pontos quentes detetados pelo VIIRS; podem incluir fontes industriais.' },
+  { id: null, match: [/^VIIRS_SNPP_Thermal_Anomalies_375m_All$/, /^VIIRS_NOAA20_Thermal_Anomalies_375m_All$/, /^MODIS_Terra_Thermal_Anomalies_All$/, /Thermal_Anomalies.*All/i],
+    title: 'Incêndios e anomalias térmicas', group: 'overlay', kind: 'observacao', what: 'Pontos quentes detetados por satélite (VIIRS ou MODIS); podem incluir fontes industriais e erupções vulcânicas.' },
+  { id: null, match: [/^MODIS_Terra_NDVI_8Day$/, /^MODIS_Aqua_NDVI_8Day$/, /^MODIS_Terra_L3_NDVI_16Day$/, /NDVI/i],
+    title: 'Vegetação (NDVI)', group: 'overlay', kind: 'observacao', what: 'Índice de vegetação por diferença normalizada: verde mais intenso indica vegetação mais densa e ativa. Composição de vários dias.' },
+  { id: null, match: [/^MODIS_Combined_Value_Added_AOD$/, /^MODIS_Terra_Aerosol_Optical_Depth_3km$/, /^MODIS_Terra_Aerosol$/, /Aerosol_Optical_Depth/i],
+    title: 'Aerossóis (poeiras, fumo, poluição)', group: 'overlay', kind: 'estimativa', what: 'Espessura ótica dos aerossóis: poeiras do Sara, fumo de incêndios e poluição. Valores altos indicam ar mais carregado; não mede a qualidade do ar ao nível do solo.' },
 ];
 
 export function parseCaps(xml) {

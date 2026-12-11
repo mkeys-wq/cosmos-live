@@ -13,8 +13,11 @@ const slim = (a) => ({
   date: a.date, title: String(a.title).trim(), media_type: a.media_type || 'image',
   url: a.media_type === 'video' ? (a.thumbnail_url || a.url) : a.url, video_url: a.media_type === 'video' ? (a.video_url || a.url) : null,
   copyright: a.copyright ? String(a.copyright).replace(/\s+/g, ' ').trim() : null,
+  // domínio público só quando a API oficial da NASA não indica direitos; a página raspada pode não trazer o crédito
+  pd: !a.copyright && (!a.tier || a.tier === 'api.nasa.gov'),
+  page: a.page_url || null,
   explanation: a.explanation ? String(a.explanation).slice(0, 1500) : '',
-  page_url: `https://apod.nasa.gov/apod/ap${a.date.slice(2).replace(/-/g, '')}.html`,
+  page_url: a.page_url && a.tier === 'science.nasa.gov' ? a.page_url : `https://apod.nasa.gov/apod/ap${a.date.slice(2).replace(/-/g, '')}.html`,
 });
 const ok = (a) => a && /^\d{4}-\d{2}-\d{2}$/.test(a.date) && a.title && !/^NASA Science$/i.test(a.title.trim()) && (isUrl(a.url) || isUrl(a.thumbnail_url));
 

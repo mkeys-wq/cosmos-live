@@ -44,6 +44,48 @@ await runFeed({
       scales = { current: pick(s['0']), next24h: pick(s['1']) };
     } catch { /* escalas opcionais */ }
 
-    return { kp, forecast, scales };
+    // Vento solar (DSCOVR/ACE, últimas 24 h, médias de 30 min para ficar leve)
+    let wind = null;
+    try {
+      const pl = rows(await http('https://services.swpc.noaa.gov/products/solar-wind/plasma-1-day.json'));
+      const mg = rows(await http('https://services.swpc.noaa.gov/products/solar-wind/mag-1-day.json'));
+      const bucket = (list, f) => { const m = new Map(); for (const r of list) { const t = new Date(toIso(r.time_tag)); if (isNaN(t)) continue; t.setUTCMinutes(Math.floor(t.getUTCMinutes() / 30) * 30, 0, 0); const k = t.toISOString(); const v = f(r); if (v.some(x => x == null || isNaN(x))) continue; const a = m.get(k) || []; a.push(v); m.set(k, a); } return m; };
+      const P = bucket(pl, r => [Number(r.speed), Number(r.density)]), M = bucket(mg, r => [Number(r.bz_gsm), Number(r.bt)]);
+      const avg = (a, i) => a.reduce((s, x) => s + x[i], 0) / a.length;
+      const keys = [...new Set([...P.keys(), ...M.keys()])].sort();
+      wind = keys.map(k => ({ time: k, speed: P.get(k) ? Math.round(avg(P.get(k), 0)) : null, density: P.get(k) ? +avg(P.get(k), 1).toFixed(2) : null, bz: M.get(k) ? +avg(M.get(k), 0).toFixed(2) : null, bt: M.get(k) ? +avg(M.get(k), 1).toFixed(2) : null }));
+      if (!wind.length) wind = null;
+    } catch (e) { console.warn('[space-weather] vento solar indisponível:', e.message); }
+
+    // Raios X (GOES): fluxo 0,1–0,8 nm de hora a hora e erupções dos últimos 7 dias
+    let xray = null, flares = null;
+    try {
+      const xr = (await http('https://services.swpc.noaa.gov/json/goes/primary/xrays-1-day.json')).filter(r => r.energy === '0.1-0.8nm');
+      const hourly = new Map(); for (const r of xr) { const t = new Date(r.time_tag); if (isNaN(t) || !(r.flux > 0)) continue; t.setUTCMinutes(0, 0, 0); const k = t.toISOString(); hourly.set(k, Math.max(hourly.get(k) || 0, r.flux)); }
+      xray = [...hourly].sort().map(([time, flux]) => ({ time, flux }));
+    } catch (e) { console.warn('[space-weather] raios X indisponíveis:', e.message); }
+    try {
+      const fl = await http('https://services.swpc.noaa.gov/json/goes/primary/xray-flares-7-day.json');
+      flares = (Array.isArray(fl) ? fl : []).filter(f => f.max_class).map(f => ({ begin: f.begin_time, max: f.max_time, end: f.end_time, cls: f.max_class })).sort((a, b) => String(b.max).localeCompare(String(a.max))).slice(0, 40);
+    } catch (e) { console.warn('[space-weather] erupções indisponíveis:', e.message); }
+
+    // Ejeções de massa coronal (NASA DONKI, últimos 10 dias)
+    let cmes = null;
+    try {
+      const start = new Date(Date.now() - 10 * 864e5).toISOString().slice(0, 10);
+      const list = await http(`https://api.nasa.gov/DONKI/CME?startDate=${start}&api_key=${process.env.NASA_API_KEY || 'DEMO_KEY'}`, { timeoutMs: 30000 });
+      cmes = (Array.isArray(list) ? list : []).map(c => { const an = (c.cmeAnalyses || []).find(a => a.isMostAccurate) || (c.cmeAnalyses || [])[0]; return { id: c.activityID, start: c.startTime, source: c.sourceLocation || null, speed: an?.speed ?? null, type: an?.type ?? null, half_angle: an?.halfAngle ?? null, earth: (c.cmeAnalyses || []).some(a => (a.enlilList || []).some(e => e.isEarthGB || e.estimatedShockArrivalTime)), note: (c.note || '').slice(0, 300), link: c.link || null }; }).reverse().slice(0, 20);
+    } catch (e) { console.warn('[space-weather] DONKI indisponível:', e.message); }
+
+    // Previsão de auroras (NOAA OVATION, 30 a 90 min). Guarda só os pontos com probabilidade ≥ 3 %.
+    let aurora = null;
+    try {
+      const ov = await http('https://services.swpc.noaa.gov/json/ovation_aurora_latest.json', { timeoutMs: 30000 });
+      const pts = (ov.coordinates || []).filter(c => c[2] >= 3).map(c => [c[0] > 180 ? c[0] - 360 : c[0], c[1], c[2]]);
+      const eu = pts.filter(c => c[1] > 0 && c[0] >= -15 && c[0] <= 5 && c[2] >= 10);
+      aurora = { observation: ov['Observation Time'] || null, forecast: ov['Forecast Time'] || null, south_edge_eu_lat: eu.length ? Math.min(...eu.map(c => c[1])) : null, points: pts };
+    } catch (e) { console.warn('[space-weather] OVATION indisponível:', e.message); }
+
+    return { kp, forecast, scales, wind, xray, flares, cmes, aurora };
   },
 });
