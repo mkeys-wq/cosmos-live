@@ -10,6 +10,8 @@
   const tzOf = name => TZ[name] || 'Europe/Lisbon';
   const hm = (iso, tz = 'Europe/Lisbon') => iso ? new Date(iso).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit', timeZone: tz }) : '—';
   const dm = (iso, tz = 'Europe/Lisbon', opt = { weekday: 'short', day: 'numeric', month: 'short' }) => iso ? new Date(iso.length === 10 ? iso + 'T12:00:00Z' : iso).toLocaleDateString('pt-PT', { ...opt, timeZone: tz }) : '—';
+  // Intervalo mín–máx; quando os dois valores coincidem mostra-se só um (evita "5–5 s").
+  const rng = (a, b, d = 0) => a == null && b == null ? '—' : nf(a, d) === nf(b, d) || b == null ? nf(a ?? b, d) : `${nf(a, d)}–${nf(b, d)}`;
   const ago = iso => { if (!iso) return 'sem data'; const s = (Date.now() - new Date(iso)) / 1000; return s < 3600 ? `há ${Math.max(1, Math.round(s / 60))} min` : s < 172800 ? `há ${Math.round(s / 3600)} h` : `há ${Math.round(s / 86400)} dias`; };
   const KIND = { observacao: 'Observação por satélite', estimativa: 'Estimativa por satélite', analise: 'Análise (satélites + boias)', referencia: 'Referência cartográfica' };
   const cache = {};
@@ -52,7 +54,7 @@
         <p class="muted" style="margin-top:6px">Estação ${esc(o.station)} (a ${o.distance_km} km) · observado às ${hm(o.time, tz)} <span class="${stale ? 'stale' : ''}">(${ago(o.time)}${stale ? '; pode não refletir o tempo atual' : ''})</span></p>
         <dl class="atm-now">
           <div><dt>Humidade</dt><dd>${nf(o.humidity_pct)}<small>%</small></dd></div>
-          <div><dt>Pressão</dt><dd>${nf(o.pressure_hpa, 1)}<small>hPa</small></dd></div>
+          <div><dt>Pressão</dt><dd>${o.pressure_hpa == null ? '<span class="muted" style="font-size:1rem">sem dados</span>' : `${nf(o.pressure_hpa, 1)}<small>hPa</small>`}</dd></div>
           <div><dt>Vento</dt><dd>${nf(o.wind_kmh)}<small>km/h</small> ${esc(o.wind_dir || '')}</dd></div>
           <div><dt>Precipitação (1 h)</dt><dd>${nf(o.precip_mm, 1)}<small>mm</small></dd></div>
         </dl>${spark(o.series_24h)}`;
@@ -165,9 +167,9 @@
     const show = date => {
       $('ocTable').innerHTML = `<div class="table-scroll"><table class="data-table"><thead><tr><th>Local</th><th>Ondulação</th><th>Período</th><th>Direção</th><th>Mar total</th><th>Temperatura da água</th></tr></thead><tbody>
         ${oc.locations.map(l => { const d = l.days.find(x => x.date === date); return d ? `<tr><td>${esc(l.name)}</td>
-          <td class="num">${nf(d.wave_min_m, 1)}–${nf(d.wave_max_m, 1)} m</td><td class="num">${nf(d.period_min_s)}–${nf(d.period_max_s)} s</td>
-          <td class="num">${esc(d.wave_dir || '—')}</td><td class="num">${d.total_sea_max_m != null ? `${nf(d.total_sea_min_m, 1)}–${nf(d.total_sea_max_m, 1)} m` : '—'}</td>
-          <td class="num">${nf(d.sst_min_c, 1)}–${nf(d.sst_max_c, 1)} °C</td></tr>` : ''; }).join('')}
+          <td class="num">${rng(d.wave_min_m, d.wave_max_m, 1)} m</td><td class="num">${rng(d.period_min_s, d.period_max_s)} s</td>
+          <td class="num">${esc(d.wave_dir || '—')}</td><td class="num">${d.total_sea_max_m != null ? `${rng(d.total_sea_min_m, d.total_sea_max_m, 1)} m` : '—'}</td>
+          <td class="num">${rng(d.sst_min_c, d.sst_max_c, 1)} °C</td></tr>` : ''; }).join('')}
       </tbody></table></div>
       <p class="sky-note"><span class="kbadge kbadge-forecast">Previsão</span> Ondulação: altura significativa (média do terço mais alto das ondas). Mar total: ondulação somada ao mar de vento. Direção: de onde vem a ondulação.</p>`;
     };
@@ -196,7 +198,9 @@
   }
   function infoHtml() {
     const b = gibs.layers.find(l => l.id === state.base), o = gibs.layers.find(l => l.id === state.overlay);
-    const one = (l, label) => l ? `<div><strong>${label}: ${esc(l.title)}</strong><br>${esc(KIND[l.kind] || '')}. ${esc(l.what)}<br>Data mostrada: ${esc(l.default_date && state.date > l.default_date ? l.default_date : state.date)}${l.legend ? `<br><img src="${esc(l.legend)}" alt="Legenda de ${esc(l.title)}" loading="lazy">` : ''}</div>` : '';
+    // Uma camada cuja imagem mais recente no GIBS tem mais de 7 dias não é apresentada como atual.
+    const staleNote = l => { if (!l.default_date) return ''; const d = Math.floor((Date.now() - Date.parse(l.default_date + 'T12:00:00Z')) / 86400e3); return d > 7 ? ` <span class="pn-stale">· a NASA ainda não publicou imagens mais recentes desta camada (última: há ${d} dias)</span>` : ''; };
+    const one = (l, label) => l ? `<div><strong>${label}: ${esc(l.title)}</strong><br>${esc(KIND[l.kind] || '')}. ${esc(l.what)}<br>Data mostrada: ${esc(l.default_date && state.date > l.default_date ? l.default_date : state.date)}${staleNote(l)}${l.legend ? `<br><img src="${esc(l.legend)}" alt="Legenda de ${esc(l.title)}" loading="lazy">` : ''}</div>` : '';
     return one(b, 'Fundo') + one(o, 'Dados') + '<div>Clica no mapa para ver as coordenadas e, em Portugal, o tempo na cidade mais próxima.</div>';
   }
   function apply() {
@@ -221,7 +225,7 @@
     }
     try { await loadLeaflet(); } catch { wrap.innerHTML = '<div class="pn-msg">Não foi possível carregar o mapa. Recarrega a página.</div>'; return; }
     if (map) { map.invalidateSize(); return; }
-    const bases = gibs.layers.filter(l => l.group === 'base'), overs = gibs.layers.filter(l => l.group === 'overlay'), refs = gibs.layers.filter(l => l.group === 'ref');
+    const bases = gibs.layers.filter(l => l.group === 'base').sort((a, b) => String(b.default_date || '').localeCompare(String(a.default_date || ''))), overs = gibs.layers.filter(l => l.group === 'overlay'), refs = gibs.layers.filter(l => l.group === 'ref');
     const latest = bases[0].default_date || iso(new Date(Date.now() - 86400e3));
     state = { base: bases[0].id, overlay: '', refs: refs.filter(r => r.id.startsWith('Coastlines')).map(r => r.id), date: latest };
     const radio = (name, l, checked) => `<label><input type="radio" name="${name}" value="${esc(l.id)}" ${checked ? 'checked' : ''}><span>${esc(l.title)}</span></label>`;
@@ -328,14 +332,14 @@
       cards.push(`<div class="hcard"><span class="kbadge kbadge-periodic" style="align-self:flex-start">Oficial · IPMA</span><span class="when">Avisos meteorológicos</span>
         <div class="big">${atm.parts?.warnings ? n : '—'}</div><p class="muted">${!atm.parts?.warnings ? 'Indisponíveis neste momento.' : n ? `Em vigor. O mais grave: ${esc(LVL[top.level] || top.level)}, ${esc(top.type)} (${esc(top.area)}).` : 'Nenhum aviso em vigor.'}</p></div>`);
       const cs = ['Lisboa', 'Porto', 'Faro'].map(n => atm.cities?.find(c => c.name === n)).filter(Boolean);
-      cards.push(`<div class="hcard"><span class="kbadge kbadge-periodic" style="align-self:flex-start">Observação</span><span class="when">Temperatura agora</span>
-        ${cs.map(c => `<p><strong>${esc(c.name)}</strong> ${c.observation ? `${nf(c.observation.temperature_c, 1)} °C <span class="muted">às ${hm(c.observation.time)}</span>` : '<span class="muted">sem dado</span>'}</p>`).join('')}
+      cards.push(`<div class="hcard"><span class="kbadge kbadge-periodic" style="align-self:flex-start">Observação</span><span class="when">${cs.some(c => c.observation && (Date.now() - new Date(c.observation.time)) / 3600e3 > 3) ? 'Última temperatura observada' : 'Temperatura agora'}</span>
+        ${cs.map(c => { const o = c.observation, old = o && (Date.now() - new Date(o.time)) / 3600e3 > 3; return `<p><strong>${esc(c.name)}</strong> ${o ? `${nf(o.temperature_c, 1)} °C <span class="muted${old ? ' stale' : ''}">às ${hm(o.time)}${old ? ` (${ago(o.time)})` : ''}</span>` : '<span class="muted">sem dado</span>'}</p>`; }).join('')}
         <p class="muted">Estações automáticas do IPMA.</p></div>`);
     }
     if (oc?.locations?.length) {
-      const l = oc.locations.find(x => x.name === 'Lisboa') || oc.locations[0], d = l.days[0];
+      const l = oc.locations.find(x => /^Lisboa\b/.test(x.name)) || oc.locations[0], d = l.days[0];
       cards.push(`<div class="hcard"><span class="kbadge kbadge-forecast" style="align-self:flex-start">Previsão</span><span class="when">Mar hoje · ${esc(l.name)}</span>
-        <div class="big">${nf(d.wave_min_m, 1)}–${nf(d.wave_max_m, 1)} m</div><p class="muted">Ondulação de ${esc(d.wave_dir || '—')}, período ${nf(d.period_min_s)}–${nf(d.period_max_s)} s, água a ${nf(d.sst_min_c, 1)}–${nf(d.sst_max_c, 1)} °C.</p></div>`);
+        <div class="big">${rng(d.wave_min_m, d.wave_max_m, 1)} m</div><p class="muted">Ondulação de ${esc(d.wave_dir || '—')}, período ${rng(d.period_min_s, d.period_max_s)} s, água a ${rng(d.sst_min_c, d.sst_max_c, 1)} °C.</p></div>`);
     }
     el.innerHTML = cards.join('');
   }

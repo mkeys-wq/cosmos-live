@@ -1,13 +1,13 @@
-# Auditoria de navegação · 2026-12-11T10:16:55+00:00
+# Auditoria de navegação · 2026-12-11T22:20:56+00:00
 
 Base: http://localhost:8791/
 
 | Indicador | Valor |
 | --- | --- |
 | total | 2901 |
-| ok | 2759 |
+| ok | 2760 |
 | falhas | 0 |
-| avisos | 33 |
+| avisos | 32 |
 | nao_visiveis | 109 |
 | internas | 1686 |
 | externas | 171 |
@@ -26,37 +26,34 @@ Call log:
 | `button#calExport` | calendario |  | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Vénus | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Sírio | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Júpiter | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Capela | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Mercúrio | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Rigel | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Arcturo | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Prócion | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Vega | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Betelgeuse | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Marte | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Saturno | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Altair | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Aldebarã | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Espiga | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
-Call log:
-  - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Antares | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Pólux | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
 | `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Deneb | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Régulo | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Urano | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
 | `li#arquivo-2026-eclipse-solar-de-portugal > div.historic-con` | arquivo | Comunicar erro | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.

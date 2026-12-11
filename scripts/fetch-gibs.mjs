@@ -8,13 +8,16 @@ import { runFeed, http } from './lib/feed.mjs';
 const CAPS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/1.0.0/WMTSCapabilities.xml';
 // id GIBS → como a apresentamos. "kind": observação direta, estimativa por satélite ou análise (modelo + observações).
 const CAMADAS = [
-  { id: 'VIIRS_SNPP_CorrectedReflectance_TrueColor', title: 'Nuvens e superfície (cor real)', group: 'base', kind: 'observacao', what: 'Imagem em cor real do satélite Suomi NPP (instrumento VIIRS), composta pelas passagens do dia.' },
+  // Cor real VIIRS: o Suomi NPP deixou de ter imagens recentes no GIBS; escolhe-se o satélite com a data mais recente.
+  { id: null, latest: true, match: [/^VIIRS_NOAA21_CorrectedReflectance_TrueColor$/, /^VIIRS_NOAA20_CorrectedReflectance_TrueColor$/, /^VIIRS_SNPP_CorrectedReflectance_TrueColor$/],
+    title: 'Nuvens e superfície (cor real, VIIRS)', group: 'base', kind: 'observacao', what: 'Imagem em cor real do instrumento VIIRS ({sat}), composta pelas passagens do dia.' },
   { id: 'MODIS_Terra_CorrectedReflectance_TrueColor', title: 'Nuvens e superfície (Terra/MODIS)', group: 'base', kind: 'observacao', what: 'Imagem em cor real do satélite Terra (instrumento MODIS).' },
   { id: 'MODIS_Terra_Land_Surface_Temp_Day', title: 'Temperatura da superfície terrestre (dia)', group: 'overlay', kind: 'observacao', what: 'Temperatura do solo medida por satélite durante o dia; não é a temperatura do ar.' },
   { id: 'GHRSST_L4_MUR_Sea_Surface_Temperature', title: 'Temperatura da superfície do mar', group: 'overlay', kind: 'analise', what: 'Análise diária (GHRSST MUR) que combina vários satélites e boias; preenche zonas com nuvens.' },
   { id: 'IMERG_Precipitation_Rate', title: 'Precipitação', group: 'overlay', kind: 'estimativa', what: 'Estimativa da intensidade de precipitação a partir da constelação GPM (IMERG).' },
   { id: 'MODIS_Terra_NDSI_Snow_Cover', title: 'Neve', group: 'overlay', kind: 'observacao', what: 'Cobertura de neve detetada pelo MODIS (índice NDSI).' },
-  { id: 'AMSRU2_Sea_Ice_Concentration_12km', title: 'Gelo marinho', group: 'overlay', kind: 'observacao', what: 'Concentração de gelo marinho medida por micro-ondas (AMSR2).' },
+  { id: null, latest: true, match: [/^AMSRU2_Sea_Ice_Concentration_12km$/, /^AMSR2_Sea_Ice_Concentration_12km$/, /Sea_Ice_Concentration/i],
+    title: 'Gelo marinho', group: 'overlay', kind: 'observacao', what: 'Concentração de gelo marinho medida por micro-ondas.' },
   { id: null, match: [/^MODIS_Aqua_L2_Chlorophyll_A$/, /^MODIS_Aqua_Chlorophyll_A$/, /^VIIRS_NOAA20_Chlorophyll_a$/i, /Chlorophyll_A/i],
     title: 'Clorofila (fitoplâncton)', group: 'overlay', kind: 'observacao', what: 'Concentração de clorofila-a estimada pela cor do oceano; indica a abundância de fitoplâncton. Muitas lacunas por causa das nuvens.' },
   { id: null, match: [/^SMAP_L3_Sea_Surface_Salinity_CAP_8Day_RunningMean$/, /^SMAP_L3_Sea_Surface_Salinity_REMSS_8Day_RunningMean$/, /SMAP.*Sea_Surface_Salinity/i, /Sea_Surface_Salinity/i],
@@ -28,6 +31,10 @@ const CAMADAS = [
   { id: null, match: [/^MODIS_Combined_Value_Added_AOD$/, /^MODIS_Terra_Aerosol_Optical_Depth_3km$/, /^MODIS_Terra_Aerosol$/, /Aerosol_Optical_Depth/i],
     title: 'Aerossóis (poeiras, fumo, poluição)', group: 'overlay', kind: 'estimativa', what: 'Espessura ótica dos aerossóis: poeiras do Sara, fumo de incêndios e poluição. Valores altos indicam ar mais carregado; não mede a qualidade do ar ao nível do solo.' },
 ];
+
+export function pickLatest(ids, caps) {
+  return [...ids].sort((a, b) => String(caps[b].default_date).localeCompare(String(caps[a].default_date)))[0] || null;
+}
 
 export function parseCaps(xml) {
   const out = {};
@@ -61,8 +68,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       // Camadas indicadas por padrão: escolher o primeiro identificador existente (com data, de preferência).
       for (const c of CAMADAS) {
         if (c.id || !c.match) continue;
-        for (const re of c.match) { const hit = ids.filter(k => re.test(k)).sort((a, b) => !!caps[b].default_date - !!caps[a].default_date)[0]; if (hit) { c.id = hit; break; } }
-        delete c.match;
+        if (c.latest) {
+          // Entre todos os candidatos, o que tem a imagem mais recente (evita mostrar um satélite parado como o atual).
+          const hits = [...new Set(c.match.flatMap(re => ids.filter(k => re.test(k))))].filter(k => caps[k].default_date);
+          c.id = pickLatest(hits, caps);
+        } else {
+          for (const re of c.match) { const hit = ids.filter(k => re.test(k)).sort((a, b) => !!caps[b].default_date - !!caps[a].default_date)[0]; if (hit) { c.id = hit; break; } }
+        }
+        if (c.id && c.what.includes('{sat}')) c.what = c.what.replace('{sat}', /NOAA21/.test(c.id) ? 'NOAA-21' : /NOAA20/.test(c.id) ? 'NOAA-20' : 'Suomi NPP');
+        delete c.match; delete c.latest;
       }
       const layers = CAMADAS.filter(c => c.id && caps[c.id]?.matrix_set && caps[c.id]?.ext).map(c => ({ ...c, ...caps[c.id],
         url: `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${c.id}/default/${caps[c.id].default_date ? '{time}/' : ''}${caps[c.id].matrix_set}/{z}/{y}/{x}.${caps[c.id].ext}` }));
