@@ -13,14 +13,13 @@
 <meta property="og:locale" content="pt_PT">
 <link rel="canonical" href="https://cosmos-mzht.onrender.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Michroma&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/cosmos-live.css">
-<link rel="stylesheet" href="css/home.css">
-<link rel="stylesheet" href="css/terra.css">
-<link rel="stylesheet" href="css/pesquisa.css">
+<link rel="stylesheet" href="/vendor/fonts/fonts.css?v=0fdd6bdb0f">
+<link rel="stylesheet" href="css/cosmos-live.css?v=16ef25a5f6">
+<link rel="stylesheet" href="css/home.css?v=c03b1d9b0f">
+<link rel="stylesheet" href="css/terra.css?v=4ba5e7bea5">
+<link rel="stylesheet" href="css/pesquisa.css?v=fdb001bb42">
 <script>try{var p=JSON.parse(localStorage.getItem('cosmos.prefs')||'{}');if(p.mode)document.documentElement.dataset.theme=p.mode;if(p.reduceMotion)document.documentElement.classList.add('reduce-motion')}catch(e){}</script>
+<script src="js/compat.js?v=5b2a980d29"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three-0.170.0/three.module.min.js"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"COSMOS","url":"https://cosmos-mzht.onrender.com/","inLanguage":"pt-PT","description":"O conhecimento do Universo, ao alcance de todos."}</script>
 <style>
@@ -2639,8 +2638,8 @@ function renderCategoryGrid() {
   const daysEl = document.getElementById('calNextDays');
   if (daysEl && next) {
     const days = Math.floor((new Date(next.date).getTime() - Date.now()) / 86400000);
-    daysEl.textContent = days;
-  }
+    daysEl.textContent = days < 1 ? 'hoje' : days;
+  } else if (daysEl && !CATEGORIES.length) daysEl.textContent = 'sem dados';
 }
 
 function showCategoryDetail(catKey) {
@@ -3135,26 +3134,36 @@ function renderList(list) {
   }).join('');
 }
 
+// O serviço de testemunhos corre num plano gratuito do Render que adormece sem uso:
+// o primeiro pedido pode demorar até cerca de um minuto. Avisamos em vez de deixar "A carregar" sem fim.
+async function apiGet(path, onSlow) {
+  const slow = setTimeout(() => onSlow && onSlow(), 5000);
+  try {
+    const res = await window.cosmosFetch(`${API_BASE}${path}`, {}, 60000);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } finally { clearTimeout(slow); }
+}
+window.cosmosApiGet = apiGet;
 async function loadTests() {
   if (!listEl) return;
   listEl.innerHTML = '<div class="test-loading">A carregar testemunhos…</div>';
   try {
-    const res = await fetch(`${API_BASE}/api/testimonials`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    const data = await apiGet('/api/testimonials', () => { listEl.innerHTML = '<div class="test-loading">O serviço de testemunhos está a arrancar depois de um período sem uso. Pode demorar até um minuto…</div>'; });
     renderList(data.testimonials || []);
   } catch (err) {
     console.warn('[COSMOS] Backend de testemunhos indisponível:', err.message);
-    listEl.innerHTML = '<div class="test-empty">Serviço de testemunhos temporariamente indisponível. Volta a tentar mais tarde.</div>';
+    listEl.innerHTML = '<div class="test-empty">O serviço de testemunhos não respondeu. <button type="button" class="vigia-retry" id="testRetry">Tentar de novo</button></div>';
+    document.getElementById('testRetry')?.addEventListener('click', loadTests);
   }
 }
 
 async function saveTest(t) {
-  const res = await fetch(`${API_BASE}/api/testimonials`, {
+  const res = await window.cosmosFetch(`${API_BASE}/api/testimonials`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(t)
-  });
+  }, 60000);
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
     throw new Error(err.error || `HTTP ${res.status}`);
@@ -3180,7 +3189,7 @@ if (formEl) {
       const msg = err.message === 'Muitos testemunhos submetidos. Tenta novamente em 10 minutos.'
         ? err.message
         : 'Não foi possível guardar o testemunho. Tenta de novo.';
-      alert(msg);
+      showToast(err.name === 'AbortError' ? 'O serviço de testemunhos não respondeu a tempo. Tenta de novo daqui a um minuto.' : msg);
       console.error(err);
     } finally {
       submitBtn.disabled = false;
@@ -3190,17 +3199,18 @@ if (formEl) {
 }
 loadTests();
 </script>
-<script src="vendor/astronomy-2.1.19.min.js" defer></script>
-<script src="vendor/satellite-5.0.0.min.js" defer></script>
-<script src="js/cosmos-live.js" defer></script>
-<script src="js/home.js" defer></script>
-<script src="js/terra.js" defer></script>
-<script src="js/planetas.js" defer></script>
-<script src="js/pesquisa.js" defer></script>
-<script src="js/ceu.js" defer></script>
-<script src="js/calendario.js" defer></script>
-<script src="js/estanoite.js" defer></script>
-<script src="js/alertas.js" defer></script>
-<script src="js/efemerides.js" defer></script>
+<script src="vendor/astronomy-2.1.19.min.js?v=c5e4e5d5c1" defer></script>
+<script src="vendor/satellite-5.0.0.min.js?v=7467f017f3" defer></script>
+<script src="js/cosmos-live.js?v=e38900d3bd" defer></script>
+<script src="js/home.js?v=fda6d9efcd" defer></script>
+<script src="js/terra.js?v=374e9f6506" defer></script>
+<script src="js/planetas.js?v=d9ad894368" defer></script>
+<script src="js/pesquisa.js?v=6a51df622b" defer></script>
+<script src="js/ceu.js?v=390f459e0d" defer></script>
+<script src="js/calendario.js?v=a0c0347d3d" defer></script>
+<script src="js/estanoite.js?v=f96ad651d7" defer></script>
+<script src="js/alertas.js?v=2a2a541f4c" defer></script>
+<script src="js/efemerides.js?v=fd233536cf" defer></script>
+<script src="js/vigia.js?v=432b850f76" defer></script>
 </body>
 </html>

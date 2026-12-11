@@ -252,9 +252,10 @@
     const el = $('homeCommunity');
     if (typeof API_BASE === 'undefined') { el.innerHTML = '<div class="home-empty">Testemunhos indisponíveis.</div>'; return; }
     try {
-      const r = await fetch(`${API_BASE}/api/testimonials`);
-      if (!r.ok) throw new Error(r.status);
-      const list = (await r.json()).testimonials || [];
+      const data = window.cosmosApiGet
+        ? await window.cosmosApiGet('/api/testimonials', () => { el.innerHTML = '<div class="home-empty">O serviço de testemunhos está a arrancar depois de um período sem uso. Pode demorar até um minuto…</div>'; })
+        : await (await fetch(`${API_BASE}/api/testimonials`)).json();
+      const list = data.testimonials || [];
       el.innerHTML = list.length ? list.slice(0, 2).map(x => `<div class="test-card"><div class="test-quote">&ldquo;${U.esc(x.story.slice(0, 260))}${x.story.length > 260 ? '…' : ''}&rdquo;</div>
         <div class="test-meta">${x.name ? `<span><strong>${U.esc(x.name)}</strong></span>` : ''}${x.place ? `<span>${U.esc(x.place)}</span>` : ''}</div></div>`).join('')
         : `<div class="test-card test-invite"><div class="test-quote">Onde estavas a 12 de agosto de 2026, quando a Lua tapou o Sol? Viste uma chuva de estrelas, a ISS a passar ou uma aurora rara em Portugal?</div>

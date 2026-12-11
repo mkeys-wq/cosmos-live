@@ -9,9 +9,19 @@ services:
       - path: /data/*
         name: Cache-Control
         value: "public, max-age=600, must-revalidate"
+      # Páginas: o browser confirma sempre se há versão nova (os ficheiros JS/CSS levam ?v=<hash> e mudam de endereço a cada versão).
+      - path: /
+        name: Cache-Control
+        value: "no-cache"
       - path: /*.html
         name: Cache-Control
-        value: "public, max-age=300, must-revalidate"
+        value: "no-cache"
+      - path: /js/*
+        name: Cache-Control
+        value: "public, max-age=86400"
+      - path: /css/*
+        name: Cache-Control
+        value: "public, max-age=86400"
       - path: /vendor/*
         name: Cache-Control
         value: "public, max-age=2592000, immutable"

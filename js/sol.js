@@ -48,7 +48,7 @@
     return best;
   }
 
-  fetch('/data/space-weather.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+  (window.cosmosFetch || fetch)('/data/space-weather.json', {}, 20000).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
     const last = d.kp?.at(-1), L = loc();
     const stale = d._meta?.fetched_at && (Date.now() - new Date(d._meta.fetched_at)) > 8 * 3600e3;
     const fcMax = (d.forecast || []).reduce((m, x) => Math.max(m, x.kp), 0);
