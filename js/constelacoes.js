@@ -405,7 +405,10 @@
   }
   window.addEventListener('cosmos:route', (e) => { if (e.detail === 'constelacoes') { if (init.done) fromHash(); else init(); } });
   window.addEventListener('hashchange', () => { if (init.done) fromHash(); });
-  if (location.hash.startsWith('#constelacoes')) window.addEventListener('cosmos:data', () => init(), { once: true });
+  // Arranque: o evento cosmos:data pode já ter sido emitido antes deste script correr (dados em cache),
+  // por isso arranca-se também quando o documento está pronto, sem depender dele.
+  function start() { if (location.hash.startsWith('#constelacoes')) init(); watchHome(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
 
   // ======================================================================== API partilhada
   window.CosmosSkyMini = {
@@ -443,12 +446,11 @@
     }
   }
   function watchHome() {
-    const box = $('homeSkyNow'); if (!box) return;
+    const box = $('homeSkyNow'); if (!box || watchHome.on) return; watchHome.on = true;
     if (!('IntersectionObserver' in window)) { homeSky(); return; }
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); homeSky(); } }, { rootMargin: '300px' });
     io.observe(box);
   }
-  window.addEventListener('cosmos:data', watchHome, { once: true });
   window.addEventListener('cosmos:local', () => { if (homeSky.done) { homeSky.done = false; homeSky(); } });
 
   window.__COSMOS_CX = { load, tonight: (t, loc) => tonight(t, loc || readLoc()), state: ST };
