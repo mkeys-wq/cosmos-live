@@ -1,16 +1,16 @@
-# Auditoria de navegação · 2026-12-11T23:31:30+00:00
+# Auditoria de navegação · 2026-12-13T22:18:35+00:00
 
 Base: http://localhost:8791/
 
 | Indicador | Valor |
 | --- | --- |
-| total | 3063 |
-| ok | 2919 |
+| total | 3280 |
+| ok | 3061 |
 | falhas | 0 |
-| avisos | 33 |
-| nao_visiveis | 111 |
-| internas | 1693 |
-| externas | 176 |
+| avisos | 36 |
+| nao_visiveis | 183 |
+| internas | 1716 |
+| externas | 177 |
 | externas_verificadas | False |
 | rotas | 15 |
 | rotas_inacessiveis | [] |
@@ -26,7 +26,16 @@ Call log:
 | `button#calExport` | calendario |  | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Júpiter | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#approachChart > svg.ap-svg > circle.ap-dot` | sistema-solar |  | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+Call log:
+  - waiting for locator("[data-au |
+| `div#approachChart > svg.ap-svg > circle.ap-dot` | sistema-solar |  | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+Call log:
+  - waiting for locator("[data-au |
+| `div#approachChart > svg.ap-svg > circle.ap-dot` | sistema-solar |  | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+Call log:
+  - waiting for locator("[data-au |
+| `div#approachChart > svg.ap-svg > circle.ap-dot` | sistema-solar |  | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
 | `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Sírio | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.

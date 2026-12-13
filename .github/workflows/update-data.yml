@@ -52,7 +52,7 @@ jobs:
 
       - name: Recolhas diárias
         if: steps.due.outputs.daily == 'true' && (github.event_name != 'workflow_dispatch' || inputs.completo)
-        run: node scripts/update-all.mjs probes mission-images satellites gibs exoplanets small-bodies
+        run: node scripts/update-all.mjs probes trajectories mission-images satellites gibs exoplanets small-bodies
 
       - name: Arquivo da imagem do dia
         if: steps.due.outputs.frequent == 'true' || steps.due.outputs.daily == 'true'

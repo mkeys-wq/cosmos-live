@@ -27,6 +27,7 @@ jobs:
         run: |
           node scripts/fetch-exoplanets.mjs --check
           node scripts/fetch-small-bodies.mjs --check
+          node scripts/fetch-trajectories.mjs && node -e "const d=require('./data/trajectories.json');for(const p of d.probes)console.log('[trajectories]',p.name,p.past.length,p.past[0]?.[0],'→',p.past.at(-1)?.[0],'previstos',p.future.length)"
           node scripts/fetch-gibs.mjs && node -e "const d=require('./data/gibs.json');console.log('[gibs]',d.layers.map(l=>l.title).join(' | '))"
           node scripts/fetch-space-weather.mjs && node -e "const d=require('./data/space-weather.json');console.log('[space-weather] kp',d.kp.length,'vento',d.wind?.length,'raiosX',d.xray?.length,'erupções',d.flares?.length,'CME',d.cmes?.length,'aurora',d.aurora?.points?.length,'borda UE',d.aurora?.south_edge_eu_lat)"
       - name: Gerar páginas próprias e confirmar que as versões dos ficheiros estão atualizadas
@@ -55,9 +56,18 @@ jobs:
         run: python3 tests/e2e/recuperacao.py http://localhost:8765/
       - name: Fase 1 visual (constelações, céu de agora, mapa do céu)
         run: python3 tests/e2e/visual_fase1.py http://localhost:8765/
+      - name: Fase 2 visual (Sistema Solar, sondas, galeria das missões)
+        run: python3 tests/e2e/visual_fase2.py http://localhost:8765/
       - name: Guardar relatório
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: auditoria-navegacao
           path: docs/auditoria/
+      - name: Guardar trajetórias recolhidas (para inspeção)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trajetorias
+          path: data/trajectories.json
+          if-no-files-found: ignore
