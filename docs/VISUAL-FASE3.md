@@ -8,7 +8,7 @@ Ramo `feat/visual-fase3`. Âmbito da fase: Atmosfera, Oceanos e Planeta Terra.
 |---|---|
 | **Atmosfera** | **Mapa do tempo** de Portugal (Continente, Madeira, Açores), **gráficos da cidade** e **diagramas educativos**. O mapa mostra a observação das estações do IPMA, com cinco variáveis: temperatura, vento com seta, humidade, chuva nas últimas 24 h e o aviso mais grave. Os gráficos mostram observação e previsão nas mesmas escalas. Os diagramas são o ciclo da água, as altas e baixas pressões e as frentes. A ficha de cada cidade e as explicações mantêm-se. |
 | **Oceanos** | **Mapa do mar**: ondulação e temperatura da água (previsão oficial do IPMA, hoje, amanhã e depois) e correntes (modelo, identificado). Ao tocar num ponto aparecem as métricas do IPMA e os gráficos de 3 dias do modelo (ondas, temperatura da água, nível do mar e corrente). Diagramas: circulação termohalina, El Niño e La Niña. Tabela, marés e explicações mantêm-se. |
-| **Planeta Terra** | A camada mostrada passa a indicar fonte, data, detalhe máximo (metros por píxel), unidade e **legenda oficial de cores do GIBS**. Há uma opção **dia e noite**: terminador calculado para agora e o ponto onde o Sol está a pique. A nova secção **"As estações do ano"** tem a órbita real com a inclinação do eixo, a Terra iluminada, as métricas para Lisboa e gráficos do ano inteiro. |
+| **Planeta Terra** | A camada mostrada passa a indicar fonte, data, detalhe máximo (metros por píxel), unidade e a **legenda oficial de cores do GIBS**, quando o GIBS a publica. Há uma opção **dia e noite**: terminador calculado para agora e o ponto onde o Sol está a pique. A nova secção **"As estações do ano"** tem a órbita real com a inclinação do eixo, a Terra iluminada, as métricas para Lisboa e gráficos do ano inteiro. |
 
 ## Gráficos (DataChart, `js/graficos.js`)
 
@@ -57,5 +57,5 @@ Não foram acrescentadas fontes nem dependências novas.
 - **Radar de precipitação**: não foi incluído, por não haver uma fonte aberta com licença clara para reutilização direta.
 - **Visualizações da Terra**: o campo magnético e a circulação atmosférica global ficam para mais tarde.
 - **Avisos no mapa**: aparecem na cidade de cada distrito ou ilha, sem os contornos oficiais das áreas.
-- **Legendas de cores**: só aparecem depois da próxima recolha diária do GIBS no ramo principal (verificada no CI deste PR).
+- **Legendas de cores**: o GIBS só publicou mapa de cores para 1 das 8 camadas de dados (aerossóis), segundo a verificação no CI. As outras 7 mostram unidade, data e resolução, mas ainda não a escala de cores. Encontrar o mapa de cores certo de cada camada fica para depois.
 - **Capturas**: tiradas sem internet, por isso não têm o fundo do mapa (OpenStreetMap) nem as imagens de satélite.
