@@ -4,7 +4,7 @@
     "source": "NASA/JPL · Small-Body Database",
     "source_url": "https://cneos.jpl.nasa.gov/ca/",
     "kind": "previsao",
-    "fetched_at": "2026-12-13T05:14:54.754Z"
+    "fetched_at": "2026-12-13T19:59:21.047Z"
   },
   "criteria": "distância < 0,05 UA, H ≤ 24, próximos ~1200 dias",
   "approaches": [
@@ -165,9 +165,9 @@
     {
       "designation": "2024 YP9",
       "date": "2027-06-04T05:47:00.000Z",
-      "dist_km": 7107578,
+      "dist_km": 7107577,
       "dist_ld": 18.49,
-      "v_rel_kms": 5.70186123072682,
+      "v_rel_kms": 5.7018608930239,
       "h": 22.35,
       "diameter_min_m": 90,
       "diameter_max_m": 201,
@@ -1344,7 +1344,7 @@
       "date": "2029-11-10T15:19:00.000Z",
       "dist_km": 6225903,
       "dist_ld": 16.2,
-      "v_rel_kms": 9.14982025482932,
+      "v_rel_kms": 9.14982023150013,
       "h": 20.49,
       "diameter_min_m": 212,
       "diameter_max_m": 474,
@@ -1377,7 +1377,7 @@
       "date": "2029-12-05T20:37:00.000Z",
       "dist_km": 5779548,
       "dist_ld": 15.04,
-      "v_rel_kms": 14.0788769066473,
+      "v_rel_kms": 14.0788759327628,
       "h": 22.55,
       "diameter_min_m": 82,
       "diameter_max_m": 184,
