@@ -4,10 +4,91 @@
     "source": "Spaceflight News API · The Space Devs",
     "source_url": "https://spaceflightnewsapi.net/",
     "kind": "periodico",
-    "fetched_at": "2026-12-11T22:11:52.557Z"
+    "fetched_at": "2026-12-13T19:59:19.371Z"
   },
   "language": "en",
   "articles": [
+    {
+      "id": 41423,
+      "title": "What’s Happening in Space Policy December 13-19, 2026",
+      "url": "https://spacepolicyonline.com/news/whats-happening-in-space-policy-december-13-19-2026/",
+      "image": "https://spacepolicyonline.com/wp-content/uploads/2025/11/Mike-Johnson-official-photo-200x300.jpg",
+      "site": "SpacePolicyOnline.com",
+      "summary": "Here is SpacePolicyOnline.com’s list of space policy events for the week of December 13-19, 2026 and any insight we can offer about them. The House and Senate are in session […]",
+      "published_at": "2026-12-13T17:08:30Z"
+    },
+    {
+      "id": 41422,
+      "title": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
+      "url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq202612130004-14b767.jpg",
+      "site": "NASA",
+      "summary": "The Republic of Kazakhstan became the 79th signatory to the Artemis Accords Sunday, expanding the coalition of like-minded nations working alongside the United States to advance safe and transparent space exploration. This signature brought the number of countries joining the Artemis Accords in 2026 to a record 20, the most in a single year.  Kazakhstan […]",
+      "published_at": "2026-12-13T16:59:26Z"
+    },
+    {
+      "id": 41421,
+      "title": "Starship Flight 16 completes pre-flight testing as Booster 24 Arrives at KSC",
+      "url": "https://www.nasaspaceflight.com/2026/12/flight-16-testing-booster-24-arrives-ksc/",
+      "image": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/NSF-2026-12-13-13-20-00-244.jpg",
+      "site": "NASASpaceflight",
+      "summary": "SpaceX is pushing for Flight 16 to launch before the end of the year, with…\nThe post Starship Flight 16 completes pre-flight testing as Booster 24 Arrives at KSC appeared first on NASASpaceFlight.com.",
+      "published_at": "2026-12-13T13:23:52Z"
+    },
+    {
+      "id": 41420,
+      "title": "Watch live: First Starship booster bound for a Florida launch rolls off at Kennedy",
+      "url": "https://spaceflightnow.com/2026/12/13/watch-live-first-starship-booster-bound-for-a-florida-launch-rolls-off-at-kennedy/",
+      "image": "https://spaceflightnow.com/wp-content/uploads/2026/12/Superheavy.png",
+      "site": "Spaceflight Now",
+      "summary": "SpaceX crews on Sunday morning were readying the first Super Heavy booster bound for a Florida launch to roll off its transport barge at Kennedy Space Center for the move to the company's new Gigabay processing building.",
+      "published_at": "2026-12-13T12:59:40Z"
+    },
+    {
+      "id": 41419,
+      "title": "APOD: 2026 December 13 – Geminid Meteors over MAGIC Telescopes",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/GeminidsMagic2_Rosadzinski_6000.jpg",
+      "site": "NASA",
+      "summary": "APOD Science APOD APOD: 2026 December 13 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Geminid Meteors over […]",
+      "published_at": "2026-12-13T05:05:00Z"
+    },
+    {
+      "id": 41418,
+      "title": "ESA Confirms First Themis Flight Test Will Not Take Place in 2026",
+      "url": "https://europeanspaceflight.com/esa-confirms-first-themis-flight-test-will-not-take-place-in-2026/",
+      "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/ESA-Confirms-First-Themis-Flight-Test-Will-Not-Take-Place-in-2026.webp",
+      "site": "European Spaceflight",
+      "summary": "The European Space Agency has confirmed that the first flight of its Themis reusable rocket demonstrator will not take place in 2026. On 22 October, ESA Director of Space Transportation Géraldine Naja explained that ArianeGroup and SSC Space would make a go/no-go decision before the end of November, ahead of the winter shutdown at the […]\nThe post ESA Confirms First Themis Flight Test Will Not Tak",
+      "published_at": "2026-12-12T06:00:24Z"
+    },
+    {
+      "id": 41417,
+      "title": "APOD: 2026 December 12 – Phaethon’s Brood",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-12-phaethons-brood/",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/MSato_Phaethon-and-Geminids-v1.jpg",
+      "site": "NASA",
+      "summary": "APOD Science APOD APOD: 2026 December 12 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Phaethon’s Brood Explanation: […]",
+      "published_at": "2026-12-12T05:05:00Z"
+    },
+    {
+      "id": 41416,
+      "title": "Shutdown Averted as Senate Approves CR Through March 19, 2027",
+      "url": "https://spacepolicyonline.com/news/shutdown-averted-as-senate-approves-cr-through-march-19-2027/",
+      "image": "https://spacepolicyonline.com/wp-content/uploads/2024/11/John-Thune-240x300.jpg",
+      "site": "SpacePolicyOnline.com",
+      "summary": "Tonight the Senate approved the House-passed Continuing Resolution (CR) to fund the government through March 19, 2027. The bill was held up most of the day by Sen. Rick Scott […]",
+      "published_at": "2026-12-12T03:58:54Z"
+    },
+    {
+      "id": 41415,
+      "title": "What comes next for the Space Development Agency",
+      "url": "https://spacenews.com/what-comes-next-for-the-space-development-agency/",
+      "image": "https://i0.wp.com/spacenews.com/wp-content/uploads/2026/12/space-minds-spacepower-2000-1500-sandhoo-scaled.jpg?fit=1024%2C768&ssl=1",
+      "site": "SpaceNews",
+      "summary": "In this episode of Space Minds at Spacepower in Orlando, SpaceNews’ Mike Gruss sits down with GP Sandhoo, the director of the Space Development Agency and the U.S. Space Force […]\nThe post What comes next for the Space Development Agency appeared first on SpaceNews.",
+      "published_at": "2026-12-12T01:10:18Z"
+    },
     {
       "id": 41414,
       "title": "Rise of “Rise”: NASA’s Artemis II Mission’s Beloved ZGI, Moon Mascot",
@@ -36,139 +117,58 @@
       "published_at": "2026-12-11T19:22:28Z"
     },
     {
-      "id": 41402,
-      "title": "Basic Object Motion",
-      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/basic-object-motion/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/bmotion.jpg",
+      "id": 41382,
+      "title": "Factors That Affect Lift",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/factors-that-affect-lift/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/factors.jpg",
       "site": "NASA",
-      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time dimension. Objects move within this domain in two ways. An object translates, or changes location, from one point to another. And an object rotates, or changes its attitude. In general, the motion of any object involves […]",
-      "published_at": "2026-12-11T17:05:34Z"
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Factors That Affect Lift Lift All that is necessary to create lift is to turn a flow of air. An aerodynamic, curved airfoil will turn a flow. But so will a simple flat plate, if it is inclined to the flow. The fuselage of an airplane will also generate lift if it is inclined to […]",
+      "published_at": "2026-12-11T16:49:36Z"
     },
     {
-      "id": 41403,
-      "title": "Motion of Free Falling Object",
-      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/motion-of-free-falling-object/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2025/06/bga-motion-of-free-falling.jpg",
+      "id": 41383,
+      "title": "Downwash Effects on Lift",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/downwash-effects-on-lift/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/downwash.jpg",
       "site": "NASA",
-      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Motion of Free Falling Object Free Falling An object that falls through a vacuum is subjected to only one external force, the gravitational force, expressed as the weight of the object. An object that is moving only because of the action of gravity is said to be free falling and its motion is described by Newton’s second law of […]",
-      "published_at": "2026-12-11T17:04:57Z"
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Downwash Effects on Lift Aerodynamic Lift There are many factors which influence the amount of aerodynamic lift which a body generates. Lift depends on the shape, size, inclination, and flow conditions of the air passing the object. For a three dimensional wing, there is an additional effect on lift, called downwash, which will be discussed on this page. Air Pressur",
+      "published_at": "2026-12-11T16:48:46Z"
     },
     {
-      "id": 41404,
-      "title": "Free Fall without Air Resistance",
-      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/free-fall-without-air-resistance/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2025/06/bga-free-fall-without-air-resistance.jpg",
+      "id": 41384,
+      "title": "Factors that Affect Drag",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/factors-that-affect-drag/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/factord.jpg",
       "site": "NASA",
-      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Free Fall without Air Resistance Weight Equation An object that falls through a vacuum is subjected to only one external force, the gravitational force, expressed as the weight of the object. The weight equation defines the weight W to be equal to the mass of the object m times the gravitational acceleration g: \\[\\LARGE W=m\\cdot g\\ \\] Free Falling the value of g is ",
-      "published_at": "2026-12-11T17:04:40Z"
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Factors that Affect Drag Aerodynamic Force When a solid body is moved through a fluid (gas or liquid), the fluid resists the motion. The object is subjected to an aerodynamic force in a direction opposed to the motion which we call drag. As with aircraft lift, there are many factors that affect drag. We can group these […]",
+      "published_at": "2026-12-11T16:47:52Z"
     },
     {
-      "id": 41405,
-      "title": "Falling Object with Air Resistance",
-      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/falling-object-with-air-resistance/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2025/06/bga-falling-object-with-air-resistance.jpg",
+      "id": 41385,
+      "title": "Size Effects on Drag",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/size-effects-on-drag/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/sized.jpg",
       "site": "NASA",
-      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Falling Object with Air Resistance Force An object that is falling through the atmosphere is subjected to two external forces. The first force is the gravitational force, expressed as the weight of the object, and the second force is the aerodynamic drag of the object. The weight equation defines the weight W to be equal to the mass m of the object times the gravita",
-      "published_at": "2026-12-11T17:04:24Z"
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Size Effects on Drag Drag The amount of drag generated by an object depends on the size of the object. Drag is an aerodynamic force and therefore depends on the pressure variation of the air around the body as it moves through the air. The total aerodynamic force is equal to the pressure times the surface area around the […]",
+      "published_at": "2026-12-11T16:47:19Z"
     },
     {
-      "id": 41406,
-      "title": "Aircraft Motion – Newton’s first law",
-      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/aircraft-motion-newtons-first-law/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2025/07/bga-aircraft-motion-newton1st-law.jpg",
+      "id": 41386,
+      "title": "Inclination Effects on Drag",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/inclination-effects-on-drag/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/inclind.jpg",
       "site": "NASA",
-      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Aircraft Motion – Newton’s First Law Newton’s Laws of Motion Sir Isaac Newton first presented his three laws of motion in the “Principia Mathematica Philosophiae Naturalis” in 1686. His first law states that every object remains at rest or in uniform motion in a straight line unless compelled to change its state by the […]",
-      "published_at": "2026-12-11T17:03:30Z"
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Inclination Effects on Drag Angle of Attack As a wing moves through the air, the airfoil is inclined to the flight direction at an angle. The angle between the chord line and the flight direction is called the angle of attack and has a large effect on the drag generated by the wing. Boundary Layer The magnitude […]",
+      "published_at": "2026-12-11T16:47:01Z"
     },
     {
-      "id": 41407,
-      "title": "Aircraft Translations",
-      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/aircraft-translations/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2025/07/bga-aircraft-translations.jpg",
+      "id": 41387,
+      "title": "Induced Drag Coefficient",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/induced-drag-coefficient/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/induced.jpg",
       "site": "NASA",
-      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Aircraft Translations Object We live in world that is defined by three spatial dimensions and one time dimension. Objects can move within this domain in two ways. An object can translate, or change location, from one point to another. And an object can rotate, or change its attitude. In general, the motion of an object […]",
-      "published_at": "2026-12-11T17:03:11Z"
-    },
-    {
-      "id": 41408,
-      "title": "Airplane Parts and Function",
-      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/airplane-parts-and-function/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/airplane-parts-call-ou-16x9-1.jpg",
-      "site": "NASA",
-      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Airplane Parts and Function This page shows the parts of an airplane and their functions. Airplanes are transportation devices which are designed to move people and cargo from one place to another. Airplanes come in many different shapes and sizes depending on the mission of the aircraft. The airplane shown on this slide is a […]",
-      "published_at": "2026-12-11T17:02:03Z"
-    },
-    {
-      "id": 41409,
-      "title": "Fuselage",
-      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/fuselage/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/02/airplane-parts-fuselage.jpg",
-      "site": "NASA",
-      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Fuselage Airplane Airplanes are transportation devices which are designed to move people and cargo from one place to another. Airplanes come in many different shapes and sizes depending on the mission of the aircraft. The airplane shown on this slide is a turbine-powered airliner which has been chosen as a representative aircraft. Fuselage The fuselage, or body […]",
-      "published_at": "2026-12-11T17:01:46Z"
-    },
-    {
-      "id": 41410,
-      "title": "Winglets",
-      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/winglets/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/05/airplane-parts-winglets.jpg",
-      "site": "NASA",
-      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Winglets Factors of Aerodynamic Drag There are many factors which influence the amount of aerodynamic drag which a body generates. Drag depends on the shape, size, and inclination, of the object, and on flow conditions of the air passing the object. For a three dimensional wing, there is an additional component of drag, called induced drag, or drag due to lift. Indu",
-      "published_at": "2026-12-11T17:01:11Z"
-    },
-    {
-      "id": 41411,
-      "title": "Ailerons",
-      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/ailerons/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/05/ailerons.jpg",
-      "site": "NASA",
-      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Ailerons Ailerons can be used to generate a rolling motion for an aircraft. Ailerons are small hinged sections on the outboard portion of a wing. Ailerons usually work in opposition: as the right aileron is deflected upward, the left is deflected downward, and vice versa. This slide shows what happens when the pilot […]",
-      "published_at": "2026-12-11T17:00:31Z"
-    },
-    {
-      "id": 41392,
-      "title": "What is Weight?",
-      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/what-is-weight/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/what-is-weight.jpg",
-      "site": "NASA",
-      "summary": "BEGINNER’S GUIDE TO AERONAUTICS What is Weight? Weight Weight is the force generated by the gravitational attraction of the earth on the airplane. We are more familiar with weight than with the other forces acting on an airplane, because each of us have our own weight which we can measure every morning on the bathroom scale. We know when one […]",
-      "published_at": "2026-12-11T16:59:22Z"
-    },
-    {
-      "id": 41393,
-      "title": "What is Lift?",
-      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/what-is-lift/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/what-is-lift.jpg",
-      "site": "NASA",
-      "summary": "BEGINNER’S GUIDE TO AERONAUTICS What is Lift? Lift is the force that directly opposes the weight of an airplane and holds the airplane in the air. Lift is generated by every part of the airplane, but most of the lift on a normal airliner is generated by the wings. Lift is a mechanical aerodynamic force produced by the motion of the airplane through […]",
-      "published_at": "2026-12-11T16:59:08Z"
-    },
-    {
-      "id": 41394,
-      "title": "What is Drag?",
-      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/what-is-drag/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/what-is-drag.jpg",
-      "site": "NASA",
-      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Drag Drag is the aerodynamic force that opposes an aircraft’s motion through the air. Drag is generated by every part of the airplane (even the engines!). How is drag generated? Drag is a mechanical force. It is generated by the interaction and contact of a solid body with a fluid (liquid or gas). It is not generated […]",
-      "published_at": "2026-12-11T16:58:52Z"
-    },
-    {
-      "id": 41395,
-      "title": "What is Thrust",
-      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/what-is-thrust/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/what-is-thrust.jpg",
-      "site": "NASA",
-      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Thrust Thrust is the force which moves an aircraft through the air. Thrust is used to overcome the drag of an airplane, and to overcome the weight of a rocket. Thrust is generated by the engines of the aircraft through some kind of propulsion system. Thrust is a mechanical force, so […]",
-      "published_at": "2026-12-11T16:58:36Z"
-    },
-    {
-      "id": 41396,
-      "title": "Lift to Drag Ratio",
-      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/lift-to-drag-ratio/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/lift-to-drag-ratio.jpg",
-      "site": "NASA",
-      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Lift to Drag Four Forces There are four forces that act on an aircraft in flight: lift, weight, thrust, and drag. Forces are vector quantities having both a magnitude and a direction. The motion of the aircraft through the air depends on the relative magnitude and direction of the various forces. The weight of an airplane is determined […]",
-      "published_at": "2026-12-11T16:58:19Z"
+      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Induced Drag Coefficient Aerodynamic Drag There are many factors which influence the amount of aerodynamic drag which a body generates. Drag depends on the shape, size, and inclination, of the object, and on flow conditions of the air passing the object. For a three-dimensional wing, there is an additional component of […]",
+      "published_at": "2026-12-11T16:46:36Z"
     }
   ]
 }

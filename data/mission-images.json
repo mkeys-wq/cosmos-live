@@ -4,7 +4,7 @@
     "source": "Wikimedia Commons (via Wikipédia)",
     "source_url": "https://commons.wikimedia.org/",
     "kind": "periodico",
-    "fetched_at": "2026-12-11T22:13:10.840Z"
+    "fetched_at": "2026-12-13T05:15:37.588Z"
   },
   "images": {
     "jwst": {
@@ -88,9 +88,9 @@
       "license_url": null
     },
     "roman": {
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/ROMANNewModelV8RomanStill00049.png/1280px-ROMANNewModelV8RomanStill00049.png",
-      "file": "ROMANNewModelV8RomanStill00049.png",
-      "file_page": "https://commons.wikimedia.org/wiki/File:ROMANNewModelV8RomanStill00049.png",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Nancy_Grace_Roman_Space_Telescope_Illustrations_%28Roman_Space_Telescope_Animation1_Still%29_%28flatter_cropped%29.jpg",
+      "file": "Nancy_Grace_Roman_Space_Telescope_Illustrations_(Roman_Space_Telescope_Animation1_Still)_(flatter_cropped).jpg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Nancy_Grace_Roman_Space_Telescope_Illustrations_(Roman_Space_Telescope_Animation1_Still)_(flatter_cropped).jpg",
       "article": "https://en.wikipedia.org/wiki/Nancy_Grace_Roman_Space_Telescope",
       "credit": "NASA · Public domain",
       "author": "NASA",

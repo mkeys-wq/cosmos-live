@@ -4,7 +4,7 @@
     "source": "NASA/JPL · Small-Body Database",
     "source_url": "https://cneos.jpl.nasa.gov/ca/",
     "kind": "previsao",
-    "fetched_at": "2026-12-11T22:11:55.404Z"
+    "fetched_at": "2026-12-13T19:59:21.047Z"
   },
   "criteria": "distância < 0,05 UA, H ≤ 24, próximos ~1200 dias",
   "approaches": [
@@ -167,7 +167,7 @@
       "date": "2027-06-04T05:47:00.000Z",
       "dist_km": 7107577,
       "dist_ld": 18.49,
-      "v_rel_kms": 5.701860803656,
+      "v_rel_kms": 5.7018608930239,
       "h": 22.35,
       "diameter_min_m": 90,
       "diameter_max_m": 201,
@@ -178,7 +178,7 @@
       "date": "2027-06-06T22:43:00.000Z",
       "dist_km": 4612131,
       "dist_ld": 12,
-      "v_rel_kms": 23.8171162416512,
+      "v_rel_kms": 23.8171162455294,
       "h": 14.88,
       "diameter_min_m": 2809,
       "diameter_max_m": 6281,
@@ -1307,6 +1307,17 @@
       "diameter_label": "170 m–390 m"
     },
     {
+      "designation": "2026 VD1",
+      "date": "2029-10-15T14:14:00.000Z",
+      "dist_km": 3794073,
+      "dist_ld": 9.87,
+      "v_rel_kms": 20.033856125379,
+      "h": 21.665,
+      "diameter_min_m": 123,
+      "diameter_max_m": 276,
+      "diameter_label": "120 m–280 m"
+    },
+    {
       "designation": "413260",
       "date": "2029-10-26T15:29:00.000Z",
       "dist_km": 6362601,
@@ -1331,9 +1342,9 @@
     {
       "designation": "138175",
       "date": "2029-11-10T15:19:00.000Z",
-      "dist_km": 6225904,
+      "dist_km": 6225903,
       "dist_ld": 16.2,
-      "v_rel_kms": 9.14981995617329,
+      "v_rel_kms": 9.14982023150013,
       "h": 20.49,
       "diameter_min_m": 212,
       "diameter_max_m": 474,
@@ -1355,7 +1366,7 @@
       "date": "2029-11-26T03:33:00.000Z",
       "dist_km": 7414948,
       "dist_ld": 19.29,
-      "v_rel_kms": 8.49872260898872,
+      "v_rel_kms": 8.49872261750318,
       "h": 18.02,
       "diameter_min_m": 662,
       "diameter_max_m": 1479,
@@ -1364,9 +1375,9 @@
     {
       "designation": "2020 XC3",
       "date": "2029-12-05T20:37:00.000Z",
-      "dist_km": 5779549,
+      "dist_km": 5779548,
       "dist_ld": 15.04,
-      "v_rel_kms": 14.0788780912325,
+      "v_rel_kms": 14.0788759327628,
       "h": 22.55,
       "diameter_min_m": 82,
       "diameter_max_m": 184,
