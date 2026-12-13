@@ -4,7 +4,7 @@
     "source": "NASA/JPL · Horizons",
     "source_url": "https://ssd.jpl.nasa.gov/horizons/",
     "kind": "periodico",
-    "fetched_at": "2026-12-13T05:15:31.325Z"
+    "fetched_at": "2026-12-13T22:48:48.144Z"
   },
   "probes": [
     {
@@ -13,11 +13,11 @@
       "name": "Voyager 1",
       "agency": "NASA",
       "launched": "1977-09-05",
-      "distance_au": 173.4251,
-      "distance_km": 25944026389,
-      "light_time_s": 86540,
-      "range_rate_kms": 14.9890523,
-      "epoch": "2026-12-13T05:15:31.665Z"
+      "distance_au": 173.4314,
+      "distance_km": 25944963411,
+      "light_time_s": 86543,
+      "range_rate_kms": 14.6746861,
+      "epoch": "2026-12-13T22:48:48.507Z"
     },
     {
       "id": "-32",
@@ -25,11 +25,11 @@
       "name": "Voyager 2",
       "agency": "NASA",
       "launched": "1977-08-20",
-      "distance_au": 145.3838,
-      "distance_km": 21749106092,
-      "light_time_s": 72547,
-      "range_rate_kms": 26.6455058,
-      "epoch": "2026-12-13T05:15:32.201Z"
+      "distance_au": 145.395,
+      "distance_km": 21750781154,
+      "light_time_s": 72553,
+      "range_rate_kms": 26.3819163,
+      "epoch": "2026-12-13T22:48:49.048Z"
     },
     {
       "id": "-98",
@@ -37,11 +37,11 @@
       "name": "New Horizons",
       "agency": "NASA",
       "launched": "2006-01-19",
-      "distance_au": 67.1544,
-      "distance_km": 10046149338,
-      "light_time_s": 33510,
-      "range_rate_kms": 27.2323494,
-      "epoch": "2026-12-13T05:15:32.737Z"
+      "distance_au": 67.1658,
+      "distance_km": 10047859036,
+      "light_time_s": 33516,
+      "range_rate_kms": 26.8912028,
+      "epoch": "2026-12-13T22:48:49.591Z"
     },
     {
       "id": "-61",
@@ -49,11 +49,11 @@
       "name": "Juno",
       "agency": "NASA",
       "launched": "2011-08-05",
-      "distance_au": 4.8414,
-      "distance_km": 724261972,
-      "light_time_s": 2416,
-      "range_rate_kms": -22.9595222,
-      "epoch": "2026-12-13T05:15:33.281Z"
+      "distance_au": 4.8318,
+      "distance_km": 722831504,
+      "light_time_s": 2411,
+      "range_rate_kms": -22.2903794,
+      "epoch": "2026-12-13T22:48:50.137Z"
     },
     {
       "id": "-159",
@@ -61,11 +61,11 @@
       "name": "Europa Clipper",
       "agency": "NASA",
       "launched": "2024-10-14",
-      "distance_au": 0.0629,
-      "distance_km": 9415453,
-      "light_time_s": 31,
-      "range_rate_kms": 11.7041753,
-      "epoch": "2026-12-13T05:15:33.846Z"
+      "distance_au": 0.0679,
+      "distance_km": 10155678,
+      "light_time_s": 34,
+      "range_rate_kms": 11.7307394,
+      "epoch": "2026-12-13T22:48:50.681Z"
     },
     {
       "id": "-28",
@@ -73,11 +73,11 @@
       "name": "JUICE",
       "agency": "ESA",
       "launched": "2023-04-14",
-      "distance_au": 0.4903,
-      "distance_km": 73344602,
-      "light_time_s": 245,
-      "range_rate_kms": 7.6204041,
-      "epoch": "2026-12-13T05:15:34.382Z"
+      "distance_au": 0.4935,
+      "distance_km": 73820944,
+      "light_time_s": 246,
+      "range_rate_kms": 7.4601857,
+      "epoch": "2026-12-13T22:48:51.219Z"
     },
     {
       "id": "-255",
@@ -85,11 +85,11 @@
       "name": "Psyche",
       "agency": "NASA",
       "launched": "2023-10-13",
-      "distance_au": 1.4218,
-      "distance_km": 212690833,
-      "light_time_s": 709,
-      "range_rate_kms": -12.4240242,
-      "epoch": "2026-12-13T05:15:34.926Z"
+      "distance_au": 1.4165,
+      "distance_km": 211907575,
+      "light_time_s": 707,
+      "range_rate_kms": -12.3711799,
+      "epoch": "2026-12-13T22:48:51.765Z"
     },
     {
       "id": "-49",
@@ -97,11 +97,11 @@
       "name": "Lucy",
       "agency": "NASA",
       "launched": "2021-10-16",
-      "distance_au": 6.1197,
-      "distance_km": 915493085,
-      "light_time_s": 3054,
-      "range_rate_kms": -9.8994533,
-      "epoch": "2026-12-13T05:15:35.483Z"
+      "distance_au": 6.1155,
+      "distance_km": 914858962,
+      "light_time_s": 3052,
+      "range_rate_kms": -10.1741537,
+      "epoch": "2026-12-13T22:48:52.312Z"
     },
     {
       "id": "-121",
@@ -109,11 +109,11 @@
       "name": "BepiColombo",
       "agency": "ESA · JAXA",
       "launched": "2018-10-20",
-      "distance_au": 1.3781,
-      "distance_km": 206157114,
-      "light_time_s": 688,
-      "range_rate_kms": 16.6338208,
-      "epoch": "2026-12-13T05:15:36.075Z"
+      "distance_au": 1.3844,
+      "distance_km": 207097185,
+      "light_time_s": 691,
+      "range_rate_kms": 15.8466706,
+      "epoch": "2026-12-13T22:48:52.849Z"
     },
     {
       "id": "-96",
@@ -121,11 +121,11 @@
       "name": "Parker Solar Probe",
       "agency": "NASA",
       "launched": "2018-08-12",
-      "distance_au": 1.3407,
-      "distance_km": 200559955,
-      "light_time_s": 669,
-      "range_rate_kms": 30.4474812,
-      "epoch": "2026-12-13T05:15:36.612Z"
+      "distance_au": 1.3533,
+      "distance_km": 202456437,
+      "light_time_s": 675,
+      "range_rate_kms": 29.6016378,
+      "epoch": "2026-12-13T22:48:53.389Z"
     },
     {
       "id": "-170",
@@ -134,10 +134,10 @@
       "agency": "NASA · ESA · CSA",
       "launched": "2021-12-25",
       "distance_au": 0.0114,
-      "distance_km": 1699204,
+      "distance_km": 1699607,
       "light_time_s": 6,
-      "range_rate_kms": 0.0060408,
-      "epoch": "2026-12-13T05:15:37.161Z"
+      "range_rate_kms": 0.0066547,
+      "epoch": "2026-12-13T22:48:53.930Z"
     }
   ]
 }
