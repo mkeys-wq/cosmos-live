@@ -57,6 +57,16 @@ with sync_playwright() as p:
     info = pg.inner_text('#skyInfo')
     verifica('anos-luz' in info and 'Lira' in info and 'Melhor ao serão' in info, 'painel do objeto com distância, constelação e melhor época')
 
+    # Arranque quando os dados chegam antes do script (como no site publicado, com cache): atrasa-se o script.
+    q = b.new_page(viewport={'width': 1366, 'height': 900}); q.on('pageerror', lambda e: erros.append(str(e)))
+    q.route('**/js/constelacoes.js*', lambda r: (q.wait_for_timeout(2500), r.continue_()))
+    q.goto(BASE + '#constelacoes/Lyr', wait_until='domcontentloaded'); q.wait_for_timeout(7000)
+    verifica(q.eval_on_selector_all('#cxGrid .cx-card', 'e => e.length') == 88 and 'Lira' in q.inner_text('#cxDetail'), 'arranca mesmo que os dados cheguem antes do script')
+    q.goto(BASE + '#home', wait_until='domcontentloaded'); q.wait_for_timeout(4000)
+    q.evaluate("document.getElementById('homeSkyNow').scrollIntoView()"); q.wait_for_timeout(3000)
+    verifica(q.query_selector('#homeSkyNow svg.sky-disk') is not None, 'página inicial desenha o céu mesmo com o script atrasado')
+    q.close()
+
     m = b.new_page(viewport={'width': 390, 'height': 844}); m.on('pageerror', lambda e: erros.append(str(e)))
     m.goto(BASE + '#constelacoes/Sco', wait_until='domcontentloaded'); m.wait_for_timeout(5000)
     verifica(m.evaluate('document.documentElement.scrollWidth - innerWidth') <= 0, 'telemóvel: sem deslocamento horizontal em Constelações')
