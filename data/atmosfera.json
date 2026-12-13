@@ -4,7 +4,7 @@
     "source": "IPMA · dados abertos",
     "source_url": "https://api.ipma.pt/",
     "kind": "periodico",
-    "fetched_at": "2026-12-12T12:20:36.772Z"
+    "fetched_at": "2026-12-13T05:15:27.430Z"
   },
   "timezone_note": "Horas do IPMA em UTC; o site converte para a hora local de cada região.",
   "parts": {
@@ -20,12 +20,12 @@
       "lat": 38.766,
       "lon": -9.1286,
       "area": "LSB",
-      "forecast_updated": "2026-12-12T11:31:02",
+      "forecast_updated": "2026-12-13T04:31:02",
       "daily": [
         {
-          "date": "2026-12-12",
-          "tmin": 6.2,
-          "tmax": 14.5,
+          "date": "2026-12-13",
+          "tmin": 6.9,
+          "tmax": 13.4,
           "rain_prob": 0,
           "weather": "Céu limpo",
           "weather_id": 1,
@@ -33,19 +33,9 @@
           "wind_class": "Fraco"
         },
         {
-          "date": "2026-12-13",
-          "tmin": 6.7,
-          "tmax": 13.7,
-          "rain_prob": 0,
-          "weather": "Céu pouco nublado",
-          "weather_id": 2,
-          "wind_dir": "NE",
-          "wind_class": "Fraco"
-        },
-        {
           "date": "2026-12-14",
-          "tmin": 7.1,
-          "tmax": 14.9,
+          "tmin": 7,
+          "tmax": 14.1,
           "rain_prob": 0,
           "weather": "Céu pouco nublado",
           "weather_id": 2,
@@ -54,21 +44,31 @@
         },
         {
           "date": "2026-12-15",
-          "tmin": 6.7,
-          "tmax": 13.9,
+          "tmin": 6.3,
+          "tmax": 12.7,
           "rain_prob": 0,
-          "weather": "Céu parcialmente nublado",
-          "weather_id": 3,
+          "weather": "Céu pouco nublado",
+          "weather_id": 2,
           "wind_dir": "NE",
           "wind_class": "Fraco"
         },
         {
           "date": "2026-12-16",
-          "tmin": 10.6,
-          "tmax": 15.9,
-          "rain_prob": 96,
+          "tmin": 10,
+          "tmax": 16.1,
+          "rain_prob": 100,
           "weather": "Chuva fraca ou chuvisco",
           "weather_id": 10,
+          "wind_dir": "NO",
+          "wind_class": "Moderado"
+        },
+        {
+          "date": "2026-12-17",
+          "tmin": 9.4,
+          "tmax": 14.4,
+          "rain_prob": 82,
+          "weather": "Chuva/aguaceiros",
+          "weather_id": 9,
           "wind_dir": "O",
           "wind_class": "Moderado"
         }
@@ -77,100 +77,15 @@
         "station": "Lisboa, Relógio",
         "station_id": "1210580",
         "distance_km": 1,
-        "time": "2026-12-12T11:00:00Z",
+        "time": "2026-12-13T04:00:00Z",
         "temperature_c": 7.8,
-        "humidity_pct": 89,
+        "humidity_pct": 94,
         "pressure_hpa": null,
-        "wind_kmh": 9.7,
+        "wind_kmh": 6.5,
         "wind_dir": "NE",
         "precip_mm": 0,
         "radiation_kjm2": null,
         "series_24h": [
-          {
-            "t": "2026-12-11T12:00:00Z",
-            "temp": 12.1,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T13:00:00Z",
-            "temp": 12.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T14:00:00Z",
-            "temp": 14,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T15:00:00Z",
-            "temp": 14.1,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T16:00:00Z",
-            "temp": 13.7,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T17:00:00Z",
-            "temp": 12.3,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T18:00:00Z",
-            "temp": 11.3,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T19:00:00Z",
-            "temp": 10.9,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T20:00:00Z",
-            "temp": 10.5,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T21:00:00Z",
-            "temp": 9.9,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T22:00:00Z",
-            "temp": 9.5,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T23:00:00Z",
-            "temp": 9.1,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T00:00:00Z",
-            "temp": 8.9,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T01:00:00Z",
-            "temp": 8.7,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T02:00:00Z",
-            "temp": 8.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T03:00:00Z",
-            "temp": 7.7,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T04:00:00Z",
-            "temp": 7.1,
-            "precip": 0
-          },
           {
             "t": "2026-12-12T05:00:00Z",
             "temp": 6.6,
@@ -205,15 +120,95 @@
             "t": "2026-12-12T11:00:00Z",
             "temp": 7.8,
             "precip": 0
+          },
+          {
+            "t": "2026-12-12T12:00:00Z",
+            "temp": 9.5,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T13:00:00Z",
+            "temp": 11.2,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T14:00:00Z",
+            "temp": 12.3,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T15:00:00Z",
+            "temp": 13,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T16:00:00Z",
+            "temp": 13.5,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T17:00:00Z",
+            "temp": 13.2,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T18:00:00Z",
+            "temp": 12.2,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T19:00:00Z",
+            "temp": 12,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T20:00:00Z",
+            "temp": 11.2,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T21:00:00Z",
+            "temp": 11,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T22:00:00Z",
+            "temp": 10.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T23:00:00Z",
+            "temp": 10.5,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T00:00:00Z",
+            "temp": 10.3,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T01:00:00Z",
+            "temp": 9.4,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T02:00:00Z",
+            "temp": 8.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T03:00:00Z",
+            "temp": 8.2,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T04:00:00Z",
+            "temp": 7.8,
+            "precip": 0
           }
         ]
       },
       "uv": [
-        {
-          "date": "2026-12-12",
-          "index": 1.8,
-          "period": null
-        },
         {
           "date": "2026-12-13",
           "index": 1.7,
@@ -221,12 +216,17 @@
         },
         {
           "date": "2026-12-14",
-          "index": 1.6,
+          "index": 1.8,
           "period": null
         },
         {
           "date": "2026-12-15",
           "index": 1.7,
+          "period": null
+        },
+        {
+          "date": "2026-12-16",
+          "index": 0.2,
           "period": null
         }
       ]
@@ -237,22 +237,12 @@
       "lat": 41.158,
       "lon": -8.6294,
       "area": "PTO",
-      "forecast_updated": "2026-12-12T11:31:02",
+      "forecast_updated": "2026-12-13T04:31:02",
       "daily": [
         {
-          "date": "2026-12-12",
-          "tmin": 7.1,
-          "tmax": 15.5,
-          "rain_prob": 0,
-          "weather": "Céu limpo",
-          "weather_id": 1,
-          "wind_dir": "E",
-          "wind_class": "Moderado"
-        },
-        {
           "date": "2026-12-13",
-          "tmin": 5,
-          "tmax": 15.2,
+          "tmin": 5.4,
+          "tmax": 15.6,
           "rain_prob": 0,
           "weather": "Céu limpo",
           "weather_id": 1,
@@ -261,18 +251,18 @@
         },
         {
           "date": "2026-12-14",
-          "tmin": 4.5,
-          "tmax": 15.5,
+          "tmin": 5,
+          "tmax": 15.4,
           "rain_prob": 0,
-          "weather": "Céu pouco nublado",
-          "weather_id": 2,
+          "weather": "Céu limpo",
+          "weather_id": 1,
           "wind_dir": "E",
-          "wind_class": "Fraco"
+          "wind_class": "Moderado"
         },
         {
           "date": "2026-12-15",
-          "tmin": 4.6,
-          "tmax": 16,
+          "tmin": 5,
+          "tmax": 15.7,
           "rain_prob": 0,
           "weather": "Céu pouco nublado",
           "weather_id": 2,
@@ -281,12 +271,22 @@
         },
         {
           "date": "2026-12-16",
-          "tmin": 8.2,
-          "tmax": 13.9,
-          "rain_prob": 98,
+          "tmin": 8.4,
+          "tmax": 13.1,
+          "rain_prob": 100,
+          "weather": "Aguaceiros/chuva",
+          "weather_id": 6,
+          "wind_dir": "SE",
+          "wind_class": "Moderado"
+        },
+        {
+          "date": "2026-12-17",
+          "tmin": 7.6,
+          "tmax": 14.5,
+          "rain_prob": 90,
           "weather": "Chuva/aguaceiros",
           "weather_id": 9,
-          "wind_dir": "SE",
+          "wind_dir": "SO",
           "wind_class": "Moderado"
         }
       ],
@@ -294,100 +294,15 @@
         "station": "Porto, Massarelos",
         "station_id": "1240903",
         "distance_km": 1,
-        "time": "2026-12-12T11:00:00Z",
-        "temperature_c": 10,
-        "humidity_pct": 72,
+        "time": "2026-12-13T04:00:00Z",
+        "temperature_c": 6.8,
+        "humidity_pct": 91,
         "pressure_hpa": null,
         "wind_kmh": null,
         "wind_dir": null,
         "precip_mm": 0,
         "radiation_kjm2": null,
         "series_24h": [
-          {
-            "t": "2026-12-11T12:00:00Z",
-            "temp": 11.3,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T13:00:00Z",
-            "temp": 13.9,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T14:00:00Z",
-            "temp": 15.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T15:00:00Z",
-            "temp": 16.3,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T16:00:00Z",
-            "temp": 16.6,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T17:00:00Z",
-            "temp": 15.7,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T18:00:00Z",
-            "temp": 13.2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T19:00:00Z",
-            "temp": 11.5,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T20:00:00Z",
-            "temp": 10.3,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T21:00:00Z",
-            "temp": 9.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T22:00:00Z",
-            "temp": 8.7,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T23:00:00Z",
-            "temp": 8.2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T00:00:00Z",
-            "temp": 8,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T01:00:00Z",
-            "temp": 7.6,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T02:00:00Z",
-            "temp": 7.7,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T03:00:00Z",
-            "temp": 7.2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T04:00:00Z",
-            "temp": 6.8,
-            "precip": 0
-          },
           {
             "t": "2026-12-12T05:00:00Z",
             "temp": 6.8,
@@ -422,28 +337,113 @@
             "t": "2026-12-12T11:00:00Z",
             "temp": 10,
             "precip": 0
+          },
+          {
+            "t": "2026-12-12T12:00:00Z",
+            "temp": 12.1,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T13:00:00Z",
+            "temp": 13.9,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T14:00:00Z",
+            "temp": 15.6,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T15:00:00Z",
+            "temp": 16.4,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T16:00:00Z",
+            "temp": 17,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T17:00:00Z",
+            "temp": 14.8,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T18:00:00Z",
+            "temp": 12.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T19:00:00Z",
+            "temp": 11.2,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T20:00:00Z",
+            "temp": 10.5,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T21:00:00Z",
+            "temp": 9.8,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T22:00:00Z",
+            "temp": 9.3,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T23:00:00Z",
+            "temp": 8.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T00:00:00Z",
+            "temp": 8.3,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T01:00:00Z",
+            "temp": 7.8,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T02:00:00Z",
+            "temp": 7.5,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T03:00:00Z",
+            "temp": 7.1,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T04:00:00Z",
+            "temp": 6.8,
+            "precip": 0
           }
         ]
       },
       "uv": [
         {
-          "date": "2026-12-12",
-          "index": 1.5,
-          "period": null
-        },
-        {
           "date": "2026-12-13",
-          "index": 1.4,
+          "index": 1.5,
           "period": null
         },
         {
           "date": "2026-12-14",
-          "index": 1.3,
+          "index": 1.4,
           "period": null
         },
         {
           "date": "2026-12-15",
-          "index": 1.5,
+          "index": 1.3,
+          "period": null
+        },
+        {
+          "date": "2026-12-16",
+          "index": 0.3,
           "period": null
         }
       ]
@@ -454,22 +454,12 @@
       "lat": 40.2081,
       "lon": -8.4194,
       "area": "CBR",
-      "forecast_updated": "2026-12-12T11:31:03",
+      "forecast_updated": "2026-12-13T04:31:02",
       "daily": [
         {
-          "date": "2026-12-12",
-          "tmin": 4.9,
-          "tmax": 15.1,
-          "rain_prob": 0,
-          "weather": "Céu limpo",
-          "weather_id": 1,
-          "wind_dir": "E",
-          "wind_class": "Fraco"
-        },
-        {
           "date": "2026-12-13",
-          "tmin": 6.2,
-          "tmax": 15.4,
+          "tmin": 5.8,
+          "tmax": 15,
           "rain_prob": 0,
           "weather": "Céu limpo",
           "weather_id": 1,
@@ -478,18 +468,18 @@
         },
         {
           "date": "2026-12-14",
-          "tmin": 5.8,
-          "tmax": 15.2,
+          "tmin": 6.2,
+          "tmax": 15.6,
           "rain_prob": 0,
-          "weather": "Céu pouco nublado",
-          "weather_id": 2,
+          "weather": "Céu limpo",
+          "weather_id": 1,
           "wind_dir": "E",
           "wind_class": "Fraco"
         },
         {
           "date": "2026-12-15",
-          "tmin": 4.3,
-          "tmax": 17.5,
+          "tmin": 4.7,
+          "tmax": 17.1,
           "rain_prob": 0,
           "weather": "Céu pouco nublado",
           "weather_id": 2,
@@ -499,11 +489,21 @@
         {
           "date": "2026-12-16",
           "tmin": 9.6,
-          "tmax": 13.5,
-          "rain_prob": 96,
-          "weather": "Aguaceiros/chuva",
-          "weather_id": 6,
+          "tmax": 13.7,
+          "rain_prob": 100,
+          "weather": "Chuva/aguaceiros",
+          "weather_id": 9,
           "wind_dir": "SE",
+          "wind_class": "Moderado"
+        },
+        {
+          "date": "2026-12-17",
+          "tmin": 8.6,
+          "tmax": 13.5,
+          "rain_prob": 90,
+          "weather": "Chuva/aguaceiros",
+          "weather_id": 9,
+          "wind_dir": "S",
           "wind_class": "Moderado"
         }
       ],
@@ -511,100 +511,15 @@
         "station": "Coimbra, Bencanta",
         "station_id": "1210707",
         "distance_km": 3,
-        "time": "2026-12-12T11:00:00Z",
-        "temperature_c": 11,
-        "humidity_pct": 70,
+        "time": "2026-12-13T04:00:00Z",
+        "temperature_c": 7,
+        "humidity_pct": 89,
         "pressure_hpa": null,
-        "wind_kmh": 11.5,
+        "wind_kmh": 6.5,
         "wind_dir": "SE",
         "precip_mm": 0,
-        "radiation_kjm2": 1262.9,
+        "radiation_kjm2": 0,
         "series_24h": [
-          {
-            "t": "2026-12-11T12:00:00Z",
-            "temp": 10.6,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T13:00:00Z",
-            "temp": 12,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T14:00:00Z",
-            "temp": 13.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T15:00:00Z",
-            "temp": 14.5,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T16:00:00Z",
-            "temp": 14.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T17:00:00Z",
-            "temp": 13.2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T18:00:00Z",
-            "temp": 9.9,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T19:00:00Z",
-            "temp": 7,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T20:00:00Z",
-            "temp": 5.8,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T21:00:00Z",
-            "temp": 5.3,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T22:00:00Z",
-            "temp": 4.9,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T23:00:00Z",
-            "temp": 4.5,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T00:00:00Z",
-            "temp": 4.7,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T01:00:00Z",
-            "temp": 4.7,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T02:00:00Z",
-            "temp": 4.1,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T03:00:00Z",
-            "temp": 3.1,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T04:00:00Z",
-            "temp": 2.8,
-            "precip": 0
-          },
           {
             "t": "2026-12-12T05:00:00Z",
             "temp": 2.2,
@@ -639,15 +554,95 @@
             "t": "2026-12-12T11:00:00Z",
             "temp": 11,
             "precip": 0
+          },
+          {
+            "t": "2026-12-12T12:00:00Z",
+            "temp": 12.5,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T13:00:00Z",
+            "temp": 13.9,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T14:00:00Z",
+            "temp": 15.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T15:00:00Z",
+            "temp": 16.9,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T16:00:00Z",
+            "temp": 16.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T17:00:00Z",
+            "temp": 15,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T18:00:00Z",
+            "temp": 10.5,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T19:00:00Z",
+            "temp": 8,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T20:00:00Z",
+            "temp": 6.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T21:00:00Z",
+            "temp": 6,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T22:00:00Z",
+            "temp": 6,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T23:00:00Z",
+            "temp": 6.5,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T00:00:00Z",
+            "temp": 5.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T01:00:00Z",
+            "temp": 5.6,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T02:00:00Z",
+            "temp": 4.5,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T03:00:00Z",
+            "temp": 5.3,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T04:00:00Z",
+            "temp": 7,
+            "precip": 0
           }
         ]
       },
       "uv": [
-        {
-          "date": "2026-12-12",
-          "index": 1.7,
-          "period": null
-        },
         {
           "date": "2026-12-13",
           "index": 1.6,
@@ -662,6 +657,11 @@
           "date": "2026-12-15",
           "index": 1.5,
           "period": null
+        },
+        {
+          "date": "2026-12-16",
+          "index": 0.2,
+          "period": null
         }
       ]
     },
@@ -671,32 +671,22 @@
       "lat": 41.8076,
       "lon": -6.7606,
       "area": "BGC",
-      "forecast_updated": "2026-12-12T11:31:03",
+      "forecast_updated": "2026-12-13T04:31:02",
       "daily": [
         {
-          "date": "2026-12-12",
-          "tmin": -0.4,
-          "tmax": 10.5,
-          "rain_prob": 0,
-          "weather": "Céu pouco nublado",
-          "weather_id": 2,
-          "wind_dir": "N",
-          "wind_class": "Fraco"
-        },
-        {
           "date": "2026-12-13",
-          "tmin": 0.5,
-          "tmax": 9,
+          "tmin": -0.9,
+          "tmax": 9.1,
           "rain_prob": 0,
           "weather": "Céu parcialmente nublado",
           "weather_id": 3,
-          "wind_dir": "SE",
+          "wind_dir": "NE",
           "wind_class": "Fraco"
         },
         {
           "date": "2026-12-14",
-          "tmin": 0.2,
-          "tmax": 8.1,
+          "tmin": 0.6,
+          "tmax": 8.7,
           "rain_prob": 0,
           "weather": "Céu parcialmente nublado",
           "weather_id": 3,
@@ -705,123 +695,48 @@
         },
         {
           "date": "2026-12-15",
-          "tmin": -0.2,
+          "tmin": -0.5,
           "tmax": 8.5,
           "rain_prob": 0,
-          "weather": "Céu pouco nublado",
-          "weather_id": 2,
-          "wind_dir": "E",
+          "weather": "Céu parcialmente nublado",
+          "weather_id": 3,
+          "wind_dir": "NE",
           "wind_class": "Fraco"
         },
         {
           "date": "2026-12-16",
-          "tmin": -2.1,
-          "tmax": 7,
+          "tmin": -1.4,
+          "tmax": 6.5,
+          "rain_prob": 100,
+          "weather": "Chuva fraca ou chuvisco",
+          "weather_id": 10,
+          "wind_dir": "SO",
+          "wind_class": "Fraco"
+        },
+        {
+          "date": "2026-12-17",
+          "tmin": 2.3,
+          "tmax": 8.6,
           "rain_prob": 92,
           "weather": "Chuva/aguaceiros",
           "weather_id": 9,
-          "wind_dir": "S",
-          "wind_class": "Fraco"
+          "wind_dir": "SO",
+          "wind_class": "Moderado"
         }
       ],
       "observation": {
         "station": "Bragança",
         "station_id": "1200575",
         "distance_km": 2,
-        "time": "2026-12-12T11:00:00Z",
-        "temperature_c": -0.2,
-        "humidity_pct": 98,
-        "pressure_hpa": 1032.4,
-        "wind_kmh": 3.6,
-        "wind_dir": "SE",
-        "precip_mm": 0.1,
-        "radiation_kjm2": 713,
+        "time": "2026-12-13T04:00:00Z",
+        "temperature_c": 0.6,
+        "humidity_pct": 95,
+        "pressure_hpa": 1032.3,
+        "wind_kmh": 1.1,
+        "wind_dir": "N",
+        "precip_mm": 0,
+        "radiation_kjm2": 0,
         "series_24h": [
-          {
-            "t": "2026-12-11T12:00:00Z",
-            "temp": 0.7,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T13:00:00Z",
-            "temp": 1.2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T14:00:00Z",
-            "temp": 2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T15:00:00Z",
-            "temp": 2.6,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T16:00:00Z",
-            "temp": 2.9,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T17:00:00Z",
-            "temp": 2.9,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T18:00:00Z",
-            "temp": 2.8,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T19:00:00Z",
-            "temp": 2.4,
-            "precip": 0.1
-          },
-          {
-            "t": "2026-12-11T20:00:00Z",
-            "temp": 1.8,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T21:00:00Z",
-            "temp": 1.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T22:00:00Z",
-            "temp": 1.1,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T23:00:00Z",
-            "temp": 0.4,
-            "precip": 0.1
-          },
-          {
-            "t": "2026-12-12T00:00:00Z",
-            "temp": 0.3,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T01:00:00Z",
-            "temp": -0.3,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T02:00:00Z",
-            "temp": -0.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T03:00:00Z",
-            "temp": -0.5,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T04:00:00Z",
-            "temp": -1,
-            "precip": 0
-          },
           {
             "t": "2026-12-12T05:00:00Z",
             "temp": -1.2,
@@ -856,28 +771,113 @@
             "t": "2026-12-12T11:00:00Z",
             "temp": -0.2,
             "precip": 0.1
+          },
+          {
+            "t": "2026-12-12T12:00:00Z",
+            "temp": 1.4,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T13:00:00Z",
+            "temp": 3.5,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T14:00:00Z",
+            "temp": 7.5,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T15:00:00Z",
+            "temp": 9.5,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T16:00:00Z",
+            "temp": 10.1,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T17:00:00Z",
+            "temp": 8.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T18:00:00Z",
+            "temp": 7.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T19:00:00Z",
+            "temp": 6.2,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T20:00:00Z",
+            "temp": 4.8,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T21:00:00Z",
+            "temp": 3.2,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T22:00:00Z",
+            "temp": 2.5,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T23:00:00Z",
+            "temp": 2,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T00:00:00Z",
+            "temp": 1.8,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T01:00:00Z",
+            "temp": 1.5,
+            "precip": 0.1
+          },
+          {
+            "t": "2026-12-13T02:00:00Z",
+            "temp": 1.3,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T03:00:00Z",
+            "temp": 0.9,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T04:00:00Z",
+            "temp": 0.6,
+            "precip": 0
           }
         ]
       },
       "uv": [
         {
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "index": 1.4,
           "period": null
         },
         {
-          "date": "2026-12-13",
-          "index": 1.3,
-          "period": null
-        },
-        {
           "date": "2026-12-14",
-          "index": 1.2,
+          "index": 1.3,
           "period": null
         },
         {
           "date": "2026-12-15",
-          "index": 1.3,
+          "index": 1.2,
+          "period": null
+        },
+        {
+          "date": "2026-12-16",
+          "index": 0.2,
           "period": null
         }
       ]
@@ -888,22 +888,12 @@
       "lat": 37.0146,
       "lon": -7.9331,
       "area": "FAR",
-      "forecast_updated": "2026-12-12T11:31:02",
+      "forecast_updated": "2026-12-13T04:31:02",
       "daily": [
         {
-          "date": "2026-12-12",
-          "tmin": 5.2,
-          "tmax": 17,
-          "rain_prob": 0,
-          "weather": "Céu pouco nublado",
-          "weather_id": 2,
-          "wind_dir": "N",
-          "wind_class": "Fraco"
-        },
-        {
           "date": "2026-12-13",
-          "tmin": 5.1,
-          "tmax": 17.3,
+          "tmin": 5.5,
+          "tmax": 16.9,
           "rain_prob": 0,
           "weather": "Céu pouco nublado",
           "weather_id": 2,
@@ -912,133 +902,58 @@
         },
         {
           "date": "2026-12-14",
-          "tmin": 6,
-          "tmax": 18,
+          "tmin": 5.4,
+          "tmax": 18.3,
           "rain_prob": 0,
           "weather": "Céu pouco nublado",
           "weather_id": 2,
-          "wind_dir": "N",
+          "wind_dir": "E",
           "wind_class": "Fraco"
         },
         {
           "date": "2026-12-15",
-          "tmin": 8.4,
+          "tmin": 8.1,
           "tmax": 17.1,
           "rain_prob": 0,
-          "weather": "Céu pouco nublado",
-          "weather_id": 2,
+          "weather": "Céu parcialmente nublado",
+          "weather_id": 3,
           "wind_dir": "NE",
-          "wind_class": "Moderado"
+          "wind_class": "Fraco"
         },
         {
           "date": "2026-12-16",
-          "tmin": 9.3,
-          "tmax": 18.8,
-          "rain_prob": 84,
-          "weather": "Chuva/aguaceiros",
-          "weather_id": 9,
+          "tmin": 8.3,
+          "tmax": 17.8,
+          "rain_prob": 94,
+          "weather": "Aguaceiros/chuva",
+          "weather_id": 6,
           "wind_dir": "SO",
-          "wind_class": "Moderado"
+          "wind_class": "Fraco"
+        },
+        {
+          "date": "2026-12-17",
+          "tmin": 8.3,
+          "tmax": 16.2,
+          "rain_prob": 47,
+          "weather": "Céu parcialmente nublado",
+          "weather_id": 3,
+          "wind_dir": "O",
+          "wind_class": "Fraco"
         }
       ],
       "observation": {
         "station": "Faro (Aeródromo)",
         "station_id": "1200554",
         "distance_km": 3,
-        "time": "2026-12-12T11:00:00Z",
-        "temperature_c": 15.1,
-        "humidity_pct": 67,
-        "pressure_hpa": 1025.8,
-        "wind_kmh": 5.4,
-        "wind_dir": "O",
+        "time": "2026-12-13T04:00:00Z",
+        "temperature_c": 9.5,
+        "humidity_pct": 90,
+        "pressure_hpa": 1026,
+        "wind_kmh": 11.2,
+        "wind_dir": "NE",
         "precip_mm": 0,
-        "radiation_kjm2": 1491.6,
+        "radiation_kjm2": 0,
         "series_24h": [
-          {
-            "t": "2026-12-11T12:00:00Z",
-            "temp": 16.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T13:00:00Z",
-            "temp": 16.8,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T14:00:00Z",
-            "temp": 16.8,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T15:00:00Z",
-            "temp": 17.5,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T16:00:00Z",
-            "temp": 17.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T17:00:00Z",
-            "temp": 16,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T18:00:00Z",
-            "temp": 14.1,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T19:00:00Z",
-            "temp": 13.3,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T20:00:00Z",
-            "temp": 10.6,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T21:00:00Z",
-            "temp": 9.5,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T22:00:00Z",
-            "temp": 9.3,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T23:00:00Z",
-            "temp": 9.3,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T00:00:00Z",
-            "temp": 8.8,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T01:00:00Z",
-            "temp": 7.7,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T02:00:00Z",
-            "temp": 7.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T03:00:00Z",
-            "temp": 6.9,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T04:00:00Z",
-            "temp": 6.4,
-            "precip": 0
-          },
           {
             "t": "2026-12-12T05:00:00Z",
             "temp": 6.8,
@@ -1073,18 +988,98 @@
             "t": "2026-12-12T11:00:00Z",
             "temp": 15.1,
             "precip": 0
+          },
+          {
+            "t": "2026-12-12T12:00:00Z",
+            "temp": 16.4,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T13:00:00Z",
+            "temp": 17,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T14:00:00Z",
+            "temp": 17.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T15:00:00Z",
+            "temp": 17.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T16:00:00Z",
+            "temp": 17.4,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T17:00:00Z",
+            "temp": 16.3,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T18:00:00Z",
+            "temp": 14.5,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T19:00:00Z",
+            "temp": 13.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T20:00:00Z",
+            "temp": 12.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T21:00:00Z",
+            "temp": 12.3,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T22:00:00Z",
+            "temp": 12.3,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T23:00:00Z",
+            "temp": 10.9,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T00:00:00Z",
+            "temp": 10.4,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T01:00:00Z",
+            "temp": 9.8,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T02:00:00Z",
+            "temp": 9.4,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T03:00:00Z",
+            "temp": 9.4,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T04:00:00Z",
+            "temp": 9.5,
+            "precip": 0
           }
         ]
       },
       "uv": [
         {
-          "date": "2026-12-12",
-          "index": 2,
-          "period": null
-        },
-        {
           "date": "2026-12-13",
-          "index": 2,
+          "index": 2.1,
           "period": null
         },
         {
@@ -1094,7 +1089,12 @@
         },
         {
           "date": "2026-12-15",
-          "index": 1.9,
+          "index": 1.2,
+          "period": null
+        },
+        {
+          "date": "2026-12-16",
+          "index": 1.7,
           "period": null
         }
       ]
@@ -1105,22 +1105,12 @@
       "lat": 38.5701,
       "lon": -7.9104,
       "area": "EVR",
-      "forecast_updated": "2026-12-12T11:31:02",
+      "forecast_updated": "2026-12-13T04:31:02",
       "daily": [
         {
-          "date": "2026-12-12",
-          "tmin": 1.5,
-          "tmax": 14.3,
-          "rain_prob": 0,
-          "weather": "Céu parcialmente nublado",
-          "weather_id": 3,
-          "wind_dir": "NE",
-          "wind_class": "Fraco"
-        },
-        {
           "date": "2026-12-13",
-          "tmin": 1.6,
-          "tmax": 16.3,
+          "tmin": 2,
+          "tmax": 15.7,
           "rain_prob": 0,
           "weather": "Céu pouco nublado",
           "weather_id": 2,
@@ -1129,8 +1119,8 @@
         },
         {
           "date": "2026-12-14",
-          "tmin": 2.9,
-          "tmax": 16.5,
+          "tmin": 3,
+          "tmax": 16.3,
           "rain_prob": 0,
           "weather": "Céu pouco nublado",
           "weather_id": 2,
@@ -1139,8 +1129,8 @@
         },
         {
           "date": "2026-12-15",
-          "tmin": 3.4,
-          "tmax": 16.6,
+          "tmin": 3.9,
+          "tmax": 16.4,
           "rain_prob": 0,
           "weather": "Céu parcialmente nublado",
           "weather_id": 3,
@@ -1149,12 +1139,22 @@
         },
         {
           "date": "2026-12-16",
-          "tmin": 7.3,
-          "tmax": 15.9,
-          "rain_prob": 92,
-          "weather": "Chuva/aguaceiros",
-          "weather_id": 9,
+          "tmin": 7.7,
+          "tmax": 15.2,
+          "rain_prob": 94,
+          "weather": "Chuva fraca ou chuvisco",
+          "weather_id": 10,
           "wind_dir": "S",
+          "wind_class": "Moderado"
+        },
+        {
+          "date": "2026-12-17",
+          "tmin": 6.3,
+          "tmax": 14.9,
+          "rain_prob": 63,
+          "weather": "Chuva fraca ou chuvisco",
+          "weather_id": 10,
+          "wind_dir": "SO",
           "wind_class": "Moderado"
         }
       ],
@@ -1162,100 +1162,15 @@
         "station": "Évora (C.Coordenação)",
         "station_id": "1200558",
         "distance_km": 5,
-        "time": "2026-12-12T11:00:00Z",
-        "temperature_c": 10.3,
+        "time": "2026-12-13T04:00:00Z",
+        "temperature_c": 3.7,
         "humidity_pct": null,
-        "pressure_hpa": 1026.5,
-        "wind_kmh": 5.4,
-        "wind_dir": "NE",
+        "pressure_hpa": 1027.8,
+        "wind_kmh": 4,
+        "wind_dir": "N",
         "precip_mm": null,
-        "radiation_kjm2": 1388,
+        "radiation_kjm2": 0,
         "series_24h": [
-          {
-            "t": "2026-12-11T12:00:00Z",
-            "temp": 12.5,
-            "precip": null
-          },
-          {
-            "t": "2026-12-11T13:00:00Z",
-            "temp": 14.3,
-            "precip": null
-          },
-          {
-            "t": "2026-12-11T14:00:00Z",
-            "temp": 15.6,
-            "precip": null
-          },
-          {
-            "t": "2026-12-11T15:00:00Z",
-            "temp": 16.9,
-            "precip": null
-          },
-          {
-            "t": "2026-12-11T16:00:00Z",
-            "temp": 16.9,
-            "precip": null
-          },
-          {
-            "t": "2026-12-11T17:00:00Z",
-            "temp": 15.5,
-            "precip": null
-          },
-          {
-            "t": "2026-12-11T18:00:00Z",
-            "temp": 11.7,
-            "precip": null
-          },
-          {
-            "t": "2026-12-11T19:00:00Z",
-            "temp": 9.5,
-            "precip": null
-          },
-          {
-            "t": "2026-12-11T20:00:00Z",
-            "temp": 7.9,
-            "precip": null
-          },
-          {
-            "t": "2026-12-11T21:00:00Z",
-            "temp": 7.4,
-            "precip": null
-          },
-          {
-            "t": "2026-12-11T22:00:00Z",
-            "temp": 6.7,
-            "precip": null
-          },
-          {
-            "t": "2026-12-11T23:00:00Z",
-            "temp": 6,
-            "precip": null
-          },
-          {
-            "t": "2026-12-12T00:00:00Z",
-            "temp": 5.1,
-            "precip": null
-          },
-          {
-            "t": "2026-12-12T01:00:00Z",
-            "temp": 5.1,
-            "precip": null
-          },
-          {
-            "t": "2026-12-12T02:00:00Z",
-            "temp": 4.5,
-            "precip": null
-          },
-          {
-            "t": "2026-12-12T03:00:00Z",
-            "temp": 5.3,
-            "precip": null
-          },
-          {
-            "t": "2026-12-12T04:00:00Z",
-            "temp": 4.6,
-            "precip": null
-          },
           {
             "t": "2026-12-12T05:00:00Z",
             "temp": 4.6,
@@ -1290,28 +1205,113 @@
             "t": "2026-12-12T11:00:00Z",
             "temp": 10.3,
             "precip": null
+          },
+          {
+            "t": "2026-12-12T12:00:00Z",
+            "temp": 11.3,
+            "precip": null
+          },
+          {
+            "t": "2026-12-12T13:00:00Z",
+            "temp": 12.7,
+            "precip": null
+          },
+          {
+            "t": "2026-12-12T14:00:00Z",
+            "temp": 14,
+            "precip": null
+          },
+          {
+            "t": "2026-12-12T15:00:00Z",
+            "temp": 14.6,
+            "precip": null
+          },
+          {
+            "t": "2026-12-12T16:00:00Z",
+            "temp": 14.8,
+            "precip": null
+          },
+          {
+            "t": "2026-12-12T17:00:00Z",
+            "temp": 13.4,
+            "precip": null
+          },
+          {
+            "t": "2026-12-12T18:00:00Z",
+            "temp": 10.5,
+            "precip": null
+          },
+          {
+            "t": "2026-12-12T19:00:00Z",
+            "temp": 9.1,
+            "precip": null
+          },
+          {
+            "t": "2026-12-12T20:00:00Z",
+            "temp": 8.3,
+            "precip": null
+          },
+          {
+            "t": "2026-12-12T21:00:00Z",
+            "temp": 7,
+            "precip": null
+          },
+          {
+            "t": "2026-12-12T22:00:00Z",
+            "temp": 5.6,
+            "precip": null
+          },
+          {
+            "t": "2026-12-12T23:00:00Z",
+            "temp": 5.6,
+            "precip": null
+          },
+          {
+            "t": "2026-12-13T00:00:00Z",
+            "temp": 5.1,
+            "precip": null
+          },
+          {
+            "t": "2026-12-13T01:00:00Z",
+            "temp": 4.5,
+            "precip": null
+          },
+          {
+            "t": "2026-12-13T02:00:00Z",
+            "temp": 4.1,
+            "precip": null
+          },
+          {
+            "t": "2026-12-13T03:00:00Z",
+            "temp": 4.1,
+            "precip": null
+          },
+          {
+            "t": "2026-12-13T04:00:00Z",
+            "temp": 3.7,
+            "precip": null
           }
         ]
       },
       "uv": [
         {
-          "date": "2026-12-12",
-          "index": 1.8,
-          "period": null
-        },
-        {
           "date": "2026-12-13",
-          "index": 1.9,
+          "index": 2,
           "period": null
         },
         {
           "date": "2026-12-14",
-          "index": 1.6,
+          "index": 1.8,
           "period": null
         },
         {
           "date": "2026-12-15",
           "index": 1.6,
+          "period": null
+        },
+        {
+          "date": "2026-12-16",
+          "index": 0.6,
           "period": null
         }
       ]
@@ -1322,22 +1322,12 @@
       "lat": 40.6585,
       "lon": -7.912,
       "area": "VIS",
-      "forecast_updated": "2026-12-12T11:31:03",
+      "forecast_updated": "2026-12-13T04:31:02",
       "daily": [
         {
-          "date": "2026-12-12",
-          "tmin": 5.6,
-          "tmax": 12.6,
-          "rain_prob": 0,
-          "weather": "Céu limpo",
-          "weather_id": 1,
-          "wind_dir": "NE",
-          "wind_class": "Moderado"
-        },
-        {
           "date": "2026-12-13",
-          "tmin": 2.8,
-          "tmax": 12.9,
+          "tmin": 2.4,
+          "tmax": 13.2,
           "rain_prob": 0,
           "weather": "Céu pouco nublado",
           "weather_id": 2,
@@ -1346,18 +1336,18 @@
         },
         {
           "date": "2026-12-14",
-          "tmin": 2.9,
-          "tmax": 12.4,
+          "tmin": 2.3,
+          "tmax": 12.7,
           "rain_prob": 0,
-          "weather": "Céu pouco nublado",
-          "weather_id": 2,
+          "weather": "Céu limpo",
+          "weather_id": 1,
           "wind_dir": "E",
           "wind_class": "Fraco"
         },
         {
           "date": "2026-12-15",
-          "tmin": 3,
-          "tmax": 13.3,
+          "tmin": 2.6,
+          "tmax": 13.4,
           "rain_prob": 0,
           "weather": "Céu pouco nublado",
           "weather_id": 2,
@@ -1366,12 +1356,22 @@
         },
         {
           "date": "2026-12-16",
-          "tmin": 3.2,
-          "tmax": 9.6,
-          "rain_prob": 96,
+          "tmin": 3.1,
+          "tmax": 9.1,
+          "rain_prob": 100,
           "weather": "Chuva/aguaceiros",
           "weather_id": 9,
-          "wind_dir": "S",
+          "wind_dir": "SE",
+          "wind_class": "Fraco"
+        },
+        {
+          "date": "2026-12-17",
+          "tmin": 4.8,
+          "tmax": 9.6,
+          "rain_prob": 98,
+          "weather": "Chuva/aguaceiros",
+          "weather_id": 9,
+          "wind_dir": "SO",
           "wind_class": "Moderado"
         }
       ],
@@ -1379,100 +1379,15 @@
         "station": "Viseu (Cidade)",
         "station_id": "1240675",
         "distance_km": 1,
-        "time": "2026-12-12T11:00:00Z",
-        "temperature_c": 10.8,
-        "humidity_pct": 69,
+        "time": "2026-12-13T04:00:00Z",
+        "temperature_c": 1.4,
+        "humidity_pct": 99,
         "pressure_hpa": null,
         "wind_kmh": null,
         "wind_dir": null,
         "precip_mm": 0,
         "radiation_kjm2": null,
         "series_24h": [
-          {
-            "t": "2026-12-11T12:00:00Z",
-            "temp": 9.3,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T13:00:00Z",
-            "temp": 11.1,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T14:00:00Z",
-            "temp": 12.2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T15:00:00Z",
-            "temp": 12.5,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T16:00:00Z",
-            "temp": 12.2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T17:00:00Z",
-            "temp": 11.2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T18:00:00Z",
-            "temp": 9,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T19:00:00Z",
-            "temp": 6.6,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T20:00:00Z",
-            "temp": 5.2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T21:00:00Z",
-            "temp": 4.6,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T22:00:00Z",
-            "temp": 4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T23:00:00Z",
-            "temp": 3.5,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T00:00:00Z",
-            "temp": 2.9,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T01:00:00Z",
-            "temp": 2.5,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T02:00:00Z",
-            "temp": 2.2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T03:00:00Z",
-            "temp": 2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T04:00:00Z",
-            "temp": 1.6,
-            "precip": 0
-          },
           {
             "t": "2026-12-12T05:00:00Z",
             "temp": 1.9,
@@ -1507,15 +1422,95 @@
             "t": "2026-12-12T11:00:00Z",
             "temp": 10.8,
             "precip": 0
+          },
+          {
+            "t": "2026-12-12T12:00:00Z",
+            "temp": 12.6,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T13:00:00Z",
+            "temp": 14.4,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T14:00:00Z",
+            "temp": 15.4,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T15:00:00Z",
+            "temp": 15.4,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T16:00:00Z",
+            "temp": 15.1,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T17:00:00Z",
+            "temp": 13.9,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T18:00:00Z",
+            "temp": 9.6,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T19:00:00Z",
+            "temp": 7.1,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T20:00:00Z",
+            "temp": 6.5,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T21:00:00Z",
+            "temp": 5.1,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T22:00:00Z",
+            "temp": 5,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T23:00:00Z",
+            "temp": 4.6,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T00:00:00Z",
+            "temp": 4.3,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T01:00:00Z",
+            "temp": 3.2,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T02:00:00Z",
+            "temp": 2.2,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T03:00:00Z",
+            "temp": 1.9,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T04:00:00Z",
+            "temp": 1.4,
+            "precip": 0
           }
         ]
       },
       "uv": [
-        {
-          "date": "2026-12-12",
-          "index": 1.7,
-          "period": null
-        },
         {
           "date": "2026-12-13",
           "index": 1.5,
@@ -1528,7 +1523,12 @@
         },
         {
           "date": "2026-12-15",
-          "index": 1.5,
+          "index": 1.4,
+          "period": null
+        },
+        {
+          "date": "2026-12-16",
+          "index": 0.2,
           "period": null
         }
       ]
@@ -1539,56 +1539,56 @@
       "lat": 32.6485,
       "lon": -16.9084,
       "area": "MCS",
-      "forecast_updated": "2026-12-12T11:31:02",
+      "forecast_updated": "2026-12-13T04:31:02",
       "daily": [
         {
-          "date": "2026-12-12",
-          "tmin": 15.5,
-          "tmax": 21.1,
-          "rain_prob": 40,
-          "weather": "Aguaceiros/chuva fracos",
-          "weather_id": 7,
-          "wind_dir": "NE",
-          "wind_class": "Fraco"
-        },
-        {
           "date": "2026-12-13",
-          "tmin": 14.4,
-          "tmax": 20.8,
-          "rain_prob": 2,
-          "weather": "Céu pouco nublado",
-          "weather_id": 2,
+          "tmin": 17,
+          "tmax": 20.2,
+          "rain_prob": 24,
+          "weather": "Céu parcialmente nublado",
+          "weather_id": 3,
           "wind_dir": "E",
           "wind_class": "Fraco"
         },
         {
           "date": "2026-12-14",
-          "tmin": 16.5,
-          "tmax": 20.5,
-          "rain_prob": 55,
+          "tmin": 16,
+          "tmax": 20.7,
+          "rain_prob": 57,
           "weather": "Céu parcialmente nublado",
           "weather_id": 3,
-          "wind_dir": "SE",
+          "wind_dir": "E",
           "wind_class": "Fraco"
         },
         {
           "date": "2026-12-15",
-          "tmin": 16.6,
-          "tmax": 22.2,
-          "rain_prob": 80,
-          "weather": "Aguaceiros/chuva fracos",
-          "weather_id": 7,
-          "wind_dir": "O",
+          "tmin": 17.2,
+          "tmax": 21.5,
+          "rain_prob": 61,
+          "weather": "Aguaceiros/chuva",
+          "weather_id": 6,
+          "wind_dir": "SO",
           "wind_class": "Fraco"
         },
         {
           "date": "2026-12-16",
-          "tmin": 17.1,
-          "tmax": 22.8,
-          "rain_prob": 78,
-          "weather": "Aguaceiros/chuva fracos",
-          "weather_id": 7,
+          "tmin": 17.4,
+          "tmax": 22,
+          "rain_prob": 88,
+          "weather": "Aguaceiros/chuva",
+          "weather_id": 6,
           "wind_dir": "O",
+          "wind_class": "Fraco"
+        },
+        {
+          "date": "2026-12-17",
+          "tmin": 16.5,
+          "tmax": 20.1,
+          "rain_prob": 45,
+          "weather": "Céu parcialmente nublado",
+          "weather_id": 3,
+          "wind_dir": "NE",
           "wind_class": "Fraco"
         }
       ],
@@ -1596,100 +1596,15 @@
         "station": "Funchal",
         "station_id": "1200522",
         "distance_km": 2,
-        "time": "2026-12-12T11:00:00Z",
-        "temperature_c": 20.4,
-        "humidity_pct": 54,
-        "pressure_hpa": 1026.9,
-        "wind_kmh": 7.9,
-        "wind_dir": "SE",
+        "time": "2026-12-13T04:00:00Z",
+        "temperature_c": 16.8,
+        "humidity_pct": 66,
+        "pressure_hpa": 1026.7,
+        "wind_kmh": 4.7,
+        "wind_dir": "N",
         "precip_mm": 0,
-        "radiation_kjm2": 1401.4,
+        "radiation_kjm2": 0,
         "series_24h": [
-          {
-            "t": "2026-12-11T12:00:00Z",
-            "temp": 20.7,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T13:00:00Z",
-            "temp": 21.6,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T14:00:00Z",
-            "temp": 21.6,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T15:00:00Z",
-            "temp": 21.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T16:00:00Z",
-            "temp": 21.1,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T17:00:00Z",
-            "temp": 20.2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T18:00:00Z",
-            "temp": 19.2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T19:00:00Z",
-            "temp": 18.8,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T20:00:00Z",
-            "temp": 18.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T21:00:00Z",
-            "temp": 18.2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T22:00:00Z",
-            "temp": 18,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T23:00:00Z",
-            "temp": 17.9,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T00:00:00Z",
-            "temp": 17.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T01:00:00Z",
-            "temp": 17.7,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T02:00:00Z",
-            "temp": 17.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T03:00:00Z",
-            "temp": 17.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T04:00:00Z",
-            "temp": 17.5,
-            "precip": 0
-          },
           {
             "t": "2026-12-12T05:00:00Z",
             "temp": 17.6,
@@ -1724,28 +1639,113 @@
             "t": "2026-12-12T11:00:00Z",
             "temp": 20.4,
             "precip": 0
+          },
+          {
+            "t": "2026-12-12T12:00:00Z",
+            "temp": 20.6,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T13:00:00Z",
+            "temp": 20,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T14:00:00Z",
+            "temp": 19.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T15:00:00Z",
+            "temp": 19.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T16:00:00Z",
+            "temp": 19.6,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T17:00:00Z",
+            "temp": 19.6,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T18:00:00Z",
+            "temp": 19.1,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T19:00:00Z",
+            "temp": 18.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T20:00:00Z",
+            "temp": 18.2,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T21:00:00Z",
+            "temp": 17.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T22:00:00Z",
+            "temp": 17,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T23:00:00Z",
+            "temp": 17.2,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T00:00:00Z",
+            "temp": 17.1,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T01:00:00Z",
+            "temp": 17.3,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T02:00:00Z",
+            "temp": 17.4,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T03:00:00Z",
+            "temp": 16.9,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T04:00:00Z",
+            "temp": 16.8,
+            "precip": 0
           }
         ]
       },
       "uv": [
         {
-          "date": "2026-12-12",
+          "date": "2026-12-13",
           "index": 2,
           "period": null
         },
         {
-          "date": "2026-12-13",
-          "index": 2.1,
-          "period": null
-        },
-        {
           "date": "2026-12-14",
-          "index": 2.6,
+          "index": 1.3,
           "period": null
         },
         {
           "date": "2026-12-15",
-          "index": 2.9,
+          "index": 2.3,
+          "period": null
+        },
+        {
+          "date": "2026-12-16",
+          "index": 2.8,
           "period": null
         }
       ]
@@ -1756,23 +1756,13 @@
       "lat": 37.7415,
       "lon": -25.6677,
       "area": "AOR",
-      "forecast_updated": "2026-12-12T11:31:03",
+      "forecast_updated": "2026-12-13T04:31:02",
       "daily": [
         {
-          "date": "2026-12-12",
-          "tmin": 15,
-          "tmax": 19,
-          "rain_prob": 98,
-          "weather": "Aguaceiros/chuva fracos",
-          "weather_id": 7,
-          "wind_dir": "SO",
-          "wind_class": "Fraco"
-        },
-        {
           "date": "2026-12-13",
-          "tmin": 17.1,
-          "tmax": 19.5,
-          "rain_prob": 60,
+          "tmin": 16,
+          "tmax": 20,
+          "rain_prob": 59,
           "weather": "Céu parcialmente nublado",
           "weather_id": 3,
           "wind_dir": "SO",
@@ -1780,8 +1770,8 @@
         },
         {
           "date": "2026-12-14",
-          "tmin": 16.8,
-          "tmax": 19.5,
+          "tmin": 17,
+          "tmax": 20,
           "rain_prob": 100,
           "weather": "Chuva/aguaceiros",
           "weather_id": 9,
@@ -1791,18 +1781,28 @@
         {
           "date": "2026-12-15",
           "tmin": 11.7,
-          "tmax": 17.9,
-          "rain_prob": 96,
-          "weather": "Aguaceiros/chuva",
-          "weather_id": 6,
+          "tmax": 17.4,
+          "rain_prob": 80,
+          "weather": "Aguaceiros/chuva fracos",
+          "weather_id": 7,
           "wind_dir": "N",
           "wind_class": "Moderado"
         },
         {
           "date": "2026-12-16",
-          "tmin": 11.6,
-          "tmax": 17.1,
-          "rain_prob": 31,
+          "tmin": 11.8,
+          "tmax": 16,
+          "rain_prob": 6,
+          "weather": "Céu parcialmente nublado",
+          "weather_id": 3,
+          "wind_dir": "N",
+          "wind_class": "Moderado"
+        },
+        {
+          "date": "2026-12-17",
+          "tmin": 13.9,
+          "tmax": 17.2,
+          "rain_prob": 6,
           "weather": "Céu parcialmente nublado",
           "weather_id": 3,
           "wind_dir": "NO",
@@ -1813,100 +1813,15 @@
         "station": "P. Delgada (Aeródromo)",
         "station_id": "1200512",
         "distance_km": 2,
-        "time": "2026-12-12T11:00:00Z",
-        "temperature_c": 17.8,
-        "humidity_pct": 88,
-        "pressure_hpa": 1029.2,
-        "wind_kmh": 5,
-        "wind_dir": "O",
+        "time": "2026-12-13T04:00:00Z",
+        "temperature_c": 17.9,
+        "humidity_pct": 90,
+        "pressure_hpa": 1027.9,
+        "wind_kmh": 9.7,
+        "wind_dir": "SO",
         "precip_mm": 0,
-        "radiation_kjm2": 660.1,
+        "radiation_kjm2": 0,
         "series_24h": [
-          {
-            "t": "2026-12-11T12:00:00Z",
-            "temp": 19,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T13:00:00Z",
-            "temp": 18.9,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T14:00:00Z",
-            "temp": 19.5,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T15:00:00Z",
-            "temp": 19.5,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T16:00:00Z",
-            "temp": 19.3,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T17:00:00Z",
-            "temp": 18.9,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T18:00:00Z",
-            "temp": 18.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T19:00:00Z",
-            "temp": 18.1,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T20:00:00Z",
-            "temp": 18.1,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T21:00:00Z",
-            "temp": 18.1,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T22:00:00Z",
-            "temp": 18,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T23:00:00Z",
-            "temp": 18.1,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T00:00:00Z",
-            "temp": 18.2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T01:00:00Z",
-            "temp": 18.2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T02:00:00Z",
-            "temp": 18.1,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T03:00:00Z",
-            "temp": 17.6,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T04:00:00Z",
-            "temp": 17.5,
-            "precip": 0.1
-          },
           {
             "t": "2026-12-12T05:00:00Z",
             "temp": 17.6,
@@ -1941,28 +1856,113 @@
             "t": "2026-12-12T11:00:00Z",
             "temp": 17.8,
             "precip": 0
+          },
+          {
+            "t": "2026-12-12T12:00:00Z",
+            "temp": 19,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T13:00:00Z",
+            "temp": 19.1,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T14:00:00Z",
+            "temp": 19.4,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T15:00:00Z",
+            "temp": 19.4,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T16:00:00Z",
+            "temp": 19.5,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T17:00:00Z",
+            "temp": 19.4,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T18:00:00Z",
+            "temp": 19,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T19:00:00Z",
+            "temp": 18,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T20:00:00Z",
+            "temp": 17.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T21:00:00Z",
+            "temp": 17.9,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T22:00:00Z",
+            "temp": 17.8,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T23:00:00Z",
+            "temp": 17.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T00:00:00Z",
+            "temp": 17.1,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T01:00:00Z",
+            "temp": 17.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T02:00:00Z",
+            "temp": 17.8,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T03:00:00Z",
+            "temp": 17.8,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T04:00:00Z",
+            "temp": 17.9,
+            "precip": 0
           }
         ]
       },
       "uv": [
         {
-          "date": "2026-12-12",
-          "index": 1.5,
-          "period": null
-        },
-        {
           "date": "2026-12-13",
-          "index": 1.8,
+          "index": 1.9,
           "period": null
         },
         {
           "date": "2026-12-14",
-          "index": 1.2,
+          "index": 1.5,
           "period": null
         },
         {
           "date": "2026-12-15",
           "index": 1.5,
+          "period": null
+        },
+        {
+          "date": "2026-12-16",
+          "index": 1.2,
           "period": null
         }
       ]
@@ -1973,18 +1973,8 @@
       "lat": 38.67,
       "lon": -27.22,
       "area": "ACE",
-      "forecast_updated": "2026-12-12T11:31:03",
+      "forecast_updated": "2026-12-13T04:31:02",
       "daily": [
-        {
-          "date": "2026-12-12",
-          "tmin": 14,
-          "tmax": 19,
-          "rain_prob": 92,
-          "weather": "Aguaceiros/chuva",
-          "weather_id": 6,
-          "wind_dir": "SO",
-          "wind_class": "Fraco"
-        },
         {
           "date": "2026-12-13",
           "tmin": 17,
@@ -1997,32 +1987,42 @@
         },
         {
           "date": "2026-12-14",
-          "tmin": 13.6,
-          "tmax": 17.9,
+          "tmin": 13,
+          "tmax": 18,
           "rain_prob": 100,
-          "weather": "Chuva/aguaceiros",
-          "weather_id": 9,
+          "weather": "Aguaceiros/chuva",
+          "weather_id": 6,
           "wind_dir": "SO",
           "wind_class": "Moderado"
         },
         {
           "date": "2026-12-15",
-          "tmin": 10.8,
-          "tmax": 14.3,
-          "rain_prob": 80,
+          "tmin": 11.1,
+          "tmax": 14.1,
+          "rain_prob": 67,
           "weather": "Aguaceiros/chuva fracos",
           "weather_id": 7,
-          "wind_dir": "NO",
+          "wind_dir": "N",
           "wind_class": "Moderado"
         },
         {
           "date": "2026-12-16",
-          "tmin": 11.9,
-          "tmax": 15.7,
-          "rain_prob": 71,
-          "weather": "Aguaceiros/chuva fracos",
-          "weather_id": 7,
+          "tmin": 11.4,
+          "tmax": 15.9,
+          "rain_prob": 25,
+          "weather": "Céu parcialmente nublado",
+          "weather_id": 3,
           "wind_dir": "NO",
+          "wind_class": "Fraco"
+        },
+        {
+          "date": "2026-12-17",
+          "tmin": 13.6,
+          "tmax": 17.1,
+          "rain_prob": 69,
+          "weather": "Chuva fraca ou chuvisco",
+          "weather_id": 10,
+          "wind_dir": "O",
           "wind_class": "Moderado"
         }
       ],
@@ -2030,100 +2030,15 @@
         "station": "Angra do Heroísmo",
         "station_id": "1200511",
         "distance_km": 1,
-        "time": "2026-12-12T11:00:00Z",
-        "temperature_c": 17.8,
-        "humidity_pct": 86,
-        "pressure_hpa": 1028.8,
-        "wind_kmh": 4.7,
-        "wind_dir": "SE",
+        "time": "2026-12-13T04:00:00Z",
+        "temperature_c": 17.2,
+        "humidity_pct": 98,
+        "pressure_hpa": 1027,
+        "wind_kmh": 8.3,
+        "wind_dir": "SO",
         "precip_mm": 0,
-        "radiation_kjm2": 641.5,
+        "radiation_kjm2": 0,
         "series_24h": [
-          {
-            "t": "2026-12-11T12:00:00Z",
-            "temp": 18.2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T13:00:00Z",
-            "temp": 18.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T14:00:00Z",
-            "temp": 18.3,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T15:00:00Z",
-            "temp": 18.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T16:00:00Z",
-            "temp": 18.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T17:00:00Z",
-            "temp": 18,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T18:00:00Z",
-            "temp": 17.6,
-            "precip": 0.5
-          },
-          {
-            "t": "2026-12-11T19:00:00Z",
-            "temp": 17.2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T20:00:00Z",
-            "temp": 17,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T21:00:00Z",
-            "temp": 17.4,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T22:00:00Z",
-            "temp": 17.3,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-11T23:00:00Z",
-            "temp": 17.3,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T00:00:00Z",
-            "temp": 17.1,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T01:00:00Z",
-            "temp": 17.3,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T02:00:00Z",
-            "temp": 17,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T03:00:00Z",
-            "temp": 17.2,
-            "precip": 0
-          },
-          {
-            "t": "2026-12-12T04:00:00Z",
-            "temp": 17.2,
-            "precip": 0
-          },
           {
             "t": "2026-12-12T05:00:00Z",
             "temp": 17,
@@ -2158,28 +2073,113 @@
             "t": "2026-12-12T11:00:00Z",
             "temp": 17.8,
             "precip": 0
+          },
+          {
+            "t": "2026-12-12T12:00:00Z",
+            "temp": 18.4,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T13:00:00Z",
+            "temp": 18.8,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T14:00:00Z",
+            "temp": 18.7,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T15:00:00Z",
+            "temp": 18.8,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T16:00:00Z",
+            "temp": 18.5,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T17:00:00Z",
+            "temp": 18.4,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T18:00:00Z",
+            "temp": 17.9,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T19:00:00Z",
+            "temp": 17.4,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T20:00:00Z",
+            "temp": 17.3,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T21:00:00Z",
+            "temp": 16.8,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T22:00:00Z",
+            "temp": 17,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-12T23:00:00Z",
+            "temp": 17.2,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T00:00:00Z",
+            "temp": 17.2,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T01:00:00Z",
+            "temp": 17.2,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T02:00:00Z",
+            "temp": 17.1,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T03:00:00Z",
+            "temp": 16.8,
+            "precip": 0
+          },
+          {
+            "t": "2026-12-13T04:00:00Z",
+            "temp": 17.2,
+            "precip": 0
           }
         ]
       },
       "uv": [
         {
-          "date": "2026-12-12",
-          "index": 1.8,
-          "period": null
-        },
-        {
           "date": "2026-12-13",
-          "index": 1.8,
+          "index": 1.7,
           "period": null
         },
         {
           "date": "2026-12-14",
-          "index": 0.4,
+          "index": 0.5,
           "period": null
         },
         {
           "date": "2026-12-15",
-          "index": 1.5,
+          "index": 1.4,
+          "period": null
+        },
+        {
+          "date": "2026-12-16",
+          "index": 1.1,
           "period": null
         }
       ]
@@ -2187,21 +2187,21 @@
   ],
   "warnings": [
     {
-      "area": "Açores · grupo oriental",
-      "area_id": "AOR",
-      "type": "Precipitação",
-      "level": "yellow",
-      "start": "2026-12-11T21:00:00",
-      "end": "2026-12-12T18:00:00",
-      "text": "Precipitação por vezes FORTE, podendo ser acompanhada por trovoada."
-    },
-    {
       "area": "Bragança",
       "area_id": "BGC",
       "type": "Nevoeiro",
       "level": "yellow",
-      "start": "2026-12-12T10:25:00",
-      "end": "2026-12-14T12:00:00",
+      "start": "2026-12-13T00:44:00",
+      "end": "2026-12-15T12:00:00",
+      "text": "Persistência superior a 48 horas, com possibilidade de formação de gelo em alguns locais."
+    },
+    {
+      "area": "Guarda",
+      "area_id": "GDA",
+      "type": "Nevoeiro",
+      "level": "yellow",
+      "start": "2026-12-13T00:44:00",
+      "end": "2026-12-15T12:00:00",
       "text": "Persistência superior a 48 horas, com possibilidade de formação de gelo em alguns locais."
     },
     {
@@ -2209,25 +2209,16 @@
       "area_id": "VIS",
       "type": "Nevoeiro",
       "level": "yellow",
-      "start": "2026-12-12T10:25:00",
+      "start": "2026-12-13T01:00:00",
       "end": "2026-12-14T12:00:00",
       "text": "Persistência superior a 48 horas, em especial na parte leste do distrito, com possibilidade de formação de gelo em alguns locais."
-    },
-    {
-      "area": "Guarda",
-      "area_id": "GDA",
-      "type": "Nevoeiro",
-      "level": "yellow",
-      "start": "2026-12-12T10:25:00",
-      "end": "2026-12-14T12:00:00",
-      "text": "Persistência superior a 48 horas, com possibilidade de formação de gelo em alguns locais."
     },
     {
       "area": "Vila Real",
       "area_id": "VRL",
       "type": "Nevoeiro",
       "level": "yellow",
-      "start": "2026-12-12T10:25:00",
+      "start": "2026-12-13T01:00:00",
       "end": "2026-12-14T12:00:00",
       "text": "Persistência superior a 48 horas, em especial na parte leste do distrito, com possibilidade de formação de gelo em alguns locais."
     }
