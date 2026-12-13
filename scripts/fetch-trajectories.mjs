@@ -63,6 +63,10 @@ async function trajectory(s) {
     if (!e.limit) throw e;
     past = await vectors(s.id, fmt(new Date(e.limit.getTime() + 2 * DAY)), fmt(now), s.step);
   }
+  // o passo grosso (60 dias nas Voyager) pode deixar o último ponto semanas atrás: junta-se a posição de hoje
+  if (past.length && fmt(now) > past.at(-1)[0]) {
+    try { const today = await vectors(s.id, fmt(now), fmt(new Date(now.getTime() + DAY)), '1d'); if (today[0] && today[0][0] > past.at(-1)[0]) past.push(today[0]); } catch { /* fica o último ponto */ }
+  }
   let future = [];
   if (s.future) {
     const stop = new Date(now.getTime() + s.future * 365.25 * DAY);

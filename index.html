@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="css/home.css?v=c03b1d9b0f">
 <link rel="stylesheet" href="css/terra.css?v=f0028c33a4">
 <link rel="stylesheet" href="css/pesquisa.css?v=fdb001bb42">
-<link rel="stylesheet" href="css/visual.css?v=d33a0b9558">
+<link rel="stylesheet" href="css/visual.css?v=1063650c92">
 <script>try{var p=JSON.parse(localStorage.getItem('cosmos.prefs')||'{}');if(p.mode)document.documentElement.dataset.theme=p.mode;if(p.reduceMotion)document.documentElement.classList.add('reduce-motion')}catch(e){}</script>
 <script src="js/compat.js?v=5b2a980d29"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three-0.170.0/three.module.min.js"}}</script>
@@ -1750,6 +1750,11 @@
         <p class="page-intro"><a class="inline-cta" href="/missoes/index.html">Base de dados com todas as missões, ativas e históricas →</a></p>
       </div>
 
+      <section class="ss-sec" aria-labelledby="orxMisH">
+        <div class="home-sec-head"><div><span class="home-kicker">Trajetórias reais · NASA/JPL Horizons</span><h2 id="orxMisH" class="sec-h2">Onde estão <em>as sondas</em></h2></div></div>
+        <p class="ss-intro">O percurso das Voyager desde 1977, da New Horizons até Plutão e além, e das sondas que vão agora a caminho de Júpiter, de Mercúrio e do asteroide Psyche. A linha tracejada é a trajetória prevista.</p>
+        <div id="orxMissions"><div class="home-empty">A carregar as trajetórias…</div></div>
+      </section>
       <div class="missions-grid">
         <div class="mission" data-mission="bepicolombo">
           <div class="mission-image-wrap"><img class="mission-image" alt="Sonda BepiColombo" style="display:none" loading="lazy"><div class="mission-image-fallback"><div class="mission-fallback-glyph">☿</div><div class="mission-fallback-text">BepiColombo<br>Órbita de Mercúrio</div></div></div>
@@ -1895,6 +1900,18 @@
           <div class="mission-credit">Fonte: <a href="https://cneos.jpl.nasa.gov/apophis/" target="_blank" rel="noopener">NASA/JPL</a></div>
         </div>
       </div>
+    
+      <section class="ss-sec" aria-labelledby="tlH">
+        <div class="home-sec-head"><div><span class="home-kicker">Linha temporal</span><h2 id="tlH" class="sec-h2">Próximos <em>marcos</em></h2></div><a class="home-link" href="/missoes/index.html">Todas as missões →</a></div>
+        <div id="misTimeline"><div class="home-empty">A carregar os marcos…</div></div>
+      </section>
+
+      <section class="ss-sec" aria-labelledby="galH">
+        <div class="home-sec-head"><div><span class="home-kicker">Galeria · NASA Image and Video Library</span><h2 id="galH" class="sec-h2">As imagens <em>mais recentes</em></h2></div></div>
+        <div class="gal-tabs plan-row" id="galTabs" role="tablist" aria-label="Missão"></div>
+        <ul class="gal-grid" id="galGrid" aria-live="polite"></ul>
+        <p class="sky-note" id="galNote"></p>
+      </section>
     </div>
   </section>
 
@@ -1903,77 +1920,25 @@
     <div class="container">
       <div class="page-header">
         <nav class="subnav" aria-label="Universo"><a href="#sistema-solar" data-route="sistema-solar" aria-current="page">Sistema Solar</a><a href="#constelacoes" data-route="constelacoes">Constelações</a><a href="/universo-profundo/index.html">Universo profundo</a><a href="/exoplanetas/index.html">Exoplanetas</a></nav>
-        <span class="eyebrow">Planetas · Lua · APOD</span>
+        <span class="eyebrow">Planetas · Lua · eclipses · asteroides</span>
         <h1 class="page-h1">Sistema <em>Solar</em></h1>
-        <p class="page-intro">Um orrery é um modelo mecânico do sistema solar. Este é digital e <em>ilustrativo, fora de escala</em>: Mercúrio dá uma volta em 6 segundos e Neptuno em 2 minutos e meio, mas na realidade Neptuno demora 684 vezes mais do que Mercúrio. Em baixo: a fase da Lua para hoje, calculada em tempo real, e a imagem astronómica do dia da NASA.</p>
+        <p class="page-intro">Os planetas nas posições reais, o tamanho de cada mundo comparado à escala, as fases da Lua, os eclipses que aí vêm e os asteroides que passam perto. Tudo calculado no teu browser ou com dados da NASA, com a fonte indicada.</p>
         <p class="page-intro"><a class="inline-cta" href="/universo/index.html">Ficha de cada corpo do Sistema Solar →</a> · <a class="inline-cta" href="/exoplanetas/index.html">Catálogo de exoplanetas →</a> · <a class="inline-cta" href="/universo-profundo/index.html">Universo profundo →</a></p>
       </div>
 
-      <div class="orrery-section">
-        <div class="orrery-container">
-          <svg class="orrery-svg" viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="sunOrreryGrad" cx="50%" cy="50%">
-                <stop offset="0%" stop-color="#FFF3C0"/>
-                <stop offset="60%" stop-color="#E8975E"/>
-                <stop offset="100%" stop-color="#B47548"/>
-              </radialGradient>
-              <radialGradient id="sunHalo" cx="50%" cy="50%">
-                <stop offset="30%" stop-color="rgba(232,151,94,0.4)"/>
-                <stop offset="100%" stop-color="rgba(232,151,94,0)"/>
-              </radialGradient>
-            </defs>
-            <circle cx="350" cy="350" r="60" fill="url(#sunHalo)"/>
-            <circle class="orbit-ring" cx="350" cy="350" r="70"/>
-            <circle class="orbit-ring" cx="350" cy="350" r="100"/>
-            <circle class="orbit-ring" cx="350" cy="350" r="135"/>
-            <circle class="orbit-ring" cx="350" cy="350" r="175"/>
-            <circle class="orbit-ring" cx="350" cy="350" r="230"/>
-            <circle class="orbit-ring" cx="350" cy="350" r="275"/>
-            <circle class="orbit-ring" cx="350" cy="350" r="315"/>
-            <circle class="orbit-ring" cx="350" cy="350" r="345"/>
-            <circle cx="350" cy="350" r="22" fill="url(#sunOrreryGrad)"/>
-            <g class="orbit-mercury"><circle class="planet-dot" cx="420" cy="350" r="3" fill="#8C7853"/></g>
-            <g class="orbit-venus"><circle class="planet-dot" cx="450" cy="350" r="5" fill="#E8B87A"/></g>
-            <g class="orbit-earth">
-              <g transform="translate(485 350)">
-                <circle class="planet-dot" r="5.5" fill="#4A7BA8"/>
-                <circle cx="10" cy="0" r="1.5" fill="#B0B0B0"/>
-              </g>
-            </g>
-            <g class="orbit-mars"><circle class="planet-dot" cx="525" cy="350" r="4" fill="#C1440E"/></g>
-            <g class="orbit-jupiter">
-              <circle class="planet-dot" cx="580" cy="350" r="13" fill="#C9986A"/>
-              <ellipse cx="580" cy="350" rx="13" ry="3" fill="none" stroke="#8B6B3F" stroke-width="0.5" opacity="0.5"/>
-            </g>
-            <g class="orbit-saturn">
-              <g transform="translate(625 350)">
-                <circle class="planet-dot" r="11" fill="#E4C580"/>
-                <ellipse rx="20" ry="4" fill="none" stroke="#B8A060" stroke-width="1.5" opacity="0.7"/>
-              </g>
-            </g>
-            <g class="orbit-uranus"><circle class="planet-dot" cx="665" cy="350" r="7" fill="#8DE0E8"/></g>
-            <g class="orbit-neptune"><circle class="planet-dot" cx="695" cy="350" r="7" fill="#3B7BD8"/></g>
-            <text x="350" y="390" text-anchor="middle" fill="var(--corona)" font-family="Space Mono" font-size="9" letter-spacing="0.2em">SOL</text>
-            <text x="350" y="30" text-anchor="middle" class="planet-label">NEPTUNO · 165 anos</text>
-            <text x="350" y="670" text-anchor="middle" class="planet-label">ÓRBITAS EM ESCALA TEMPORAL COMPRIMIDA</text>
-          </svg>
-        </div>
+      <section class="ss-sec" aria-labelledby="orxH">
+        <div class="home-sec-head"><div><span class="home-kicker">Posições reais · calculadas agora</span><h2 id="orxH" class="sec-h2">Explorador do <em>Sistema Solar</em></h2></div></div>
+        <p class="ss-intro">Os planetas onde estão de facto, hoje ou em qualquer data, e as sondas no percurso real que o JPL regista. Arrasta para rodar, muda a data ou anima o tempo; toca num planeta ou numa sonda.</p>
+        <div id="orxMain"><div class="home-empty">A calcular as posições…</div></div>
+        <p class="sky-note">Planetas: posições do Astronomy Engine (modelo VSOP87), no teu browser. Sondas: vetores heliocêntricos do <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">NASA/JPL Horizons</a>, atualizados uma vez por dia. Plano de referência: a eclíptica (o plano da órbita da Terra). Os planetas estão desenhados muito maiores do que seriam à escala.</p>
+      </section>
 
-        <div class="sim-note">◇ Simulação ilustrativa: nem os períodos orbitais nem as distâncias respeitam as proporções reais. Para posições reais, vê o calendário calculado.</div>
-        <div class="planets-strip">
-          <div class="planet-info"><div class="planet-name">Mercúrio</div><div class="planet-data">Órbita: <strong>88 d</strong><br>Ø: 4.879 km</div></div>
-          <div class="planet-info"><div class="planet-name">Vénus</div><div class="planet-data">Órbita: <strong>225 d</strong><br>Ø: 12.104 km</div></div>
-          <div class="planet-info"><div class="planet-name">Terra</div><div class="planet-data">Órbita: <strong>365 d</strong><br>Ø: 12.742 km</div></div>
-          <div class="planet-info"><div class="planet-name">Marte</div><div class="planet-data">Órbita: <strong>687 d</strong><br>Ø: 6.779 km</div></div>
-          <div class="planet-info"><div class="planet-name">Júpiter</div><div class="planet-data">Órbita: <strong>11.9 a</strong><br>Ø: 139.820 km</div></div>
-          <div class="planet-info"><div class="planet-name">Saturno</div><div class="planet-data">Órbita: <strong>29.5 a</strong><br>Ø: 116.460 km</div></div>
-          <div class="planet-info"><div class="planet-name">Urano</div><div class="planet-data">Órbita: <strong>84 a</strong><br>Ø: 50.724 km</div></div>
-          <div class="planet-info"><div class="planet-name">Neptuno</div><div class="planet-data">Órbita: <strong>165 a</strong><br>Ø: 49.244 km</div></div>
-        </div>
-      </div>
+      <section class="ss-sec" aria-labelledby="cmpH">
+        <div class="home-sec-head"><div><span class="home-kicker">Comparação</span><h2 id="cmpH" class="sec-h2">Quão grande é <em>cada planeta</em>?</h2></div></div>
+        <div id="cmpBodies"><div class="home-empty">A preparar…</div></div>
+      </section>
 
-      <div class="moon-apod">
+<div class="moon-apod">
         <div class="moon-widget">
           <h3>Lua · Hoje</h3>
           <div class="moon-widget-sub">Fase calculada em tempo real</div>
@@ -2001,6 +1966,18 @@
           <a class="apod-link" href="/imagem-do-dia/index.html">Arquivo das imagens do dia →</a>
         </div>
       </div>
+    
+      <section class="ss-sec" aria-labelledby="lcH">
+        <div class="home-sec-head"><div><span class="home-kicker">Lua</span><h2 id="lcH" class="sec-h2">Calendário <em>lunar</em></h2></div><a class="home-link" href="#calendario" data-route="calendario">Almanaque completo →</a></div>
+        <div class="ss-two"><div id="lunarCal"><div class="home-empty">A calcular as fases…</div></div>
+          <div><h3 class="cx-h3" style="margin-bottom:12px">Próximos eclipses</h3><div id="eclipseList"><div class="home-empty">A calcular os eclipses…</div></div></div></div>
+      </section>
+
+      <section class="ss-sec" aria-labelledby="apH">
+        <div class="home-sec-head"><div><span class="home-kicker">Asteroides · NASA/JPL</span><h2 id="apH" class="sec-h2">Passagens <em>perto da Terra</em></h2></div><a class="home-link" href="/asteroides/index.html">Todos os asteroides →</a></div>
+        <div id="approachChart"><div class="home-empty">A carregar as aproximações…</div></div>
+        <p class="muted">As chuvas de meteoros, com datas e horas para Portugal, estão no <a href="#calendario" data-route="calendario">almanaque</a>.</p>
+      </section>
     </div>
   </section>
 
@@ -3257,6 +3234,8 @@ loadTests();
 <script src="js/planetas.js?v=d9ad894368" defer></script>
 <script src="js/pesquisa.js?v=d28686e650" defer></script>
 <script src="js/nasa-img.js?v=599b2029d5" defer></script>
+<script src="js/sistema.js?v=f81220e85b" defer></script>
+<script src="js/galeria.js?v=982bfd58fe" defer></script>
 <script src="js/constelacoes.js?v=1b3fd8907e" defer></script>
 <script src="js/ceu.js?v=e28cfef081" defer></script>
 <script src="js/calendario.js?v=a0c0347d3d" defer></script>
