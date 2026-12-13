@@ -1,18 +1,18 @@
-# Auditoria de navegação · 2026-12-11T22:20:56+00:00
+# Auditoria de navegação · 2026-12-11T23:31:30+00:00
 
 Base: http://localhost:8791/
 
 | Indicador | Valor |
 | --- | --- |
-| total | 2901 |
-| ok | 2760 |
+| total | 3063 |
+| ok | 2919 |
 | falhas | 0 |
-| avisos | 32 |
-| nao_visiveis | 109 |
-| internas | 1686 |
-| externas | 171 |
+| avisos | 33 |
+| nao_visiveis | 111 |
+| internas | 1693 |
+| externas | 176 |
 | externas_verificadas | False |
-| rotas | 14 |
+| rotas | 15 |
 | rotas_inacessiveis | [] |
 | erros_js | 0 |
 
@@ -24,6 +24,9 @@ Base: http://localhost:8791/
 Call log:
   - waiting for locator("[data-au |
 | `button#calExport` | calendario |  | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+Call log:
+  - waiting for locator("[data-au |
+| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Júpiter | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
 | `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Sírio | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
