@@ -60,10 +60,13 @@ export function parseCaps(xml) {
     const def = block.match(/<Dimension>[\s\S]*?<Default>([^<]+)<\/Default>/)?.[1] || null;
     const vals = [...block.matchAll(/<Value>([^<]+)<\/Value>/g)].map(m => m[1]);
     const legend = [...block.matchAll(/<LegendURL[^>]*xlink:href="([^"]+)"/g)].map(m => m[1]);
+    // o documento de capacidades aponta para o mapa de cores oficial de cada camada (o nome nem sempre é o id da camada)
+    const colormap = [...block.matchAll(/<ows:Metadata\b[^>]*>/g)].map(m => m[0]).filter(t => /colormap/i.test(t)).map(t => (t.match(/xlink:href="([^"]+)"/) || [])[1]).filter(Boolean).sort((x, y) => (/v1\.3/.test(y) - /v1\.3/.test(x)))[0] || null;
     out[id] = {
       matrix_set: sets[0]?.name || null, max_zoom: sets[0]?.level ?? null,
       ext: fmt === 'jpeg' ? 'jpg' : fmt || null, default_date: def,
       range: vals.length ? vals[vals.length - 1] : null,
+      colormap,
       legend: legend.find(u => u.endsWith('.svg') && /H\.svg$|horizontal/i.test(u)) || legend.find(u => u.endsWith('.png')) || legend[0] || null,
     };
   }
@@ -97,7 +100,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       if (!layers.some(l => l.group === 'base')) throw new Error('nenhuma camada de base disponível no GIBS');
       // Legendas oficiais: mapas de cores do GIBS (unidades e cores de cada valor), para as camadas de dados.
       for (const l of layers.filter((x) => x.group === 'overlay')) {
-        try { l.scale = parseColormap(await http(`https://gibs.earthdata.nasa.gov/colormaps/v1.3/${l.id}.xml`, { as: 'text', timeoutMs: 20000 })); } catch (e) { console.warn(`[gibs] legenda de ${l.id}: ${e.message}`); }
+        const url = l.colormap || `https://gibs.earthdata.nasa.gov/colormaps/v1.3/${l.id}.xml`;
+        try { l.scale = parseColormap(await http(url, { as: 'text', timeoutMs: 20000 })); } catch (e) { console.warn(`[gibs] legenda de ${l.id} (${url}): ${e.message}`); }
       }
       const em_falta = CAMADAS.filter(c => !layers.find(l => l.id === c.id)).map(c => c.id || c.title);
       // Globo 3D: imagem global equirretangular pedida ao WMS do GIBS (EPSG:4326). Testar um pedido pequeno.
