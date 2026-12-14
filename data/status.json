@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "updated": "2026-12-13T22:49:22.384Z",
+    "updated": "2026-12-14T09:00:04.856Z",
     "note": "Estado de cada fonte de dados. \"last_success\" é a data do dado mostrado no site."
   },
   "feeds": {
@@ -10,9 +10,9 @@
       "source_url": "https://science.nasa.gov/apod/",
       "kind": "periodico",
       "file": "data/apod.json",
-      "last_attempt": "2026-12-13T22:48:34.162Z",
+      "last_attempt": "2026-12-14T08:59:33.067Z",
       "ok": true,
-      "last_success": "2026-12-13T22:48:34.162Z",
+      "last_success": "2026-12-14T08:59:33.067Z",
       "error": null
     },
     "launches": {
@@ -21,9 +21,9 @@
       "source_url": "https://thespacedevs.com/llapi",
       "kind": "previsao",
       "file": "data/launches.json",
-      "last_attempt": "2026-12-13T22:48:37.506Z",
+      "last_attempt": "2026-12-14T08:59:53.251Z",
       "ok": true,
-      "last_success": "2026-12-13T22:48:37.506Z",
+      "last_success": "2026-12-14T08:59:53.251Z",
       "error": null,
       "items": 20
     },
@@ -33,9 +33,9 @@
       "source_url": "https://spaceflightnewsapi.net/",
       "kind": "periodico",
       "file": "data/news.json",
-      "last_attempt": "2026-12-13T22:48:38.527Z",
+      "last_attempt": "2026-12-14T08:59:53.596Z",
       "ok": true,
-      "last_success": "2026-12-13T22:48:38.527Z",
+      "last_success": "2026-12-14T08:59:53.596Z",
       "error": null,
       "items": 18
     },
@@ -45,9 +45,9 @@
       "source_url": "https://www.swpc.noaa.gov/",
       "kind": "periodico",
       "file": "data/space-weather.json",
-      "last_attempt": "2026-12-13T22:48:39.890Z",
+      "last_attempt": "2026-12-14T08:59:54.907Z",
       "ok": true,
-      "last_success": "2026-12-13T22:48:39.890Z",
+      "last_success": "2026-12-14T08:59:54.907Z",
       "error": null
     },
     "tle": {
@@ -56,9 +56,9 @@
       "source_url": "https://celestrak.org/",
       "kind": "periodico",
       "file": "data/tle.json",
-      "last_attempt": "2026-12-13T22:48:41.788Z",
+      "last_attempt": "2026-12-14T08:59:56.519Z",
       "ok": true,
-      "last_success": "2026-12-13T22:48:41.788Z",
+      "last_success": "2026-12-14T08:59:56.519Z",
       "error": null,
       "items": 3
     },
@@ -68,9 +68,9 @@
       "source_url": "https://science.nasa.gov/mars/",
       "kind": "periodico",
       "file": "data/mars-photos.json",
-      "last_attempt": "2026-12-13T22:48:42.670Z",
+      "last_attempt": "2026-12-14T08:59:56.861Z",
       "ok": true,
-      "last_success": "2026-12-13T22:48:42.670Z",
+      "last_success": "2026-12-14T08:59:56.861Z",
       "error": null
     },
     "mission-images": {
@@ -103,9 +103,9 @@
       "source_url": "https://cneos.jpl.nasa.gov/ca/",
       "kind": "previsao",
       "file": "data/close-approaches.json",
-      "last_attempt": "2026-12-13T22:48:41.154Z",
+      "last_attempt": "2026-12-14T08:59:56.242Z",
       "ok": true,
-      "last_success": "2026-12-13T22:48:41.154Z",
+      "last_success": "2026-12-14T08:59:56.242Z",
       "error": null,
       "items": 137
     },
@@ -127,9 +127,9 @@
       "source_url": "https://api.ipma.pt/",
       "kind": "periodico",
       "file": "data/atmosfera.json",
-      "last_attempt": "2026-12-13T22:48:43.414Z",
+      "last_attempt": "2026-12-14T08:59:57.509Z",
       "ok": true,
-      "last_success": "2026-12-13T22:48:43.414Z",
+      "last_success": "2026-12-14T08:59:57.509Z",
       "error": null,
       "items": 10
     },
@@ -139,10 +139,10 @@
       "source_url": "https://www.ipma.pt/pt/maritima/",
       "kind": "previsao",
       "file": "data/oceanos.json",
-      "last_attempt": "2026-12-13T22:48:45.750Z",
+      "last_attempt": "2026-12-14T09:00:00.562Z",
       "ok": true,
       "error": null,
-      "last_success": "2026-12-13T22:48:45.750Z",
+      "last_success": "2026-12-14T09:00:00.562Z",
       "items": 12
     },
     "openmeteo": {
@@ -151,9 +151,9 @@
       "source_url": "https://open-meteo.com/",
       "kind": "previsao",
       "file": "data/openmeteo.json",
-      "last_attempt": "2026-12-13T22:48:45.982Z",
+      "last_attempt": "2026-12-14T09:00:00.977Z",
       "ok": true,
-      "last_success": "2026-12-13T22:48:45.982Z",
+      "last_success": "2026-12-14T09:00:00.977Z",
       "error": null,
       "items": 25
     },
