@@ -4,18 +4,18 @@
     "source": "CelesTrak · catálogo de satélites ativos",
     "source_url": "https://celestrak.org/NORAD/elements/",
     "kind": "periodico",
-    "fetched_at": "2026-12-13T22:49:03.501Z"
+    "fetched_at": "2026-12-15T06:41:11.604Z"
   },
   "totals": {
-    "active": 16959
+    "active": 16966
   },
   "constellations": [
     {
       "key": "starlink",
       "name": "Starlink",
       "operator": "SpaceX · EUA",
-      "count": 11154,
-      "pct": 65.8
+      "count": 11151,
+      "pct": 65.7
     },
     {
       "key": "oneweb",
@@ -35,7 +35,7 @@
       "key": "guowang",
       "name": "Guowang",
       "operator": "China SatNet · China",
-      "count": 270,
+      "count": 279,
       "pct": 1.6
     },
     {
@@ -56,7 +56,7 @@
       "key": "outros",
       "name": "Outros satélites ativos",
       "operator": "vários",
-      "count": 4070,
+      "count": 4071,
       "pct": 24
     }
   ]

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-20-lancamento-starship-starlink-group-31-3-starship-flight-16.html@cosmos
+DTSTAMP:20261220T210000Z
+DTSTART:20261220T210000Z
+DTEND:20261220T220000Z
+SUMMARY:Lançamento · Starship | Starlink Group 31-3 (Starship Flight 16)
+DESCRIPTION:SpaceX · A confirmar https://cosmos-mzht.onrender.com/eventos/2026-12-20-lancamento-starship-starlink-group-31-3-starship-flight-16.html
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-20-lancamento-starship-starlink-group-31-3-starship-flight-16.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Starship | Starlink Group 31-3 (Starship Flight 16) daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR
