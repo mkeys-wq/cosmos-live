@@ -54,7 +54,7 @@
     const obs = ATM.cities.map((c) => c.observation?.time).filter(Boolean).sort().at(-1);
     $('wxNote').innerHTML = wxVar === 'chuva' ? 'Precipitação acumulada nas últimas 24 horas, medida nas estações automáticas do IPMA.'
       : wxVar === 'avisos' ? `Aviso mais grave em vigor no distrito ou ilha de cada cidade (IPMA). ${(ATM.warnings || []).length} avisos no total.`
-      : `Última observação das estações automáticas do IPMA${obs ? ', ' + new Date(obs).toLocaleString('pt-PT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Lisbon' }) : ''}. Valores esbatidos: observação com mais de 3 horas.`;
+      : `Última observação das estações automáticas do IPMA${obs ? ', ' + new Date(obs).toLocaleString('pt-PT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Lisbon' }) : ''}. Valores com contorno tracejado: observação com mais de 3 horas.`;
   }
   function initWxMap() {
     if (wxMap || !$('wxMap') || !window.L) return;

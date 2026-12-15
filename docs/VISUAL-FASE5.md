@@ -23,6 +23,9 @@ Ramo `feat/visual-fase5`. Âmbito da fase: responsividade, desempenho, acessibil
 | Toque | Seletores, campos e ligações isoladas com pelo menos 24 × 24 px (WCAG 2.2, 2.5.8); botões de 40 px no telemóvel | Mais fáceis de tocar |
 | Leitura | Etiquetas em letra mono com pelo menos 0,68 rem (cerca de 11 px) | Legíveis no telemóvel |
 | Telemóvel | Métricas em duas colunas, títulos de secção sem espaço em excesso, nomes das estações do ano dentro do desenho | Sem cortes nem vazios |
+| Acessibilidade | Valores de estações com observação antiga: deixam de ficar esbatidos e passam a ter contorno tracejado; a legenda explica o tracejado | Contraste de 3,0–3,9:1 → acima de 4,5:1 |
+| Teclado | Menu principal: a transição passa a abranger só cor, contorno e fundo, e já não o indicador de foco | O foco aparece de imediato |
+| Estados | Blocos que só são calculados quando ficam visíveis dizem isso mesmo, e não "A carregar" | Nenhum bloco parece preso a carregar |
 | Acessibilidade | Título de secção em falta antes dos avisos do IPMA (ordem dos títulos) | Lighthouse acessibilidade 99 → 100 na Atmosfera |
 
 ## Resultados (Lighthouse, telemóvel simulado, servidor local sem compressão)

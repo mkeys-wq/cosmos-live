@@ -265,7 +265,7 @@
 .wx-pin b { background: var(--c); color: #0b0d14; font: 600 0.80rem 'Space Grotesk', sans-serif; padding: 2px 7px; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.6); }
 .wx-pin span { font-size: .68rem; color: #fff; text-shadow: 0 0 3px #000, 0 0 2px #000; margin-top: 1px; }
 .wx-pin svg { filter: drop-shadow(0 0 2px #000); }
-.wx-pin.old b { opacity: .55; }
+.wx-pin.old b { background: color-mix(in srgb, var(--c) 45%, #e4e6ec); border: 1.5px dashed #0b0d14; padding: 1px 6px; }
 .wx-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px 24px; }
 .wx-charts > .sky-note, .wx-charts > .metric-row { grid-column: 1 / -1; }
 .wx-days { list-style: none; display: grid; gap: 6px; }
