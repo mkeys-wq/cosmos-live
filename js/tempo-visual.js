@@ -215,7 +215,7 @@
   async function initAtm() {
     await load(); if (!ATM?.cities?.length) { if ($('wxMap')) $('wxMap').innerHTML = '<div class="home-empty">Dados do IPMA indisponíveis de momento.</div>'; return; }
     const ch = $('wxCharts');
-    if ('IntersectionObserver' in window && ch) { const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); drawCharts(); } }, { rootMargin: '600px 0px' }); io.observe(ch); } else drawCharts();
+    if ('IntersectionObserver' in window && ch) { const ph = ch.querySelector(':scope > .home-empty'); if (ph) ph.textContent = 'Os gráficos são desenhados quando esta parte da página fica visível.'; const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); drawCharts(); } }, { rootMargin: '600px 0px' }); io.observe(ch); } else drawCharts();
     try { await leaflet(); initWxMap(); setTimeout(() => wxMap?.invalidateSize(), 50); } catch { $('wxMap').innerHTML = '<div class="home-empty">Não foi possível carregar o mapa.</div>'; }
     if (!initAtm.wired) { initAtm.wired = true; $('atmCities')?.addEventListener('click', () => setTimeout(() => drawCharts(), 0)); window.addEventListener('cosmos:data', () => setTimeout(() => drawCharts(), 0)); }
     edu('eduAtm', ['ciclo', 'pressao', 'frentes']);

@@ -341,6 +341,8 @@
   function whenVisible(el, fn) {
     if (!el) return;
     if (!('IntersectionObserver' in window)) { fn(); return; }
+    const ph = el.querySelector(':scope > .home-empty');
+    if (ph) ph.textContent = 'Calculado quando esta parte da página fica visível.';
     const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: '600px 0px' });
     io.observe(el);
   }
