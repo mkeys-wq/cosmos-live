@@ -4,10 +4,127 @@
     "source": "Spaceflight News API · The Space Devs",
     "source_url": "https://spaceflightnewsapi.net/",
     "kind": "periodico",
-    "fetched_at": "2026-12-14T08:59:53.596Z"
+    "fetched_at": "2026-12-15T06:40:47.800Z"
   },
   "language": "en",
   "articles": [
+    {
+      "id": 41441,
+      "title": "Inaugural Flight of Callisto Reusable Rocket Demonstrator Slips to 2028",
+      "url": "https://europeanspaceflight.com/inaugural-flight-of-callisto-reusable-rocket-demonstrator-slips-to-2028/",
+      "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/Inaugural-Flight-of-Callisto-Reusable-Rocket-Demonstrator-Slips-to-2028.webp",
+      "site": "European Spaceflight",
+      "summary": "The Japan Aerospace Exploration Agency (JAXA) has revealed that it is working with its French and German counterparts to push back the inaugural flight test of the Callisto reusable rocket demonstrator to the second quarter of 2028. In a 26 November presentation to Japan’s Space Development and Utilisation Subcommittee, JAXA revealed that additional development work […]\nThe post Inaugural Flight o",
+      "published_at": "2026-12-15T06:00:49Z"
+    },
+    {
+      "id": 41440,
+      "title": "APOD: 2026 December 15 – Filaments on the Rotating Sun",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-15-filaments-on-the-rotating-sun/",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/2026-05-16-28_Sequence.jpgHighRes_low1.jpg",
+      "site": "NASA",
+      "summary": "APOD Science APOD APOD: 2026 December 15 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Filaments on the […]",
+      "published_at": "2026-12-15T05:05:00Z"
+    },
+    {
+      "id": 41439,
+      "title": "Many Shades of Lake Magadi",
+      "url": "https://science.nasa.gov/earth/earth-observatory/many-shades-of-lake-magadi/",
+      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/many-shades-of-lake-magadi/lakemagadi_oli_20261119.jpg",
+      "site": "NASA",
+      "summary": "The hypersaline lake in southern Kenya displays various pinks, greens, and reds.",
+      "published_at": "2026-12-15T05:01:00Z"
+    },
+    {
+      "id": 41438,
+      "title": "Kazakhstan Joins the Artemis Accords",
+      "url": "https://spacepolicyonline.com/news/kazakhstan-joins-the-artemis-accords/",
+      "image": "https://spacepolicyonline.com/wp-content/uploads/2026/12/Kazakhstan-Isaacman-Dec-13-26-300x182.jpg",
+      "site": "SpacePolicyOnline.com",
+      "summary": "Kazakhstan joined the Artemis Accords yesterday in Miami on the sidelines of the G-20 summit. Home to the historic Baikonur Cosmodrome where Yuri Gagarin became the first human to orbit […]",
+      "published_at": "2026-12-14T23:41:13Z"
+    },
+    {
+      "id": 41437,
+      "title": "Launch Preview: Missions for SatNet, Starlink, and Amazon Leo scheduled during busy launch week",
+      "url": "https://www.nasaspaceflight.com/2026/12/launch-preview-121426/",
+      "image": "https://www.nasaspaceflight.com/wp-content/uploads/2025/05/julia-streak-2.jpeg",
+      "site": "NASASpaceflight",
+      "summary": "Ten orbital launches and one suborbital launch are scheduled for the week of Dec. 14,…\nThe post Launch Preview: Missions for SatNet, Starlink, and Amazon Leo scheduled during busy launch week appeared first on NASASpaceFlight.com.",
+      "published_at": "2026-12-14T22:58:33Z"
+    },
+    {
+      "id": 41436,
+      "title": "NASA Invites Media to Boeing’s Starliner Launch",
+      "url": "https://www.nasa.gov/news-release/nasa-invites-media-to-boeings-starliner-launch/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/starliner-media-accreditation-advisory-dec-12.jpg",
+      "site": "NASA",
+      "summary": "Media accreditation now is open for the launch of NASA’s Boeing Starliner-1 mission to the International Space Station. NASA and Boeing are preparing to fly an uncrewed CST-100 Starliner spacecraft as early as January 2027 on an engineering mission called Starliner-1. The mission will evaluate the system’s technical performance and inform planned spacecraft redesigns needed […]",
+      "published_at": "2026-12-14T21:57:22Z"
+    },
+    {
+      "id": 41435,
+      "title": "SpaceX sets next Starship flight for Sunday, with tweaks to catch booster",
+      "url": "https://arstechnica.com/space/2026/12/spacex-sets-next-starship-flight-for-sunday-with-tweaks-to-catch-booster/",
+      "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-2305018954.jpg",
+      "site": "Arstechnica",
+      "summary": "\"The booster is meant to land with tiny residuals.\"",
+      "published_at": "2026-12-14T21:28:02Z"
+    },
+    {
+      "id": 41434,
+      "title": "Two of NASA’s next three private astronaut missions have no ride to space",
+      "url": "https://arstechnica.com/space/2026/12/two-of-nasas-next-three-private-astronaut-missions-have-no-ride-to-space/",
+      "image": "https://cdn.arstechnica.net/wp-content/uploads/2024/10/53806265176_6bf540a994_k.jpg",
+      "site": "Arstechnica",
+      "summary": "Only Vast Space has secured transportation for its mission to the ISS.",
+      "published_at": "2026-12-14T20:12:41Z"
+    },
+    {
+      "id": 41433,
+      "title": "Cyclones Spinning in Opposite Directions",
+      "url": "https://www.nasa.gov/image-article/cyclones-spinning-in-opposite-directions/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/twincyclones-vir-20261210-lrg.jpg",
+      "site": "NASA",
+      "summary": "The VIIRS (Visible Infrared Imaging Radiometer Suite) on the NOAA-20 satellite captured this image on December 10, 2026. In it, two tropical cyclones churned side by side as near-mirror images over the Indian Ocean. Kaani, north of the equator, turned counterclockwise, while Bertrand, south of the imaginary line, spun clockwise. Learn more. Text credit: NASA/Kathryn […]",
+      "published_at": "2026-12-14T19:08:48Z"
+    },
+    {
+      "id": 41432,
+      "title": "The Soviet space program was born there—now it's part of NASA's new Moon program",
+      "url": "https://arstechnica.com/space/2026/12/the-soviet-space-program-was-born-there-now-its-part-of-nasas-new-moon-program/",
+      "image": "https://cdn.arstechnica.net/wp-content/uploads/2025/01/GettyImages-967063580.jpg",
+      "site": "Arstechnica",
+      "summary": "\"We look forward to working with NASA.\"",
+      "published_at": "2026-12-14T14:59:03Z"
+    },
+    {
+      "id": 41431,
+      "title": "NASA Data to Discovery Challenge",
+      "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
+      "image": "https://www.nasa.gov/wp-content/uploads/2022/12/iss066e084304_advanced-plant-habitat.jpg",
+      "site": "NASA",
+      "summary": "The NASA Data to Discovery Challenge invites researchers to put that data to work. Participants will mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and sustain food systems for Artemis and future lunar and Mars missions.",
+      "published_at": "2026-12-14T14:44:48Z"
+    },
+    {
+      "id": 41430,
+      "title": "How did a secret dust help blindly test BepiColombo’s instruments?",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/how-did-a-secret-dust-help-blindly-test-bepicolombo-s-instruments",
+      "image": "https://media.esa.int/global/public/common/image/2026/12/403107/image-thumb__403107__fit_large/mercury-y-sample.0ddde972.webp",
+      "site": "ESA",
+      "summary": "From the ESA Blogs.",
+      "published_at": "2026-12-14T14:00:00Z"
+    },
+    {
+      "id": 41429,
+      "title": "Italy and NASA Formalise Agreement to Build and Launch Lunar Habitat",
+      "url": "https://europeanspaceflight.com/italy-and-nasa-formalise-agreement-to-build-and-launch-lunar-habitat/",
+      "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/Italy-and-NASA-Formalise-Agreement-to-Build-and-Launch-Lunar-Habitat.webp",
+      "site": "European Spaceflight",
+      "summary": "The Italian Space Agency (ASI) and NASA have formalised an agreement that will see Italy develop a lunar habitat for the US space agency’s planned base on the surface of the Moon. Signed on 8 December at the Italian Embassy in Washington, the agreement formalises a Statement of Intent signed in March, just days after […]\nThe post Italy and NASA Formalise Agreement to Build and Launch Lunar Habitat",
+      "published_at": "2026-12-14T11:57:58Z"
+    },
     {
       "id": 41428,
       "title": "EU Preparing to Award Arianespace 22-Launch Contract for IRIS2",
@@ -52,123 +169,6 @@
       "site": "Spaceflight Now",
       "summary": "The mission is the fourth in support of the U.S. Space Force’s Space-Based Airborne Moving Target Indicator (SB-AMTI) program. Liftoff from pad 4E at Vandenberg Space Force Base is scheduled at 6:10 p.m. PST (9:10 p.m. EST / 0210 UTC).",
       "published_at": "2026-12-14T01:15:02Z"
-    },
-    {
-      "id": 41423,
-      "title": "What’s Happening in Space Policy December 13-19, 2026",
-      "url": "https://spacepolicyonline.com/news/whats-happening-in-space-policy-december-13-19-2026/",
-      "image": "https://spacepolicyonline.com/wp-content/uploads/2025/11/Mike-Johnson-official-photo-200x300.jpg",
-      "site": "SpacePolicyOnline.com",
-      "summary": "Here is SpacePolicyOnline.com’s list of space policy events for the week of December 13-19, 2026 and any insight we can offer about them. The House and Senate are in session […]",
-      "published_at": "2026-12-13T17:08:30Z"
-    },
-    {
-      "id": 41422,
-      "title": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
-      "url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/nhq202612130004-14b767.jpg",
-      "site": "NASA",
-      "summary": "The Republic of Kazakhstan became the 79th signatory to the Artemis Accords Sunday, expanding the coalition of like-minded nations working alongside the United States to advance safe and transparent space exploration. This signature brought the number of countries joining the Artemis Accords in 2026 to a record 20, the most in a single year.  Kazakhstan […]",
-      "published_at": "2026-12-13T16:59:26Z"
-    },
-    {
-      "id": 41421,
-      "title": "Starship Flight 16 completes pre-flight testing as Booster 24 Arrives at KSC",
-      "url": "https://www.nasaspaceflight.com/2026/12/flight-16-testing-booster-24-arrives-ksc/",
-      "image": "https://www.nasaspaceflight.com/wp-content/uploads/2026/12/NSF-2026-12-13-13-20-00-244.jpg",
-      "site": "NASASpaceflight",
-      "summary": "SpaceX is pushing for Flight 16 to launch before the end of the year, with…\nThe post Starship Flight 16 completes pre-flight testing as Booster 24 Arrives at KSC appeared first on NASASpaceFlight.com.",
-      "published_at": "2026-12-13T13:23:52Z"
-    },
-    {
-      "id": 41420,
-      "title": "Watch live: First Starship booster bound for a Florida launch rolls off at Kennedy",
-      "url": "https://spaceflightnow.com/2026/12/13/watch-live-first-starship-booster-bound-for-a-florida-launch-rolls-off-at-kennedy/",
-      "image": "https://spaceflightnow.com/wp-content/uploads/2026/12/Superheavy.png",
-      "site": "Spaceflight Now",
-      "summary": "SpaceX crews on Sunday morning were readying the first Super Heavy booster bound for a Florida launch to roll off its transport barge at Kennedy Space Center for the move to the company's new Gigabay processing building.",
-      "published_at": "2026-12-13T12:59:40Z"
-    },
-    {
-      "id": 41419,
-      "title": "APOD: 2026 December 13 – Geminid Meteors over MAGIC Telescopes",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/GeminidsMagic2_Rosadzinski_6000.jpg",
-      "site": "NASA",
-      "summary": "APOD Science APOD APOD: 2026 December 13 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Geminid Meteors over […]",
-      "published_at": "2026-12-13T05:05:00Z"
-    },
-    {
-      "id": 41418,
-      "title": "ESA Confirms First Themis Flight Test Will Not Take Place in 2026",
-      "url": "https://europeanspaceflight.com/esa-confirms-first-themis-flight-test-will-not-take-place-in-2026/",
-      "image": "https://europeanspaceflight.com/wp-content/uploads/2026/12/ESA-Confirms-First-Themis-Flight-Test-Will-Not-Take-Place-in-2026.webp",
-      "site": "European Spaceflight",
-      "summary": "The European Space Agency has confirmed that the first flight of its Themis reusable rocket demonstrator will not take place in 2026. On 22 October, ESA Director of Space Transportation Géraldine Naja explained that ArianeGroup and SSC Space would make a go/no-go decision before the end of November, ahead of the winter shutdown at the […]\nThe post ESA Confirms First Themis Flight Test Will Not Tak",
-      "published_at": "2026-12-12T06:00:24Z"
-    },
-    {
-      "id": 41417,
-      "title": "APOD: 2026 December 12 – Phaethon’s Brood",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-12-phaethons-brood/",
-      "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/MSato_Phaethon-and-Geminids-v1.jpg",
-      "site": "NASA",
-      "summary": "APOD Science APOD APOD: 2026 December 12 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Phaethon’s Brood Explanation: […]",
-      "published_at": "2026-12-12T05:05:00Z"
-    },
-    {
-      "id": 41416,
-      "title": "Shutdown Averted as Senate Approves CR Through March 19, 2027",
-      "url": "https://spacepolicyonline.com/news/shutdown-averted-as-senate-approves-cr-through-march-19-2027/",
-      "image": "https://spacepolicyonline.com/wp-content/uploads/2024/11/John-Thune-240x300.jpg",
-      "site": "SpacePolicyOnline.com",
-      "summary": "Tonight the Senate approved the House-passed Continuing Resolution (CR) to fund the government through March 19, 2027. The bill was held up most of the day by Sen. Rick Scott […]",
-      "published_at": "2026-12-12T03:58:54Z"
-    },
-    {
-      "id": 41415,
-      "title": "What comes next for the Space Development Agency",
-      "url": "https://spacenews.com/what-comes-next-for-the-space-development-agency/",
-      "image": "https://i0.wp.com/spacenews.com/wp-content/uploads/2026/12/space-minds-spacepower-2000-1500-sandhoo-scaled.jpg?fit=1024%2C768&ssl=1",
-      "site": "SpaceNews",
-      "summary": "In this episode of Space Minds at Spacepower in Orlando, SpaceNews’ Mike Gruss sits down with GP Sandhoo, the director of the Space Development Agency and the U.S. Space Force […]\nThe post What comes next for the Space Development Agency appeared first on SpaceNews.",
-      "published_at": "2026-12-12T01:10:18Z"
-    },
-    {
-      "id": 41414,
-      "title": "Rise of “Rise”: NASA’s Artemis II Mission’s Beloved ZGI, Moon Mascot",
-      "url": "https://www.nasa.gov/general/rise-of-rise-nasas-artemis-ii-missions-beloved-zgi-moon-mascot/",
-      "image": "https://images-assets.nasa.gov/image/NHQ202605120023/NHQ202605120023~large.jpg",
-      "site": "NASA",
-      "summary": "NASA’s historic Artemis II mission, which took place in April 2026, flew astronauts around the Moon for the first time since NASA’s Apollo program ended more than fifty years ago. These crew members included NASA astronauts Reid Wiseman, Victor Glover, and Christina Koch and CSA (Canadian Space Agency) astronaut Jeremy Hansen. But the astronauts were […]",
-      "published_at": "2026-12-11T21:39:41Z"
-    },
-    {
-      "id": 41413,
-      "title": "Voyager 1 stopped communicating, so NASA tried turning it off and on again",
-      "url": "https://arstechnica.com/space/2026/12/voyager-1-stopped-communicating-so-nasa-tried-turning-it-off-and-on-again/",
-      "image": "https://cdn.arstechnica.net/wp-content/uploads/2023/07/GettyImages-1157145069.jpg",
-      "site": "Arstechnica",
-      "summary": "Voyager 1 is now more than one light-day from Earth.",
-      "published_at": "2026-12-11T20:07:30Z"
-    },
-    {
-      "id": 41412,
-      "title": "Historical Wind Tunnel Gallery",
-      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/historical-wind-tunnel-gallery/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/12/e-7-stoval-wind-tunnel-test.jpg",
-      "site": "NASA",
-      "summary": "BEGINNER’S GUIDE TO AERONAUTICS As an additional feature for the Beginner’s Guide to Wind Tunnels, we are including a gallery of photographs of wind tunnels. These are historical photographs of wind tunnels currently used by NASA. Historical Wind Tunnel Gallery Wind Tunnels Build by Students Wright Memorial Tunnel Gallery Kirkwood High School Wind Tunnel Under the direction of […]",
-      "published_at": "2026-12-11T19:22:28Z"
-    },
-    {
-      "id": 41382,
-      "title": "Factors That Affect Lift",
-      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/factors-that-affect-lift/",
-      "image": "https://www.nasa.gov/wp-content/uploads/2026/01/factors.jpg",
-      "site": "NASA",
-      "summary": "BEGINNER’S GUIDE TO AERONAUTICS Factors That Affect Lift Lift All that is necessary to create lift is to turn a flow of air. An aerodynamic, curved airfoil will turn a flow. But so will a simple flat plate, if it is inclined to the flow. The fuselage of an airplane will also generate lift if it is inclined to […]",
-      "published_at": "2026-12-11T16:49:36Z"
     }
   ]
 }

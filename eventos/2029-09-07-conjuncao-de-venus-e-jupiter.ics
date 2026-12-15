@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2029-09-07-conjuncao-de-venus-e-jupiter.html@cosmos
+DTSTAMP:20290907T114132Z
+DTSTART:20290907T114132Z
+DTEND:20290907T124132Z
+SUMMARY:Conjunção de Vénus e Júpiter
+DESCRIPTION:1.7° de separação · anoitecer https://cosmos-mzht.onrender.com/eventos/2029-09-07-conjuncao-de-venus-e-jupiter.html
+URL:https://cosmos-mzht.onrender.com/eventos/2029-09-07-conjuncao-de-venus-e-jupiter.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Conjunção de Vénus e Júpiter daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR
