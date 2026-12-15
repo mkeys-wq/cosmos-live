@@ -13,12 +13,14 @@
 <meta property="og:locale" content="pt_PT">
 <link rel="canonical" href="https://cosmos-mzht.onrender.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/vendor/fonts/chakra-petch-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/vendor/fonts/fonts.css?v=0fdd6bdb0f">
 <link rel="stylesheet" href="css/cosmos-live.css?v=16ef25a5f6">
 <link rel="stylesheet" href="css/home.css?v=c03b1d9b0f">
 <link rel="stylesheet" href="css/terra.css?v=f0028c33a4">
 <link rel="stylesheet" href="css/pesquisa.css?v=fdb001bb42">
-<link rel="stylesheet" href="css/visual.css?v=af4dd323bb">
+<link rel="stylesheet" href="css/visual.css?v=676a70b1e6">
 <script>try{var p=JSON.parse(localStorage.getItem('cosmos.prefs')||'{}');if(p.mode)document.documentElement.dataset.theme=p.mode;if(p.reduceMotion)document.documentElement.classList.add('reduce-motion')}catch(e){}</script>
 <script src="js/compat.js?v=5b2a980d29"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three-0.170.0/three.module.min.js"}}</script>
@@ -141,7 +143,7 @@
   }
   .nav-links a {
     color: var(--text-muted); text-decoration: none; padding: 8px 14px;
-    transition: all 0.2s; border: 1px solid transparent; cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s; border: 1px solid transparent; cursor: pointer;
   }
   .nav-links a:hover { color: var(--text); }
   .nav-links a.active { color: var(--corona); border-color: var(--hairline); background: var(--bg-elev); }
@@ -2305,6 +2307,7 @@
         <h1 class="page-h1">O tempo <em>agora</em></h1>
         <p class="page-intro">Observações das estações automáticas e previsões oficiais do IPMA para dez cidades, com os avisos meteorológicos em vigor. Cada valor indica a estação, a hora da observação e se é medição ou previsão.</p>
       </div>
+      <h2 class="sr-only">Avisos meteorológicos em vigor</h2>
       <div id="atmWarnings" class="atm-warnings" aria-live="polite"></div>
       <section class="ss-sec" aria-labelledby="wxH">
         <div class="home-sec-head"><div><span class="home-kicker">Observações do IPMA · agora</span><h2 id="wxH" class="sec-h2">Mapa do <em>tempo</em></h2></div></div>
@@ -3292,14 +3295,30 @@ loadTests();
 <script src="js/planetas.js?v=d9ad894368" defer></script>
 <script src="js/pesquisa.js?v=d28686e650" defer></script>
 <script src="js/nasa-img.js?v=96f2bd90e4" defer></script>
-<script src="js/sistema.js?v=f81220e85b" defer></script>
-<script src="js/galeria.js?v=982bfd58fe" defer></script>
-<script src="js/graficos.js?v=5429fc60a7" defer></script>
-<script src="js/tempo-visual.js?v=06d9d4f523" defer></script>
-<script src="js/terra-visual.js?v=935678dfb5" defer></script>
-<script src="js/academia-visual.js?v=ecd3808887" defer></script>
-<script src="js/almanaque.js?v=bb4a5d4dde" defer></script>
-<script src="js/comunidade.js?v=9629d16f50" defer></script>
+<script type="text/x-cosmos-lazy" data-routes="sistema-solar missoes" data-src="js/sistema.js?v=e1f1772c8f"></script>
+<script type="text/x-cosmos-lazy" data-routes="missoes" data-src="js/galeria.js?v=982bfd58fe"></script>
+<script type="text/x-cosmos-lazy" data-routes="atmosfera oceanos planeta academia" data-src="js/graficos.js?v=5429fc60a7"></script>
+<script type="text/x-cosmos-lazy" data-routes="atmosfera oceanos" data-src="js/tempo-visual.js?v=575b675685"></script>
+<script type="text/x-cosmos-lazy" data-routes="planeta" data-src="js/terra-visual.js?v=7f688cf9fb"></script>
+<script type="text/x-cosmos-lazy" data-routes="academia" data-src="js/academia-visual.js?v=ecd3808887"></script>
+<script type="text/x-cosmos-lazy" data-routes="calendario" data-src="js/almanaque.js?v=bb4a5d4dde"></script>
+<script type="text/x-cosmos-lazy" data-routes="comunidade" data-src="js/comunidade.js?v=9629d16f50"></script>
+<script>
+/* Carregamento por secção: os módulos visuais de cada página só são descarregados quando a página é aberta
+   (menos JavaScript a analisar na página inicial, sobretudo no telemóvel). */
+(function () {
+  var done = new Set();
+  function load(route) {
+    document.querySelectorAll('script[type="text/x-cosmos-lazy"]').forEach(function (t) {
+      if (done.has(t) || t.dataset.routes.split(' ').indexOf(route) < 0) return;
+      done.add(t); var s = document.createElement('script'); s.src = t.dataset.src; s.async = false; document.body.appendChild(s);
+    });
+  }
+  window.addEventListener('cosmos:route', function (e) { load(e.detail); });
+  document.addEventListener('DOMContentLoaded', function () { load((location.hash.slice(1).split('/')[0]) || 'home'); });
+  window.cosmosLoadRoute = load;
+})();
+</script>
 <script src="js/constelacoes.js?v=1b3fd8907e" defer></script>
 <script src="js/ceu.js?v=e28cfef081" defer></script>
 <script src="js/calendario.js?v=a0c0347d3d" defer></script>

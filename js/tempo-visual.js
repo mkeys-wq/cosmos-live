@@ -54,7 +54,7 @@
     const obs = ATM.cities.map((c) => c.observation?.time).filter(Boolean).sort().at(-1);
     $('wxNote').innerHTML = wxVar === 'chuva' ? 'Precipitação acumulada nas últimas 24 horas, medida nas estações automáticas do IPMA.'
       : wxVar === 'avisos' ? `Aviso mais grave em vigor no distrito ou ilha de cada cidade (IPMA). ${(ATM.warnings || []).length} avisos no total.`
-      : `Última observação das estações automáticas do IPMA${obs ? ', ' + new Date(obs).toLocaleString('pt-PT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Lisbon' }) : ''}. Valores esbatidos: observação com mais de 3 horas.`;
+      : `Última observação das estações automáticas do IPMA${obs ? ', ' + new Date(obs).toLocaleString('pt-PT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Lisbon' }) : ''}. Valores com contorno tracejado: observação com mais de 3 horas.`;
   }
   function initWxMap() {
     if (wxMap || !$('wxMap') || !window.L) return;
@@ -214,7 +214,8 @@
   // =============================================================== arranque
   async function initAtm() {
     await load(); if (!ATM?.cities?.length) { if ($('wxMap')) $('wxMap').innerHTML = '<div class="home-empty">Dados do IPMA indisponíveis de momento.</div>'; return; }
-    drawCharts();
+    const ch = $('wxCharts');
+    if ('IntersectionObserver' in window && ch) { const ph = ch.querySelector(':scope > .home-empty'); if (ph) ph.textContent = 'Os gráficos são desenhados quando esta parte da página fica visível.'; const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); drawCharts(); } }, { rootMargin: '600px 0px' }); io.observe(ch); } else drawCharts();
     try { await leaflet(); initWxMap(); setTimeout(() => wxMap?.invalidateSize(), 50); } catch { $('wxMap').innerHTML = '<div class="home-empty">Não foi possível carregar o mapa.</div>'; }
     if (!initAtm.wired) { initAtm.wired = true; $('atmCities')?.addEventListener('click', () => setTimeout(() => drawCharts(), 0)); window.addEventListener('cosmos:data', () => setTimeout(() => drawCharts(), 0)); }
     edu('eduAtm', ['ciclo', 'pressao', 'frentes']);

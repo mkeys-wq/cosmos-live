@@ -48,12 +48,15 @@
     return best;
   }
 
-  (window.cosmosFetch || fetch)('/data/space-weather.json', {}, 20000).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+  const getJ = (u) => (window.cosmosFetch || fetch)(u, {}, 20000).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  Promise.all([getJ('/data/space-weather.json'), getJ('/data/aurora.json').catch(() => null)]).then(([d, au]) => {
+    window.__COSMOS_AURORA = au;
     const last = d.kp?.at(-1), L = loc();
     const stale = d._meta?.fetched_at && (Date.now() - new Date(d._meta.fetched_at)) > 8 * 3600e3;
     const fcMax = (d.forecast || []).reduce((m, x) => Math.max(m, x.kp), 0);
     const sc = d.scales || {};
-    const auroraHere = auroraFor(d.aurora, L);
+    // a grelha da aurora vem num ficheiro à parte (data/aurora.json); compatível com o formato antigo (points dentro de space-weather)
+    const auroraHere = auroraFor(d.aurora?.points ? d.aurora : (window.__COSMOS_AURORA || null), L);
     const w = d.wind || [], wl = w.filter((x) => x.speed != null).at(-1), bl = w.filter((x) => x.bz != null).at(-1);
     const flares = d.flares || [], big = flares.filter((f) => /^[MX]/.test(f.cls));
     const xr = d.xray || [], xl = xr.at(-1);

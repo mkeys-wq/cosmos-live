@@ -88,7 +88,7 @@
     const ax = [ex, ey - 26];
     let svg = `<circle cx="${C}" cy="${C}" r="20" fill="#ffd27a"/><text x="${C}" y="${C + 36}" text-anchor="middle">Sol</text>`;
     svg += `<polyline points="${orbit.map((p) => P(p).map((v) => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="rgba(123,180,227,.35)"/>`;
-    svg += marks.map(([n, md], i) => { const [x, yy] = P(helio(md)); return `<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="3" fill="#9aa3b5"/><text x="${(x + (x > C ? 8 : -8)).toFixed(1)}" y="${(yy + (yy > C ? 14 : -6)).toFixed(1)}" text-anchor="${x > C ? 'start' : 'end'}" class="seas-l">${n.split(' ')[0]} ${['mar', 'jun', 'set', 'dez'][i]}</text>`; }).join('');
+    svg += marks.map(([n, md], i) => { const [x, yy] = P(helio(md)); return `<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="3" fill="#9aa3b5"/><text x="${(x + (x > C ? -8 : 8)).toFixed(1)}" y="${(yy + (yy > C ? -8 : 16)).toFixed(1)}" text-anchor="${x > C + 40 ? 'end' : x < C - 40 ? 'start' : 'middle'}" class="seas-l">${n.split(' ')[0]} ${['mar', 'jun', 'set', 'dez'][i]}</text>`; }).join('');
     svg += `<line x1="${C}" y1="${C}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="rgba(255,210,122,.4)" stroke-dasharray="3 4"/>`;
     svg += `<line x1="${ex.toFixed(1)}" y1="${(ey + 12).toFixed(1)}" x2="${ax[0].toFixed(1)}" y2="${ax[1].toFixed(1)}" stroke="#e9eef6" stroke-width="2"/><text x="${(ax[0] + 6).toFixed(1)}" y="${(ax[1] + 4).toFixed(1)}" class="seas-l">N</text>`;
     svg += `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="9" fill="#5b9be0" stroke="#fff" stroke-width="1"/>`;
