@@ -233,3 +233,87 @@
 .lb-prev { left: 10px; } .lb-next { right: 10px; }
 @media (max-width: 640px) { .lb-in { padding: 56px 8px 12px; } .lb-prev, .lb-next { top: auto; bottom: 10px; transform: none; } }
 .ss-sec .muted a { color: var(--corona-bright); }
+
+/* ===================== Fase 3 · gráficos (DataChart) ===================== */
+.dc { margin-bottom: 6px; }
+.dc-svg { display: block; width: 100%; height: auto; background: #070a14; border: 1px solid var(--hairline); touch-action: pan-y; }
+.dc-grid line { stroke: rgba(123,180,227,.09); }
+.dc-grid text, .dc-x text, .dc-unit, .dc-nowt { font: 11px 'Space Mono', monospace; fill: var(--text-faint); }
+.dc-x line { stroke: rgba(123,180,227,.07); } .dc-x line.mid { stroke: rgba(123,180,227,.2); }
+.dc-line polyline { fill: none; stroke: var(--c); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.dc-line.dash polyline { stroke-dasharray: 5 4; }
+.dc-line circle { fill: var(--c); }
+.dc-bars rect { fill: var(--c); opacity: .65; }
+.dc-arrows path { fill: rgba(232,236,244,.6); }
+.dc-now { stroke: var(--corona); stroke-dasharray: 3 3; }
+.dc-nowt { fill: var(--corona-bright); }
+.dc-hover line { stroke: rgba(255,255,255,.35); }
+.dc-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 6px; font-size: .82rem; color: var(--text-muted); }
+.dc-leg i { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--c); vertical-align: middle; margin-right: 6px; }
+.dc-leg i.dash { border-top-style: dashed; } .dc-leg i.bar { height: 9px; border: 0; background: var(--c); opacity: .7; width: 10px; }
+.dc-leg small { color: var(--text-faint); font-family: 'Space Mono', monospace; font-size: .64rem; text-transform: uppercase; letter-spacing: .08em; }
+.dc-tip { min-height: 1.4em; font-size: .82rem; color: var(--text-muted); margin-top: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ===================== Fase 3 · mapas (WeatherMap / OceanMap) ===================== */
+.wx-ctl { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 12px; }
+.wx-ctl .plan-row { flex-wrap: wrap; }
+.wx-ctl [aria-pressed=true] { border-color: var(--corona); color: var(--corona-bright); }
+.wx-map { height: min(560px, 70vh); border: 1px solid var(--hairline); background: #0b0d14; }
+.wx-icon { background: none; border: 0; }
+.wx-pin { display: inline-flex; flex-direction: column; align-items: center; transform: translate(-50%, -100%); white-space: nowrap; pointer-events: auto; cursor: pointer; }
+.wx-pin b { background: var(--c); color: #0b0d14; font: 600 .8rem 'Space Grotesk', sans-serif; padding: 2px 7px; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.6); }
+.wx-pin span { font-size: .68rem; color: #fff; text-shadow: 0 0 3px #000, 0 0 2px #000; margin-top: 1px; }
+.wx-pin svg { filter: drop-shadow(0 0 2px #000); }
+.wx-pin.old b { opacity: .55; }
+.wx-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px 24px; }
+.wx-charts > .sky-note, .wx-charts > .metric-row { grid-column: 1 / -1; }
+.wx-days { list-style: none; display: grid; gap: 6px; }
+.wx-days li { display: grid; grid-template-columns: 70px 1fr 82px 42px; gap: 2px 10px; align-items: center; padding: 8px 10px; background: var(--bg-elev); border: 1px solid var(--hairline); }
+.wx-dn { font-family: 'Space Mono', monospace; font-size: .74rem; text-transform: uppercase; color: var(--text-muted); }
+.wx-range { position: relative; height: 8px; background: rgba(123,180,227,.1); border-radius: 4px; }
+.wx-range i { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: linear-gradient(90deg, #7fb2ee, #f0b467); }
+.wx-mm { font-family: 'Chakra Petch', sans-serif; text-align: right; }
+.wx-rp { font-family: 'Space Mono', monospace; font-size: .74rem; color: #9fe3ea; text-align: right; }
+.wx-w { grid-column: 1 / -1; font-size: .8rem; color: var(--text-faint); }
+.sec-h3 { font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: 1.4rem; }
+
+/* ===================== Fase 3 · diagramas educativos ===================== */
+.edu { margin: 10px 0 28px; }
+.edu-tabs { flex-wrap: wrap; margin-bottom: 10px; }
+.edu-tabs [aria-selected=true] { border-color: var(--corona); color: var(--corona-bright); }
+.edu-svg { display: block; width: 100%; max-width: 900px; height: auto; background: linear-gradient(180deg, #0d1428, #070a14); border: 1px solid var(--hairline); }
+.edu-svg text { font: 12px 'Space Grotesk', sans-serif; fill: var(--text-muted); }
+.edu-svg .edu-big { font: 700 34px 'Chakra Petch', sans-serif; }
+.edu-flow { fill: none; stroke: #FFB577; stroke-width: 2; stroke-dasharray: 6 6; animation: eduflow 1.6s linear infinite; }
+.edu-flow.dim { opacity: .55; }
+.edu-wind { fill: none; stroke: #7bb4e3; stroke-width: 2.5; }
+.edu-iso { fill: none; stroke: rgba(123,180,227,.25); }
+.edu-rain line { stroke: #8fc4ee; stroke-width: 2; stroke-dasharray: 4 6; animation: eduflow .8s linear infinite; }
+.edu-warm { fill: none; stroke: #FFB577; stroke-width: 3; stroke-dasharray: 8 6; animation: eduflow 2s linear infinite; }
+.edu-cold { fill: none; stroke: #9fe3ea; stroke-width: 3; stroke-dasharray: 8 6; animation: eduflow 2s linear infinite; }
+.edu-warm.dim { opacity: .5; }
+.edu-cloud { animation: educloud 9s ease-in-out infinite alternate; } .edu-cloud.b { animation-duration: 12s; }
+.edu-spin { transform-box: fill-box; transform-origin: center; }
+@keyframes eduflow { to { stroke-dashoffset: -24; } }
+@keyframes educloud { to { transform: translateX(18px); } }
+@media (prefers-reduced-motion: reduce) { .edu-flow, .edu-rain line, .edu-warm, .edu-cold, .edu-cloud { animation: none; } }
+
+/* ===================== Fase 3 · Planeta Terra ===================== */
+.pn-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px 12px; margin: 8px 0 4px; }
+.pn-meta dt { font-family: 'Space Mono', monospace; font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-faint); }
+.pn-meta dd { margin: 1px 0 0; font-size: .85rem; }
+.pn-scale { margin-top: 8px; }
+.pn-bar { display: block; height: 12px; border-radius: 2px; border: 1px solid var(--hairline); }
+.pn-ends { display: flex; justify-content: space-between; font-size: .72rem; color: var(--text-muted); margin-top: 3px; gap: 8px; }
+.seas { display: grid; grid-template-columns: minmax(240px, 420px) 1fr; gap: 26px; align-items: start; margin-bottom: 20px; }
+@media (max-width: 860px) { .seas { grid-template-columns: 1fr; } }
+.seas-orbit svg { width: 100%; height: auto; background: radial-gradient(circle, #111a33, #05070e 72%); border: 1px solid var(--hairline); }
+.seas-orbit svg text, .seas-globe text, .seas-l { font: 11px 'Space Grotesk', sans-serif; fill: var(--text-muted); }
+.seas-orbit figcaption { font-size: .8rem; color: var(--text-muted); margin-top: 6px; }
+.seas-side { display: grid; gap: 12px; min-width: 0; }
+.seas-side input[type=range] { width: 100%; accent-color: var(--corona); }
+.seas-date { font-family: 'Chakra Petch', sans-serif; font-size: 1.4rem; }
+.seas-side .plan-row { flex-wrap: wrap; }
+.seas-globe { width: 100%; max-width: 420px; height: auto; background: #05070e; border: 1px solid var(--hairline); }
+.seas-side .metric-row { margin: 0; }

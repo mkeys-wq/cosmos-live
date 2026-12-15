@@ -200,7 +200,13 @@
     const b = gibs.layers.find(l => l.id === state.base), o = gibs.layers.find(l => l.id === state.overlay);
     // Uma camada cuja imagem mais recente no GIBS tem mais de 7 dias não é apresentada como atual.
     const staleNote = l => { if (!l.default_date) return ''; const d = Math.floor((Date.now() - Date.parse(l.default_date + 'T12:00:00Z')) / 86400e3); return d > 7 ? ` <span class="pn-stale">· a NASA ainda não publicou imagens mais recentes desta camada (última: há ${d} dias)</span>` : ''; };
-    const one = (l, label) => l ? `<div><strong>${label}: ${esc(l.title)}</strong><br>${esc(KIND[l.kind] || '')}. ${esc(l.what)}<br>Data mostrada: ${esc(l.default_date && state.date > l.default_date ? l.default_date : state.date)}${staleNote(l)}${l.legend ? `<br><img src="${esc(l.legend)}" alt="Legenda de ${esc(l.title)}" loading="lazy">` : ''}</div>` : '';
+    // resolução: metros por píxel no nível máximo de zoom das imagens (projeção Web Mercator, no equador)
+    const res = l => l.max_zoom != null ? (m => m >= 1000 ? `${nf(m / 1000, 1)} km` : `${nf(m)} m`)(156543.03 / 2 ** l.max_zoom) : null;
+    const scale = l => l.scale?.stops?.length ? `<div class="pn-scale" role="img" aria-label="Legenda de ${esc(l.title)}${l.scale.units ? ' em ' + esc(l.scale.units) : ''}: de ${esc(l.scale.stops[0].t)} a ${esc(l.scale.stops.at(-1).t)}">
+        <span class="pn-bar" style="background:linear-gradient(90deg,${l.scale.stops.map(x => x.c).join(',')})"></span>
+        <span class="pn-ends"><span>${esc(l.scale.stops[0].t)}</span><span>${esc(l.scale.stops.at(-1).t)}</span></span></div>` : l.legend ? `<img src="${esc(l.legend)}" alt="Legenda de ${esc(l.title)}" loading="lazy">` : '';
+    const one = (l, label) => l ? `<div><strong>${label}: ${esc(l.title)}</strong><br>${esc(KIND[l.kind] || '')}. ${esc(l.what)}
+      <dl class="pn-meta"><div><dt>Fonte</dt><dd>NASA GIBS</dd></div><div><dt>Data</dt><dd>${esc(l.default_date && state.date > l.default_date ? l.default_date : state.date)}</dd></div>${res(l) ? `<div><dt>Detalhe máximo</dt><dd>${res(l)} por píxel</dd></div>` : ''}${l.scale?.units ? `<div><dt>Unidade</dt><dd>${esc(l.scale.units)}</dd></div>` : ''}</dl>${staleNote(l)}${scale(l)}</div>` : '';
     return one(b, 'Fundo') + one(o, 'Dados') + '<div>Clica no mapa para ver as coordenadas e, em Portugal, o tempo na cidade mais próxima.</div>';
   }
   function apply() {
@@ -234,6 +240,7 @@
     $('pnRef').innerHTML = refs.map(l => `<label><input type="checkbox" value="${esc(l.id)}" ${state.refs.includes(l.id) ? 'checked' : ''}><span>${esc(l.title)}</span></label>`).join('') || '<span class="muted">—</span>';
     const di = $('pnDate'); di.max = latest; di.min = '2015-11-24'; di.value = latest;
     map = L.map('pnMap', { center: [39.6, -8.0], zoom: 4, minZoom: 2, worldCopyJump: true });
+    window.__COSMOS_PN = { map, get date() { return state.date; } }; window.dispatchEvent(new CustomEvent('cosmos:pnmap'));
     map.on('click', async e => {
       const { lat, lng } = e.latlng;
       let extra = '';

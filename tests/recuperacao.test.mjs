@@ -30,3 +30,16 @@ test('GIBS: entre candidatos escolhe a imagem mais recente', () => {
   assert.equal(pickLatest(Object.keys(caps), caps), 'VIIRS_NOAA20_CorrectedReflectance_TrueColor');
   assert.equal(pickLatest([], caps), null);
 });
+
+import { parseColormap } from '../scripts/fetch-gibs.mjs';
+test('GIBS: lê a legenda oficial (mapa de cores) com unidades e cores', () => {
+  const xml = '<ColorMaps><ColorMap title="No Data"><Entries><ColorMapEntry rgb="0,0,0" transparent="true" nodata="true"/></Entries><Legend type="classification"><LegendEntry rgb="0,0,0" tooltip="No Data"/></Legend></ColorMap>'
+    + '<ColorMap title="SST" units="C"><Entries><ColorMapEntry rgb="1,2,3" value="[0,1)"/></Entries><Legend type="continuous">'
+    + Array.from({ length: 30 }, (_, i) => `<LegendEntry rgb="${i * 8},0,${255 - i * 8}" tooltip="${i} &amp;ndash; ${i + 1} C" id="${i}"/>`).join('') + '</Legend></ColorMap></ColorMaps>';
+  const s = parseColormap(xml);
+  assert.equal(s.units, 'C');
+  assert.equal(s.type, 'continuous');
+  assert.equal(s.stops.length, 12, 'reduzida a 12 cores');
+  assert.equal(s.stops[0].c, '#0000ff');
+  assert.equal(parseColormap('<x/>'), null);
+});

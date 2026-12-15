@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="css/home.css?v=c03b1d9b0f">
 <link rel="stylesheet" href="css/terra.css?v=f0028c33a4">
 <link rel="stylesheet" href="css/pesquisa.css?v=fdb001bb42">
-<link rel="stylesheet" href="css/visual.css?v=1063650c92">
+<link rel="stylesheet" href="css/visual.css?v=aad3ba6ef2">
 <script>try{var p=JSON.parse(localStorage.getItem('cosmos.prefs')||'{}');if(p.mode)document.documentElement.dataset.theme=p.mode;if(p.reduceMotion)document.documentElement.classList.add('reduce-motion')}catch(e){}</script>
 <script src="js/compat.js?v=5b2a980d29"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three-0.170.0/three.module.min.js"}}</script>
@@ -2282,10 +2282,22 @@
         <p class="page-intro">Observações das estações automáticas e previsões oficiais do IPMA para dez cidades, com os avisos meteorológicos em vigor. Cada valor indica a estação, a hora da observação e se é medição ou previsão.</p>
       </div>
       <div id="atmWarnings" class="atm-warnings" aria-live="polite"></div>
+      <section class="ss-sec" aria-labelledby="wxH">
+        <div class="home-sec-head"><div><span class="home-kicker">Observações do IPMA · agora</span><h2 id="wxH" class="sec-h2">Mapa do <em>tempo</em></h2></div></div>
+        <div class="wx-ctl"><div class="plan-row" role="group" aria-label="Variável"><button type="button" class="sky-city" data-wxvar="temp" aria-pressed="true">Temperatura</button><button type="button" class="sky-city" data-wxvar="vento" aria-pressed="false">Vento</button><button type="button" class="sky-city" data-wxvar="humidade" aria-pressed="false">Humidade</button><button type="button" class="sky-city" data-wxvar="chuva" aria-pressed="false">Chuva 24 h</button><button type="button" class="sky-city" data-wxvar="avisos" aria-pressed="false">Avisos</button></div>
+          <div class="plan-row" role="group" aria-label="Região"><button type="button" class="sky-city" data-wxreg="continente" aria-pressed="true">Continente</button><button type="button" class="sky-city" data-wxreg="madeira" aria-pressed="false">Madeira</button><button type="button" class="sky-city" data-wxreg="acores" aria-pressed="false">Açores</button></div></div>
+        <div id="wxMap" class="wx-map" role="region" aria-label="Mapa de Portugal com as observações das estações; toca numa cidade para ver os gráficos"></div>
+        <p class="sky-note" id="wxNote"></p>
+      </section>
       <div class="sky-cities" id="atmCities" role="group" aria-label="Escolher cidade"></div>
       <div id="atmCity"><div class="home-empty">A carregar dados do IPMA…</div></div>
       <div id="atmSrc" class="home-src"></div>
+      <section class="ss-sec" aria-labelledby="wxChH">
+        <div class="home-sec-head"><div><span class="home-kicker">Gráficos · observação e previsão</span><h2 id="wxChH" class="sec-h2">O tempo em <em id="wxChartsCity">Lisboa</em></h2></div></div>
+        <div id="wxCharts" class="wx-charts"><div class="home-empty">A preparar os gráficos…</div></div>
+      </section>
       <h2 class="sec-h2" id="aprender-atmosfera">Compreender a atmosfera</h2>
+      <div id="eduAtm" class="edu"></div>
       <div class="explain-list"><details class="explain" id="aprender-nuvens"><summary>Como se formam as nuvens e o ciclo da água</summary><div class="explain-body">
   <p>Quando o ar sobe, expande-se e arrefece: cerca de 10 °C por quilómetro enquanto não está saturado. Ao arrefecer, o vapor de água condensa em gotículas minúsculas à volta de partículas suspensas, como poeiras ou sal marinho. Milhões dessas gotículas formam uma nuvem.</p>
   <p>O ar sobe por três razões principais: aquecimento do solo (nuvens de convecção, como os cúmulos), relevo que obriga o ar a subir, e frentes, onde uma massa de ar desliza sobre outra.</p>
@@ -2312,6 +2324,16 @@
         <h1 class="page-h1">O estado <em>do mar</em></h1>
         <p class="page-intro">Previsão oficial do IPMA para a ondulação, o período das ondas e a temperatura da água em quinze pontos da costa do continente e das ilhas, para hoje e os dois dias seguintes. A temperatura da superfície do mar à escala global está no Planeta Agora.</p>
       </div>
+      <section class="ss-sec" aria-labelledby="ocMapH">
+        <div class="home-sec-head"><div><span class="home-kicker">IPMA · modelo oceânico</span><h2 id="ocMapH" class="sec-h2">Mapa do <em>mar</em></h2></div></div>
+        <div class="wx-ctl"><div class="plan-row" role="group" aria-label="Variável"><button type="button" class="sky-city" data-ocvar="ondas" aria-pressed="true">Ondulação</button><button type="button" class="sky-city" data-ocvar="agua" aria-pressed="false">Temperatura da água</button><button type="button" class="sky-city" data-ocvar="corrente" aria-pressed="false">Correntes</button></div>
+          <div class="plan-row" role="group" aria-label="Dia"><button type="button" class="sky-city" data-ocday="0" aria-pressed="true">Hoje</button><button type="button" class="sky-city" data-ocday="1" aria-pressed="false">Amanhã</button><button type="button" class="sky-city" data-ocday="2" aria-pressed="false">Depois</button></div>
+          <div class="plan-row" role="group" aria-label="Região"><button type="button" class="sky-city" data-ocreg="todos">Tudo</button><button type="button" class="sky-city" data-ocreg="continente">Continente</button><button type="button" class="sky-city" data-ocreg="madeira">Madeira</button><button type="button" class="sky-city" data-ocreg="acores">Açores</button></div></div>
+        <div id="ocMap" class="wx-map" role="region" aria-label="Mapa da costa portuguesa com o estado do mar; toca num ponto para ver os gráficos"></div>
+        <p class="sky-note" id="ocMapNote"></p>
+        <div class="home-sec-head" style="margin-top:22px"><div><span class="home-kicker">Toca num ponto do mapa</span><h3 class="sec-h3" id="ocChartsLoc">Lisboa</h3></div></div>
+        <div id="ocCharts" class="wx-charts"><div class="home-empty">A preparar os gráficos…</div></div>
+      </section>
       <div class="sky-cities" id="ocDays" role="group" aria-label="Escolher dia"></div>
       <div id="ocTable"><div class="home-empty">A carregar dados do IPMA…</div></div>
       <div id="ocSrc" class="home-src"></div>
@@ -2321,6 +2343,7 @@
       <div id="ocTideBox" style="margin-top:16px"><div class="home-empty">A carregar…</div></div>
       <div class="hgrid" style="margin-top:40px" id="ocTides"></div>
       <h2 class="sec-h2" id="aprender-oceanos">Compreender os oceanos</h2>
+      <div id="eduOc" class="edu"></div>
       <div class="explain-list"><details class="explain" id="aprender-correntes"><summary>Circulação oceânica e a Corrente do Golfo</summary><div class="explain-body">
   <p>As correntes de superfície são movidas sobretudo pelo vento. Em profundidade, a circulação depende da densidade da água, que aumenta quando a água arrefece ou fica mais salgada: é a circulação termohalina, que liga todos os oceanos e leva séculos a completar um ciclo.</p>
   <p>A Corrente do Golfo transporta água quente do golfo do México e das Caraíbas para nordeste através do Atlântico. Faz parte de um sistema maior, a circulação meridional de revolvimento do Atlântico, que ajuda a tornar o inverno do noroeste da Europa mais ameno do que noutras regiões à mesma latitude.</p><p class="home-src">Fontes: <a href="https://www.noaa.gov/education/resource-collections" target="_blank" rel="noopener">NOAA · Recursos educativos</a></p></div></details><details class="explain" id="aprender-ondas"><summary>Ondulação e marés</summary><div class="explain-body">
@@ -2349,7 +2372,7 @@
         <div class="pn-controls">
           <fieldset><legend>Imagem de fundo</legend><div id="pnBase"></div></fieldset>
           <fieldset><legend>Camada de dados</legend><div id="pnOverlay"></div></fieldset>
-          <fieldset><legend>Referência</legend><div id="pnRef"></div></fieldset>
+          <fieldset><legend>Referência</legend><div id="pnRef"></div><label><input type="checkbox" id="pnNight"><span>Dia e noite (agora)</span></label></fieldset>
           <label class="pn-date">Data <input type="date" id="pnDate"></label>
           <div class="pn-compare"><button type="button" class="sky-city" id="pnPrevYear">Mesmo dia, há um ano</button><button type="button" class="sky-city" id="pnLatest">Mais recente</button></div>
           <div id="pnInfo" class="pn-info" aria-live="polite"></div>
@@ -2371,6 +2394,12 @@
         </div>
       </div>
       <div id="pnSrc" class="home-src"></div>
+
+      <section class="ss-sec" aria-labelledby="seasH">
+        <div class="home-sec-head"><div><span class="home-kicker">Órbita e inclinação · calculado</span><h2 id="seasH" class="sec-h2">As estações <em>do ano</em></h2></div></div>
+        <p class="ss-intro">As estações não vêm da distância ao Sol (a Terra está mais perto em janeiro), mas da inclinação de 23,4° do eixo: ao longo do ano muda a altura do Sol e a duração do dia. Move a data e vê os números para Lisboa.</p>
+        <div id="seasons"><div class="home-empty">A calcular…</div></div>
+      </section>
       <h2 class="sec-h2" id="aprender-terra-universo">O Universo e a Terra</h2>
       <div class="explain-list"><details class="explain" id="aprender-sol-clima"><summary>O Sol, a radiação e a temperatura da Terra</summary><div class="explain-body">
   <p>Quase toda a energia que move o clima vem do Sol. No topo da atmosfera chegam, em média, cerca de 1361 W/m² de frente ao Sol; distribuídos por toda a superfície do planeta, dia e noite, são cerca de 340 W/m². Parte é refletida por nuvens, gelo e superfícies claras; o resto aquece a Terra, que devolve energia ao espaço em infravermelho.</p>
@@ -3230,12 +3259,15 @@ loadTests();
 <script src="vendor/satellite-5.0.0.min.js?v=7467f017f3" defer></script>
 <script src="js/cosmos-live.js?v=e38900d3bd" defer></script>
 <script src="js/home.js?v=fda6d9efcd" defer></script>
-<script src="js/terra.js?v=2001d52c2b" defer></script>
+<script src="js/terra.js?v=2c4ef3964e" defer></script>
 <script src="js/planetas.js?v=d9ad894368" defer></script>
 <script src="js/pesquisa.js?v=d28686e650" defer></script>
 <script src="js/nasa-img.js?v=599b2029d5" defer></script>
 <script src="js/sistema.js?v=f81220e85b" defer></script>
 <script src="js/galeria.js?v=982bfd58fe" defer></script>
+<script src="js/graficos.js?v=ca367264b3" defer></script>
+<script src="js/tempo-visual.js?v=06d9d4f523" defer></script>
+<script src="js/terra-visual.js?v=935678dfb5" defer></script>
 <script src="js/constelacoes.js?v=1b3fd8907e" defer></script>
 <script src="js/ceu.js?v=e28cfef081" defer></script>
 <script src="js/calendario.js?v=a0c0347d3d" defer></script>

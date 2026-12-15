@@ -32,6 +32,20 @@ const CAMADAS = [
     title: 'Aerossóis (poeiras, fumo, poluição)', group: 'overlay', kind: 'estimativa', what: 'Espessura ótica dos aerossóis: poeiras do Sara, fumo de incêndios e poluição. Valores altos indicam ar mais carregado; não mede a qualidade do ar ao nível do solo.' },
 ];
 
+// Mapa de cores GIBS v1.3: <ColorMap title units><Entries>…</Entries><Legend type><LegendEntry rgb tooltip/>…</Legend></ColorMap>
+// Devolve { units, type, stops: [{ c: '#rrggbb', t: 'rótulo' }] } com no máximo 12 cores (as pontas mantêm-se).
+export function parseColormap(xml) {
+  const maps = [...xml.matchAll(/<ColorMap\b([^>]*)>([\s\S]*?)<\/ColorMap>/g)];
+  const withLegend = maps.find((m) => /<LegendEntry/.test(m[2]) && !/title="No Data"/i.test(m[1])) || maps.find((m) => /<LegendEntry/.test(m[2]));
+  if (!withLegend) return null;
+  const attr = (s, k) => (new RegExp(`\\b${k}="([^"]*)"`).exec(s) || [])[1] || '';
+  const type = (/<Legend\b[^>]*type="([^"]+)"/.exec(withLegend[2]) || [])[1] || 'continuous';
+  const hex = (rgb) => '#' + rgb.split(',').slice(0, 3).map((n) => (+n).toString(16).padStart(2, '0')).join('');
+  let stops = [...withLegend[2].matchAll(/<LegendEntry\b([^>]*)\/?>/g)].map((m) => ({ c: hex(attr(m[1], 'rgb')), t: attr(m[1], 'tooltip').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') }));
+  if (stops.length > 12) { const n = stops.length; stops = Array.from({ length: 12 }, (_, i) => stops[Math.round(i * (n - 1) / 11)]); }
+  return stops.length ? { units: attr(withLegend[1], 'units'), type, stops } : null;
+}
+
 export function pickLatest(ids, caps) {
   return [...ids].sort((a, b) => String(caps[b].default_date).localeCompare(String(caps[a].default_date)))[0] || null;
 }
@@ -46,10 +60,13 @@ export function parseCaps(xml) {
     const def = block.match(/<Dimension>[\s\S]*?<Default>([^<]+)<\/Default>/)?.[1] || null;
     const vals = [...block.matchAll(/<Value>([^<]+)<\/Value>/g)].map(m => m[1]);
     const legend = [...block.matchAll(/<LegendURL[^>]*xlink:href="([^"]+)"/g)].map(m => m[1]);
+    // o documento de capacidades aponta para o mapa de cores oficial de cada camada (o nome nem sempre é o id da camada)
+    const colormap = [...block.matchAll(/<ows:Metadata\b[^>]*>/g)].map(m => m[0]).filter(t => /colormap/i.test(t)).map(t => (t.match(/xlink:href="([^"]+)"/) || [])[1]).filter(Boolean).sort((x, y) => (/v1\.3/.test(y) - /v1\.3/.test(x)))[0] || null;
     out[id] = {
       matrix_set: sets[0]?.name || null, max_zoom: sets[0]?.level ?? null,
       ext: fmt === 'jpeg' ? 'jpg' : fmt || null, default_date: def,
       range: vals.length ? vals[vals.length - 1] : null,
+      colormap,
       legend: legend.find(u => u.endsWith('.svg') && /H\.svg$|horizontal/i.test(u)) || legend.find(u => u.endsWith('.png')) || legend[0] || null,
     };
   }
@@ -81,6 +98,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const layers = CAMADAS.filter(c => c.id && caps[c.id]?.matrix_set && caps[c.id]?.ext).map(c => ({ ...c, ...caps[c.id],
         url: `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${c.id}/default/${caps[c.id].default_date ? '{time}/' : ''}${caps[c.id].matrix_set}/{z}/{y}/{x}.${caps[c.id].ext}` }));
       if (!layers.some(l => l.group === 'base')) throw new Error('nenhuma camada de base disponível no GIBS');
+      // Legendas oficiais: mapas de cores do GIBS (unidades e cores de cada valor), para as camadas de dados.
+      for (const l of layers.filter((x) => x.group === 'overlay')) {
+        const url = l.colormap || `https://gibs.earthdata.nasa.gov/colormaps/v1.3/${l.id}.xml`;
+        try { l.scale = parseColormap(await http(url, { as: 'text', timeoutMs: 20000 })); } catch (e) { console.warn(`[gibs] legenda de ${l.id} (${url}): ${e.message}`); }
+      }
       const em_falta = CAMADAS.filter(c => !layers.find(l => l.id === c.id)).map(c => c.id || c.title);
       // Globo 3D: imagem global equirretangular pedida ao WMS do GIBS (EPSG:4326). Testar um pedido pequeno.
       const wms = 'https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&STYLES=&CRS=EPSG:4326&BBOX=-90,-180,90,180&FORMAT=image/jpeg&LAYERS={layers}&WIDTH={w}&HEIGHT={h}&TIME={time}';
