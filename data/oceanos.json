@@ -4,10 +4,10 @@
     "source": "IPMA · previsão do estado do mar",
     "source_url": "https://www.ipma.pt/pt/maritima/",
     "kind": "previsao",
-    "fetched_at": "2026-12-15T11:15:18.488Z"
+    "fetched_at": "2026-12-15T12:24:06.189Z"
   },
   "model_note": "Previsão numérica do IPMA (ondulação e temperatura da água à superfície).",
-  "updated": "2026-12-15T10:31:01",
+  "updated": "2026-12-15T11:31:01",
   "locations": [
     {
       "name": "Porto Santo, costa",

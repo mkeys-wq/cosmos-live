@@ -4,7 +4,7 @@
     "source": "NASA · Global Imagery Browse Services (GIBS)",
     "source_url": "https://www.earthdata.nasa.gov/",
     "kind": "periodico",
-    "fetched_at": "2026-12-15T11:15:36.945Z"
+    "fetched_at": "2026-12-15T12:25:01.775Z"
   },
   "layers": [
     {
@@ -76,8 +76,8 @@
       "matrix_set": "GoogleMapsCompatible_Level6",
       "max_zoom": 6,
       "ext": "png",
-      "default_date": "2026-12-13",
-      "range": "2026-05-27/2026-12-13/P1D",
+      "default_date": "2026-12-14",
+      "range": "2026-05-27/2026-12-14/P1D",
       "colormap": null,
       "legend": null,
       "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/IMERG_Precipitation_Rate/default/{time}/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png"

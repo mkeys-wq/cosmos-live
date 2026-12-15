@@ -4,7 +4,7 @@
     "source": "IPMA · dados abertos",
     "source_url": "https://api.ipma.pt/",
     "kind": "periodico",
-    "fetched_at": "2026-12-15T11:15:14.897Z"
+    "fetched_at": "2026-12-15T12:24:03.184Z"
   },
   "timezone_note": "Horas do IPMA em UTC; o site converte para a hora local de cada região.",
   "parts": {
@@ -20,7 +20,7 @@
       "lat": 38.766,
       "lon": -9.1286,
       "area": "LSB",
-      "forecast_updated": "2026-12-15T10:31:02",
+      "forecast_updated": "2026-12-15T11:31:02",
       "daily": [
         {
           "date": "2026-12-15",
@@ -77,20 +77,15 @@
         "station": "Lisboa, Relógio",
         "station_id": "1210580",
         "distance_km": 1,
-        "time": "2026-12-15T10:00:00Z",
-        "temperature_c": 8.8,
-        "humidity_pct": 89,
+        "time": "2026-12-15T11:00:00Z",
+        "temperature_c": 9.5,
+        "humidity_pct": 84,
         "pressure_hpa": null,
-        "wind_kmh": 12.2,
+        "wind_kmh": 9.4,
         "wind_dir": "NE",
         "precip_mm": 0,
         "radiation_kjm2": null,
         "series_24h": [
-          {
-            "t": "2026-12-14T11:00:00Z",
-            "temp": 8.1,
-            "precip": 0
-          },
           {
             "t": "2026-12-14T12:00:00Z",
             "temp": 10.3,
@@ -205,6 +200,11 @@
             "t": "2026-12-15T10:00:00Z",
             "temp": 8.8,
             "precip": 0
+          },
+          {
+            "t": "2026-12-15T11:00:00Z",
+            "temp": 9.5,
+            "precip": 0
           }
         ]
       },
@@ -237,7 +237,7 @@
       "lat": 41.158,
       "lon": -8.6294,
       "area": "PTO",
-      "forecast_updated": "2026-12-15T10:31:02",
+      "forecast_updated": "2026-12-15T11:31:02",
       "daily": [
         {
           "date": "2026-12-15",
@@ -294,20 +294,15 @@
         "station": "Porto, Massarelos",
         "station_id": "1240903",
         "distance_km": 1,
-        "time": "2026-12-15T10:00:00Z",
-        "temperature_c": 7,
-        "humidity_pct": 79,
+        "time": "2026-12-15T11:00:00Z",
+        "temperature_c": 8.7,
+        "humidity_pct": 72,
         "pressure_hpa": null,
         "wind_kmh": null,
         "wind_dir": null,
         "precip_mm": 0,
         "radiation_kjm2": null,
         "series_24h": [
-          {
-            "t": "2026-12-14T11:00:00Z",
-            "temp": 8.6,
-            "precip": 0
-          },
           {
             "t": "2026-12-14T12:00:00Z",
             "temp": 10.3,
@@ -422,6 +417,11 @@
             "t": "2026-12-15T10:00:00Z",
             "temp": 7,
             "precip": 0
+          },
+          {
+            "t": "2026-12-15T11:00:00Z",
+            "temp": 8.7,
+            "precip": 0
           }
         ]
       },
@@ -454,7 +454,7 @@
       "lat": 40.2081,
       "lon": -8.4194,
       "area": "CBR",
-      "forecast_updated": "2026-12-15T10:31:02",
+      "forecast_updated": "2026-12-15T11:31:02",
       "daily": [
         {
           "date": "2026-12-15",
@@ -511,20 +511,15 @@
         "station": "Coimbra, Bencanta",
         "station_id": "1210707",
         "distance_km": 3,
-        "time": "2026-12-15T10:00:00Z",
-        "temperature_c": 7.8,
-        "humidity_pct": 75,
+        "time": "2026-12-15T11:00:00Z",
+        "temperature_c": 9.7,
+        "humidity_pct": 69,
         "pressure_hpa": null,
-        "wind_kmh": 15.1,
+        "wind_kmh": 14.8,
         "wind_dir": "SE",
         "precip_mm": 0,
-        "radiation_kjm2": 829.1,
+        "radiation_kjm2": 1286.8,
         "series_24h": [
-          {
-            "t": "2026-12-14T11:00:00Z",
-            "temp": 9.2,
-            "precip": 0
-          },
           {
             "t": "2026-12-14T12:00:00Z",
             "temp": 11.5,
@@ -639,6 +634,11 @@
             "t": "2026-12-15T10:00:00Z",
             "temp": 7.8,
             "precip": 0
+          },
+          {
+            "t": "2026-12-15T11:00:00Z",
+            "temp": 9.7,
+            "precip": 0
           }
         ]
       },
@@ -671,7 +671,7 @@
       "lat": 41.8076,
       "lon": -6.7606,
       "area": "BGC",
-      "forecast_updated": "2026-12-15T10:31:02",
+      "forecast_updated": "2026-12-15T11:31:02",
       "daily": [
         {
           "date": "2026-12-15",
@@ -728,20 +728,15 @@
         "station": "Bragança",
         "station_id": "1200575",
         "distance_km": 2,
-        "time": "2026-12-15T10:00:00Z",
-        "temperature_c": -2,
+        "time": "2026-12-15T11:00:00Z",
+        "temperature_c": -1.5,
         "humidity_pct": 95,
-        "pressure_hpa": 1037.2,
+        "pressure_hpa": 1037.1,
         "wind_kmh": 0,
         "wind_dir": null,
-        "precip_mm": 0,
-        "radiation_kjm2": 335.3,
+        "precip_mm": 0.3,
+        "radiation_kjm2": 572.2,
         "series_24h": [
-          {
-            "t": "2026-12-14T11:00:00Z",
-            "temp": 0,
-            "precip": 0
-          },
           {
             "t": "2026-12-14T12:00:00Z",
             "temp": 1.2,
@@ -856,6 +851,11 @@
             "t": "2026-12-15T10:00:00Z",
             "temp": -2,
             "precip": 0
+          },
+          {
+            "t": "2026-12-15T11:00:00Z",
+            "temp": -1.5,
+            "precip": 0.3
           }
         ]
       },
@@ -888,7 +888,7 @@
       "lat": 37.0146,
       "lon": -7.9331,
       "area": "FAR",
-      "forecast_updated": "2026-12-15T10:31:02",
+      "forecast_updated": "2026-12-15T11:31:02",
       "daily": [
         {
           "date": "2026-12-15",
@@ -945,20 +945,15 @@
         "station": "Faro (Aeródromo)",
         "station_id": "1200554",
         "distance_km": 3,
-        "time": "2026-12-15T10:00:00Z",
-        "temperature_c": 13.2,
-        "humidity_pct": 84,
-        "pressure_hpa": 1029.1,
-        "wind_kmh": 8.3,
-        "wind_dir": "NE",
+        "time": "2026-12-15T11:00:00Z",
+        "temperature_c": 15,
+        "humidity_pct": 78,
+        "pressure_hpa": 1029.6,
+        "wind_kmh": 15.8,
+        "wind_dir": "E",
         "precip_mm": 0,
-        "radiation_kjm2": 321,
+        "radiation_kjm2": 975.4,
         "series_24h": [
-          {
-            "t": "2026-12-14T11:00:00Z",
-            "temp": 15.9,
-            "precip": null
-          },
           {
             "t": "2026-12-14T12:00:00Z",
             "temp": 17,
@@ -1073,6 +1068,11 @@
             "t": "2026-12-15T10:00:00Z",
             "temp": 13.2,
             "precip": 0
+          },
+          {
+            "t": "2026-12-15T11:00:00Z",
+            "temp": 15,
+            "precip": 0
           }
         ]
       },
@@ -1105,7 +1105,7 @@
       "lat": 38.5701,
       "lon": -7.9104,
       "area": "EVR",
-      "forecast_updated": "2026-12-15T10:31:02",
+      "forecast_updated": "2026-12-15T11:31:02",
       "daily": [
         {
           "date": "2026-12-15",
@@ -1162,20 +1162,15 @@
         "station": "Évora (C.Coordenação)",
         "station_id": "1200558",
         "distance_km": 5,
-        "time": "2026-12-15T10:00:00Z",
-        "temperature_c": 8.7,
+        "time": "2026-12-15T11:00:00Z",
+        "temperature_c": 11.7,
         "humidity_pct": null,
-        "pressure_hpa": 1030.3,
-        "wind_kmh": null,
-        "wind_dir": null,
+        "pressure_hpa": 1030.5,
+        "wind_kmh": 7.6,
+        "wind_dir": "SE",
         "precip_mm": null,
-        "radiation_kjm2": null,
+        "radiation_kjm2": 1373.1,
         "series_24h": [
-          {
-            "t": "2026-12-14T11:00:00Z",
-            "temp": 12.4,
-            "precip": null
-          },
           {
             "t": "2026-12-14T12:00:00Z",
             "temp": 14.1,
@@ -1290,6 +1285,11 @@
             "t": "2026-12-15T10:00:00Z",
             "temp": 8.7,
             "precip": null
+          },
+          {
+            "t": "2026-12-15T11:00:00Z",
+            "temp": 11.7,
+            "precip": null
           }
         ]
       },
@@ -1322,7 +1322,7 @@
       "lat": 40.6585,
       "lon": -7.912,
       "area": "VIS",
-      "forecast_updated": "2026-12-15T10:31:02",
+      "forecast_updated": "2026-12-15T11:31:02",
       "daily": [
         {
           "date": "2026-12-15",
@@ -1379,20 +1379,15 @@
         "station": "Viseu (Cidade)",
         "station_id": "1240675",
         "distance_km": 1,
-        "time": "2026-12-15T10:00:00Z",
-        "temperature_c": 4,
-        "humidity_pct": 96,
+        "time": "2026-12-15T11:00:00Z",
+        "temperature_c": 9.3,
+        "humidity_pct": 66,
         "pressure_hpa": null,
         "wind_kmh": null,
         "wind_dir": null,
-        "precip_mm": 0.1,
+        "precip_mm": 0,
         "radiation_kjm2": null,
         "series_24h": [
-          {
-            "t": "2026-12-14T11:00:00Z",
-            "temp": 9.6,
-            "precip": 0
-          },
           {
             "t": "2026-12-14T12:00:00Z",
             "temp": 12.7,
@@ -1507,6 +1502,11 @@
             "t": "2026-12-15T10:00:00Z",
             "temp": 4,
             "precip": 0.1
+          },
+          {
+            "t": "2026-12-15T11:00:00Z",
+            "temp": 9.3,
+            "precip": 0
           }
         ]
       },
@@ -1539,7 +1539,7 @@
       "lat": 32.6485,
       "lon": -16.9084,
       "area": "MCS",
-      "forecast_updated": "2026-12-15T10:31:02",
+      "forecast_updated": "2026-12-15T11:31:02",
       "daily": [
         {
           "date": "2026-12-15",
@@ -1596,20 +1596,15 @@
         "station": "Funchal",
         "station_id": "1200522",
         "distance_km": 2,
-        "time": "2026-12-15T10:00:00Z",
-        "temperature_c": 18.2,
-        "humidity_pct": 73,
-        "pressure_hpa": 1026.9,
-        "wind_kmh": 4.7,
-        "wind_dir": "NE",
-        "precip_mm": 0.8,
-        "radiation_kjm2": 103.8,
+        "time": "2026-12-15T11:00:00Z",
+        "temperature_c": 18.5,
+        "humidity_pct": 80,
+        "pressure_hpa": 1027.3,
+        "wind_kmh": 3.2,
+        "wind_dir": "NO",
+        "precip_mm": 0.1,
+        "radiation_kjm2": 991.8,
         "series_24h": [
-          {
-            "t": "2026-12-14T11:00:00Z",
-            "temp": 19.9,
-            "precip": 0
-          },
           {
             "t": "2026-12-14T12:00:00Z",
             "temp": 20.4,
@@ -1724,6 +1719,11 @@
             "t": "2026-12-15T10:00:00Z",
             "temp": 18.2,
             "precip": 0.8
+          },
+          {
+            "t": "2026-12-15T11:00:00Z",
+            "temp": 18.5,
+            "precip": 0.1
           }
         ]
       },
@@ -1756,7 +1756,7 @@
       "lat": 37.7415,
       "lon": -25.6677,
       "area": "AOR",
-      "forecast_updated": "2026-12-15T10:31:02",
+      "forecast_updated": "2026-12-15T11:31:02",
       "daily": [
         {
           "date": "2026-12-15",
@@ -1813,20 +1813,15 @@
         "station": "P. Delgada (Aeródromo)",
         "station_id": "1200512",
         "distance_km": 2,
-        "time": "2026-12-15T10:00:00Z",
-        "temperature_c": 12.8,
-        "humidity_pct": 86,
-        "pressure_hpa": 1025.2,
-        "wind_kmh": 18,
+        "time": "2026-12-15T11:00:00Z",
+        "temperature_c": 13.5,
+        "humidity_pct": 79,
+        "pressure_hpa": 1026.4,
+        "wind_kmh": 21.6,
         "wind_dir": "NO",
-        "precip_mm": 0.9,
-        "radiation_kjm2": 82.4,
+        "precip_mm": 0.1,
+        "radiation_kjm2": 519.3,
         "series_24h": [
-          {
-            "t": "2026-12-14T11:00:00Z",
-            "temp": 18.7,
-            "precip": 0
-          },
           {
             "t": "2026-12-14T12:00:00Z",
             "temp": 18.8,
@@ -1941,6 +1936,11 @@
             "t": "2026-12-15T10:00:00Z",
             "temp": 12.8,
             "precip": 0.9
+          },
+          {
+            "t": "2026-12-15T11:00:00Z",
+            "temp": 13.5,
+            "precip": 0.1
           }
         ]
       },
@@ -1973,7 +1973,7 @@
       "lat": 38.67,
       "lon": -27.22,
       "area": "ACE",
-      "forecast_updated": "2026-12-15T10:31:02",
+      "forecast_updated": "2026-12-15T11:31:02",
       "daily": [
         {
           "date": "2026-12-15",
@@ -2030,20 +2030,15 @@
         "station": "Angra do Heroísmo",
         "station_id": "1200511",
         "distance_km": 1,
-        "time": "2026-12-15T10:00:00Z",
-        "temperature_c": 12.3,
-        "humidity_pct": 73,
-        "pressure_hpa": 1028,
-        "wind_kmh": 11.2,
+        "time": "2026-12-15T11:00:00Z",
+        "temperature_c": 13,
+        "humidity_pct": 71,
+        "pressure_hpa": 1029,
+        "wind_kmh": 10.4,
         "wind_dir": "NO",
-        "precip_mm": 0,
-        "radiation_kjm2": 234.7,
+        "precip_mm": 0.1,
+        "radiation_kjm2": 469.5,
         "series_24h": [
-          {
-            "t": "2026-12-14T11:00:00Z",
-            "temp": 15.8,
-            "precip": 4.1
-          },
           {
             "t": "2026-12-14T12:00:00Z",
             "temp": 16.3,
@@ -2158,6 +2153,11 @@
             "t": "2026-12-15T10:00:00Z",
             "temp": 12.3,
             "precip": 0
+          },
+          {
+            "t": "2026-12-15T11:00:00Z",
+            "temp": 13,
+            "precip": 0.1
           }
         ]
       },
@@ -2186,51 +2186,6 @@
     }
   ],
   "warnings": [
-    {
-      "area": "Açores · grupo oriental",
-      "area_id": "AOR",
-      "type": "Precipitação",
-      "level": "yellow",
-      "start": "2026-12-15T06:00:00",
-      "end": "2026-12-15T12:00:00",
-      "text": "Precipitação por vezes FORTE."
-    },
-    {
-      "area": "Madeira · regiões montanhosas",
-      "area_id": "MRM",
-      "type": "Precipitação",
-      "level": "yellow",
-      "start": "2026-12-15T07:24:00",
-      "end": "2026-12-15T12:00:00",
-      "text": "Períodos de chuva ou aguaceiros, por vezes fortes e acompanhados de trovoadas."
-    },
-    {
-      "area": "Madeira · costa norte",
-      "area_id": "MCN",
-      "type": "Precipitação",
-      "level": "yellow",
-      "start": "2026-12-15T07:24:00",
-      "end": "2026-12-15T12:00:00",
-      "text": "Períodos de chuva ou aguaceiros, por vezes fortes e acompanhados de trovoadas."
-    },
-    {
-      "area": "Porto Santo",
-      "area_id": "MPS",
-      "type": "Precipitação",
-      "level": "yellow",
-      "start": "2026-12-15T07:24:00",
-      "end": "2026-12-15T12:00:00",
-      "text": "Períodos de chuva ou aguaceiros, por vezes fortes e acompanhados de trovoadas."
-    },
-    {
-      "area": "Madeira · costa sul",
-      "area_id": "MCS",
-      "type": "Precipitação",
-      "level": "yellow",
-      "start": "2026-12-15T07:24:00",
-      "end": "2026-12-15T12:00:00",
-      "text": "Períodos de chuva ou aguaceiros, por vezes fortes e acompanhados de trovoadas."
-    },
     {
       "area": "Bragança",
       "area_id": "BGC",
