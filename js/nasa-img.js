@@ -14,7 +14,7 @@
     if (m) tests.push(new RegExp(`\\b(m|messier)\\s?-?${m[1]}\\b`, 'i'));
     const n = /^(NGC|IC)\s?(\d+)$/i.exec(id || '');
     if (n) tests.push(new RegExp(`\\b${n[1]}\\s?${n[2]}\\b`, 'i'));
-    for (const x of names) if (x && x.length > 4 && !/^messier/i.test(x)) tests.push(new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'), 'i'));
+    for (const x of names) if (x && x.length >= 4 && !/^messier/i.test(x)) tests.push(new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'), 'i'));
     return (text) => tests.some((re) => re.test(text));
   }
 

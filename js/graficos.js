@@ -35,7 +35,10 @@
     // marcas de tempo: meia-noite local de cada dia (e o meio-dia se houver espaço)
     const ticks = []; const span = t1 - t0;
     const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-    if (span > 20 * 86400e3) { // séries longas: uma marca no início de cada mês
+    if (span > 3 * 365.25 * 86400e3) { // décadas ou séculos: marcas de 10, 20 ou 50 anos
+      const y0 = new Date(t0).getUTCFullYear(), y1 = new Date(t1).getUTCFullYear(), st = (y1 - y0) > 120 ? 20 : (y1 - y0) > 50 ? 10 : 5;
+      for (let y = Math.ceil(y0 / st) * st; y <= y1; y += st) ticks.push({ t: Date.UTC(y, 0, 1), mid: true, label: String(y) });
+    } else if (span > 20 * 86400e3) { // séries longas: uma marca no início de cada mês
       const d = new Date(t0); for (let m = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)); m.getTime() <= t1; m = new Date(Date.UTC(m.getUTCFullYear(), m.getUTCMonth() + 1, 1))) ticks.push({ t: m.getTime(), mid: true, label: MES[m.getUTCMonth()] });
     } else for (let t = t0 - (t0 % 3600e3); t <= t1; t += 3600e3) { const h = +new Date(t).toLocaleString('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: tz }); if (h === 0 || (span < 4 * 86400e3 && h === 12)) ticks.push({ t, mid: h === 0 }); }
     let s = '';
