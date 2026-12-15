@@ -27,6 +27,7 @@ jobs:
         run: |
           node scripts/fetch-exoplanets.mjs --check
           node scripts/fetch-small-bodies.mjs --check
+          node scripts/fetch-clima.mjs && node scripts/fetch-clima.mjs --check
           node scripts/fetch-trajectories.mjs && node -e "const d=require('./data/trajectories.json');for(const p of d.probes)console.log('[trajectories]',p.name,p.past.length,p.past[0]?.[0],'→',p.past.at(-1)?.[0],'previstos',p.future.length)"
           node scripts/fetch-gibs.mjs && node -e "const d=require('./data/gibs.json');console.log('[gibs]',d.layers.map(l=>l.title+(l.scale?' ['+l.scale.units+' '+l.scale.stops.length+' cores]':'')).join(' | '))"
           node scripts/fetch-space-weather.mjs && node -e "const d=require('./data/space-weather.json');console.log('[space-weather] kp',d.kp.length,'vento',d.wind?.length,'raiosX',d.xray?.length,'erupções',d.flares?.length,'CME',d.cmes?.length,'aurora',d.aurora?.points?.length,'borda UE',d.aurora?.south_edge_eu_lat)"
@@ -60,6 +61,8 @@ jobs:
         run: python3 tests/e2e/visual_fase2.py http://localhost:8765/
       - name: Fase 3 visual (tempo, mar, Planeta Terra)
         run: python3 tests/e2e/visual_fase3.py http://localhost:8765/
+      - name: Fase 4 visual (Academia, Almanaque, Comunidade)
+        run: python3 tests/e2e/visual_fase4.py http://localhost:8765/
       - name: Guardar relatório
         if: always()
         uses: actions/upload-artifact@v4

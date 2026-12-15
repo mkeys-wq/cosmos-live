@@ -73,6 +73,13 @@ button:hover { border-color: var(--corona); color: var(--corona); }
     </div>
     <div class="testimonials" id="repList"></div>
   </div>
+  <div id="obsContainer" hidden style="margin-top:56px">
+    <div class="list-head">
+      <h2>Registos de observação</h2>
+      <span id="obsCounter">—</span>
+    </div>
+    <div class="testimonials" id="obsAdmList"></div>
+  </div>
 </div>
 <script>
 const API_BASE = (() => {
@@ -108,6 +115,7 @@ async function loadList() {
   listContainer.hidden = false;
   listEl.innerHTML = '<div class="empty">A carregar…</div>';
   loadReports();
+  loadObservations();
   try {
     const res = await fetch(`${API_BASE}/api/testimonials`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -192,6 +200,41 @@ async function setReport(id, status) {
     showMsg(`Relatório #${id}: ${REP_LABEL[status]}.`);
     loadReports();
   } catch (err) { showMsg(`Erro a atualizar: ${err.message}`, true); }
+}
+// Registos de observação: ocultos por denúncia primeiro; publicar, ocultar, rejeitar ou apagar.
+const OBS_LABEL = { publicado: 'Publicado', oculto: 'Oculto (denunciado)', rejeitado: 'Rejeitado' };
+async function loadObservations() {
+  const token = tokenInput.value.trim(); if (!token) return;
+  const box = document.getElementById('obsAdmList'); document.getElementById('obsContainer').hidden = false;
+  box.innerHTML = '<div class="empty">A carregar…</div>';
+  try {
+    const res = await fetch(`${API_BASE}/api/observations/admin`, { headers: { 'X-Admin-Token': token } });
+    if (res.status === 404) { box.innerHTML = '<div class="empty">A API ainda não tem registos de observação.</div>'; return; }
+    if (!res.ok) throw new Error(res.status === 401 ? 'Token inválido' : `HTTP ${res.status}`);
+    const items = ((await res.json()).observations || []).sort((a, b) => (a.status === 'oculto' ? -1 : 0) - (b.status === 'oculto' ? -1 : 0));
+    document.getElementById('obsCounter').textContent = `${items.length} registos · ${items.filter(o => o.status === 'oculto').length} por rever`;
+    if (!items.length) { box.innerHTML = '<div class="empty">Sem registos.</div>'; return; }
+    box.innerHTML = items.map(o => {
+      const opts = Object.entries(OBS_LABEL).map(([k, v]) => `<option value="${k}"${k === o.status ? ' selected' : ''}>${v}</option>`).join('');
+      const flags = (o.flags || []).length ? `<br><em>Denúncias: ${escapeHtml(o.flags.join(', '))}</em>` : '';
+      return `<div class="testimonial"><div class="testimonial-id">#${o.id}</div><div><div class="testimonial-meta">${escapeHtml([o.object, o.observed_on, o.place, o.equipment, o.name].filter(Boolean).join(' · '))}</div><div class="testimonial-story">${escapeHtml(o.description)}${flags}</div></div><div><select onchange="setObservation(${o.id}, this.value)" aria-label="Estado do registo #${o.id}">${opts}</select> <button class="btn-ghost" onclick="deleteObservation(${o.id})">Apagar</button></div></div>`;
+    }).join('');
+  } catch (err) { showMsg(`Erro a carregar registos: ${err.message}`, true); box.innerHTML = ''; }
+}
+async function setObservation(id, status) {
+  try {
+    const res = await fetch(`${API_BASE}/api/observations/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', 'X-Admin-Token': tokenInput.value.trim() }, body: JSON.stringify({ status }) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    showMsg(`Registo #${id}: ${OBS_LABEL[status]}.`); loadObservations();
+  } catch (err) { showMsg(`Erro a atualizar: ${err.message}`, true); }
+}
+async function deleteObservation(id) {
+  if (!confirm(`Apagar definitivamente o registo #${id}?`)) return;
+  try {
+    const res = await fetch(`${API_BASE}/api/observations/${id}`, { method: 'DELETE', headers: { 'X-Admin-Token': tokenInput.value.trim() } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    showMsg(`Registo #${id} apagado.`); loadObservations();
+  } catch (err) { showMsg(`Erro a apagar: ${err.message}`, true); }
 }
 tokenInput.addEventListener('keydown', e => { if (e.key === 'Enter') loadList(); });
 </script>

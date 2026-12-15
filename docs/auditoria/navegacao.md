@@ -1,15 +1,15 @@
-# Auditoria de navegação · 2026-12-13T23:24:49+00:00
+# Auditoria de navegação · 2026-12-15T11:38:54+00:00
 
 Base: http://localhost:8791/
 
 | Indicador | Valor |
 | --- | --- |
-| total | 3341 |
-| ok | 3099 |
-| falhas | 0 |
+| total | 4873 |
+| ok | 4630 |
+| falhas | 1 |
 | avisos | 59 |
 | nao_visiveis | 183 |
-| internas | 1722 |
+| internas | 3219 |
 | externas | 183 |
 | externas_verificadas | False |
 | rotas | 15 |
@@ -38,37 +38,28 @@ Call log:
 | `div#approachChart > svg.ap-svg > circle.ap-dot` | sistema-solar |  | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Júpiter | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Vénus | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Sírio | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Mercúrio | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Capela | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Arcturo | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Rigel | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Vega | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Prócion | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Altair | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Betelgeuse | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Espiga | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Saturno | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
-Call log:
-  - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Aldebarã | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
-Call log:
-  - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Pólux | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Antares | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
 | `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Deneb | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
-Call log:
-  - waiting for locator("[data-au |
-| `table.sky-tbl > tbody > tr > th > button.sky-pick` | observar | Urano | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
 | `li#arquivo-2026-eclipse-solar-de-portugal > div.historic-con` | arquivo | Comunicar erro | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
@@ -125,75 +116,85 @@ Call log:
 | `li#arquivo-galileu-luas-jupiter > div.historic-content > div` | arquivo | Comunicar erro | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | 10,5° Lisboa | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `input#obsWebsite` | comunidade |  | falha:  · não acessível por teclado |
+| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | 8,8° Lisboa | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | 7,9° Porto | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | 7,0° Porto | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | 6,5° Coimbra | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | 7,8° Coimbra | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | 2,6° Bragança | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | -2,0° Bragança | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | 10,1° Faro | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | 13,2° Faro | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | 7,9° Évora | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | 8,7° Évora | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | 2,9° Viseu | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | 4,0° Viseu | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | 17,2° Funchal | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | 18,2° Funchal | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | 18,6° Ponta Delgada | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | 12,8° Ponta Delgada | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | 17,7° Angra do Heroísmo | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#wxMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | atmosfera | 12,3° Angra do Heroísmo | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 0,6 m Porto Santo | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 1,0 m Porto Santo | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 1,0 m Ponta Delgada | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 2,3 m Ponta Delgada | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 0,8 m Horta | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 3,2 m Horta | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 0,7 m Funchal | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 0,9 m Funchal | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 1,0 m Porto | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 2,7 m Porto | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 1,7 m Santa Cruz das Flores | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 3,0 m Santa Cruz das Flores | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 1,0 m Figueira da Foz | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 2,7 m Figueira da Foz | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 0,4 m Faro | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 0,8 m Faro | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 0,8 m Lisboa | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 2,2 m Lisboa | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 1,0 m Viana do Castelo | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 2,7 m Viana do Castelo | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 0,7 m Sagres | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 2,0 m Sagres | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
-| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 0,8 m Sines | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+| `div#ocMap > div.leaflet-pane.leaflet-map-pane > div.leaflet-` | oceanos | 2,3 m Sines | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
 | `div#pnMap > div.leaflet-control-container > div.leaflet-top.` | planeta | Zoom in | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |
 | `div#pnMap > div.leaflet-control-container > div.leaflet-top.` | planeta | Zoom out | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+Call log:
+  - waiting for locator("[data-au |
+| `div#acadVisual > div.ax-stage > div.ax-quiz > div.ax-opts > ` | academia | Porque a luz infravermelha é mais rápida | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+Call log:
+  - waiting for locator("[data-au |
+| `div#acadVisual > div.ax-stage > div.ax-quiz > div.ax-opts > ` | academia | Porque atravessa a poeira e chega-nos es | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
+Call log:
+  - waiting for locator("[data-au |
+| `div#acadVisual > div.ax-stage > div.ax-quiz > div.ax-opts > ` | academia | Porque o infravermelho tem mais energia  | aviso: não foi possível clicar: Page.click: Timeout 2500ms exceeded.
 Call log:
   - waiting for locator("[data-au |

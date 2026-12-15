@@ -43,3 +43,10 @@ test('GIBS: lê a legenda oficial (mapa de cores) com unidades e cores', () => {
   assert.equal(s.stops[0].c, '#0000ff');
   assert.equal(parseColormap('<x/>'), null);
 });
+
+import { parseCO2, parseGistemp } from '../scripts/fetch-clima.mjs';
+test('clima: lê o CO₂ da NOAA e a temperatura da NASA, ignorando meses em falta', () => {
+  assert.deepEqual(parseCO2('# comentário\nyear,month,decimal date,average,deseasonalized\n1958,3,1958.2027,315.71,314.44,-1,-9.99,-0.99\n'), [['1958-03', 315.71, 314.44]]);
+  const g = parseGistemp('Land-Ocean: Global Means\nYear,Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec,J-D,D-N\n1880,-.18,-.24,-.09,-.16,-.10,-.21,-.18,-.10,-.14,-.23,-.22,-.18,-.17,***\n2026,1.2,***,***,***,***,***,***,***,***,***,***,***,****,****\n');
+  assert.deepEqual(g, [[1880, -0.17]]);
+});

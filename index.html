@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="css/home.css?v=c03b1d9b0f">
 <link rel="stylesheet" href="css/terra.css?v=f0028c33a4">
 <link rel="stylesheet" href="css/pesquisa.css?v=fdb001bb42">
-<link rel="stylesheet" href="css/visual.css?v=aad3ba6ef2">
+<link rel="stylesheet" href="css/visual.css?v=af4dd323bb">
 <script>try{var p=JSON.parse(localStorage.getItem('cosmos.prefs')||'{}');if(p.mode)document.documentElement.dataset.theme=p.mode;if(p.reduceMotion)document.documentElement.classList.add('reduce-motion')}catch(e){}</script>
 <script src="js/compat.js?v=5b2a980d29"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three-0.170.0/three.module.min.js"}}</script>
@@ -2178,9 +2178,33 @@
     <div class="container">
       <div class="page-header">
         <span class="eyebrow">Comunidade COSMOS</span>
-        <h1 class="page-h1">Testemunhos <em>partilhados</em></h1>
+        <h1 class="page-h1">Observações e <em>testemunhos</em></h1>
         <p class="page-intro">Os grandes acontecimentos do céu vivem-se em conjunto. Aqui ficam as memórias de quem os observou, a começar pelo eclipse de 12 de agosto de 2026. Os testemunhos são públicos e podem ser retirados a pedido.</p>
       </div>
+      <section class="ss-sec" aria-labelledby="obsH">
+        <div class="home-sec-head"><div><span class="home-kicker">Diário de observação partilhado</span><h2 id="obsH" class="sec-h2">O que a comunidade <em>viu</em></h2></div></div>
+        <p class="ss-intro">Regista o que observaste: o objeto, a data, o local aproximado e o equipamento. Não pedimos email nem guardamos a tua localização exata.</p>
+        <form class="test-form obs-form" id="obsForm" novalidate>
+          <div class="form-row">
+            <div class="form-group"><label for="obsObject">O que observaste</label><input type="text" id="obsObject" name="obsObject" maxlength="80" required list="obsSuggest" placeholder="Júpiter, M31, Lua, Gemínidas…" autocomplete="off"></div>
+            <div class="form-group"><label for="obsDate">Data</label><input type="date" id="obsDate" name="obsDate" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="obsPlace">Local aproximado</label><input type="text" id="obsPlace" name="obsPlace" maxlength="80" required placeholder="Cidade ou região (ex.: Alqueva)"></div>
+            <div class="form-group"><label for="obsEquip">Equipamento</label><select id="obsEquip" name="obsEquip" required><option value="olho_nu">Olho nu</option><option value="binoculos">Binóculos</option><option value="telescopio">Telescópio</option><option value="camara">Câmara</option></select></div>
+          </div>
+          <div class="form-group"><label for="obsText">O que viste</label><textarea id="obsText" name="obsText" maxlength="600" required placeholder="Condições do céu, o que conseguiste ver, o que te surpreendeu…"></textarea></div>
+          <div class="form-group"><label for="obsName">Nome ou inicial (opcional)</label><input type="text" id="obsName" name="obsName" maxlength="40" placeholder="A."></div>
+          <div class="obs-hp" aria-hidden="true"><label for="obsWebsite">Não preencher</label><input type="text" id="obsWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+          <label class="obs-consent"><input type="checkbox" id="obsConsent" name="obsConsent" required> Aceito que este registo seja publicado no COSMOS com o nome e o local aproximado que indiquei. Não incluí dados pessoais de outras pessoas.</label>
+          <button type="submit" class="submit-btn">Publicar registo</button>
+          <p class="notice" id="obsMsg" aria-live="polite">Publicado de imediato. Qualquer pessoa pode denunciar um registo, e duas denúncias escondem-no até ser revisto. Podes apagar o teu registo a partir deste browser.</p>
+          <datalist id="obsSuggest"><option value="Lua"><option value="Júpiter"><option value="Saturno"><option value="Marte"><option value="Vénus"><option value="M31 · Galáxia de Andrómeda"><option value="M42 · Nebulosa de Orion"><option value="M45 · Plêiades"><option value="Via Láctea"><option value="ISS"><option value="Gemínidas"><option value="Perseidas"></datalist>
+        </form>
+        <div class="obs-bar"><label class="pn-date">Equipamento <select id="obsFilter"><option value="">Todos</option><option value="olho_nu">Olho nu</option><option value="binoculos">Binóculos</option><option value="telescopio">Telescópio</option><option value="camara">Câmara</option></select></label><span class="muted" id="obsCount" role="status"></span></div>
+        <ul class="obs-list" id="obsList" aria-live="polite"></ul>
+        <p class="sky-note">Fotografias: ainda não é possível enviar, porque guardar imagens precisa de um serviço de armazenamento que está por decidir. As imagens nos cartões são imagens de referência da NASA, identificadas como tal.</p>
+      </section>
       <div class="testimonials-section">
         <h2>Testemunhos</h2>
         <p class="test-intro">Um eclipse é um acontecimento partilhado — milhões de pessoas a olhar para o mesmo céu ao mesmo tempo. Deixa a tua memória do dia: onde estavas, com quem, o que sentiste quando a luz mudou.</p>
@@ -2424,7 +2448,12 @@
         <p class="page-intro">Explicações curtas, escritas para o público geral e para o ensino secundário, cada uma com as fontes científicas indicadas. Começa por onde a curiosidade te levar: cada tema abre na página onde estão também os dados ao vivo. Dúvidas de vocabulário? Consulta o <a class="inline-cta" href="/glossario/index.html">glossário</a>. Para experimentar, abre o <a class="inline-cta" href="/laboratorio/index.html">Laboratório COSMOS</a>, com simulações de gravidade, órbitas, fases da Lua, eclipses e marés.</p>
       </div>
       <div id="acadIndex">
-        <h2 class="sec-h2" style="margin-top:0">Percursos</h2>
+        <section class="ss-sec" style="margin-top:0" aria-labelledby="axH">
+          <div class="home-sec-head"><div><span class="home-kicker">Aprender a explorar</span><h2 id="axH" class="sec-h2">Explorações <em>visuais</em></h2></div></div>
+          <p class="ss-intro">Escolhe um tema e mexe nos controlos: cada exploração diz que simplificações faz e termina com um desafio.</p>
+          <div id="acadVisual"><div class="home-empty">A preparar…</div></div>
+        </section>
+        <h2 class="sec-h2">Percursos</h2>
         <p class="page-intro" style="margin-bottom:20px">Cada percurso tem objetivos, uma sequência de temas, um questionário com explicações e uma ficha para professores. O progresso fica guardado só neste browser: não é preciso conta.</p>
         <div class="hgrid" id="acadPaths"><div class="hcard"><p class="muted">A carregar percursos…</p></div></div>
         <h2 class="sec-h2">Todos os temas</h2>
@@ -3262,12 +3291,15 @@ loadTests();
 <script src="js/terra.js?v=2c4ef3964e" defer></script>
 <script src="js/planetas.js?v=d9ad894368" defer></script>
 <script src="js/pesquisa.js?v=d28686e650" defer></script>
-<script src="js/nasa-img.js?v=599b2029d5" defer></script>
+<script src="js/nasa-img.js?v=96f2bd90e4" defer></script>
 <script src="js/sistema.js?v=f81220e85b" defer></script>
 <script src="js/galeria.js?v=982bfd58fe" defer></script>
-<script src="js/graficos.js?v=ca367264b3" defer></script>
+<script src="js/graficos.js?v=5429fc60a7" defer></script>
 <script src="js/tempo-visual.js?v=06d9d4f523" defer></script>
 <script src="js/terra-visual.js?v=935678dfb5" defer></script>
+<script src="js/academia-visual.js?v=ecd3808887" defer></script>
+<script src="js/almanaque.js?v=bb4a5d4dde" defer></script>
+<script src="js/comunidade.js?v=9629d16f50" defer></script>
 <script src="js/constelacoes.js?v=1b3fd8907e" defer></script>
 <script src="js/ceu.js?v=e28cfef081" defer></script>
 <script src="js/calendario.js?v=a0c0347d3d" defer></script>

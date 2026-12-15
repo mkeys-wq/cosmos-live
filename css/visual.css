@@ -317,3 +317,75 @@
 .seas-side .plan-row { flex-wrap: wrap; }
 .seas-globe { width: 100%; max-width: 420px; height: auto; background: #05070e; border: 1px solid var(--hairline); }
 .seas-side .metric-row { margin: 0; }
+
+/* ===================== Fase 4 · Academia (explorações) ===================== */
+.ax-tabs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin-bottom: 16px; }
+.ax-tab { display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 10px 12px; background: var(--bg-elev); border: 1px solid var(--hairline); color: var(--text); cursor: pointer; font: inherit; min-height: 64px; }
+.ax-tab strong { font-family: 'Chakra Petch', sans-serif; font-weight: 500; }
+.ax-tab span { font-size: .76rem; color: var(--text-muted); }
+.ax-tab[aria-selected=true] { border-color: var(--corona); background: #151b2c; }
+.ax-stage { min-height: 300px; }
+.ax-svg { display: block; width: 100%; height: auto; background: radial-gradient(ellipse at 50% 40%, #111a33, #05070e 75%); border: 1px solid var(--hairline); margin-bottom: 12px; }
+.ax-svg text { font: 11px 'Space Grotesk', sans-serif; fill: var(--text-muted); }
+.ax-svg .ax-hl { fill: var(--corona-bright); } .ax-svg .ax-hl2 { fill: #9fe3ea; } .ax-svg .ax-lab { fill: rgba(232,236,244,.55); font-style: italic; }
+.ax-svg .ax-g { stroke: rgba(123,180,227,.1); }
+.ax-cursor { stroke: #fff; stroke-width: 2; }
+.ax-hr circle[data-i], .ax-exo circle[data-i] { cursor: pointer; }
+.ax-slider { width: 100%; max-width: 640px; } .ax-slider input { width: 100%; accent-color: var(--corona); }
+.ax-small { font-size: .95rem !important; line-height: 1.3; }
+.ax-band { color: var(--text-muted); }
+.ax-bh, .ax-rel { display: grid; grid-template-columns: minmax(220px, 400px) 1fr; gap: 20px; align-items: start; }
+@media (max-width: 760px) { .ax-bh, .ax-rel { grid-template-columns: 1fr; } }
+.ax-bh .plan-row { flex-wrap: wrap; margin: 8px 0; }
+.ax-leg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .8rem; color: var(--text-muted); }
+.ax-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.ax-ep { list-style: none; display: grid; gap: 4px; font-size: .9rem; color: var(--text-muted); }
+.ax-ep strong { color: var(--text); }
+.ax-quiz { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--hairline-bright); background: var(--bg-elev); }
+.ax-q { margin-bottom: 10px; }
+.ax-opts { display: grid; gap: 6px; }
+.ax-opts .sky-city { text-align: left; white-space: normal; min-height: 42px; }
+.ax-opts .ax-right { border-color: var(--status-green); color: var(--status-green); }
+.ax-opts .ax-wrong { border-color: var(--status-amber); color: var(--status-amber); }
+.ax-fb { margin-top: 10px; color: var(--text-muted); }
+.ax-fb strong { color: var(--text); }
+.ax-opts .sky-city { text-transform: none; font-family: 'Space Grotesk', sans-serif; letter-spacing: normal; font-size: .92rem; }
+
+/* ===================== Fase 4 · Almanaque ===================== */
+.alm-sky { margin-top: 18px; padding: 14px; border: 1px solid var(--hairline); background: var(--bg-elev); }
+.alm-sky svg { width: 100%; max-width: 320px; height: auto; display: block; margin: 0 auto; }
+.alm-sky text { font: 11px 'Space Grotesk', sans-serif; fill: var(--text-muted); }
+.alm-sky text.alm-main { fill: var(--corona-bright); font-weight: 600; }
+.alm-sky .alm-card { font: 600 12px 'Space Mono', monospace; fill: var(--corona-bright); }
+.alm-sky figcaption { font-size: .82rem; color: var(--text-muted); margin-top: 8px; }
+.alm-tl-wrap { overflow-x: auto; }
+.alm-tl-svg { display: block; min-width: 700px; width: 100%; height: auto; }
+.alm-tl-svg text { font: 11px 'Space Mono', monospace; fill: var(--text-faint); }
+.alm-tl-svg .alm-cat { font: 12px 'Space Grotesk', sans-serif; fill: var(--text-muted); }
+.alm-g { stroke: rgba(123,180,227,.1); }
+.alm-dot { stroke: #05070e; stroke-width: 1.5; cursor: pointer; }
+.alm-tl-svg a:hover .alm-dot, .alm-tl-svg a:focus .alm-dot { stroke: #fff; }
+
+/* ===================== Fase 4 · Comunidade ===================== */
+.obs-form { margin-bottom: 22px; }
+.obs-form select { width: 100%; }
+.obs-consent { display: flex !important; gap: 10px; align-items: flex-start; font-size: .85rem; color: var(--text-muted); text-transform: none !important; letter-spacing: 0 !important; }
+.obs-hp { display: none; } /* campo-armadilha: os robôs preenchem-no a partir do HTML */
+.obs-bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; margin-bottom: 12px; }
+.obs-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+.obs-card { background: var(--bg-elev); border: 1px solid var(--hairline); display: flex; flex-direction: column; min-width: 0; }
+.obs-card .obs-img { min-height: 0; }
+.obs-card .obs-img img { max-height: 190px; border: 0; border-bottom: 1px solid var(--hairline); }
+.obs-card .obs-img .op-cap { padding: 0 12px; font-size: .7rem; }
+.obs-noimg { height: 90px; display: grid; place-items: center; font: 600 2.4rem 'Chakra Petch', sans-serif; color: var(--corona-dim); background: radial-gradient(circle, #141a2c, #070a14); border-bottom: 1px solid var(--hairline); }
+.obs-body { padding: 12px 14px 14px; display: grid; gap: 6px; }
+.obs-body h3 { font-family: 'Chakra Petch', sans-serif; font-weight: 500; font-size: 1.2rem; }
+.obs-eq { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--tech-blue); }
+.obs-meta { font-size: .8rem; color: var(--text-muted); }
+.obs-act { font-size: .8rem; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.obs-act .linkish { font-size: .8rem; color: var(--text-faint); }
+.obs-reason select { margin-left: 4px; }
+.obs-consent { display: flex; gap: 10px; align-items: flex-start; font-size: .85rem; color: var(--text-muted); margin: 6px 0 14px; cursor: pointer; }
+.obs-consent input { width: auto; margin-top: 3px; flex: none; accent-color: var(--corona); }
+.obs-form select, .obs-bar select { background: var(--bg); color: var(--text); border: 1px solid var(--hairline-bright); padding: 12px 14px; font: inherit; min-height: 44px; }
+.obs-bar select { padding: 8px 10px; min-height: 38px; }
