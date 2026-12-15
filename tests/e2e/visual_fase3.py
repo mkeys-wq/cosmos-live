@@ -25,6 +25,7 @@ with sync_playwright() as p:
     verifica('avisos' in pg.inner_text('#wxNote').lower(), 'variável "avisos" explica o que mostra')
     z0 = pg.evaluate('window.__COSMOS_WX.wxMap.getCenter().lng'); pg.click('[data-wxreg="acores"]'); pg.wait_for_timeout(400)
     verifica(pg.evaluate('window.__COSMOS_WX.wxMap.getCenter().lng') < -20, 'botão "Açores" leva o mapa aos Açores')
+    pg.evaluate("document.getElementById('wxCharts').scrollIntoView()"); pg.wait_for_timeout(600)  # os gráficos desenham-se quando ficam visíveis
     verifica(pg.eval_on_selector_all('#wxCharts .dc-svg', 'e => e.length') == 4, 'quatro gráficos da cidade')
     leg = pg.inner_text('#wxCharts .dc-legend >> nth=0').upper()
     verifica('OBSERVAÇÃO' in leg and 'PREVISÃO' in leg, 'gráfico de temperatura distingue observação e previsão')

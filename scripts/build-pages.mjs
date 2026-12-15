@@ -560,7 +560,7 @@ ${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod>${u =
 for (const f of ['index.html', 'admin.html']) {
   const file = join(ROOT, f); if (!existsSync(file)) continue;
   const html = readFileSync(file, 'utf8');
-  const out = html.replace(/(src|href)="\/?((?:js|css|vendor)\/[^"?#]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"/g, (m, attr, rel) => `${attr}="${ver(rel).replace(/^\//, f === 'index.html' && !m.includes('="/') ? '' : '/')}"`);
+  const out = html.replace(/(src|href|data-src)="\/?((?:js|css|vendor)\/[^"?#]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"/g, (m, attr, rel) => `${attr}="${ver(rel).replace(/^\//, f === 'index.html' && !m.includes('="/') ? '' : '/')}"`);
   if (out !== html) writeFileSync(file, out);
 }
 console.log(`Páginas: ${written.length} · índice de pesquisa: ${index.length} entradas`);

@@ -48,6 +48,8 @@ with sync_playwright() as p:
     pg.uncheck('#cmpBodies input[value="terra"]'); pg.wait_for_timeout(100)
     verifica(cols() == c0, 'comparação: tirar um corpo remove a coluna')
     verifica(pg.query_selector('#cmpBodies svg.cmp-svg') is not None, 'comparação desenha os discos à escala')
+    for sel in ['#lunarCal', '#eclipseList', '#approachChart']:  # estes blocos calculam-se quando ficam visíveis
+        pg.evaluate(f"document.querySelector('{sel}').scrollIntoView()"); pg.wait_for_timeout(700)
     h0 = pg.inner_text('#lunarCal .lc-head h3'); pg.click('#lunarCal [data-lc="1"]'); pg.wait_for_timeout(100)
     verifica(pg.inner_text('#lunarCal .lc-head h3') != h0 and pg.eval_on_selector_all('#lunarCal .lc-grid li:not(.lc-pad)', 'e => e.length') >= 28, 'calendário lunar muda de mês e tem todos os dias')
     verifica(pg.eval_on_selector_all('#lunarCal .lc-q', 'e => e.length') >= 3, 'calendário lunar marca as fases principais')

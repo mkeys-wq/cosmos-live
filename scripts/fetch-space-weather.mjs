@@ -2,7 +2,8 @@
 // Clima espacial — NOAA Space Weather Prediction Center (SWPC). Dados públicos, sem chave.
 // Índice Kp (atividade geomagnética, 0–9) e escalas NOAA G (tempestades geomagnéticas),
 // S (radiação solar) e R (apagões de rádio).
-import { runFeed, http } from './lib/feed.mjs';
+import { join } from 'node:path';
+import { runFeed, http, writeJson, DATA } from './lib/feed.mjs';
 
 const BASE = 'https://services.swpc.noaa.gov/products';
 
@@ -88,7 +89,9 @@ await runFeed({
       const ov = await http('https://services.swpc.noaa.gov/json/ovation_aurora_latest.json', { timeoutMs: 30000 });
       const pts = (ov.coordinates || []).filter(c => c[2] >= 3).map(c => [c[0] > 180 ? c[0] - 360 : c[0], c[1], c[2]]);
       const eu = pts.filter(c => c[1] > 0 && c[0] >= -15 && c[0] <= 5 && c[2] >= 10);
-      aurora = { observation: ov['Observation Time'] || null, forecast: ov['Forecast Time'] || null, south_edge_eu_lat: eu.length ? Math.min(...eu.map(c => c[1])) : null, points: pts };
+      aurora = { observation: ov['Observation Time'] || null, forecast: ov['Forecast Time'] || null, south_edge_eu_lat: eu.length ? Math.min(...eu.map(c => c[1])) : null, points_file: 'aurora.json', points_count: pts.length };
+      // A grelha (milhares de pontos) só é precisa no monitor solar: fica num ficheiro à parte para não pesar na página inicial.
+      await writeJson(join(DATA, 'aurora.json'), { _meta: { source: 'NOAA SWPC · OVATION', fetched_at: new Date().toISOString(), observation: aurora.observation, forecast: aurora.forecast }, points: pts });
     } catch (e) { console.warn('[space-weather] OVATION indisponível:', e.message); }
 
     return { kp, forecast, scales, wind, xray, flares, cmes, aurora };

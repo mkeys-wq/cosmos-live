@@ -23,7 +23,8 @@ export async function readJson(path, fallback = null) {
 
 export async function writeJson(path, obj) {
   await mkdir(dirname(path), { recursive: true });
-  await writeFile(path, JSON.stringify(obj, null, 2) + '\n', 'utf-8');
+  // JSON compacto: os ficheiros são lidos pelo browser em cada visita (cerca de 40 % mais pequenos do que indentados)
+  await writeFile(path, JSON.stringify(obj) + '\n', 'utf-8');
 }
 
 /** fetch com timeout, User-Agent identificável e erro explícito para HTTP != 2xx. */

@@ -338,16 +338,23 @@
   }
 
   // ===================================================================== arranque
+  function whenVisible(el, fn) {
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) { fn(); return; }
+    const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: '600px 0px' });
+    io.observe(el);
+  }
   let main = null;
   function init() {
     if (init.done || !$('orxMain')) return;
     if (!window.Astronomy) { $('orxMain').innerHTML = '<div class="home-empty">O motor de cálculo astronómico não carregou. Recarrega a página.</div>'; return; }
     init.done = true;
     try { main = Orrery($('orxMain'), { view: 'interior', select: 'terra' }); } catch (e) { $('orxMain').innerHTML = '<div class="home-empty">Não foi possível desenhar o Sistema Solar.</div>'; console.error(e); }
-    try { compare($('cmpBodies')); } catch (e) { console.error(e); }
-    try { lunarCalendar($('lunarCal')); } catch (e) { $('lunarCal').innerHTML = '<p class="muted">Calendário lunar indisponível.</p>'; console.error(e); }
-    try { eclipses($('eclipseList')); } catch (e) { $('eclipseList').innerHTML = '<p class="muted">Cálculo dos eclipses indisponível.</p>'; console.error(e); }
-    approaches($('approachChart'));
+    // os blocos abaixo do explorador só são calculados quando chegam perto do ecrã (menos trabalho ao abrir a página)
+    whenVisible($('cmpBodies'), () => { try { compare($('cmpBodies')); } catch (e) { console.error(e); } });
+    whenVisible($('lunarCal'), () => { try { lunarCalendar($('lunarCal')); } catch (e) { $('lunarCal').innerHTML = '<p class="muted">Calendário lunar indisponível.</p>'; console.error(e); } });
+    whenVisible($('eclipseList'), () => { try { eclipses($('eclipseList')); } catch (e) { $('eclipseList').innerHTML = '<p class="muted">Cálculo dos eclipses indisponível.</p>'; console.error(e); } });
+    whenVisible($('approachChart'), () => approaches($('approachChart')));
   }
   let mis = null;
   function initMissions() {

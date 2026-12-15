@@ -42,6 +42,7 @@ jobs:
         run: |
           pip install playwright==1.49.0
           python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/axe axe-core@4 --no-save --silent
       - name: Auditoria de navegação (inclui ligações externas)
         run: |
           python3 -m http.server 8765 >/dev/null 2>&1 &
@@ -63,6 +64,8 @@ jobs:
         run: python3 tests/e2e/visual_fase3.py http://localhost:8765/
       - name: Fase 4 visual (Academia, Almanaque, Comunidade)
         run: python3 tests/e2e/visual_fase4.py http://localhost:8765/
+      - name: Fase 5 · validação de todas as secções (3 tamanhos, axe, teclado, movimento reduzido)
+        run: python3 tests/e2e/validacao_total.py http://localhost:8765/ /tmp/axe/node_modules/axe-core/axe.min.js
       - name: Guardar relatório
         if: always()
         uses: actions/upload-artifact@v4

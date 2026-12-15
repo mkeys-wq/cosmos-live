@@ -214,7 +214,8 @@
   // =============================================================== arranque
   async function initAtm() {
     await load(); if (!ATM?.cities?.length) { if ($('wxMap')) $('wxMap').innerHTML = '<div class="home-empty">Dados do IPMA indisponíveis de momento.</div>'; return; }
-    drawCharts();
+    const ch = $('wxCharts');
+    if ('IntersectionObserver' in window && ch) { const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); drawCharts(); } }, { rootMargin: '600px 0px' }); io.observe(ch); } else drawCharts();
     try { await leaflet(); initWxMap(); setTimeout(() => wxMap?.invalidateSize(), 50); } catch { $('wxMap').innerHTML = '<div class="home-empty">Não foi possível carregar o mapa.</div>'; }
     if (!initAtm.wired) { initAtm.wired = true; $('atmCities')?.addEventListener('click', () => setTimeout(() => drawCharts(), 0)); window.addEventListener('cosmos:data', () => setTimeout(() => drawCharts(), 0)); }
     edu('eduAtm', ['ciclo', 'pressao', 'frentes']);
