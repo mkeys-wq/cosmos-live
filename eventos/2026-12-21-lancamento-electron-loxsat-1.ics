@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-21-lancamento-electron-loxsat-1.html@cosmos
+DTSTAMP:20261221T014500Z
+DTSTART:20261221T014500Z
+DTEND:20261221T024500Z
+SUMMARY:Lançamento · Electron | LOXSAT 1
+DESCRIPTION:Rocket Lab · A confirmar https://cosmos-mzht.onrender.com/eventos/2026-12-21-lancamento-electron-loxsat-1.html
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-21-lancamento-electron-loxsat-1.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Electron | LOXSAT 1 daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR
