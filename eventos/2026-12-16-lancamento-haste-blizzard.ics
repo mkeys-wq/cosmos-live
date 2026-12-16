@@ -3,11 +3,11 @@ VERSION:2.0
 PRODID:-//COSMOS//Calendario celeste//PT
 BEGIN:VEVENT
 UID:eventos2026-12-16-lancamento-haste-blizzard.html@cosmos
-DTSTAMP:20261216T173000Z
-DTSTART:20261216T173000Z
-DTEND:20261216T183000Z
+DTSTAMP:20261216T203900Z
+DTSTART:20261216T203900Z
+DTEND:20261216T213900Z
 SUMMARY:Lançamento · HASTE | Blizzard
-DESCRIPTION:Rocket Lab · Confirmado https://cosmos-mzht.onrender.com/eventos/2026-12-16-lancamento-haste-blizzard.html
+DESCRIPTION:Rocket Lab · Payload Deployed https://cosmos-mzht.onrender.com/eventos/2026-12-16-lancamento-haste-blizzard.html
 URL:https://cosmos-mzht.onrender.com/eventos/2026-12-16-lancamento-haste-blizzard.html
 BEGIN:VALARM
 TRIGGER:-PT1H
