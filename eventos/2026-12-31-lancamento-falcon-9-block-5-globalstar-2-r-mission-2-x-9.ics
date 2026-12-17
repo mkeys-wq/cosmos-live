@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-31-lancamento-falcon-9-block-5-globalstar-2-r-mission-2-x-9.html@cosmos
+DTSTAMP:20261231T000000Z
+DTSTART:20261231T000000Z
+DTEND:20261231T010000Z
+SUMMARY:Lançamento · Falcon 9 Block 5 | Globalstar 2-R Mission 2 (x 9)
+DESCRIPTION:SpaceX · Data por definir https://cosmos-mzht.onrender.com/eventos/2026-12-31-lancamento-falcon-9-block-5-globalstar-2-r-mission-2-x-9.html
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-31-lancamento-falcon-9-block-5-globalstar-2-r-mission-2-x-9.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Falcon 9 Block 5 | Globalstar 2-R Mission 2 (x 9) daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR
