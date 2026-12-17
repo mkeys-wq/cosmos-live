@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-21-lancamento-kuaizhou-11-unknown-payload.html@cosmos
+DTSTAMP:20261221T183500Z
+DTSTART:20261221T183500Z
+DTEND:20261221T193500Z
+SUMMARY:Lançamento · Kuaizhou 11 | Unknown Payload
+DESCRIPTION:ExPace · Confirmado https://cosmos-mzht.onrender.com/eventos/2026-12-21-lancamento-kuaizhou-11-unknown-payload.html
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-21-lancamento-kuaizhou-11-unknown-payload.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Kuaizhou 11 | Unknown Payload daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR
