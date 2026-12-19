@@ -3,9 +3,9 @@ VERSION:2.0
 PRODID:-//COSMOS//Calendario celeste//PT
 BEGIN:VEVENT
 UID:eventos2026-12-19-lancamento-falcon-9-block-5-amazon-leo-lf-04.html@cosmos
-DTSTAMP:20261219T085300Z
-DTSTART:20261219T085300Z
-DTEND:20261219T095300Z
+DTSTAMP:20261219T085400Z
+DTSTART:20261219T085400Z
+DTEND:20261219T095400Z
 SUMMARY:Lançamento · Falcon 9 Block 5 | Amazon Leo (LF-04)
 DESCRIPTION:SpaceX · Confirmado https://cosmos-mzht.onrender.com/eventos/2026-12-19-lancamento-falcon-9-block-5-amazon-leo-lf-04.html
 URL:https://cosmos-mzht.onrender.com/eventos/2026-12-19-lancamento-falcon-9-block-5-amazon-leo-lf-04.html
