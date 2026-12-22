@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-27-lancamento-smart-dragon-3-geely-constellation-group-07.html@cosmos
+DTSTAMP:20261227T005000Z
+DTSTART:20261227T005000Z
+DTEND:20261227T015000Z
+SUMMARY:Lançamento · Smart Dragon 3 | Geely Constellation Group 07?
+DESCRIPTION:China Rocket Co. Ltd. · Confirmado https://cosmos-mzht.onrender.com/eventos/2026-12-27-lancamento-smart-dragon-3-geely-constellation-group-07.html
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-27-lancamento-smart-dragon-3-geely-constellation-group-07.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Smart Dragon 3 | Geely Constellation Group 07? daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR
