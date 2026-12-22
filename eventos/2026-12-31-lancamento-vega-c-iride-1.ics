@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-31-lancamento-vega-c-iride-1.html@cosmos
+DTSTAMP:20261231T000000Z
+DTSTART:20261231T000000Z
+DTEND:20261231T010000Z
+SUMMARY:Lançamento · Vega-C | IRIDE 1
+DESCRIPTION:Avio S.p.A · Data por definir https://cosmos-mzht.onrender.com/eventos/2026-12-31-lancamento-vega-c-iride-1.html
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-31-lancamento-vega-c-iride-1.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Vega-C | IRIDE 1 daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR
