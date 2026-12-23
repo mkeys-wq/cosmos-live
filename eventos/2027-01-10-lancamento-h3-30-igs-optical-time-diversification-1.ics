@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-01-10-lancamento-h3-30-igs-optical-time-diversification-1.html@cosmos
+DTSTAMP:20270110T230000Z
+DTSTART:20270110T230000Z
+DTEND:20270111T000000Z
+SUMMARY:Lançamento · H3-30 | IGS Optical Time Diversification 1
+DESCRIPTION:Mitsubishi Heavy Industries · Confirmado https://cosmos-mzht.onrender.com/eventos/2027-01-10-lancamento-h3-30-igs-optical-time-diversification-1.html
+URL:https://cosmos-mzht.onrender.com/eventos/2027-01-10-lancamento-h3-30-igs-optical-time-diversification-1.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · H3-30 | IGS Optical Time Diversification 1 daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR
