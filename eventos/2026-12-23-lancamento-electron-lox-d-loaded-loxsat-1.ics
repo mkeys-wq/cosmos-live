@@ -3,11 +3,11 @@ VERSION:2.0
 PRODID:-//COSMOS//Calendario celeste//PT
 BEGIN:VEVENT
 UID:eventos2026-12-23-lancamento-electron-lox-d-loaded-loxsat-1.html@cosmos
-DTSTAMP:20261223T044500Z
-DTSTART:20261223T044500Z
-DTEND:20261223T054500Z
+DTSTAMP:20261223T051600Z
+DTSTART:20261223T051600Z
+DTEND:20261223T061600Z
 SUMMARY:Lançamento · Electron | LOX'd & Loaded (LOXSAT 1)
-DESCRIPTION:Rocket Lab · Confirmado https://cosmos-mzht.onrender.com/eventos/2026-12-23-lancamento-electron-lox-d-loaded-loxsat-1.html
+DESCRIPTION:Rocket Lab · Sucesso https://cosmos-mzht.onrender.com/eventos/2026-12-23-lancamento-electron-lox-d-loaded-loxsat-1.html
 URL:https://cosmos-mzht.onrender.com/eventos/2026-12-23-lancamento-electron-lox-d-loaded-loxsat-1.html
 BEGIN:VALARM
 TRIGGER:-PT1H
