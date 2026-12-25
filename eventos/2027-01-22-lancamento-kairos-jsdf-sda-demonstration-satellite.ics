@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-01-22-lancamento-kairos-jsdf-sda-demonstration-satellite.html@cosmos
+DTSTAMP:20270122T060000Z
+DTSTART:20270122T060000Z
+DTEND:20270122T070000Z
+SUMMARY:Lançamento · KAIROS | JSDF SDA Demonstration satellite
+DESCRIPTION:Space One · Confirmado https://cosmos-mzht.onrender.com/eventos/2027-01-22-lancamento-kairos-jsdf-sda-demonstration-satellite.html
+URL:https://cosmos-mzht.onrender.com/eventos/2027-01-22-lancamento-kairos-jsdf-sda-demonstration-satellite.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · KAIROS | JSDF SDA Demonstration satellite daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR
