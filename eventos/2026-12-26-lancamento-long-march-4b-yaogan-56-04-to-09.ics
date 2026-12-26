@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-26-lancamento-long-march-4b-yaogan-56-04-to-09.html@cosmos
+DTSTAMP:20261226T114000Z
+DTSTART:20261226T114000Z
+DTEND:20261226T124000Z
+SUMMARY:Lançamento · Long March 4B | Yaogan 56-04 to 09
+DESCRIPTION:China Aerospace Science and Technology Corporation · Sucesso https://cosmos-mzht.onrender.com/eventos/2026-12-26-lancamento-long-march-4b-yaogan-56-04-to-09.html
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-26-lancamento-long-march-4b-yaogan-56-04-to-09.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Long March 4B | Yaogan 56-04 to 09 daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR

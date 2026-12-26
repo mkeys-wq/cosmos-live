@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2026-12-26-lancamento-soyuz-2-1b-fregat-kosmos-eks-7-tundra-7.html@cosmos
+DTSTAMP:20261226T053000Z
+DTSTART:20261226T053000Z
+DTEND:20261226T063000Z
+SUMMARY:Lançamento · Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)
+DESCRIPTION:Russian Space Forces · Sucesso https://cosmos-mzht.onrender.com/eventos/2026-12-26-lancamento-soyuz-2-1b-fregat-kosmos-eks-7-tundra-7.html
+URL:https://cosmos-mzht.onrender.com/eventos/2026-12-26-lancamento-soyuz-2-1b-fregat-kosmos-eks-7-tundra-7.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?) daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR
