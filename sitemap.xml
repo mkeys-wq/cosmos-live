@@ -135,7 +135,6 @@
   <url><loc>https://cosmos-mzht.onrender.com/eventos/2026-11-21-bepicolombo-entra-em-orbita-de-mercurio.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/eventos/2026-12-03-europa-clipper-passa-pela-terra.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/eventos/2026-12-09-bepicolombo-separacao-dos-dois-orbitadores.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://cosmos-mzht.onrender.com/eventos/2026-12-26-lancamento-long-march-4b-yaogan-56-04-to-09.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/eventos/2026-12-26-lancamento-falcon-9-block-5-starlink-group-15-21.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/eventos/2026-12-27-lancamento-smart-dragon-3-geely-constellation-group-07.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/eventos/2026-12-27-lancamento-electron-blacksky-gen-3-7.html</loc><lastmod>2026-12-27</lastmod></url>
@@ -147,6 +146,7 @@
   <url><loc>https://cosmos-mzht.onrender.com/eventos/2027-01-19-lancamento-atlas-v-n22-starliner-1.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/eventos/2027-01-22-lancamento-kairos-jsdf-sda-demonstration-satellite.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/eventos/2027-01-29-lancamento-electron-aspera.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://cosmos-mzht.onrender.com/eventos/2027-01-31-lancamento-ariane-62-metop-sg-b1.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/eventos/2027-04-15-bepicolombo-inicio-da-fase-cientifica.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/eventos/2026-12-21-solsticio-de-dezembro.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/eventos/2027-03-20-equinocio-de-marco.html</loc><lastmod>2026-12-27</lastmod></url>
@@ -248,36 +248,48 @@
   <url><loc>https://cosmos-mzht.onrender.com/exoplanetas/wasp-39-b.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/exoplanetas/kepler-452-b.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/exoplanetas/index.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cosmos-mzht.onrender.com/asteroides/2024-xh2.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://cosmos-mzht.onrender.com/asteroides/2024-rr14.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/2015-dg200.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/2020-op3.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/893859.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://cosmos-mzht.onrender.com/asteroides/474158.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/535844.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/673675.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/506074.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/2021-uy2.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/2024-eu4.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://cosmos-mzht.onrender.com/asteroides/2015-mb54.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://cosmos-mzht.onrender.com/asteroides/678964.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/2015-cw13.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/2024-yp9.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/4953.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://cosmos-mzht.onrender.com/asteroides/2022-wx1.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/137108.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/2017-qw17.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/826799.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/2025-oe20.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://cosmos-mzht.onrender.com/asteroides/2007-mb4.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/2025-el12.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/2010-vp21.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/250680.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/453707.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://cosmos-mzht.onrender.com/asteroides/2017-ql33.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/2022-hf1.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/2024-tw17.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/2009-wb105.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/2019-ut6.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/2015-kr120.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://cosmos-mzht.onrender.com/asteroides/2025-hd2.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/2026-od.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/2026-et.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/2001-sq3.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/2018-gg2.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/811221.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://cosmos-mzht.onrender.com/asteroides/2024-jx17.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://cosmos-mzht.onrender.com/asteroides/2026-sq31.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/535844.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://cosmos-mzht.onrender.com/asteroides/678964.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cosmos-mzht.onrender.com/asteroides/index.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://cosmos-mzht.onrender.com/imagem-do-dia/index.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://cosmos-mzht.onrender.com/sol/index.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>

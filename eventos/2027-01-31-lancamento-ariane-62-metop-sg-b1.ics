@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-01-31-lancamento-ariane-62-metop-sg-b1.html@cosmos
+DTSTAMP:20270131T000000Z
+DTSTART:20270131T000000Z
+DTEND:20270131T010000Z
+SUMMARY:Lançamento · Ariane 62 | Metop-SG B1
+DESCRIPTION:Arianespace · Data por definir https://cosmos-mzht.onrender.com/eventos/2027-01-31-lancamento-ariane-62-metop-sg-b1.html
+URL:https://cosmos-mzht.onrender.com/eventos/2027-01-31-lancamento-ariane-62-metop-sg-b1.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Ariane 62 | Metop-SG B1 daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR
