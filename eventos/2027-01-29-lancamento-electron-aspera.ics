@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-01-29-lancamento-electron-aspera.html@cosmos
+DTSTAMP:20270129T000000Z
+DTSTART:20270129T000000Z
+DTEND:20270129T010000Z
+SUMMARY:Lançamento · Electron | Aspera
+DESCRIPTION:Rocket Lab · Data por definir https://cosmos-mzht.onrender.com/eventos/2027-01-29-lancamento-electron-aspera.html
+URL:https://cosmos-mzht.onrender.com/eventos/2027-01-29-lancamento-electron-aspera.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Electron | Aspera daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR
