@@ -3,9 +3,9 @@ VERSION:2.0
 PRODID:-//COSMOS//Calendario celeste//PT
 BEGIN:VEVENT
 UID:eventos2026-12-30-lancamento-falcon-9-block-5-ussf-494.html@cosmos
-DTSTAMP:20261230T012000Z
-DTSTART:20261230T012000Z
-DTEND:20261230T022000Z
+DTSTAMP:20261230T012811Z
+DTSTART:20261230T012811Z
+DTEND:20261230T022811Z
 SUMMARY:Lançamento · Falcon 9 Block 5 | USSF-494
 DESCRIPTION:SpaceX · Confirmado https://cosmos-mzht.onrender.com/eventos/2026-12-30-lancamento-falcon-9-block-5-ussf-494.html
 URL:https://cosmos-mzht.onrender.com/eventos/2026-12-30-lancamento-falcon-9-block-5-ussf-494.html
