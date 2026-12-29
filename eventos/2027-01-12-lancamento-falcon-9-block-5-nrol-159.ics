@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-01-12-lancamento-falcon-9-block-5-nrol-159.html@cosmos
+DTSTAMP:20270112T182000Z
+DTSTART:20270112T182000Z
+DTEND:20270112T192000Z
+SUMMARY:Lançamento · Falcon 9 Block 5 | NROL-159
+DESCRIPTION:SpaceX · Confirmado https://cosmos-mzht.onrender.com/eventos/2027-01-12-lancamento-falcon-9-block-5-nrol-159.html
+URL:https://cosmos-mzht.onrender.com/eventos/2027-01-12-lancamento-falcon-9-block-5-nrol-159.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Falcon 9 Block 5 | NROL-159 daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR
