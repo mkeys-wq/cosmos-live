@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//COSMOS//Calendario celeste//PT
+BEGIN:VEVENT
+UID:eventos2027-01-10-lancamento-falcon-9-block-5-ussf-xxx-r-10.html@cosmos
+DTSTAMP:20270110T024500Z
+DTSTART:20270110T024500Z
+DTEND:20270110T034500Z
+SUMMARY:Lançamento · Falcon 9 Block 5 | USSF-xxx ("R-10")
+DESCRIPTION:SpaceX · A confirmar https://cosmos-mzht.onrender.com/eventos/2027-01-10-lancamento-falcon-9-block-5-ussf-xxx-r-10.html
+URL:https://cosmos-mzht.onrender.com/eventos/2027-01-10-lancamento-falcon-9-block-5-ussf-xxx-r-10.html
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Lançamento · Falcon 9 Block 5 | USSF-xxx ("R-10") daqui a 1 hora
+END:VALARM
+END:VEVENT
+END:VCALENDAR
