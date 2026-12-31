@@ -3,11 +3,11 @@ VERSION:2.0
 PRODID:-//COSMOS//Calendario celeste//PT
 BEGIN:VEVENT
 UID:eventos2027-01-07-lancamento-falcon-9-block-5-amazon-leo-lf-05.html@cosmos
-DTSTAMP:20270107T234900Z
-DTSTART:20270107T234900Z
-DTEND:20270108T004900Z
+DTSTAMP:20270107T235900Z
+DTSTART:20270107T235900Z
+DTEND:20270108T005900Z
 SUMMARY:Lançamento · Falcon 9 Block 5 | Amazon Leo (LF-05)
-DESCRIPTION:SpaceX · A confirmar https://cosmos-mzht.onrender.com/eventos/2027-01-07-lancamento-falcon-9-block-5-amazon-leo-lf-05.html
+DESCRIPTION:SpaceX · Confirmado https://cosmos-mzht.onrender.com/eventos/2027-01-07-lancamento-falcon-9-block-5-amazon-leo-lf-05.html
 URL:https://cosmos-mzht.onrender.com/eventos/2027-01-07-lancamento-falcon-9-block-5-amazon-leo-lf-05.html
 BEGIN:VALARM
 TRIGGER:-PT1H
